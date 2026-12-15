@@ -3,6 +3,7 @@
 
 export interface ExtensionItem {
   id: string;
+  version?: string;
   name: string;
   nameZh?: string;
   nameEn?: string;
@@ -86,6 +87,7 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.flyclip.extension.rot13": "ROT13",
   "com.flyclip.extension.rotten-tomatoes": "RottenTomatoes",
   "com.flyclip.extension.iconify-search": "SearchIcons",
+  "com.flyclip.extension.send-email": "SendEmail",
   "com.flyclip.extension.shorten-link": "ShortenLink",
   "com.flyclip.extension.shuffle-lines": "ShuffleLines",
   "com.flyclip.extension.slugify": "Slugify",
@@ -121,6 +123,7 @@ export function getExtensionPackageName(id: string): string {
 export const EXTENSIONS_DATA: ExtensionItem[] = [
   {
     id: "com.flyclip.extension.amap-search",
+    version: "1.0.0",
     name: "Amap (AutoNavi Maps)",
     nameZh: "高德地图位置搜索",
     nameEn: "Amap (AutoNavi Maps)",
@@ -129,12 +132,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search addresses and locations across China on Amap (AutoNavi).",
     descriptionZh: "在高德地图快速检索国内精准地址、地名商户与公交换乘。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Amap (AutoNavi Maps)\n  zh-CN: 高德地图位置搜索\nidentifier: com.flyclip.extension.amap-search\ndescription:\n  en: Search addresses and locations across China on Amap (AutoNavi).\n  zh-CN: 在高德地图快速检索国内精准地址、地名商户与公交换乘。\nicon: iconify:tabler:map-pin\nactions:\n  - title: 高德地图\n    url: https://www.amap.com/search?query=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Amap (AutoNavi Maps)\n  zh-CN: 高德地图位置搜索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.amap-search\ndescription:\n  en: Search addresses and locations across China on Amap (AutoNavi).\n  zh-CN: 在高德地图快速检索国内精准地址、地名商户与公交换乘。\nicon: iconify:tabler:map-pin\nactions:\n  - title: 高德地图\n    url: https://www.amap.com/search?query=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.amazon",
+    version: "1.0.0",
     name: "Amazon",
     nameZh: "亚马逊商城",
     nameEn: "Amazon",
@@ -145,10 +148,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "url",
-    configYaml: "name:\n  en: Amazon\n  zh-CN: 亚马逊商城\ndescription:\n  en: Search Amazon worldwide with site selection.\n  zh-CN: 在全球 Amazon 亚马逊商城（美/中/日/英/德）搜索商品。\nidentifier: com.flyclip.extension.amazon\nicon: iconify:simple-icons:amazon\noptions:\n  - identifier: site\n    label:\n      en: Amazon Store\n      zh: 亚马逊商城站点\n    type: multiple\n    values:\n      - amazon.com\n      - amazon.cn\n      - amazon.co.jp\n      - amazon.co.uk\n      - amazon.de\n    value labels:\n      - US (amazon.com)\n      - 中国 (amazon.cn)\n      - 日本 (amazon.co.jp)\n      - 英国 (amazon.co.uk)\n      - 德国 (amazon.de)\n    default value: amazon.com\n\nactions:\n  - title: Amazon\n    url: https://www.{flyclip option site}/s?k=***\n    spaces as plus: true\n    requirements: [text]"
+    configYaml: "name:\n  en: Amazon\n  zh-CN: 亚马逊商城\ndescription:\n  en: Search Amazon worldwide with site selection.\n  zh-CN: 在全球 Amazon 亚马逊商城（美/中/日/英/德）搜索商品。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.amazon\nicon: iconify:simple-icons:amazon\noptions:\n  - identifier: site\n    label:\n      en: Amazon Store\n      zh: 亚马逊商城站点\n    type: multiple\n    values:\n      - amazon.com\n      - amazon.cn\n      - amazon.co.jp\n      - amazon.co.uk\n      - amazon.de\n    value labels:\n      - US (amazon.com)\n      - 中国 (amazon.cn)\n      - 日本 (amazon.co.jp)\n      - 英国 (amazon.co.uk)\n      - 德国 (amazon.de)\n    default value: amazon.com\n\nactions:\n  - title: Amazon\n    url: https://www.{flyclip option site}/s?k=***\n    spaces as plus: true\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.archive-today",
+    version: "1.0.0",
     name: "Archive.today Web Snapshot",
     nameZh: "Archive.today 网页快照/去墙",
     nameEn: "Archive.today Web Snapshot",
@@ -157,12 +161,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "View or archive web pages on Archive.today (Archive.is), bypassing paywalls and anti-adblockers.",
     descriptionZh: "在 Archive.today / Archive.is 永久归档网页，绕过阅读限制与失效链接。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Archive.today Web Snapshot\n  zh-CN: Archive.today 网页快照/去墙\nidentifier: com.flyclip.extension.archive-today\ndescription:\n  en: View or archive web pages on Archive.today (Archive.is), bypassing paywalls\n    and anti-adblockers.\n  zh-CN: 在 Archive.today / Archive.is 永久归档网页，绕过阅读限制与失效链接。\nicon: iconify:tabler:camera\nactions:\n  - title: Archive.today\n    url: https://archive.today/?run=1&url=***\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Archive.today Web Snapshot\n  zh-CN: Archive.today 网页快照/去墙\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.archive-today\ndescription:\n  en: View or archive web pages on Archive.today (Archive.is), bypassing paywalls\n    and anti-adblockers.\n  zh-CN: 在 Archive.today / Archive.is 永久归档网页，绕过阅读限制与失效链接。\nicon: iconify:tabler:camera\nactions:\n  - title: Archive.today\n    url: https://archive.today/?run=1&url=***\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.arxiv-search",
+    version: "1.0.0",
     name: "arXiv Research Papers",
     nameZh: "arXiv 预印本学术搜索",
     nameEn: "arXiv Research Papers",
@@ -171,12 +175,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search open access research papers in AI, computer science, physics, mathematics on arXiv.",
     descriptionZh: "检索 AI、计算机科学、数学与物理学领域的 arXiv 开放学术预印本文献。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: arXiv Research Papers\n  zh-CN: arXiv 预印本学术搜索\nidentifier: com.flyclip.extension.arxiv-search\ndescription:\n  en: Search open access research papers in AI, computer science, physics,\n    mathematics on arXiv.\n  zh-CN: 检索 AI、计算机科学、数学与物理学领域的 arXiv 开放学术预印本文献。\nicon: iconify:tabler:atom\nactions:\n  - title: arXiv\n    url: https://arxiv.org/search/?query=***&searchtype=all\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: arXiv Research Papers\n  zh-CN: arXiv 预印本学术搜索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.arxiv-search\ndescription:\n  en: Search open access research papers in AI, computer science, physics,\n    mathematics on arXiv.\n  zh-CN: 检索 AI、计算机科学、数学与物理学领域的 arXiv 开放学术预印本文献。\nicon: iconify:tabler:atom\nactions:\n  - title: arXiv\n    url: https://arxiv.org/search/?query=***&searchtype=all\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.baidu-search",
+    version: "1.0.0",
     name: "Baidu Search",
     nameZh: "百度搜索",
     nameEn: "Baidu Search",
@@ -185,12 +189,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search with Baidu Search Engine.",
     descriptionZh: "使用百度搜索选中的关键词。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Baidu Search\n  zh-CN: 百度搜索\ndescription:\n  en: Search with Baidu Search Engine.\n  zh-CN: 使用百度搜索选中的关键词。\nidentifier: com.flyclip.extension.baidu-search\nicon: iconify:simple-icons:baidu\nactions:\n  - title: 百度\n    url: https://www.baidu.com/s?wd=***\n    requirements: [text]"
+    configYaml: "name:\n  en: Baidu Search\n  zh-CN: 百度搜索\ndescription:\n  en: Search with Baidu Search Engine.\n  zh-CN: 使用百度搜索选中的关键词。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.baidu-search\nicon: iconify:simple-icons:baidu\nactions:\n  - title: 百度\n    url: https://www.baidu.com/s?wd=***\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.baidu-translate",
+    version: "1.0.0",
     name: "Baidu Translate",
     nameZh: "百度翻译",
     nameEn: "Baidu Translate",
@@ -201,10 +205,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "url",
-    configYaml: "name:\n  en: Baidu Translate\n  zh-CN: 百度翻译\ndescription:\n  en: Translate text with Baidu Translate.\n  zh-CN: 使用百度翻译引擎翻译选中文本。\nidentifier: com.flyclip.extension.baidu-translate\nicon: iconify:simple-icons:baidu\noptions:\n  - identifier: target_lang\n    label:\n      en: Target Language\n      zh: 目标语言\n    type: multiple\n    values:\n      - zh\n      - en\n      - jp\n      - kor\n      - fra\n      - de\n      - spa\n      - ru\n    value labels:\n      - 中文 (zh)\n      - 英语 (en)\n      - 日语 (jp)\n      - 韩语 (kor)\n      - 法语 (fra)\n      - 德语 (de)\n      - 西班牙语 (spa)\n      - 俄语 (ru)\n    default value: zh\n\nactions:\n  - title: 百度翻译\n    url: https://fanyi.baidu.com/#auto/{flyclip option target_lang}/{flyclip text}\n    requirements: [text]"
+    configYaml: "name:\n  en: Baidu Translate\n  zh-CN: 百度翻译\ndescription:\n  en: Translate text with Baidu Translate.\n  zh-CN: 使用百度翻译引擎翻译选中文本。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.baidu-translate\nicon: iconify:simple-icons:baidu\noptions:\n  - identifier: target_lang\n    label:\n      en: Target Language\n      zh: 目标语言\n    type: multiple\n    values:\n      - zh\n      - en\n      - jp\n      - kor\n      - fra\n      - de\n      - spa\n      - ru\n    value labels:\n      - 中文 (zh)\n      - 英语 (en)\n      - 日语 (jp)\n      - 韩语 (kor)\n      - 法语 (fra)\n      - 德语 (de)\n      - 西班牙语 (spa)\n      - 俄语 (ru)\n    default value: zh\n\nactions:\n  - title: 百度翻译\n    url: https://fanyi.baidu.com/#auto/{flyclip option target_lang}/{flyclip text}\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.base64",
+    version: "1.0.0",
     name: "Base64",
     nameZh: "Base64 编解码",
     nameEn: "Base64",
@@ -215,10 +220,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "js",
-    configYaml: "name:\n  en: Base64\n  zh-CN: Base64 编解码\ndescription:\n  en: Encode or decode Base64 strings with optional URL-safe mode.\n  zh-CN: Base64 快速编码与解码，支持 URL 安全模式开关。\nidentifier: com.flyclip.extension.base64\nicon: B64\noptions:\n  - identifier: url_safe\n    label:\n      en: URL-safe Base64 (- and _)\n      zh: URL 安全模式 (使用 - 与 _)\n    type: boolean\n    default value: false\n\nactions:\n  - title: Base64 编码\n    identifier: encode\n    javascript: |\n      const str = flyclip.input.text;\n      let b64 = btoa(unescape(encodeURIComponent(str)));\n      if (flyclip.options.url_safe === \"1\" || flyclip.options.url_safe === true) {\n        b64 = b64.replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');\n      }\n      return b64;\n    requirements: [text]\n    after: paste-result\n\n  - title: Base64 解码\n    identifier: decode\n    javascript: |\n      let s = flyclip.input.text.trim();\n      if (flyclip.options.url_safe === \"1\" || flyclip.options.url_safe === true) {\n        s = s.replace(/-/g, '+').replace(/_/g, '/');\n        while (s.length % 4 !== 0) {\n          s += '=';\n        }\n      }\n      try {\n        return decodeURIComponent(escape(atob(s)));\n      } catch (e) {\n        return \"[Base64 解码错误: 格式不合法]\";\n      }\n    requirements: [text]\n    after: paste-result"
+    configYaml: "name:\n  en: Base64\n  zh-CN: Base64 编解码\ndescription:\n  en: Encode or decode Base64 strings with optional URL-safe mode.\n  zh-CN: Base64 快速编码与解码，支持 URL 安全模式开关。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.base64\nicon: B64\noptions:\n  - identifier: url_safe\n    label:\n      en: URL-safe Base64 (- and _)\n      zh: URL 安全模式 (使用 - 与 _)\n    type: boolean\n    default value: false\n\nactions:\n  - title: Base64 编码\n    identifier: encode\n    javascript: |\n      const str = flyclip.input.text;\n      let b64 = btoa(unescape(encodeURIComponent(str)));\n      if (flyclip.options.url_safe === \"1\" || flyclip.options.url_safe === true) {\n        b64 = b64.replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');\n      }\n      return b64;\n    requirements: [text]\n    after: paste-result\n\n  - title: Base64 解码\n    identifier: decode\n    javascript: |\n      let s = flyclip.input.text.trim();\n      if (flyclip.options.url_safe === \"1\" || flyclip.options.url_safe === true) {\n        s = s.replace(/-/g, '+').replace(/_/g, '/');\n        while (s.length % 4 !== 0) {\n          s += '=';\n        }\n      }\n      try {\n        return decodeURIComponent(escape(atob(s)));\n      } catch (e) {\n        return \"[Base64 解码错误: 格式不合法]\";\n      }\n    requirements: [text]\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.bilibili-search",
+    version: "1.0.0",
     name: "Bilibili Search",
     nameZh: "哔哩哔哩",
     nameEn: "Bilibili Search",
@@ -227,12 +233,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search anime, tutorials, and creators on Bilibili.",
     descriptionZh: "在哔哩哔哩搜索精选视频、教程与UP主。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Bilibili Search\n  zh-CN: 哔哩哔哩\ndescription:\n  en: Search anime, tutorials, and creators on Bilibili.\n  zh-CN: 在哔哩哔哩搜索精选视频、教程与UP主。\nidentifier: com.flyclip.extension.bilibili-search\nicon: iconify:simple-icons:bilibili\nactions:\n  - title: 哔哩哔哩\n    url: https://search.bilibili.com/all?keyword=***\n    requirements: [text]"
+    configYaml: "name:\n  en: Bilibili Search\n  zh-CN: 哔哩哔哩\ndescription:\n  en: Search anime, tutorials, and creators on Bilibili.\n  zh-CN: 在哔哩哔哩搜索精选视频、教程与UP主。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.bilibili-search\nicon: iconify:simple-icons:bilibili\nactions:\n  - title: 哔哩哔哩\n    url: https://search.bilibili.com/all?keyword=***\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.bing-search",
+    version: "1.0.0",
     name: "Bing Search",
     nameZh: "必应搜索",
     nameEn: "Bing Search",
@@ -241,12 +247,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search with Microsoft Bing.",
     descriptionZh: "使用微软必应 Bing 搜索选中文本。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Bing Search\n  zh-CN: 必应搜索\ndescription:\n  en: Search with Microsoft Bing.\n  zh-CN: 使用微软必应 Bing 搜索选中文本。\nidentifier: com.flyclip.extension.bing-search\nicon: iconify:simple-icons:microsoftbing\nactions:\n  - title: Bing\n    url: https://www.bing.com/search?q=***\n    requirements: [text]"
+    configYaml: "name:\n  en: Bing Search\n  zh-CN: 必应搜索\ndescription:\n  en: Search with Microsoft Bing.\n  zh-CN: 使用微软必应 Bing 搜索选中文本。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.bing-search\nicon: iconify:simple-icons:microsoftbing\nactions:\n  - title: Bing\n    url: https://www.bing.com/search?q=***\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.brave-search",
+    version: "1.0.0",
     name: "Brave Search",
     nameZh: "Brave 隐私搜索",
     nameEn: "Brave Search",
@@ -255,12 +261,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search the web privately using Brave independent search engine index.",
     descriptionZh: "使用独立不追踪用户隐私的 Brave Search 搜索引擎。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Brave Search\n  zh-CN: Brave 隐私搜索\nidentifier: com.flyclip.extension.brave-search\ndescription:\n  en: Search the web privately using Brave independent search engine index.\n  zh-CN: 使用独立不追踪用户隐私的 Brave Search 搜索引擎。\nicon: iconify:simple-icons:brave\nactions:\n  - title: Brave Search\n    url: https://search.brave.com/search?q=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Brave Search\n  zh-CN: Brave 隐私搜索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.brave-search\ndescription:\n  en: Search the web privately using Brave independent search engine index.\n  zh-CN: 使用独立不追踪用户隐私的 Brave Search 搜索引擎。\nicon: iconify:simple-icons:brave\nactions:\n  - title: Brave Search\n    url: https://search.brave.com/search?q=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.calculate",
+    version: "1.0.0",
     name: "Calculate",
     nameZh: "即时数学计算",
     nameEn: "Calculate",
@@ -269,12 +275,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Evaluate math expressions instantly (e.g. 128*1024, (50+20)/3).",
     descriptionZh: "即时计算选中的数学表达式并显示结果。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: Calculate\n  zh-CN: 即时数学计算\ndescription:\n  en: Evaluate math expressions instantly (e.g. 128*1024, (50+20)/3).\n  zh-CN: 即时计算选中的数学表达式并显示结果。\nidentifier: com.flyclip.extension.calculate\nicon: \"=?\"\nactions:\n  - title: 计算结果\n    identifier: eval\n    javascript: |\n      const expr = flyclip.input.text.trim();\n      try {\n        const res = Function(`'use strict'; return (${expr})`)();\n        return `${expr} = ${res}`;\n      } catch (e) {\n        return \"[计算出错: 表达式无效]\";\n      }\n    requirements: [text]\n    after: show-result"
+    configYaml: "name:\n  en: Calculate\n  zh-CN: 即时数学计算\ndescription:\n  en: Evaluate math expressions instantly (e.g. 128*1024, (50+20)/3).\n  zh-CN: 即时计算选中的数学表达式并显示结果。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.calculate\nicon: \"=?\"\nactions:\n  - title: 计算结果\n    identifier: eval\n    javascript: |\n      const expr = flyclip.input.text.trim();\n      try {\n        const res = Function(`'use strict'; return (${expr})`)();\n        return `${expr} = ${res}`;\n      } catch (e) {\n        return \"[计算出错: 表达式无效]\";\n      }\n    requirements: [text]\n    after: show-result"
   },
   {
     id: "com.flyclip.extension.caniuse",
+    version: "1.0.0",
     name: "Can I Use",
     nameZh: "Can I Use 前端兼容性查询",
     nameEn: "Can I Use",
@@ -283,12 +289,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Check browser support tables for modern HTML5, CSS3, and JavaScript APIs.",
     descriptionZh: "查询 HTML5、CSS3 及现代 Web API 在各大主流浏览器的兼容性支持。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Can I Use\n  zh-CN: Can I Use 前端兼容性查询\nidentifier: com.flyclip.extension.caniuse\ndescription:\n  en: Check browser support tables for modern HTML5, CSS3, and JavaScript APIs.\n  zh-CN: 查询 HTML5、CSS3 及现代 Web API 在各大主流浏览器的兼容性支持。\nicon: iconify:tabler:browser-check\nactions:\n  - title: Can I Use\n    url: https://caniuse.com/?search=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Can I Use\n  zh-CN: Can I Use 前端兼容性查询\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.caniuse\ndescription:\n  en: Check browser support tables for modern HTML5, CSS3, and JavaScript APIs.\n  zh-CN: 查询 HTML5、CSS3 及现代 Web API 在各大主流浏览器的兼容性支持。\nicon: iconify:tabler:browser-check\nactions:\n  - title: Can I Use\n    url: https://caniuse.com/?search=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.case-converter",
+    version: "1.0.0",
     name: "Case Converter",
     nameZh: "大小写转换",
     nameEn: "Case Converter",
@@ -297,12 +303,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Convert text between UPPER, lower, Title, camelCase, snake_case, kebab-case.",
     descriptionZh: "全能大小写命名风格转换（大写/小写/词首/小驼峰/下划线/连字符）。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: Case Converter\n  zh-CN: 大小写转换\ndescription:\n  en: Convert text between UPPER, lower, Title, camelCase, snake_case, kebab-case.\n  zh-CN: 全能大小写命名风格转换（大写/小写/词首/小驼峰/下划线/连字符）。\nidentifier: com.flyclip.extension.case-converter\nicon: Aa\nactions:\n  - title: 大写 (UPPER)\n    identifier: uppercase\n    javascript: return flyclip.input.text.toUpperCase();\n    requirements: [text]\n    after: paste-result\n\n  - title: 小写 (lower)\n    identifier: lowercase\n    javascript: return flyclip.input.text.toLowerCase();\n    requirements: [text]\n    after: paste-result\n\n  - title: 词首大写 (Title)\n    identifier: titlecase\n    javascript: return flyclip.input.text.replace(/\\w\\S*/g, (w) => w.charAt(0).toUpperCase() + w.substr(1).toLowerCase());\n    requirements: [text]\n    after: paste-result\n\n  - title: 驼峰 (camelCase)\n    identifier: camelcase\n    javascript: |\n      const words = flyclip.input.text.split(/[^a-zA-Z0-9]+/).filter(Boolean);\n      if (words.length === 0) return flyclip.input.text;\n      const first = words[0].toLowerCase();\n      const rest = words.slice(1).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('');\n      return first + rest;\n    requirements: [text]\n    after: paste-result\n\n  - title: 下划线 (snake_case)\n    identifier: snakecase\n    javascript: |\n      return flyclip.input.text\n        .replace(/([a-z0-9])([A-Z])/g, '$1_$2')\n        .replace(/[^a-zA-Z0-9]+/g, '_')\n        .replace(/^_+|_+$/g, '')\n        .toLowerCase();\n    requirements: [text]\n    after: paste-result\n\n  - title: 连字符 (kebab-case)\n    identifier: kebabcase\n    javascript: |\n      return flyclip.input.text\n        .replace(/([a-z0-9])([A-Z])/g, '$1-$2')\n        .replace(/[^a-zA-Z0-9]+/g, '-')\n        .replace(/^-+|-+$/g, '')\n        .toLowerCase();\n    requirements: [text]\n    after: paste-result"
+    configYaml: "name:\n  en: Case Converter\n  zh-CN: 大小写转换\ndescription:\n  en: Convert text between UPPER, lower, Title, camelCase, snake_case, kebab-case.\n  zh-CN: 全能大小写命名风格转换（大写/小写/词首/小驼峰/下划线/连字符）。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.case-converter\nicon: Aa\nactions:\n  - title: 大写 (UPPER)\n    identifier: uppercase\n    javascript: return flyclip.input.text.toUpperCase();\n    requirements: [text]\n    after: paste-result\n\n  - title: 小写 (lower)\n    identifier: lowercase\n    javascript: return flyclip.input.text.toLowerCase();\n    requirements: [text]\n    after: paste-result\n\n  - title: 词首大写 (Title)\n    identifier: titlecase\n    javascript: return flyclip.input.text.replace(/\\w\\S*/g, (w) => w.charAt(0).toUpperCase() + w.substr(1).toLowerCase());\n    requirements: [text]\n    after: paste-result\n\n  - title: 驼峰 (camelCase)\n    identifier: camelcase\n    javascript: |\n      const words = flyclip.input.text.split(/[^a-zA-Z0-9]+/).filter(Boolean);\n      if (words.length === 0) return flyclip.input.text;\n      const first = words[0].toLowerCase();\n      const rest = words.slice(1).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('');\n      return first + rest;\n    requirements: [text]\n    after: paste-result\n\n  - title: 下划线 (snake_case)\n    identifier: snakecase\n    javascript: |\n      return flyclip.input.text\n        .replace(/([a-z0-9])([A-Z])/g, '$1_$2')\n        .replace(/[^a-zA-Z0-9]+/g, '_')\n        .replace(/^_+|_+$/g, '')\n        .toLowerCase();\n    requirements: [text]\n    after: paste-result\n\n  - title: 连字符 (kebab-case)\n    identifier: kebabcase\n    javascript: |\n      return flyclip.input.text\n        .replace(/([a-z0-9])([A-Z])/g, '$1-$2')\n        .replace(/[^a-zA-Z0-9]+/g, '-')\n        .replace(/^-+|-+$/g, '')\n        .toLowerCase();\n    requirements: [text]\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.chatgpt",
+    version: "1.0.0",
     name: "ChatGPT",
     nameZh: "ChatGPT",
     nameEn: "ChatGPT",
@@ -311,12 +317,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Ask ChatGPT or analyze text with OpenAI.",
     descriptionZh: "快速将选中文本发送给 ChatGPT 进行提问或智能分析。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: ChatGPT\n  zh-CN: ChatGPT\ndescription:\n  en: Ask ChatGPT or analyze text with OpenAI.\n  zh-CN: 快速将选中文本发送给 ChatGPT 进行提问或智能分析。\nidentifier: com.flyclip.extension.chatgpt\nicon: iconify:simple-icons:openai\nactions:\n  - title: ChatGPT\n    url: https://chatgpt.com/?q=***\n    requirements: [text]"
+    configYaml: "name:\n  en: ChatGPT\n  zh-CN: ChatGPT\ndescription:\n  en: Ask ChatGPT or analyze text with OpenAI.\n  zh-CN: 快速将选中文本发送给 ChatGPT 进行提问或智能分析。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.chatgpt\nicon: iconify:simple-icons:openai\nactions:\n  - title: ChatGPT\n    url: https://chatgpt.com/?q=***\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.claude",
+    version: "1.0.0",
     name: "Claude",
     nameZh: "Claude",
     nameEn: "Claude",
@@ -325,12 +331,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Send selected text to Anthropic Claude AI.",
     descriptionZh: "发送选中文本给 Anthropic Claude 对话交互。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Claude\n  zh-CN: Claude\ndescription:\n  en: Send selected text to Anthropic Claude AI.\n  zh-CN: 发送选中文本给 Anthropic Claude 对话交互。\nidentifier: com.flyclip.extension.claude\nicon: iconify:simple-icons:anthropic\nactions:\n  - title: Claude\n    url: https://claude.ai/new?q=***\n    requirements: [text]"
+    configYaml: "name:\n  en: Claude\n  zh-CN: Claude\ndescription:\n  en: Send selected text to Anthropic Claude AI.\n  zh-CN: 发送选中文本给 Anthropic Claude 对话交互。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.claude\nicon: iconify:simple-icons:anthropic\nactions:\n  - title: Claude\n    url: https://claude.ai/new?q=***\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.comma-list",
+    version: "1.0.0",
     name: "Comma List",
     nameZh: "逗号列表与换行互转",
     nameEn: "Comma List",
@@ -339,12 +345,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Split comma/semicolon separated items into multiple lines, or merge multiple lines into a delimited list.",
     descriptionZh: "在逗号/分号分隔的单行列表与多行换行列表之间自由互转。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: Comma List\n  zh-CN: 逗号列表与换行互转\nidentifier: com.flyclip.extension.comma-list\ndescription:\n  en: Split comma/semicolon separated items into multiple lines, or merge multiple\n    lines into a delimited list.\n  zh-CN: 在逗号/分号分隔的单行列表与多行换行列表之间自由互转。\nicon: iconify:tabler:list-numbers\nactions:\n  - title:\n      en: To Lines (转多行)\n      zh-CN: 拆分为多行\n    identifier: to_lines\n    javascript: \"\n\n      \\            return flyclip.input.text\n\n      \\              .split(/[,;，；]/)\n\n      \\              .map(s => s.trim())\n\n      \\              .filter(Boolean)\n\n      \\              .join(\\\"\\\\n\\\");\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result\n  - title:\n      en: To Comma List (转逗号列表)\n      zh-CN: 合并为逗号分隔\n    identifier: to_comma\n    javascript: \"\n\n      \\            return flyclip.input.text\n\n      \\              .split(/\\\\r\\\\n|\\\\r|\\\\n/)\n\n      \\              .map(s => s.trim())\n\n      \\              .filter(Boolean)\n\n      \\              .join(\\\", \\\");\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
+    configYaml: "name:\n  en: Comma List\n  zh-CN: 逗号列表与换行互转\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.comma-list\ndescription:\n  en: Split comma/semicolon separated items into multiple lines, or merge multiple\n    lines into a delimited list.\n  zh-CN: 在逗号/分号分隔的单行列表与多行换行列表之间自由互转。\nicon: iconify:tabler:list-numbers\nactions:\n  - title:\n      en: To Lines (转多行)\n      zh-CN: 拆分为多行\n    identifier: to_lines\n    javascript: \"\n\n      \\            return flyclip.input.text\n\n      \\              .split(/[,;，；]/)\n\n      \\              .map(s => s.trim())\n\n      \\              .filter(Boolean)\n\n      \\              .join(\\\"\\\\n\\\");\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result\n  - title:\n      en: To Comma List (转逗号列表)\n      zh-CN: 合并为逗号分隔\n    identifier: to_comma\n    javascript: \"\n\n      \\            return flyclip.input.text\n\n      \\              .split(/\\\\r\\\\n|\\\\r|\\\\n/)\n\n      \\              .map(s => s.trim())\n\n      \\              .filter(Boolean)\n\n      \\              .join(\\\", \\\");\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.convert-currency",
+    version: "1.0.0",
     name: "Convert Currency",
     nameZh: "汇率查询与换算",
     nameEn: "Convert Currency",
@@ -355,10 +361,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "url",
-    configYaml: "name:\n  en: Convert Currency\n  zh-CN: 汇率查询与换算\nidentifier: com.flyclip.extension.convert-currency\ndescription:\n  en: Quickly query currency exchange rates and convert amounts on Google Finance\n    / XE.\n  zh-CN: 快速查询货币汇率，并在 Google 财经 / XE 打开换算结果。\nicon: iconify:tabler:currency-dollar\noptions:\n  - identifier: targetCurrency\n    label:\n      en: Target Currency\n      zh-CN: 目标货币\n    type: multiple\n    values:\n      - CNY\n      - USD\n      - EUR\n      - JPY\n      - GBP\n      - HKD\n    value labels:\n      - CNY (人民币)\n      - USD (美元)\n      - EUR (欧元)\n      - JPY (日元)\n      - GBP (英镑)\n      - HKD (港币)\n    default value: CNY\nactions:\n  - title:\n      en: Exchange Rate\n      zh-CN: 汇率换算\n    url: https://www.google.com/finance/quote/{flyclip text}-{flyclip option\n      targetCurrency}\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Convert Currency\n  zh-CN: 汇率查询与换算\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.convert-currency\ndescription:\n  en: Quickly query currency exchange rates and convert amounts on Google Finance\n    / XE.\n  zh-CN: 快速查询货币汇率，并在 Google 财经 / XE 打开换算结果。\nicon: iconify:tabler:currency-dollar\noptions:\n  - identifier: targetCurrency\n    label:\n      en: Target Currency\n      zh-CN: 目标货币\n    type: multiple\n    values:\n      - CNY\n      - USD\n      - EUR\n      - JPY\n      - GBP\n      - HKD\n    value labels:\n      - CNY (人民币)\n      - USD (美元)\n      - EUR (欧元)\n      - JPY (日元)\n      - GBP (英镑)\n      - HKD (港币)\n    default value: CNY\nactions:\n  - title:\n      en: Exchange Rate\n      zh-CN: 汇率换算\n    url: https://www.google.com/finance/quote/{flyclip text}-{flyclip option\n      targetCurrency}\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.copy-urls",
+    version: "1.0.0",
     name: "Copy URLs",
     nameZh: "提取所有网址",
     nameEn: "Copy URLs",
@@ -367,12 +374,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Extract and copy only URL links found in selected text to clipboard as a clean list.",
     descriptionZh: "仅提取选中文本中的所有网址，整理为换行清单并存入剪贴板。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: Copy URLs\n  zh-CN: 提取所有网址\nidentifier: com.flyclip.extension.copy-urls\ndescription:\n  en: Extract and copy only URL links found in selected text to clipboard as a\n    clean list.\n  zh-CN: 仅提取选中文本中的所有网址，整理为换行清单并存入剪贴板。\nicon: iconify:tabler:copy-check\nactions:\n  - title:\n      en: Copy URLs List\n      zh-CN: 提取网址清单\n    identifier: copy_urls\n    javascript: \"\n\n      \\            const text = flyclip.input.text;\n\n      \\            const urlRegex = /https?:\\\\/\\\\/[^\\\\s'\\\"<>()]+/gi;\n\n      \\            const matches = text.match(urlRegex) || [];\n\n      \\            const uniqueUrls = Array.from(new Set(matches));\n\n\n      \\            if (uniqueUrls.length === 0) {\n\n      \\              return \\\"[选中文本中没有找到 URL]\\\";\n\n      \\            }\n\n\n      \\            return uniqueUrls.join(\\\"\\\\n\\\");\n\n      \\          \"\n    requirements:\n      - text\n    after: copy-result"
+    configYaml: "name:\n  en: Copy URLs\n  zh-CN: 提取所有网址\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.copy-urls\ndescription:\n  en: Extract and copy only URL links found in selected text to clipboard as a\n    clean list.\n  zh-CN: 仅提取选中文本中的所有网址，整理为换行清单并存入剪贴板。\nicon: iconify:tabler:copy-check\nactions:\n  - title:\n      en: Copy URLs List\n      zh-CN: 提取网址清单\n    identifier: copy_urls\n    javascript: \"\n\n      \\            const text = flyclip.input.text;\n\n      \\            const urlRegex = /https?:\\\\/\\\\/[^\\\\s'\\\"<>()]+/gi;\n\n      \\            const matches = text.match(urlRegex) || [];\n\n      \\            const uniqueUrls = Array.from(new Set(matches));\n\n\n      \\            if (uniqueUrls.length === 0) {\n\n      \\              return \\\"[选中文本中没有找到 URL]\\\";\n\n      \\            }\n\n\n      \\            return uniqueUrls.join(\\\"\\\\n\\\");\n\n      \\          \"\n    requirements:\n      - text\n    after: copy-result"
   },
   {
     id: "com.flyclip.extension.crates-io",
+    version: "1.0.0",
     name: "Crates.io Rust Crates",
     nameZh: "Crates.io Rust 包搜索",
     nameEn: "Crates.io Rust Crates",
@@ -381,12 +388,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search Rust packages and libraries on Crates.io.",
     descriptionZh: "在 Crates.io 检索 Rust 官方开源 Crates 库。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Crates.io Rust Crates\n  zh-CN: Crates.io Rust 包搜索\nidentifier: com.flyclip.extension.crates-io\ndescription:\n  en: Search Rust packages and libraries on Crates.io.\n  zh-CN: 在 Crates.io 检索 Rust 官方开源 Crates 库。\nicon: iconify:simple-icons:rust\nactions:\n  - title: Crates.io\n    url: https://crates.io/search?q=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Crates.io Rust Crates\n  zh-CN: Crates.io Rust 包搜索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.crates-io\ndescription:\n  en: Search Rust packages and libraries on Crates.io.\n  zh-CN: 在 Crates.io 检索 Rust 官方开源 Crates 库。\nicon: iconify:simple-icons:rust\nactions:\n  - title: Crates.io\n    url: https://crates.io/search?q=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.cut",
+    version: "1.0.0",
     name: "Cut",
     nameZh: "剪切",
     nameEn: "Cut",
@@ -395,12 +402,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Cut selected text to clipboard.",
     descriptionZh: "剪切所选文本到剪贴板。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Cut\n  zh-CN: 剪切\ndescription:\n  en: Cut selected text to clipboard.\n  zh-CN: 剪切所选文本到剪贴板。\nidentifier: com.flyclip.extension.cut\nicon: scissors\nactions:\n  - title:\n      en: Cut\n      zh-CN: 剪切\n    icon: scissors\n    command: cut\n    requirements: [cut]"
+    configYaml: "name:\n  en: Cut\n  zh-CN: 剪切\ndescription:\n  en: Cut selected text to clipboard.\n  zh-CN: 剪切所选文本到剪贴板。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.cut\nicon: scissors\nactions:\n  - title:\n      en: Cut\n      zh-CN: 剪切\n    icon: scissors\n    command: cut\n    requirements: [cut]"
   },
   {
     id: "com.flyclip.extension.cyberchef",
+    version: "1.0.0",
     name: "CyberChef",
     nameZh: "CyberChef 数据分析工具",
     nameEn: "CyberChef",
@@ -409,12 +416,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Send selected text directly into the CyberChef Cyber Swiss Army Knife for advanced decoding and analysis.",
     descriptionZh: "将选中文本投递到 CyberChef 网页版进行高级数据清洗、解码与逆向分析。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: CyberChef\n  zh-CN: CyberChef 数据分析工具\nidentifier: com.flyclip.extension.cyberchef\ndescription:\n  en: Send selected text directly into the CyberChef Cyber Swiss Army Knife for\n    advanced decoding and analysis.\n  zh-CN: 将选中文本投递到 CyberChef 网页版进行高级数据清洗、解码与逆向分析。\nicon: iconify:tabler:chef-hat\nactions:\n  - title: CyberChef\n    url: https://gchq.github.io/CyberChef/#input={flyclip text}\n    requirements:\n      - text"
+    configYaml: "name:\n  en: CyberChef\n  zh-CN: CyberChef 数据分析工具\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.cyberchef\ndescription:\n  en: Send selected text directly into the CyberChef Cyber Swiss Army Knife for\n    advanced decoding and analysis.\n  zh-CN: 将选中文本投递到 CyberChef 网页版进行高级数据清洗、解码与逆向分析。\nicon: iconify:tabler:chef-hat\nactions:\n  - title: CyberChef\n    url: https://gchq.github.io/CyberChef/#input={flyclip text}\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.deepl-translate",
+    version: "1.0.0",
     name: "DeepL Translate",
     nameZh: "DeepL 翻译",
     nameEn: "DeepL Translate",
@@ -425,10 +432,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "url",
-    configYaml: "name:\n  en: DeepL Translate\n  zh-CN: DeepL 翻译\ndescription:\n  en: High-accuracy neural machine translation with DeepL.\n  zh-CN: 使用 DeepL 神经网络高质量翻译选中文本。\nidentifier: com.flyclip.extension.deepl-translate\nicon: iconify:simple-icons:deepl\noptions:\n  - identifier: target_lang\n    label:\n      en: Target Language\n      zh: 目标语言\n    type: multiple\n    values:\n      - zh\n      - en\n      - ja\n      - de\n      - fr\n      - es\n      - ru\n      - ko\n    value labels:\n      - 中文 (zh)\n      - English (en)\n      - 日本語 (ja)\n      - Deutsch (de)\n      - Français (fr)\n      - Español (es)\n      - Русский (ru)\n      - 한국어 (ko)\n    default value: zh\n\nactions:\n  - title: DeepL\n    url: https://www.deepl.com/translator#auto/{flyclip option target_lang}/{flyclip text}\n    requirements: [text]"
+    configYaml: "name:\n  en: DeepL Translate\n  zh-CN: DeepL 翻译\ndescription:\n  en: High-accuracy neural machine translation with DeepL.\n  zh-CN: 使用 DeepL 神经网络高质量翻译选中文本。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.deepl-translate\nicon: iconify:simple-icons:deepl\noptions:\n  - identifier: target_lang\n    label:\n      en: Target Language\n      zh: 目标语言\n    type: multiple\n    values:\n      - zh\n      - en\n      - ja\n      - de\n      - fr\n      - es\n      - ru\n      - ko\n    value labels:\n      - 中文 (zh)\n      - English (en)\n      - 日本語 (ja)\n      - Deutsch (de)\n      - Français (fr)\n      - Español (es)\n      - Русский (ru)\n      - 한국어 (ko)\n    default value: zh\n\nactions:\n  - title: DeepL\n    url: https://www.deepl.com/translator#auto/{flyclip option target_lang}/{flyclip text}\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.deepseek",
+    version: "1.0.0",
     name: "DeepSeek",
     nameZh: "DeepSeek 深度求索",
     nameEn: "DeepSeek",
@@ -437,12 +445,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Ask DeepSeek AI with selected text.",
     descriptionZh: "发送选中文本给 DeepSeek 深度求索 AI 助手分析。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: DeepSeek\n  zh-CN: DeepSeek 深度求索\ndescription:\n  en: Ask DeepSeek AI with selected text.\n  zh-CN: 发送选中文本给 DeepSeek 深度求索 AI 助手分析。\nidentifier: com.flyclip.extension.deepseek\nicon: DS\nactions:\n  - title: DeepSeek\n    url: https://chat.deepseek.com/?q=***\n    requirements: [text]"
+    configYaml: "name:\n  en: DeepSeek\n  zh-CN: DeepSeek 深度求索\ndescription:\n  en: Ask DeepSeek AI with selected text.\n  zh-CN: 发送选中文本给 DeepSeek 深度求索 AI 助手分析。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.deepseek\nicon: DS\nactions:\n  - title: DeepSeek\n    url: https://chat.deepseek.com/?q=***\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.devdocs",
+    version: "1.0.0",
     name: "DevDocs API Docs",
     nameZh: "DevDocs 开发文档",
     nameEn: "DevDocs API Docs",
@@ -451,12 +459,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Instant search across multiple API documentations in a single fast interface.",
     descriptionZh: "在 DevDocs 中快速检索各类语言、库与框架的官方 API 参考文档。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: DevDocs API Docs\n  zh-CN: DevDocs 开发文档\nidentifier: com.flyclip.extension.devdocs\ndescription:\n  en: Instant search across multiple API documentations in a single fast interface.\n  zh-CN: 在 DevDocs 中快速检索各类语言、库与框架的官方 API 参考文档。\nicon: iconify:tabler:book-2\nactions:\n  - title: DevDocs\n    url: https://devdocs.io/#q=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: DevDocs API Docs\n  zh-CN: DevDocs 开发文档\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.devdocs\ndescription:\n  en: Instant search across multiple API documentations in a single fast interface.\n  zh-CN: 在 DevDocs 中快速检索各类语言、库与框架的官方 API 参考文档。\nicon: iconify:tabler:book-2\nactions:\n  - title: DevDocs\n    url: https://devdocs.io/#q=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.dockerhub",
+    version: "1.0.0",
     name: "Docker Hub",
     nameZh: "Docker Hub 容器镜像搜索",
     nameEn: "Docker Hub",
@@ -465,12 +473,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search official and community Docker container images on Docker Hub.",
     descriptionZh: "在 Docker Hub 快速检索官方与社区容器镜像。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Docker Hub\n  zh-CN: Docker Hub 容器镜像搜索\nidentifier: com.flyclip.extension.dockerhub\ndescription:\n  en: Search official and community Docker container images on Docker Hub.\n  zh-CN: 在 Docker Hub 快速检索官方与社区容器镜像。\nicon: iconify:simple-icons:docker\nactions:\n  - title: Docker Hub\n    url: https://hub.docker.com/search?q=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Docker Hub\n  zh-CN: Docker Hub 容器镜像搜索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.dockerhub\ndescription:\n  en: Search official and community Docker container images on Docker Hub.\n  zh-CN: 在 Docker Hub 快速检索官方与社区容器镜像。\nicon: iconify:simple-icons:docker\nactions:\n  - title: Docker Hub\n    url: https://hub.docker.com/search?q=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.doi-resolver",
+    version: "1.0.0",
     name: "DOI Resolver",
     nameZh: "DOI 数字文献解析",
     nameEn: "DOI Resolver",
@@ -479,12 +487,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Resolve Digital Object Identifier (DOI) strings and jump directly to the published paper on doi.org.",
     descriptionZh: "识别文献 DOI 标识并在 doi.org 直达学术出版原文网页。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: DOI Resolver\n  zh-CN: DOI 数字文献解析\nidentifier: com.flyclip.extension.doi-resolver\ndescription:\n  en: Resolve Digital Object Identifier (DOI) strings and jump directly to the\n    published paper on doi.org.\n  zh-CN: 识别文献 DOI 标识并在 doi.org 直达学术出版原文网页。\nicon: iconify:tabler:certificate\nactions:\n  - title: Resolve DOI\n    url: https://doi.org/{flyclip text}\n    regex: (?:10\\.\\d{4,9}/[-._;()/:A-Za-z0-9]+)\n    requirements:\n      - text"
+    configYaml: "name:\n  en: DOI Resolver\n  zh-CN: DOI 数字文献解析\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.doi-resolver\ndescription:\n  en: Resolve Digital Object Identifier (DOI) strings and jump directly to the\n    published paper on doi.org.\n  zh-CN: 识别文献 DOI 标识并在 doi.org 直达学术出版原文网页。\nicon: iconify:tabler:certificate\nactions:\n  - title: Resolve DOI\n    url: https://doi.org/{flyclip text}\n    regex: (?:10\\.\\d{4,9}/[-._;()/:A-Za-z0-9]+)\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.douban-search",
+    version: "1.0.0",
     name: "Douban Search",
     nameZh: "豆瓣搜索",
     nameEn: "Douban Search",
@@ -495,10 +503,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "url",
-    configYaml: "name:\n  en: Douban Search\n  zh-CN: 豆瓣搜索\ndescription:\n  en: Search movies, books, and music on Douban.\n  zh-CN: 在豆瓣搜索高分电影、热门图书与音乐条目。\nidentifier: com.flyclip.extension.douban-search\nicon: iconify:simple-icons:douban\noptions:\n  - identifier: cat\n    label:\n      en: Category\n      zh: 搜索分类\n    type: multiple\n    values:\n      - \"1001\"\n      - \"1002\"\n      - \"1003\"\n    value labels:\n      - 电影 (Movie)\n      - 图书 (Book)\n      - 音乐 (Music)\n    default value: \"1001\"\n\nactions:\n  - title: 豆瓣\n    url: https://www.douban.com/search?cat={flyclip option cat}&q=***\n    requirements: [text]"
+    configYaml: "name:\n  en: Douban Search\n  zh-CN: 豆瓣搜索\ndescription:\n  en: Search movies, books, and music on Douban.\n  zh-CN: 在豆瓣搜索高分电影、热门图书与音乐条目。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.douban-search\nicon: iconify:simple-icons:douban\noptions:\n  - identifier: cat\n    label:\n      en: Category\n      zh: 搜索分类\n    type: multiple\n    values:\n      - \"1001\"\n      - \"1002\"\n      - \"1003\"\n    value labels:\n      - 电影 (Movie)\n      - 图书 (Book)\n      - 音乐 (Music)\n    default value: \"1001\"\n\nactions:\n  - title: 豆瓣\n    url: https://www.douban.com/search?cat={flyclip option cat}&q=***\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.duckduckgo",
+    version: "1.0.0",
     name: "DuckDuckGo",
     nameZh: "DuckDuckGo",
     nameEn: "DuckDuckGo",
@@ -507,12 +516,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Privacy search with DuckDuckGo.",
     descriptionZh: "使用 DuckDuckGo 隐私无追踪搜索引擎。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: DuckDuckGo\n  zh-CN: DuckDuckGo\ndescription:\n  en: Privacy search with DuckDuckGo.\n  zh-CN: 使用 DuckDuckGo 隐私无追踪搜索引擎。\nidentifier: com.flyclip.extension.duckduckgo\nicon: iconify:simple-icons:duckduckgo\nactions:\n  - title: DDG\n    url: https://duckduckgo.com/?q=***\n    requirements: [text]"
+    configYaml: "name:\n  en: DuckDuckGo\n  zh-CN: DuckDuckGo\ndescription:\n  en: Privacy search with DuckDuckGo.\n  zh-CN: 使用 DuckDuckGo 隐私无追踪搜索引擎。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.duckduckgo\nicon: iconify:simple-icons:duckduckgo\nactions:\n  - title: DDG\n    url: https://duckduckgo.com/?q=***\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.ebay-search",
+    version: "1.0.0",
     name: "eBay Global Marketplace",
     nameZh: "eBay 跨境商品搜索",
     nameEn: "eBay Global Marketplace",
@@ -521,12 +530,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search auctions and buy-it-now products worldwide on eBay.",
     descriptionZh: "在 eBay 检索全球海淘商品、二手器材与拍卖好物。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: eBay Global Marketplace\n  zh-CN: eBay 跨境商品搜索\nidentifier: com.flyclip.extension.ebay-search\ndescription:\n  en: Search auctions and buy-it-now products worldwide on eBay.\n  zh-CN: 在 eBay 检索全球海淘商品、二手器材与拍卖好物。\nicon: iconify:simple-icons:ebay\nactions:\n  - title: eBay\n    url: https://www.ebay.com/sch/i.html?_nkw=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: eBay Global Marketplace\n  zh-CN: eBay 跨境商品搜索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.ebay-search\ndescription:\n  en: Search auctions and buy-it-now products worldwide on eBay.\n  zh-CN: 在 eBay 检索全球海淘商品、二手器材与拍卖好物。\nicon: iconify:simple-icons:ebay\nactions:\n  - title: eBay\n    url: https://www.ebay.com/sch/i.html?_nkw=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.ecosia-search",
+    version: "1.0.0",
     name: "Ecosia Search",
     nameZh: "Ecosia 植树环保搜索",
     nameEn: "Ecosia Search",
@@ -535,12 +544,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search the web with Ecosia, the search engine that plants trees with its profits.",
     descriptionZh: "使用通过搜索收益在全球种植树木的 Ecosia 绿色公益搜索引擎。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Ecosia Search\n  zh-CN: Ecosia 植树环保搜索\nidentifier: com.flyclip.extension.ecosia-search\ndescription:\n  en: Search the web with Ecosia, the search engine that plants trees with its\n    profits.\n  zh-CN: 使用通过搜索收益在全球种植树木的 Ecosia 绿色公益搜索引擎。\nicon: iconify:tabler:trees\nactions:\n  - title: Ecosia\n    url: https://www.ecosia.org/search?q=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Ecosia Search\n  zh-CN: Ecosia 植树环保搜索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.ecosia-search\ndescription:\n  en: Search the web with Ecosia, the search engine that plants trees with its\n    profits.\n  zh-CN: 使用通过搜索收益在全球种植树木的 Ecosia 绿色公益搜索引擎。\nicon: iconify:tabler:trees\nactions:\n  - title: Ecosia\n    url: https://www.ecosia.org/search?q=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.full-half-width",
+    version: "1.0.0",
     name: "Full/Half Width",
     nameZh: "全角半角转换",
     nameEn: "Full/Half Width",
@@ -549,12 +558,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Convert between Full-width and Half-width characters.",
     descriptionZh: "全角标点字符与半角英文字符双向转换。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: Full/Half Width\n  zh-CN: 全角半角转换\ndescription:\n  en: Convert between Full-width and Half-width characters.\n  zh-CN: 全角标点字符与半角英文字符双向转换。\nidentifier: com.flyclip.extension.full-half-width\nicon: 全半\nactions:\n  - title: 全角转半角 (Full to Half)\n    identifier: to_half\n    javascript: |\n      let str = \"\";\n      for (let i = 0; i < flyclip.input.text.length; i++) {\n        let code = flyclip.input.text.charCodeAt(i);\n        if (code === 12288) {\n          str += String.fromCharCode(32);\n        } else if (code >= 65281 && code <= 65374) {\n          str += String.fromCharCode(code - 65248);\n        } else {\n          str += flyclip.input.text[i];\n        }\n      }\n      return str;\n    requirements: [text]\n    after: paste-result\n\n  - title: 半角转全角 (Half to Full)\n    identifier: to_full\n    javascript: |\n      let str = \"\";\n      for (let i = 0; i < flyclip.input.text.length; i++) {\n        let code = flyclip.input.text.charCodeAt(i);\n        if (code === 32) {\n          str += String.fromCharCode(12288);\n        } else if (code >= 33 && code <= 126) {\n          str += String.fromCharCode(code + 65248);\n        } else {\n          str += flyclip.input.text[i];\n        }\n      }\n      return str;\n    requirements: [text]\n    after: paste-result"
+    configYaml: "name:\n  en: Full/Half Width\n  zh-CN: 全角半角转换\ndescription:\n  en: Convert between Full-width and Half-width characters.\n  zh-CN: 全角标点字符与半角英文字符双向转换。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.full-half-width\nicon: 全半\nactions:\n  - title: 全角转半角 (Full to Half)\n    identifier: to_half\n    javascript: |\n      let str = \"\";\n      for (let i = 0; i < flyclip.input.text.length; i++) {\n        let code = flyclip.input.text.charCodeAt(i);\n        if (code === 12288) {\n          str += String.fromCharCode(32);\n        } else if (code >= 65281 && code <= 65374) {\n          str += String.fromCharCode(code - 65248);\n        } else {\n          str += flyclip.input.text[i];\n        }\n      }\n      return str;\n    requirements: [text]\n    after: paste-result\n\n  - title: 半角转全角 (Half to Full)\n    identifier: to_full\n    javascript: |\n      let str = \"\";\n      for (let i = 0; i < flyclip.input.text.length; i++) {\n        let code = flyclip.input.text.charCodeAt(i);\n        if (code === 32) {\n          str += String.fromCharCode(12288);\n        } else if (code >= 33 && code <= 126) {\n          str += String.fromCharCode(code + 65248);\n        } else {\n          str += flyclip.input.text[i];\n        }\n      }\n      return str;\n    requirements: [text]\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.github-search",
+    version: "1.0.0",
     name: "GitHub Search",
     nameZh: "GitHub 搜索",
     nameEn: "GitHub Search",
@@ -565,10 +574,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "url",
-    configYaml: "name:\n  en: GitHub Search\n  zh-CN: GitHub 搜索\ndescription:\n  en: Search repositories, code, and issues on GitHub.\n  zh-CN: 在 GitHub 搜索开源仓库、源码片段或 Issue 问题。\nidentifier: com.flyclip.extension.github-search\nicon: iconify:simple-icons:github\noptions:\n  - identifier: search_type\n    label:\n      en: Search Type\n      zh: 搜索类型\n    type: multiple\n    values:\n      - repositories\n      - code\n      - issues\n      - commits\n      - users\n    value labels:\n      - Repositories (代码仓库)\n      - Code (代码)\n      - Issues (工单/问题)\n      - Commits (提交记录)\n      - Users (开发者)\n    default value: repositories\n\nactions:\n  - title: GitHub\n    url: https://github.com/search?q={flyclip text}&type={flyclip option search_type}\n    requirements: [text]"
+    configYaml: "name:\n  en: GitHub Search\n  zh-CN: GitHub 搜索\ndescription:\n  en: Search repositories, code, and issues on GitHub.\n  zh-CN: 在 GitHub 搜索开源仓库、源码片段或 Issue 问题。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.github-search\nicon: iconify:simple-icons:github\noptions:\n  - identifier: search_type\n    label:\n      en: Search Type\n      zh: 搜索类型\n    type: multiple\n    values:\n      - repositories\n      - code\n      - issues\n      - commits\n      - users\n    value labels:\n      - Repositories (代码仓库)\n      - Code (代码)\n      - Issues (工单/问题)\n      - Commits (提交记录)\n      - Users (开发者)\n    default value: repositories\n\nactions:\n  - title: GitHub\n    url: https://github.com/search?q={flyclip text}&type={flyclip option search_type}\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.goodreads",
+    version: "1.0.0",
     name: "Goodreads Book Search",
     nameZh: "Goodreads 读书与书评",
     nameEn: "Goodreads Book Search",
@@ -577,12 +587,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Find books, book reviews, quotes, and author pages on Goodreads.",
     descriptionZh: "在 Goodreads 查找图书评分、书友长评与作者主页。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Goodreads Book Search\n  zh-CN: Goodreads 读书与书评\nidentifier: com.flyclip.extension.goodreads\ndescription:\n  en: Find books, book reviews, quotes, and author pages on Goodreads.\n  zh-CN: 在 Goodreads 查找图书评分、书友长评与作者主页。\nicon: iconify:simple-icons:goodreads\nactions:\n  - title: Goodreads\n    url: https://www.goodreads.com/search?q=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Goodreads Book Search\n  zh-CN: Goodreads 读书与书评\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.goodreads\ndescription:\n  en: Find books, book reviews, quotes, and author pages on Goodreads.\n  zh-CN: 在 Goodreads 查找图书评分、书友长评与作者主页。\nicon: iconify:simple-icons:goodreads\nactions:\n  - title: Goodreads\n    url: https://www.goodreads.com/search?q=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.google-maps",
+    version: "1.0.0",
     name: "Google Maps",
     nameZh: "Google 地图位置搜索",
     nameEn: "Google Maps",
@@ -591,12 +601,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search addresses, locations, and directions on Google Maps.",
     descriptionZh: "在 Google Maps 检索地址位置、店铺商家与导航路线。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Google Maps\n  zh-CN: Google 地图位置搜索\nidentifier: com.flyclip.extension.google-maps\ndescription:\n  en: Search addresses, locations, and directions on Google Maps.\n  zh-CN: 在 Google Maps 检索地址位置、店铺商家与导航路线。\nicon: iconify:simple-icons:googlemaps\nactions:\n  - title: Google Maps\n    url: https://www.google.com/maps/search/***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Google Maps\n  zh-CN: Google 地图位置搜索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.google-maps\ndescription:\n  en: Search addresses, locations, and directions on Google Maps.\n  zh-CN: 在 Google Maps 检索地址位置、店铺商家与导航路线。\nicon: iconify:simple-icons:googlemaps\nactions:\n  - title: Google Maps\n    url: https://www.google.com/maps/search/***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.google-scholar",
+    version: "1.0.0",
     name: "Google Scholar",
     nameZh: "Google 学术搜索",
     nameEn: "Google Scholar",
@@ -605,12 +615,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search peer-reviewed papers, theses, books, abstracts and court opinions on Google Scholar.",
     descriptionZh: "在 Google 学术检索期刊论文、硕博论文、学术专著与文献引用。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Google Scholar\n  zh-CN: Google 学术搜索\nidentifier: com.flyclip.extension.google-scholar\ndescription:\n  en: Search peer-reviewed papers, theses, books, abstracts and court opinions on\n    Google Scholar.\n  zh-CN: 在 Google 学术检索期刊论文、硕博论文、学术专著与文献引用。\nicon: iconify:simple-icons:googlescholar\nactions:\n  - title: Google Scholar\n    url: https://scholar.google.com/scholar?q=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Google Scholar\n  zh-CN: Google 学术搜索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.google-scholar\ndescription:\n  en: Search peer-reviewed papers, theses, books, abstracts and court opinions on\n    Google Scholar.\n  zh-CN: 在 Google 学术检索期刊论文、硕博论文、学术专著与文献引用。\nicon: iconify:simple-icons:googlescholar\nactions:\n  - title: Google Scholar\n    url: https://scholar.google.com/scholar?q=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.google-search",
+    version: "1.0.0",
     name: "Google Search",
     nameZh: "Google 搜索",
     nameEn: "Google Search",
@@ -621,10 +631,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "url",
-    configYaml: "name:\n  en: Google Search\n  zh-CN: Google 搜索\ndescription:\n  en: Search the web with Google Search.\n  zh-CN: 使用 Google 搜索选中的关键词。\nidentifier: com.flyclip.extension.google-search\nicon: iconify:simple-icons:google\noptions:\n  - identifier: site\n    label:\n      en: Google Domain\n      zh: Google 搜索域名\n    type: multiple\n    values:\n      - google.com\n      - google.com.hk\n      - google.co.jp\n      - google.co.uk\n    value labels:\n      - google.com (Global)\n      - google.com.hk (Hong Kong)\n      - google.co.jp (Japan)\n      - google.co.uk (UK)\n    default value: google.com\n\nactions:\n  - title: Google\n    url: https://www.{flyclip option site}/search?q=***\n    requirements: [text]"
+    configYaml: "name:\n  en: Google Search\n  zh-CN: Google 搜索\ndescription:\n  en: Search the web with Google Search.\n  zh-CN: 使用 Google 搜索选中的关键词。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.google-search\nicon: iconify:simple-icons:google\noptions:\n  - identifier: site\n    label:\n      en: Google Domain\n      zh: Google 搜索域名\n    type: multiple\n    values:\n      - google.com\n      - google.com.hk\n      - google.co.jp\n      - google.co.uk\n    value labels:\n      - google.com (Global)\n      - google.com.hk (Hong Kong)\n      - google.co.jp (Japan)\n      - google.co.uk (UK)\n    default value: google.com\n\nactions:\n  - title: Google\n    url: https://www.{flyclip option site}/search?q=***\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.google-translate",
+    version: "1.0.0",
     name: "Google Translate",
     nameZh: "Google 翻译",
     nameEn: "Google Translate",
@@ -635,10 +646,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 2,
     type: "url",
-    configYaml: "name:\n  en: Google Translate\n  zh-CN: Google 翻译\ndescription:\n  en: Translate selected text with Google Translate worldwide.\n  zh-CN: 使用 Google 翻译选中文本，支持多站点切换与目标语言设定。\nidentifier: com.flyclip.extension.google-translate\nicon: iconify:simple-icons:googletranslate\noptions:\n  - identifier: site\n    label:\n      en: Google Translate Site\n      zh: 翻译站点\n    type: multiple\n    values:\n      - translate.google.com\n      - translate.google.cn\n      - translate.google.com.hk\n      - translate.google.co.jp\n      - translate.google.co.uk\n    value labels:\n      - Global (translate.google.com)\n      - China (translate.google.cn)\n      - Hong Kong (translate.google.com.hk)\n      - Japan (translate.google.co.jp)\n      - UK (translate.google.co.uk)\n    default value: translate.google.com\n\n  - identifier: target_lang\n    label:\n      en: Target Language\n      zh: 目标语言\n    type: multiple\n    values:\n      - zh-CN\n      - en\n      - ja\n      - ko\n      - fr\n      - de\n      - es\n      - ru\n    value labels:\n      - 简体中文 (zh-CN)\n      - English (en)\n      - 日本語 (ja)\n      - 한국어 (ko)\n      - Français (fr)\n      - Deutsch (de)\n      - Español (es)\n      - Русский (ru)\n    default value: zh-CN\n\nactions:\n  - title: Google Translate\n    url: https://{flyclip option site}/?sl=auto&tl={flyclip option target_lang}&text={flyclip text}&op=translate\n    requirements: [text]"
+    configYaml: "name:\n  en: Google Translate\n  zh-CN: Google 翻译\ndescription:\n  en: Translate selected text with Google Translate worldwide.\n  zh-CN: 使用 Google 翻译选中文本，支持多站点切换与目标语言设定。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.google-translate\nicon: iconify:simple-icons:googletranslate\noptions:\n  - identifier: site\n    label:\n      en: Google Translate Site\n      zh: 翻译站点\n    type: multiple\n    values:\n      - translate.google.com\n      - translate.google.cn\n      - translate.google.com.hk\n      - translate.google.co.jp\n      - translate.google.co.uk\n    value labels:\n      - Global (translate.google.com)\n      - China (translate.google.cn)\n      - Hong Kong (translate.google.com.hk)\n      - Japan (translate.google.co.jp)\n      - UK (translate.google.co.uk)\n    default value: translate.google.com\n\n  - identifier: target_lang\n    label:\n      en: Target Language\n      zh: 目标语言\n    type: multiple\n    values:\n      - zh-CN\n      - en\n      - ja\n      - ko\n      - fr\n      - de\n      - es\n      - ru\n    value labels:\n      - 简体中文 (zh-CN)\n      - English (en)\n      - 日本語 (ja)\n      - 한국어 (ko)\n      - Français (fr)\n      - Deutsch (de)\n      - Español (es)\n      - Русский (ru)\n    default value: zh-CN\n\nactions:\n  - title: Google Translate\n    url: https://{flyclip option site}/?sl=auto&tl={flyclip option target_lang}&text={flyclip text}&op=translate\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.hackernews-search",
+    version: "1.0.0",
     name: "Hacker News Search",
     nameZh: "Hacker News 技术热点搜索",
     nameEn: "Hacker News Search",
@@ -647,12 +659,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search stories, comments, and tech startup discussions on Hacker News.",
     descriptionZh: "通过 HN Search (Algolia) 检索 Hacker News 历史深度技术讨论与文章。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Hacker News Search\n  zh-CN: Hacker News 技术热点搜索\nidentifier: com.flyclip.extension.hackernews-search\ndescription:\n  en: Search stories, comments, and tech startup discussions on Hacker News.\n  zh-CN: 通过 HN Search (Algolia) 检索 Hacker News 历史深度技术讨论与文章。\nicon: iconify:simple-icons:ycombinator\nactions:\n  - title: Hacker News\n    url: https://hn.algolia.com/?q=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Hacker News Search\n  zh-CN: Hacker News 技术热点搜索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.hackernews-search\ndescription:\n  en: Search stories, comments, and tech startup discussions on Hacker News.\n  zh-CN: 通过 HN Search (Algolia) 检索 Hacker News 历史深度技术讨论与文章。\nicon: iconify:simple-icons:ycombinator\nactions:\n  - title: Hacker News\n    url: https://hn.algolia.com/?q=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.hash-generator",
+    version: "1.0.0",
     name: "Hash Generator",
     nameZh: "哈希值计算",
     nameEn: "Hash Generator",
@@ -663,10 +675,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "powershell",
-    configYaml: "name:\n  en: Hash Generator\n  zh-CN: 哈希值计算\ndescription:\n  en: Calculate MD5 and SHA-256 hashes of selected text.\n  zh-CN: 快速计算文本的 MD5 与 SHA-256 哈希值。\nidentifier: com.flyclip.extension.hash-generator\nicon: \"#\"\noptions:\n  - identifier: uppercase\n    label:\n      en: Output Uppercase Hex\n      zh: 输出大写十六进制\n    type: boolean\n    default value: false\n\nactions:\n  - title: MD5\n    identifier: md5\n    shell script: |\n      $bytes = [System.Text.Encoding]::UTF8.GetBytes($env:FLYCLIP_TEXT)\n      $md5 = [System.Security.Cryptography.MD5]::Create().ComputeHash($bytes)\n      $hex = [BitConverter]::ToString($md5).Replace('-', '')\n      if ($env:FLYCLIP_OPTION_UPPERCASE -ne \"1\") { $hex = $hex.ToLower() }\n      Write-Host -NoNewline $hex\n    requirements: [text]\n    after: paste-result\n\n  - title: SHA256\n    identifier: sha256\n    shell script: |\n      $bytes = [System.Text.Encoding]::UTF8.GetBytes($env:FLYCLIP_TEXT)\n      $sha = [System.Security.Cryptography.SHA256]::Create().ComputeHash($bytes)\n      $hex = [BitConverter]::ToString($sha).Replace('-', '')\n      if ($env:FLYCLIP_OPTION_UPPERCASE -ne \"1\") { $hex = $hex.ToLower() }\n      Write-Host -NoNewline $hex\n    requirements: [text]\n    after: paste-result"
+    configYaml: "name:\n  en: Hash Generator\n  zh-CN: 哈希值计算\ndescription:\n  en: Calculate MD5 and SHA-256 hashes of selected text.\n  zh-CN: 快速计算文本的 MD5 与 SHA-256 哈希值。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.hash-generator\nicon: \"#\"\noptions:\n  - identifier: uppercase\n    label:\n      en: Output Uppercase Hex\n      zh: 输出大写十六进制\n    type: boolean\n    default value: false\n\nactions:\n  - title: MD5\n    identifier: md5\n    shell script: |\n      $bytes = [System.Text.Encoding]::UTF8.GetBytes($env:FLYCLIP_TEXT)\n      $md5 = [System.Security.Cryptography.MD5]::Create().ComputeHash($bytes)\n      $hex = [BitConverter]::ToString($md5).Replace('-', '')\n      if ($env:FLYCLIP_OPTION_UPPERCASE -ne \"1\") { $hex = $hex.ToLower() }\n      Write-Host -NoNewline $hex\n    requirements: [text]\n    after: paste-result\n\n  - title: SHA256\n    identifier: sha256\n    shell script: |\n      $bytes = [System.Text.Encoding]::UTF8.GetBytes($env:FLYCLIP_TEXT)\n      $sha = [System.Security.Cryptography.SHA256]::Create().ComputeHash($bytes)\n      $hex = [BitConverter]::ToString($sha).Replace('-', '')\n      if ($env:FLYCLIP_OPTION_UPPERCASE -ne \"1\") { $hex = $hex.ToLower() }\n      Write-Host -NoNewline $hex\n    requirements: [text]\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.html-encode",
+    version: "1.0.0",
     name: "HTML Encode",
     nameZh: "HTML 实体转义",
     nameEn: "HTML Encode",
@@ -675,12 +688,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Encode or decode HTML special character entities.",
     descriptionZh: "HTML 特殊实体符号转义与反转义。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: HTML Encode\n  zh-CN: HTML 实体转义\ndescription:\n  en: Encode or decode HTML special character entities.\n  zh-CN: HTML 特殊实体符号转义与反转义。\nidentifier: com.flyclip.extension.html-encode\nicon: <&>\nactions:\n  - title: HTML 转义\n    identifier: encode\n    javascript: |\n      return flyclip.input.text\n        .replace(/&/g, '&amp;')\n        .replace(/</g, '&lt;')\n        .replace(/>/g, '&gt;')\n        .replace(/\"/g, '&quot;')\n        .replace(/'/g, '&#039;');\n    requirements: [text]\n    after: paste-result\n\n  - title: HTML 反转义\n    identifier: decode\n    javascript: |\n      return flyclip.input.text\n        .replace(/&amp;/g, '&')\n        .replace(/&lt;/g, '<')\n        .replace(/&gt;/g, '>')\n        .replace(/&quot;/g, '\"')\n        .replace(/&#039;/g, \"'\")\n        .replace(/&#39;/g, \"'\");\n    requirements: [text]\n    after: paste-result"
+    configYaml: "name:\n  en: HTML Encode\n  zh-CN: HTML 实体转义\ndescription:\n  en: Encode or decode HTML special character entities.\n  zh-CN: HTML 特殊实体符号转义与反转义。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.html-encode\nicon: <&>\nactions:\n  - title: HTML 转义\n    identifier: encode\n    javascript: |\n      return flyclip.input.text\n        .replace(/&/g, '&amp;')\n        .replace(/</g, '&lt;')\n        .replace(/>/g, '&gt;')\n        .replace(/\"/g, '&quot;')\n        .replace(/'/g, '&#039;');\n    requirements: [text]\n    after: paste-result\n\n  - title: HTML 反转义\n    identifier: decode\n    javascript: |\n      return flyclip.input.text\n        .replace(/&amp;/g, '&')\n        .replace(/&lt;/g, '<')\n        .replace(/&gt;/g, '>')\n        .replace(/&quot;/g, '\"')\n        .replace(/&#039;/g, \"'\")\n        .replace(/&#39;/g, \"'\");\n    requirements: [text]\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.imdb",
+    version: "1.0.0",
     name: "IMDb",
     nameZh: "IMDb 影视资料",
     nameEn: "IMDb",
@@ -689,12 +702,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search movies, TV shows, and cast on IMDb.",
     descriptionZh: "在 IMDb 数据库搜索电影、剧集与演员资料。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: IMDb\n  zh-CN: IMDb 影视资料\ndescription:\n  en: Search movies, TV shows, and cast on IMDb.\n  zh-CN: 在 IMDb 数据库搜索电影、剧集与演员资料。\nidentifier: com.flyclip.extension.imdb\nicon: iconify:simple-icons:imdb\nactions:\n  - title: IMDb\n    url: https://www.imdb.com/find?q=***\n    requirements: [text]"
+    configYaml: "name:\n  en: IMDb\n  zh-CN: IMDb 影视资料\ndescription:\n  en: Search movies, TV shows, and cast on IMDb.\n  zh-CN: 在 IMDb 数据库搜索电影、剧集与演员资料。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.imdb\nicon: iconify:simple-icons:imdb\nactions:\n  - title: IMDb\n    url: https://www.imdb.com/find?q=***\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.ip-lookup",
+    version: "1.0.0",
     name: "IP Lookup",
     nameZh: "IP 归属地查询",
     nameEn: "IP Lookup",
@@ -705,10 +718,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "url",
-    configYaml: "name:\n  en: IP Lookup\n  zh-CN: IP 归属地查询\ndescription:\n  en: Query IP address geolocation and WHOIS info.\n  zh-CN: 查询 IP 地址的地理位置、归属地与网络 ASN 信息。\nidentifier: com.flyclip.extension.ip-lookup\nicon: IP\noptions:\n  - identifier: provider\n    label:\n      en: Lookup Service\n      zh: 查询平台\n    type: multiple\n    values:\n      - ipinfo\n      - ip138\n      - bgp\n    value labels:\n      - IPInfo.io (Global)\n      - IP138 (中国地区精准)\n      - BGP Toolkit (HE.net ASN)\n    default value: ipinfo\n\nactions:\n  - title: IP 查询\n    identifier: lookup_ipinfo\n    requirements: [text]\n    url: https://ipinfo.io/{flyclip text}"
+    configYaml: "name:\n  en: IP Lookup\n  zh-CN: IP 归属地查询\ndescription:\n  en: Query IP address geolocation and WHOIS info.\n  zh-CN: 查询 IP 地址的地理位置、归属地与网络 ASN 信息。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.ip-lookup\nicon: IP\noptions:\n  - identifier: provider\n    label:\n      en: Lookup Service\n      zh: 查询平台\n    type: multiple\n    values:\n      - ipinfo\n      - ip138\n      - bgp\n    value labels:\n      - IPInfo.io (Global)\n      - IP138 (中国地区精准)\n      - BGP Toolkit (HE.net ASN)\n    default value: ipinfo\n\nactions:\n  - title: IP 查询\n    identifier: lookup_ipinfo\n    requirements: [text]\n    url: https://ipinfo.io/{flyclip text}"
   },
   {
     id: "com.flyclip.extension.jd-search",
+    version: "1.0.0",
     name: "JD Search",
     nameZh: "京东搜索",
     nameEn: "JD Search",
@@ -717,12 +731,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search products on JD.com.",
     descriptionZh: "在京东商城搜索选中的商品与数码好物。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: JD Search\n  zh-CN: 京东搜索\ndescription:\n  en: Search products on JD.com.\n  zh-CN: 在京东商城搜索选中的商品与数码好物。\nidentifier: com.flyclip.extension.jd-search\nicon: iconify:simple-icons:jd\nactions:\n  - title: 京东\n    url: https://search.jd.com/Search?keyword=***\n    requirements: [text]"
+    configYaml: "name:\n  en: JD Search\n  zh-CN: 京东搜索\ndescription:\n  en: Search products on JD.com.\n  zh-CN: 在京东商城搜索选中的商品与数码好物。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.jd-search\nicon: iconify:simple-icons:jd\nactions:\n  - title: 京东\n    url: https://search.jd.com/Search?keyword=***\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.join-lines",
+    version: "1.0.0",
     name: "Join Lines",
     nameZh: "多行合并为单行",
     nameEn: "Join Lines",
@@ -733,10 +747,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "js",
-    configYaml: "name:\n  en: Join Lines\n  zh-CN: 多行合并为单行\ndescription:\n  en: Join multi-line text into a single line with custom delimiters.\n  zh-CN: 多行合并为单行，支持指定逗号、空格、分号等分隔符。\nidentifier: com.flyclip.extension.join-lines\nicon: ->\noptions:\n  - identifier: delimiter\n    label:\n      en: Delimiter\n      zh: 分隔符类型\n    type: multiple\n    values:\n      - comma_space\n      - comma\n      - space\n      - semicolon\n    value labels:\n      - 逗号空格 (\", \")\n      - 纯逗号 (\",\")\n      - 空格 (\" \")\n      - 分号 (\"; \")\n    default value: comma_space\n\nactions:\n  - title: 合并为单行\n    identifier: join\n    javascript: |\n      const lines = flyclip.input.text.split(/\\r\\n|\\r|\\n/).filter(l => l.trim().length > 0);\n      const delimMap = {\n        comma: \",\",\n        space: \" \",\n        semicolon: \"; \",\n        comma_space: \", \"\n      };\n      const delim = delimMap[flyclip.options.delimiter] || \", \";\n      return lines.join(delim);\n    requirements: [text]\n    after: paste-result"
+    configYaml: "name:\n  en: Join Lines\n  zh-CN: 多行合并为单行\ndescription:\n  en: Join multi-line text into a single line with custom delimiters.\n  zh-CN: 多行合并为单行，支持指定逗号、空格、分号等分隔符。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.join-lines\nicon: ->\noptions:\n  - identifier: delimiter\n    label:\n      en: Delimiter\n      zh: 分隔符类型\n    type: multiple\n    values:\n      - comma_space\n      - comma\n      - space\n      - semicolon\n    value labels:\n      - 逗号空格 (\", \")\n      - 纯逗号 (\",\")\n      - 空格 (\" \")\n      - 分号 (\"; \")\n    default value: comma_space\n\nactions:\n  - title: 合并为单行\n    identifier: join\n    javascript: |\n      const lines = flyclip.input.text.split(/\\r\\n|\\r|\\n/).filter(l => l.trim().length > 0);\n      const delimMap = {\n        comma: \",\",\n        space: \" \",\n        semicolon: \"; \",\n        comma_space: \", \"\n      };\n      const delim = delimMap[flyclip.options.delimiter] || \", \";\n      return lines.join(delim);\n    requirements: [text]\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.json-formatter",
+    version: "1.0.0",
     name: "JSON Formatter",
     nameZh: "JSON 格式化",
     nameEn: "JSON Formatter",
@@ -745,12 +760,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Prettify or minify JSON text in place.",
     descriptionZh: "JSON 格式化美化排版或单行压缩。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: JSON Formatter\n  zh-CN: JSON 格式化\ndescription:\n  en: Prettify or minify JSON text in place.\n  zh-CN: JSON 格式化美化排版或单行压缩。\nidentifier: com.flyclip.extension.json-formatter\nicon: \"{}\"\nactions:\n  - title: 格式化 JSON\n    identifier: format\n    javascript: |\n      try {\n        const obj = JSON.parse(flyclip.input.text);\n        return JSON.stringify(obj, null, 2);\n      } catch (e) {\n        return \"[JSON 解析失败: 语法格式有误]\";\n      }\n    requirements: [text]\n    after: paste-result\n\n  - title: 压缩 JSON\n    identifier: minify\n    javascript: |\n      try {\n        const obj = JSON.parse(flyclip.input.text);\n        return JSON.stringify(obj);\n      } catch (e) {\n        return \"[JSON 解析失败: 语法格式有误]\";\n      }\n    requirements: [text]\n    after: paste-result"
+    configYaml: "name:\n  en: JSON Formatter\n  zh-CN: JSON 格式化\ndescription:\n  en: Prettify or minify JSON text in place.\n  zh-CN: JSON 格式化美化排版或单行压缩。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.json-formatter\nicon: \"{}\"\nactions:\n  - title: 格式化 JSON\n    identifier: format\n    javascript: |\n      try {\n        const obj = JSON.parse(flyclip.input.text);\n        return JSON.stringify(obj, null, 2);\n      } catch (e) {\n        return \"[JSON 解析失败: 语法格式有误]\";\n      }\n    requirements: [text]\n    after: paste-result\n\n  - title: 压缩 JSON\n    identifier: minify\n    javascript: |\n      try {\n        const obj = JSON.parse(flyclip.input.text);\n        return JSON.stringify(obj);\n      } catch (e) {\n        return \"[JSON 解析失败: 语法格式有误]\";\n      }\n    requirements: [text]\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.kagi-search",
+    version: "1.0.0",
     name: "Kagi Search",
     nameZh: "Kagi 高级无广告搜索",
     nameEn: "Kagi Search",
@@ -759,12 +774,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Fast, private, and ad-free search powered by Kagi.",
     descriptionZh: "使用干净、极速、无广告的高品质 Kagi 搜索引擎。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Kagi Search\n  zh-CN: Kagi 高级无广告搜索\nidentifier: com.flyclip.extension.kagi-search\ndescription:\n  en: Fast, private, and ad-free search powered by Kagi.\n  zh-CN: 使用干净、极速、无广告的高品质 Kagi 搜索引擎。\nicon: iconify:tabler:shield-search\nactions:\n  - title: Kagi Search\n    url: https://kagi.com/search?q=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Kagi Search\n  zh-CN: Kagi 高级无广告搜索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.kagi-search\ndescription:\n  en: Fast, private, and ad-free search powered by Kagi.\n  zh-CN: 使用干净、极速、无广告的高品质 Kagi 搜索引擎。\nicon: iconify:tabler:shield-search\nactions:\n  - title: Kagi Search\n    url: https://kagi.com/search?q=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.link-cleaner",
+    version: "1.0.0",
     name: "Link Cleaner",
     nameZh: "链接参数清洗",
     nameEn: "Link Cleaner",
@@ -773,12 +788,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Remove tracking query parameters (utm_*, spm, ref, fbclid, etc.) from selected URLs.",
     descriptionZh: "自动剔除选中文本/链接中冗余的追踪参数（如 utm_*, spm, ref, fbclid 等）。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: Link Cleaner\n  zh-CN: 链接参数清洗\nidentifier: com.flyclip.extension.link-cleaner\ndescription:\n  en: Remove tracking query parameters (utm_*, spm, ref, fbclid, etc.) from\n    selected URLs.\n  zh-CN: 自动剔除选中文本/链接中冗余的追踪参数（如 utm_*, spm, ref, fbclid 等）。\nicon: iconify:tabler:link-off\nactions:\n  - title:\n      en: Clean URL\n      zh-CN: 清洗链接\n    identifier: clean_url\n    javascript: \"\n\n      \\            const input = flyclip.input.text.trim();\n\n      \\            const trackingKeys = new Set([\n\n      \\              'utm_source', 'utm_medium', 'utm_campaign', 'utm_term',\n      'utm_content',\n\n      \\              'spm', 'spm_id_from', 'from_source', 'from', 'ref',\n      'source',\n\n      \\              'fbclid', 'gclid', 'gclsrc', 'dclid', 'msclkid', 'twclid',\n\n      \\              '_hsenc', '_hsmi', 'mc_cid', 'mc_eid', 'yclid', 'igshid',\n\n      \\              'si', 'feature', 'share_source', 'share_medium',\n      'vd_source'\n\n      \\            ]);\n\n\n      \\            function cleanSingleUrl(raw) {\n\n      \\              try {\n\n      \\                const url = new URL(raw);\n\n      \\                const params = new URLSearchParams(url.search);\n\n      \\                const toDelete = [];\n\n      \\                for (const key of params.keys()) {\n\n      \\                  if (trackingKeys.has(key.toLowerCase()) ||\n      key.toLowerCase().startsWith('utm_')) {\n\n      \\                    toDelete.push(key);\n\n      \\                  }\n\n      \\                }\n\n      \\                toDelete.forEach(k => params.delete(k));\n\n      \\                url.search = params.toString();\n\n      \\                return url.toString();\n\n      \\              } catch (e) {\n\n      \\                return raw;\n\n      \\              }\n\n      \\            }\n\n\n      \\            // Replace URLs in text\n\n      \\            const urlRegex = /https?:\\\\/\\\\/[^\\\\s]+/gi;\n\n      \\            return input.replace(urlRegex, match =>\n      cleanSingleUrl(match));\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
+    configYaml: "name:\n  en: Link Cleaner\n  zh-CN: 链接参数清洗\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.link-cleaner\ndescription:\n  en: Remove tracking query parameters (utm_*, spm, ref, fbclid, etc.) from\n    selected URLs.\n  zh-CN: 自动剔除选中文本/链接中冗余的追踪参数（如 utm_*, spm, ref, fbclid 等）。\nicon: iconify:tabler:link-off\nactions:\n  - title:\n      en: Clean URL\n      zh-CN: 清洗链接\n    identifier: clean_url\n    javascript: \"\n\n      \\            const input = flyclip.input.text.trim();\n\n      \\            const trackingKeys = new Set([\n\n      \\              'utm_source', 'utm_medium', 'utm_campaign', 'utm_term',\n      'utm_content',\n\n      \\              'spm', 'spm_id_from', 'from_source', 'from', 'ref',\n      'source',\n\n      \\              'fbclid', 'gclid', 'gclsrc', 'dclid', 'msclkid', 'twclid',\n\n      \\              '_hsenc', '_hsmi', 'mc_cid', 'mc_eid', 'yclid', 'igshid',\n\n      \\              'si', 'feature', 'share_source', 'share_medium',\n      'vd_source'\n\n      \\            ]);\n\n\n      \\            function cleanSingleUrl(raw) {\n\n      \\              try {\n\n      \\                const url = new URL(raw);\n\n      \\                const params = new URLSearchParams(url.search);\n\n      \\                const toDelete = [];\n\n      \\                for (const key of params.keys()) {\n\n      \\                  if (trackingKeys.has(key.toLowerCase()) ||\n      key.toLowerCase().startsWith('utm_')) {\n\n      \\                    toDelete.push(key);\n\n      \\                  }\n\n      \\                }\n\n      \\                toDelete.forEach(k => params.delete(k));\n\n      \\                url.search = params.toString();\n\n      \\                return url.toString();\n\n      \\              } catch (e) {\n\n      \\                return raw;\n\n      \\              }\n\n      \\            }\n\n\n      \\            // Replace URLs in text\n\n      \\            const urlRegex = /https?:\\\\/\\\\/[^\\\\s]+/gi;\n\n      \\            return input.replace(urlRegex, match =>\n      cleanSingleUrl(match));\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.markdown-tools",
+    version: "1.0.0",
     name: "Markdown Tools",
     nameZh: "Markdown 格式化",
     nameEn: "Markdown Tools",
@@ -787,12 +802,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Wrap text in Markdown bold, inline code, code blocks, or blockquotes.",
     descriptionZh: "快速为选中文本添加 Markdown 粗体、行内代码、代码块或引用标记。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: Markdown Tools\n  zh-CN: Markdown 格式化\ndescription:\n  en: Wrap text in Markdown bold, inline code, code blocks, or blockquotes.\n  zh-CN: 快速为选中文本添加 Markdown 粗体、行内代码、代码块或引用标记。\nidentifier: com.flyclip.extension.markdown-tools\nicon: MD\nactions:\n  - title: 粗体 (**text**)\n    identifier: bold\n    javascript: return `**${flyclip.input.text}**`;\n    requirements: [text]\n    after: paste-result\n\n  - title: 行内代码 (`code`)\n    identifier: inline_code\n    javascript: return `\\`${flyclip.input.text}\\``;\n    requirements: [text]\n    after: paste-result\n\n  - title: 代码块 (```code```)\n    identifier: code_block\n    javascript: return \"```\\n\" + flyclip.input.text + \"\\n```\";\n    requirements: [text]\n    after: paste-result\n\n  - title: 引用 (> quote)\n    identifier: quote\n    javascript: |\n      return flyclip.input.text\n        .split(/\\r\\n|\\r|\\n/)\n        .map(line => `> ${line}`)\n        .join(\"\\n\");\n    requirements: [text]\n    after: paste-result"
+    configYaml: "name:\n  en: Markdown Tools\n  zh-CN: Markdown 格式化\ndescription:\n  en: Wrap text in Markdown bold, inline code, code blocks, or blockquotes.\n  zh-CN: 快速为选中文本添加 Markdown 粗体、行内代码、代码块或引用标记。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.markdown-tools\nicon: MD\nactions:\n  - title: 粗体 (**text**)\n    identifier: bold\n    javascript: return `**${flyclip.input.text}**`;\n    requirements: [text]\n    after: paste-result\n\n  - title: 行内代码 (`code`)\n    identifier: inline_code\n    javascript: return `\\`${flyclip.input.text}\\``;\n    requirements: [text]\n    after: paste-result\n\n  - title: 代码块 (```code```)\n    identifier: code_block\n    javascript: return \"```\\n\" + flyclip.input.text + \"\\n```\";\n    requirements: [text]\n    after: paste-result\n\n  - title: 引用 (> quote)\n    identifier: quote\n    javascript: |\n      return flyclip.input.text\n        .split(/\\r\\n|\\r|\\n/)\n        .map(line => `> ${line}`)\n        .join(\"\\n\");\n    requirements: [text]\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.mdn-web-docs",
+    version: "1.0.0",
     name: "MDN Web Docs",
     nameZh: "MDN 开发者文档",
     nameEn: "MDN Web Docs",
@@ -803,10 +818,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "url",
-    configYaml: "name:\n  en: MDN Web Docs\n  zh-CN: MDN 开发者文档\ndescription:\n  en: Search web APIs, HTML, CSS, and JS reference docs on MDN.\n  zh-CN: 搜索 MDN Web Docs 权威开发者文档与 API 规范。\nidentifier: com.flyclip.extension.mdn-web-docs\nicon: MDN\noptions:\n  - identifier: locale\n    label:\n      en: Documentation Locale\n      zh: 文档语言\n    type: multiple\n    values:\n      - zh-CN\n      - en-US\n      - ja\n      - fr\n      - es\n    value labels:\n      - 简体中文 (zh-CN)\n      - English (en-US)\n      - 日本語 (ja)\n      - Français (fr)\n      - Español (es)\n    default value: zh-CN\n\nactions:\n  - title: MDN\n    url: https://developer.mozilla.org/{flyclip option locale}/search?q={flyclip text}\n    requirements: [text]"
+    configYaml: "name:\n  en: MDN Web Docs\n  zh-CN: MDN 开发者文档\ndescription:\n  en: Search web APIs, HTML, CSS, and JS reference docs on MDN.\n  zh-CN: 搜索 MDN Web Docs 权威开发者文档与 API 规范。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.mdn-web-docs\nicon: MDN\noptions:\n  - identifier: locale\n    label:\n      en: Documentation Locale\n      zh: 文档语言\n    type: multiple\n    values:\n      - zh-CN\n      - en-US\n      - ja\n      - fr\n      - es\n    value labels:\n      - 简体中文 (zh-CN)\n      - English (en-US)\n      - 日本語 (ja)\n      - Français (fr)\n      - Español (es)\n    default value: zh-CN\n\nactions:\n  - title: MDN\n    url: https://developer.mozilla.org/{flyclip option locale}/search?q={flyclip text}\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.medium-search",
+    version: "1.0.0",
     name: "Medium Search",
     nameZh: "Medium 博客文章搜索",
     nameEn: "Medium Search",
@@ -815,12 +831,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search in-depth technical blogs and stories on Medium.",
     descriptionZh: "在 Medium 检索优质技术专栏、开发者手记与深度博文。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Medium Search\n  zh-CN: Medium 博客文章搜索\nidentifier: com.flyclip.extension.medium-search\ndescription:\n  en: Search in-depth technical blogs and stories on Medium.\n  zh-CN: 在 Medium 检索优质技术专栏、开发者手记与深度博文。\nicon: iconify:simple-icons:medium\nactions:\n  - title: Medium\n    url: https://medium.com/search?q=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Medium Search\n  zh-CN: Medium 博客文章搜索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.medium-search\ndescription:\n  en: Search in-depth technical blogs and stories on Medium.\n  zh-CN: 在 Medium 检索优质技术专栏、开发者手记与深度博文。\nicon: iconify:simple-icons:medium\nactions:\n  - title: Medium\n    url: https://medium.com/search?q=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.notion-search",
+    version: "1.0.0",
     name: "Notion Search",
     nameZh: "Notion 工作区搜索",
     nameEn: "Notion Search",
@@ -829,12 +845,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Open and search inside your Notion workspace.",
     descriptionZh: "在 Notion 工作区中快速发起全文检索与页面导航。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Notion Search\n  zh-CN: Notion 工作区搜索\nidentifier: com.flyclip.extension.notion-search\ndescription:\n  en: Open and search inside your Notion workspace.\n  zh-CN: 在 Notion 工作区中快速发起全文检索与页面导航。\nicon: iconify:simple-icons:notion\nactions:\n  - title: Notion\n    url: https://www.notion.so/search?query=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Notion Search\n  zh-CN: Notion 工作区搜索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.notion-search\ndescription:\n  en: Open and search inside your Notion workspace.\n  zh-CN: 在 Notion 工作区中快速发起全文检索与页面导航。\nicon: iconify:simple-icons:notion\nactions:\n  - title: Notion\n    url: https://www.notion.so/search?query=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.npm-search",
+    version: "1.0.0",
     name: "npm Package Search",
     nameZh: "npm 开源包搜索",
     nameEn: "npm Package Search",
@@ -843,12 +859,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search Node.js / JavaScript packages on npmjs.com.",
     descriptionZh: "在 npm 官方网站快速检索 JS / TS / Node.js 开源依赖包。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: npm Package Search\n  zh-CN: npm 开源包搜索\nidentifier: com.flyclip.extension.npm-search\ndescription:\n  en: Search Node.js / JavaScript packages on npmjs.com.\n  zh-CN: 在 npm 官方网站快速检索 JS / TS / Node.js 开源依赖包。\nicon: iconify:simple-icons:npm\nactions:\n  - title: npm\n    url: https://www.npmjs.com/search?q=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: npm Package Search\n  zh-CN: npm 开源包搜索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.npm-search\ndescription:\n  en: Search Node.js / JavaScript packages on npmjs.com.\n  zh-CN: 在 npm 官方网站快速检索 JS / TS / Node.js 开源依赖包。\nicon: iconify:simple-icons:npm\nactions:\n  - title: npm\n    url: https://www.npmjs.com/search?q=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.obsidian-capture",
+    version: "1.0.0",
     name: "Obsidian Quick Capture",
     nameZh: "Obsidian 笔记快速捕获",
     nameEn: "Obsidian Quick Capture",
@@ -859,10 +875,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "url",
-    configYaml: "name:\n  en: Obsidian Quick Capture\n  zh-CN: Obsidian 笔记快速捕获\nidentifier: com.flyclip.extension.obsidian-capture\ndescription:\n  en: Create a new note or append selected text to your Obsidian knowledge vault\n    using obsidian:// URI scheme.\n  zh-CN: 通过 obsidian:// 协议将划词内容快速保存或新建到 Obsidian 笔记库。\nicon: iconify:simple-icons:obsidian\noptions:\n  - identifier: vaultName\n    label:\n      en: Vault Name\n      zh-CN: Vault 库名称\n    type: string\n    default value: MyVault\nactions:\n  - title:\n      en: Send to Obsidian\n      zh-CN: 存入 Obsidian\n    url: obsidian://new?vault={flyclip option vaultName}&content={flyclip text}\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Obsidian Quick Capture\n  zh-CN: Obsidian 笔记快速捕获\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.obsidian-capture\ndescription:\n  en: Create a new note or append selected text to your Obsidian knowledge vault\n    using obsidian:// URI scheme.\n  zh-CN: 通过 obsidian:// 协议将划词内容快速保存或新建到 Obsidian 笔记库。\nicon: iconify:simple-icons:obsidian\noptions:\n  - identifier: vaultName\n    label:\n      en: Vault Name\n      zh-CN: Vault 库名称\n    type: string\n    default value: MyVault\nactions:\n  - title:\n      en: Send to Obsidian\n      zh-CN: 存入 Obsidian\n    url: obsidian://new?vault={flyclip option vaultName}&content={flyclip text}\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.openstreetmap",
+    version: "1.0.0",
     name: "OpenStreetMap",
     nameZh: "OpenStreetMap 开放地图",
     nameEn: "OpenStreetMap",
@@ -871,12 +888,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search geographical locations on OpenStreetMap, the free wiki world map.",
     descriptionZh: "在 OpenStreetMap 开放地理数据平台检索全球位置与地图。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: OpenStreetMap\n  zh-CN: OpenStreetMap 开放地图\nidentifier: com.flyclip.extension.openstreetmap\ndescription:\n  en: Search geographical locations on OpenStreetMap, the free wiki world map.\n  zh-CN: 在 OpenStreetMap 开放地理数据平台检索全球位置与地图。\nicon: iconify:simple-icons:openstreetmap\nactions:\n  - title: OpenStreetMap\n    url: https://www.openstreetmap.org/search?query=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: OpenStreetMap\n  zh-CN: OpenStreetMap 开放地图\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.openstreetmap\ndescription:\n  en: Search geographical locations on OpenStreetMap, the free wiki world map.\n  zh-CN: 在 OpenStreetMap 开放地理数据平台检索全球位置与地图。\nicon: iconify:simple-icons:openstreetmap\nactions:\n  - title: OpenStreetMap\n    url: https://www.openstreetmap.org/search?query=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.open-urls",
+    version: "1.0.0",
     name: "Open URLs",
     nameZh: "批量打开链接",
     nameEn: "Open URLs",
@@ -885,12 +902,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Extract all web URLs from selected text and open them simultaneously in your default browser.",
     descriptionZh: "正则提取选中文本中的所有网址并批量在默认浏览器中打开。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: Open URLs\n  zh-CN: 批量打开链接\nidentifier: com.flyclip.extension.open-urls\ndescription:\n  en: Extract all web URLs from selected text and open them simultaneously in your\n    default browser.\n  zh-CN: 正则提取选中文本中的所有网址并批量在默认浏览器中打开。\nicon: iconify:tabler:external-link\nactions:\n  - title:\n      en: Open All URLs\n      zh-CN: 打开所有链接\n    identifier: open_all\n    javascript: \"\n\n      \\            const text = flyclip.input.text;\n\n      \\            const urlRegex = /https?:\\\\/\\\\/[^\\\\s'\\\"<>()]+/gi;\n\n      \\            const matches = text.match(urlRegex) || [];\n\n      \\            const uniqueUrls = Array.from(new Set(matches));\n\n\n      \\            if (uniqueUrls.length === 0) {\n\n      \\              return \\\"[未检测到有效 URL 链接]\\\";\n\n      \\            }\n\n\n      \\            // Open each URL using flyclip or system browser\n\n      \\            uniqueUrls.forEach(url => {\n\n      \\              if (typeof flyclip.openUrl === 'function') {\n\n      \\                flyclip.openUrl(url);\n\n      \\              }\n\n      \\            });\n\n\n      \\            return `已打开 ${uniqueUrls.length} 个网页链接`;\n\n      \\          \"\n    requirements:\n      - text\n    after: show-result"
+    configYaml: "name:\n  en: Open URLs\n  zh-CN: 批量打开链接\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.open-urls\ndescription:\n  en: Extract all web URLs from selected text and open them simultaneously in your\n    default browser.\n  zh-CN: 正则提取选中文本中的所有网址并批量在默认浏览器中打开。\nicon: iconify:tabler:external-link\nactions:\n  - title:\n      en: Open All URLs\n      zh-CN: 打开所有链接\n    identifier: open_all\n    javascript: \"\n\n      \\            const text = flyclip.input.text;\n\n      \\            const urlRegex = /https?:\\\\/\\\\/[^\\\\s'\\\"<>()]+/gi;\n\n      \\            const matches = text.match(urlRegex) || [];\n\n      \\            const uniqueUrls = Array.from(new Set(matches));\n\n\n      \\            if (uniqueUrls.length === 0) {\n\n      \\              return \\\"[未检测到有效 URL 链接]\\\";\n\n      \\            }\n\n\n      \\            // Open each URL using flyclip or system browser\n\n      \\            uniqueUrls.forEach(url => {\n\n      \\              if (typeof flyclip.openUrl === 'function') {\n\n      \\                flyclip.openUrl(url);\n\n      \\              }\n\n      \\            });\n\n\n      \\            return `已打开 ${uniqueUrls.length} 个网页链接`;\n\n      \\          \"\n    requirements:\n      - text\n    after: show-result"
   },
   {
     id: "com.flyclip.extension.pocket-save",
+    version: "1.0.0",
     name: "Save to Pocket",
     nameZh: "Pocket 稍后读",
     nameEn: "Save to Pocket",
@@ -899,12 +916,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Save the selected URL to Pocket for comfortable offline reading.",
     descriptionZh: "将选中文章链接一键保存到 Pocket 稍后读。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Save to Pocket\n  zh-CN: Pocket 稍后读\nidentifier: com.flyclip.extension.pocket-save\ndescription:\n  en: Save the selected URL to Pocket for comfortable offline reading.\n  zh-CN: 将选中文章链接一键保存到 Pocket 稍后读。\nicon: iconify:simple-icons:pocket\nactions:\n  - title: Pocket\n    url: https://getpocket.com/save?url=***\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Save to Pocket\n  zh-CN: Pocket 稍后读\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.pocket-save\ndescription:\n  en: Save the selected URL to Pocket for comfortable offline reading.\n  zh-CN: 将选中文章链接一键保存到 Pocket 稍后读。\nicon: iconify:simple-icons:pocket\nactions:\n  - title: Pocket\n    url: https://getpocket.com/save?url=***\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.poor-text",
+    version: "1.0.0",
     name: "PoorText (Plain Text)",
     nameZh: "纯文本脱色/去样式",
     nameEn: "PoorText (Plain Text)",
@@ -913,12 +930,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Strip all HTML markup, rich text styling, and trailing whitespace, returning clean plain text.",
     descriptionZh: "剥离所有 HTML 标签、富文本样式与多余空白，保留最干净的纯文本。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: PoorText (Plain Text)\n  zh-CN: 纯文本脱色/去样式\nidentifier: com.flyclip.extension.poor-text\ndescription:\n  en: Strip all HTML markup, rich text styling, and trailing whitespace, returning\n    clean plain text.\n  zh-CN: 剥离所有 HTML 标签、富文本样式与多余空白，保留最干净的纯文本。\nicon: iconify:tabler:file-text\nactions:\n  - title:\n      en: Strip Formatting\n      zh-CN: 清除格式与HTML\n    identifier: strip_formatting\n    javascript: \"\n\n      \\            return flyclip.input.text\n\n      \\              .replace(/<[^>]*>/g, '') // remove HTML tags\n\n      \\              .replace(/&nbsp;/g, ' ')\n\n      \\              .replace(/&amp;/g, '&')\n\n      \\              .replace(/&lt;/g, '<')\n\n      \\              .replace(/&gt;/g, '>')\n\n      \\              .replace(/&quot;/g, '\\\"')\n\n      \\              .replace(/&#39;/g, \\\"'\\\")\n\n      \\              .replace(/[ \\\\t]+/g, ' ') // collapse horizontal spaces\n\n      \\              .replace(/\\\\n\\\\s*\\\\n\\\\s*\\\\n+/g, '\\\\n\\\\n') // collapse\n      triple newlines\n\n      \\              .trim();\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
+    configYaml: "name:\n  en: PoorText (Plain Text)\n  zh-CN: 纯文本脱色/去样式\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.poor-text\ndescription:\n  en: Strip all HTML markup, rich text styling, and trailing whitespace, returning\n    clean plain text.\n  zh-CN: 剥离所有 HTML 标签、富文本样式与多余空白，保留最干净的纯文本。\nicon: iconify:tabler:file-text\nactions:\n  - title:\n      en: Strip Formatting\n      zh-CN: 清除格式与HTML\n    identifier: strip_formatting\n    javascript: \"\n\n      \\            return flyclip.input.text\n\n      \\              .replace(/<[^>]*>/g, '') // remove HTML tags\n\n      \\              .replace(/&nbsp;/g, ' ')\n\n      \\              .replace(/&amp;/g, '&')\n\n      \\              .replace(/&lt;/g, '<')\n\n      \\              .replace(/&gt;/g, '>')\n\n      \\              .replace(/&quot;/g, '\\\"')\n\n      \\              .replace(/&#39;/g, \\\"'\\\")\n\n      \\              .replace(/[ \\\\t]+/g, ' ') // collapse horizontal spaces\n\n      \\              .replace(/\\\\n\\\\s*\\\\n\\\\s*\\\\n+/g, '\\\\n\\\\n') // collapse\n      triple newlines\n\n      \\              .trim();\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.pot-desktop",
+    version: "1.0.0",
     name: "Pot Translate",
     nameZh: "Pot 划词翻译",
     nameEn: "Pot Translate",
@@ -929,10 +946,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 2,
     type: "js",
-    configYaml: "name:\n  en: Pot Translate\n  zh-CN: Pot 划词翻译\ndescription:\n  en: Send selected text to Pot Desktop via local HTTP API for instant translation/OCR.\n  zh-CN: 通过本地 HTTP 服务将选中文本发送至 Pot Desktop 进行划词翻译或 OCR。\nidentifier: com.flyclip.extension.pot-desktop\nicon: iconify:simple-icons:googletranslate\noptions:\n  - identifier: port\n    label: Pot 本地服务端口\n    type: string\n    default value: \"60828\"\n  - identifier: action_type\n    label: 触发模式\n    type: multiple\n    values: [translate, ocr, recognize]\n    value labels: [翻译 (Translate), 截图 OCR, 文本识别]\n    default value: translate\n\nactions:\n  - title: Pot 翻译\n    javascript: |\n      const text = flyclip.input.text.trim();\n      const port = flyclip.options.port || \"60828\";\n      const action = flyclip.options.action_type || \"translate\";\n\n      // 官方标准 API：POST / 或 POST /translate (Body 为待翻译纯文本)\n      try {\n        if (action === \"ocr\") {\n          await flyclip.fetch(`http://127.0.0.1:${port}/ocr_recognize`);\n        } else if (action === \"recognize\") {\n          await flyclip.fetch(`http://127.0.0.1:${port}/ocr_translate`);\n        } else {\n          await flyclip.fetch(`http://127.0.0.1:${port}/`, {\n            method: \"POST\",\n            body: text\n          });\n        }\n      } catch (e) {\n        try {\n          await flyclip.fetch(`http://127.0.0.1:${port}/selection_translate`);\n        } catch (_) {\n          flyclip.run(\"cmd\", [\"/c\", \"start\", `pot:translate?text=${encodeURIComponent(text)}`]);\n        }\n      }\n    requirements: [text]"
+    configYaml: "name:\n  en: Pot Translate\n  zh-CN: Pot 划词翻译\ndescription:\n  en: Send selected text to Pot Desktop via local HTTP API for instant translation/OCR.\n  zh-CN: 通过本地 HTTP 服务将选中文本发送至 Pot Desktop 进行划词翻译或 OCR。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.pot-desktop\nicon: iconify:simple-icons:googletranslate\noptions:\n  - identifier: port\n    label: Pot 本地服务端口\n    type: string\n    default value: \"60828\"\n  - identifier: action_type\n    label: 触发模式\n    type: multiple\n    values: [translate, ocr, recognize]\n    value labels: [翻译 (Translate), 截图 OCR, 文本识别]\n    default value: translate\n\nactions:\n  - title: Pot 翻译\n    javascript: |\n      const text = flyclip.input.text.trim();\n      const port = flyclip.options.port || \"60828\";\n      const action = flyclip.options.action_type || \"translate\";\n\n      // 官方标准 API：POST / 或 POST /translate (Body 为待翻译纯文本)\n      try {\n        if (action === \"ocr\") {\n          await flyclip.fetch(`http://127.0.0.1:${port}/ocr_recognize`);\n        } else if (action === \"recognize\") {\n          await flyclip.fetch(`http://127.0.0.1:${port}/ocr_translate`);\n        } else {\n          await flyclip.fetch(`http://127.0.0.1:${port}/`, {\n            method: \"POST\",\n            body: text\n          });\n        }\n      } catch (e) {\n        try {\n          await flyclip.fetch(`http://127.0.0.1:${port}/selection_translate`);\n        } catch (_) {\n          flyclip.run(\"cmd\", [\"/c\", \"start\", `pot:translate?text=${encodeURIComponent(text)}`]);\n        }\n      }\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.pubmed",
+    version: "1.0.0",
     name: "PubMed",
     nameZh: "PubMed 医学文献检索",
     nameEn: "PubMed",
@@ -941,12 +959,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search biomedical and life sciences journal literature at the National Library of Medicine.",
     descriptionZh: "检索 NIH / PubMed 生物医药与生命科学期刊论文数据库。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: PubMed\n  zh-CN: PubMed 医学文献检索\nidentifier: com.flyclip.extension.pubmed\ndescription:\n  en: Search biomedical and life sciences journal literature at the National\n    Library of Medicine.\n  zh-CN: 检索 NIH / PubMed 生物医药与生命科学期刊论文数据库。\nicon: iconify:tabler:dna-2\nactions:\n  - title: PubMed\n    url: https://pubmed.ncbi.nlm.nih.gov/?term=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: PubMed\n  zh-CN: PubMed 医学文献检索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.pubmed\ndescription:\n  en: Search biomedical and life sciences journal literature at the National\n    Library of Medicine.\n  zh-CN: 检索 NIH / PubMed 生物医药与生命科学期刊论文数据库。\nicon: iconify:tabler:dna-2\nactions:\n  - title: PubMed\n    url: https://pubmed.ncbi.nlm.nih.gov/?term=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.pypi-search",
+    version: "1.0.0",
     name: "PyPI Python Packages",
     nameZh: "PyPI Python 包搜索",
     nameEn: "PyPI Python Packages",
@@ -955,12 +973,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search Python packages and modules on the Python Package Index (PyPI).",
     descriptionZh: "在 PyPI 检索 Python 官方第三方开源包与库。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: PyPI Python Packages\n  zh-CN: PyPI Python 包搜索\nidentifier: com.flyclip.extension.pypi-search\ndescription:\n  en: Search Python packages and modules on the Python Package Index (PyPI).\n  zh-CN: 在 PyPI 检索 Python 官方第三方开源包与库。\nicon: iconify:simple-icons:pypi\nactions:\n  - title: PyPI\n    url: https://pypi.org/search/?q=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: PyPI Python Packages\n  zh-CN: PyPI Python 包搜索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.pypi-search\ndescription:\n  en: Search Python packages and modules on the Python Package Index (PyPI).\n  zh-CN: 在 PyPI 检索 Python 官方第三方开源包与库。\nicon: iconify:simple-icons:pypi\nactions:\n  - title: PyPI\n    url: https://pypi.org/search/?q=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.raindrop-bookmark",
+    version: "1.0.0",
     name: "Raindrop.io Bookmarks",
     nameZh: "Raindrop.io 云书签保存",
     nameEn: "Raindrop.io Bookmarks",
@@ -969,12 +987,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Quickly save the selected URL or page to Raindrop.io cloud bookmark manager.",
     descriptionZh: "将选中链接或网页一键收藏至 Raindrop.io 跨平台云书签。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Raindrop.io Bookmarks\n  zh-CN: Raindrop.io 云书签保存\nidentifier: com.flyclip.extension.raindrop-bookmark\ndescription:\n  en: Quickly save the selected URL or page to Raindrop.io cloud bookmark manager.\n  zh-CN: 将选中链接或网页一键收藏至 Raindrop.io 跨平台云书签。\nicon: iconify:simple-icons:raindrop\nactions:\n  - title: Raindrop.io\n    url: https://app.raindrop.io/add?link=***\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Raindrop.io Bookmarks\n  zh-CN: Raindrop.io 云书签保存\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.raindrop-bookmark\ndescription:\n  en: Quickly save the selected URL or page to Raindrop.io cloud bookmark manager.\n  zh-CN: 将选中链接或网页一键收藏至 Raindrop.io 跨平台云书签。\nicon: iconify:simple-icons:raindrop\nactions:\n  - title: Raindrop.io\n    url: https://app.raindrop.io/add?link=***\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.reddit-search",
+    version: "1.0.0",
     name: "Reddit Search",
     nameZh: "Reddit 社区讨论搜索",
     nameEn: "Reddit Search",
@@ -983,12 +1001,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search community posts and discussions on Reddit.",
     descriptionZh: "在 Reddit 检索全球各类兴趣板块、技术帖子与真实用户评价。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Reddit Search\n  zh-CN: Reddit 社区讨论搜索\nidentifier: com.flyclip.extension.reddit-search\ndescription:\n  en: Search community posts and discussions on Reddit.\n  zh-CN: 在 Reddit 检索全球各类兴趣板块、技术帖子与真实用户评价。\nicon: iconify:simple-icons:reddit\nactions:\n  - title: Reddit\n    url: https://www.reddit.com/search/?q=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Reddit Search\n  zh-CN: Reddit 社区讨论搜索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.reddit-search\ndescription:\n  en: Search community posts and discussions on Reddit.\n  zh-CN: 在 Reddit 检索全球各类兴趣板块、技术帖子与真实用户评价。\nicon: iconify:simple-icons:reddit\nactions:\n  - title: Reddit\n    url: https://www.reddit.com/search/?q=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.regexr",
+    version: "1.0.0",
     name: "RegExr",
     nameZh: "RegExr 正则测试与解释",
     nameEn: "RegExr",
@@ -997,12 +1015,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Open regex pattern on RegExr with real-time matching and explanation.",
     descriptionZh: "在 RegExr 打开选中的正则表达式，进行即时可视化调试与解析。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: RegExr\n  zh-CN: RegExr 正则测试与解释\nidentifier: com.flyclip.extension.regexr\ndescription:\n  en: Open regex pattern on RegExr with real-time matching and explanation.\n  zh-CN: 在 RegExr 打开选中的正则表达式，进行即时可视化调试与解析。\nicon: iconify:tabler:regex\nactions:\n  - title: RegExr\n    url: https://regexr.com/?expression=***\n    requirements:\n      - text"
+    configYaml: "name:\n  en: RegExr\n  zh-CN: RegExr 正则测试与解释\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.regexr\ndescription:\n  en: Open regex pattern on RegExr with real-time matching and explanation.\n  zh-CN: 在 RegExr 打开选中的正则表达式，进行即时可视化调试与解析。\nicon: iconify:tabler:regex\nactions:\n  - title: RegExr\n    url: https://regexr.com/?expression=***\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.regex101",
+    version: "1.0.0",
     name: "Regex101",
     nameZh: "Regex101 正则测试",
     nameEn: "Regex101",
@@ -1013,10 +1031,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "url",
-    configYaml: "name:\n  en: Regex101\n  zh-CN: Regex101 正则测试\ndescription:\n  en: Test and debug regular expressions in Regex101.\n  zh-CN: 在 Regex101 中测试并分析正则表达式。\nidentifier: com.flyclip.extension.regex101\nicon: \".*\"\noptions:\n  - identifier: flavor\n    label:\n      en: Regex Engine Flavor\n      zh: 正则引擎分支\n    type: multiple\n    values:\n      - pcre2\n      - javascript\n      - python\n      - golang\n      - rust\n    value labels:\n      - PCRE2\n      - JavaScript\n      - Python\n      - Golang\n      - Rust\n    default value: pcre2\n\nactions:\n  - title: Regex101\n    url: https://regex101.com/?regex={flyclip text}&flavor={flyclip option flavor}\n    requirements: [text]"
+    configYaml: "name:\n  en: Regex101\n  zh-CN: Regex101 正则测试\ndescription:\n  en: Test and debug regular expressions in Regex101.\n  zh-CN: 在 Regex101 中测试并分析正则表达式。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.regex101\nicon: \".*\"\noptions:\n  - identifier: flavor\n    label:\n      en: Regex Engine Flavor\n      zh: 正则引擎分支\n    type: multiple\n    values:\n      - pcre2\n      - javascript\n      - python\n      - golang\n      - rust\n    value labels:\n      - PCRE2\n      - JavaScript\n      - Python\n      - Golang\n      - Rust\n    default value: pcre2\n\nactions:\n  - title: Regex101\n    url: https://regex101.com/?regex={flyclip text}&flavor={flyclip option flavor}\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.remove-spaces",
+    version: "1.0.0",
     name: "Remove Spaces",
     nameZh: "清除多余空格",
     nameEn: "Remove Spaces",
@@ -1025,12 +1044,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Collapse duplicate spaces or strip all whitespace characters.",
     descriptionZh: "消除所有多余空格或压缩连续空白字符。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: Remove Spaces\n  zh-CN: 清除多余空格\ndescription:\n  en: Collapse duplicate spaces or strip all whitespace characters.\n  zh-CN: 消除所有多余空格或压缩连续空白字符。\nidentifier: com.flyclip.extension.remove-spaces\nicon: \"␣\"\nactions:\n  - title: 压缩空格\n    identifier: collapse\n    javascript: return flyclip.input.text.replace(/\\s+/g, ' ').trim();\n    requirements: [text]\n    after: paste-result\n\n  - title: 消除所有空格\n    identifier: remove_all\n    javascript: return flyclip.input.text.replace(/\\s+/g, '');\n    requirements: [text]\n    after: paste-result"
+    configYaml: "name:\n  en: Remove Spaces\n  zh-CN: 清除多余空格\ndescription:\n  en: Collapse duplicate spaces or strip all whitespace characters.\n  zh-CN: 消除所有多余空格或压缩连续空白字符。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.remove-spaces\nicon: \"␣\"\nactions:\n  - title: 压缩空格\n    identifier: collapse\n    javascript: return flyclip.input.text.replace(/\\s+/g, ' ').trim();\n    requirements: [text]\n    after: paste-result\n\n  - title: 消除所有空格\n    identifier: remove_all\n    javascript: return flyclip.input.text.replace(/\\s+/g, '');\n    requirements: [text]\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.reverse-lines",
+    version: "1.0.0",
     name: "Reverse Lines",
     nameZh: "多行倒序排列",
     nameEn: "Reverse Lines",
@@ -1039,12 +1058,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Reverse the order of selected lines (bottom to top).",
     descriptionZh: "将选中的多行文本自底向上颠倒逆序排列。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: Reverse Lines\n  zh-CN: 多行倒序排列\nidentifier: com.flyclip.extension.reverse-lines\ndescription:\n  en: Reverse the order of selected lines (bottom to top).\n  zh-CN: 将选中的多行文本自底向上颠倒逆序排列。\nicon: iconify:tabler:arrows-sort\nactions:\n  - title:\n      en: Reverse Order\n      zh-CN: 倒序排列\n    identifier: reverse\n    javascript: \"\n\n      \\            return flyclip.input.text\n\n      \\              .split(/\\\\r\\\\n|\\\\r|\\\\n/)\n\n      \\              .reverse()\n\n      \\              .join(\\\"\\\\n\\\");\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
+    configYaml: "name:\n  en: Reverse Lines\n  zh-CN: 多行倒序排列\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.reverse-lines\ndescription:\n  en: Reverse the order of selected lines (bottom to top).\n  zh-CN: 将选中的多行文本自底向上颠倒逆序排列。\nicon: iconify:tabler:arrows-sort\nactions:\n  - title:\n      en: Reverse Order\n      zh-CN: 倒序排列\n    identifier: reverse\n    javascript: \"\n\n      \\            return flyclip.input.text\n\n      \\              .split(/\\\\r\\\\n|\\\\r|\\\\n/)\n\n      \\              .reverse()\n\n      \\              .join(\\\"\\\\n\\\");\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.rot13",
+    version: "1.0.0",
     name: "ROT13 Cipher",
     nameZh: "ROT13 密文转换",
     nameEn: "ROT13 Cipher",
@@ -1053,12 +1072,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Apply or decode the classic ROT13 Caesar cipher on English text.",
     descriptionZh: "对选中的英文字母执行经典的 ROT13 凯撒密码位移加密/解密。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: ROT13 Cipher\n  zh-CN: ROT13 密文转换\nidentifier: com.flyclip.extension.rot13\ndescription:\n  en: Apply or decode the classic ROT13 Caesar cipher on English text.\n  zh-CN: 对选中的英文字母执行经典的 ROT13 凯撒密码位移加密/解密。\nicon: iconify:tabler:lock-code\nactions:\n  - title:\n      en: ROT13 Encode/Decode\n      zh-CN: ROT13 编解码\n    identifier: rot13\n    javascript: \"\n\n      \\            return flyclip.input.text.replace(/[a-zA-Z]/g, c => {\n\n      \\              const code = c.charCodeAt(0);\n\n      \\              if (code >= 65 && code <= 90) {\n\n      \\                return String.fromCharCode(((code - 65 + 13) % 26) + 65);\n\n      \\              } else if (code >= 97 && code <= 122) {\n\n      \\                return String.fromCharCode(((code - 97 + 13) % 26) + 97);\n\n      \\              }\n\n      \\              return c;\n\n      \\            });\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
+    configYaml: "name:\n  en: ROT13 Cipher\n  zh-CN: ROT13 密文转换\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.rot13\ndescription:\n  en: Apply or decode the classic ROT13 Caesar cipher on English text.\n  zh-CN: 对选中的英文字母执行经典的 ROT13 凯撒密码位移加密/解密。\nicon: iconify:tabler:lock-code\nactions:\n  - title:\n      en: ROT13 Encode/Decode\n      zh-CN: ROT13 编解码\n    identifier: rot13\n    javascript: \"\n\n      \\            return flyclip.input.text.replace(/[a-zA-Z]/g, c => {\n\n      \\              const code = c.charCodeAt(0);\n\n      \\              if (code >= 65 && code <= 90) {\n\n      \\                return String.fromCharCode(((code - 65 + 13) % 26) + 65);\n\n      \\              } else if (code >= 97 && code <= 122) {\n\n      \\                return String.fromCharCode(((code - 97 + 13) % 26) + 97);\n\n      \\              }\n\n      \\              return c;\n\n      \\            });\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.rotten-tomatoes",
+    version: "1.0.0",
     name: "Rotten Tomatoes",
     nameZh: "烂番茄影视评分",
     nameEn: "Rotten Tomatoes",
@@ -1067,12 +1086,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search movie and TV show ratings and tomatometer scores on Rotten Tomatoes.",
     descriptionZh: "在烂番茄检索最新电影/美剧的新鲜度评分与专业影评。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Rotten Tomatoes\n  zh-CN: 烂番茄影视评分\nidentifier: com.flyclip.extension.rotten-tomatoes\ndescription:\n  en: Search movie and TV show ratings and tomatometer scores on Rotten Tomatoes.\n  zh-CN: 在烂番茄检索最新电影/美剧的新鲜度评分与专业影评。\nicon: iconify:simple-icons:rottentomatoes\nactions:\n  - title: Rotten Tomatoes\n    url: https://www.rottentomatoes.com/search?search=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Rotten Tomatoes\n  zh-CN: 烂番茄影视评分\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.rotten-tomatoes\ndescription:\n  en: Search movie and TV show ratings and tomatometer scores on Rotten Tomatoes.\n  zh-CN: 在烂番茄检索最新电影/美剧的新鲜度评分与专业影评。\nicon: iconify:simple-icons:rottentomatoes\nactions:\n  - title: Rotten Tomatoes\n    url: https://www.rottentomatoes.com/search?search=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.iconify-search",
+    version: "1.0.0",
     name: "Iconify Icons",
     nameZh: "Iconify 矢量图标",
     nameEn: "Iconify Icons",
@@ -1081,12 +1100,26 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search 200,000+ open source vector icons on Iconify.",
     descriptionZh: "在 Iconify 搜索超过 20 万个开源矢量图标与 SVG 代码。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Iconify Icons\n  zh-CN: Iconify 矢量图标\ndescription:\n  en: Search 200,000+ open source vector icons on Iconify.\n  zh-CN: 在 Iconify 搜索超过 20 万个开源矢量图标与 SVG 代码。\nidentifier: com.flyclip.extension.iconify-search\nicon: iconify:simple-icons:iconify\nactions:\n  - title: Iconify\n    url: https://icon-sets.iconify.design/?query=***\n    requirements: [text]"
+    configYaml: "name:\n  en: Iconify Icons\n  zh-CN: Iconify 矢量图标\ndescription:\n  en: Search 200,000+ open source vector icons on Iconify.\n  zh-CN: 在 Iconify 搜索超过 20 万个开源矢量图标与 SVG 代码。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.iconify-search\nicon: iconify:simple-icons:iconify\nactions:\n  - title: Iconify\n    url: https://icon-sets.iconify.design/?query=***\n    requirements: [text]"
+  },
+  {
+    id: "com.flyclip.extension.send-email",
+    version: "1.0.0",
+    name: "Send Email",
+    nameZh: "发邮件",
+    nameEn: "Send Email",
+    category: "text_tools",
+    icon: "mail",
+    description: "Compose a message to the selected email address in your default mail app.",
+    descriptionZh: "选中邮箱地址后，在默认邮件应用中撰写邮件。",
+    hasOptions: false,
+    type: "url",
+    configYaml: "name:\n  en: Send Email\n  zh-CN: 发邮件\ndescription:\n  en: Compose a message to the selected email address in your default mail app.\n  zh-CN: 选中邮箱地址后，在默认邮件应用中撰写邮件。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.send-email\nicon: mail\nactions:\n  - title:\n      en: Send Email\n      zh-CN: 发邮件\n    icon: mail\n    command: mail\n    requirements: [email]"
   },
   {
     id: "com.flyclip.extension.shorten-link",
+    version: "1.0.0",
     name: "Shorten Link (is.gd)",
     nameZh: "is.gd 快速生成短链接",
     nameEn: "Shorten Link (is.gd)",
@@ -1095,12 +1128,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Shorten the selected URL using the is.gd API.",
     descriptionZh: "通过 is.gd 免费服务将选中的长网址缩短为便携短链。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: Shorten Link (is.gd)\n  zh-CN: is.gd 快速生成短链接\nidentifier: com.flyclip.extension.shorten-link\ndescription:\n  en: Shorten the selected URL using the is.gd API.\n  zh-CN: 通过 is.gd 免费服务将选中的长网址缩短为便携短链。\nicon: iconify:tabler:cut\nactions:\n  - title:\n      en: Shorten URL\n      zh-CN: 生成短链接\n    identifier: shorten\n    javascript: \"\n\n      \\            const url = flyclip.input.text.trim();\n\n      \\            if (!url.startsWith('http://') &&\n      !url.startsWith('https://')) {\n\n      \\              return \\\"[请选中以 http:// 或 https:// 开头的网址]\\\";\n\n      \\            }\n\n      \\            try {\n\n      \\              const res = await\n      flyclip.http.get(`https://is.gd/create.php?format=simple&url=${encodeURIC\\\n      omponent(url)}`);\n\n      \\              return res.data.trim();\n\n      \\            } catch (err) {\n\n      \\              return \\\"[生成短链失败: \\\" + err.message + \\\"]\\\";\n\n      \\            }\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
+    configYaml: "name:\n  en: Shorten Link (is.gd)\n  zh-CN: is.gd 快速生成短链接\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.shorten-link\ndescription:\n  en: Shorten the selected URL using the is.gd API.\n  zh-CN: 通过 is.gd 免费服务将选中的长网址缩短为便携短链。\nicon: iconify:tabler:cut\nactions:\n  - title:\n      en: Shorten URL\n      zh-CN: 生成短链接\n    identifier: shorten\n    javascript: \"\n\n      \\            const url = flyclip.input.text.trim();\n\n      \\            if (!url.startsWith('http://') &&\n      !url.startsWith('https://')) {\n\n      \\              return \\\"[请选中以 http:// 或 https:// 开头的网址]\\\";\n\n      \\            }\n\n      \\            try {\n\n      \\              const res = await\n      flyclip.http.get(`https://is.gd/create.php?format=simple&url=${encodeURIC\\\n      omponent(url)}`);\n\n      \\              return res.data.trim();\n\n      \\            } catch (err) {\n\n      \\              return \\\"[生成短链失败: \\\" + err.message + \\\"]\\\";\n\n      \\            }\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.shuffle-lines",
+    version: "1.0.0",
     name: "Shuffle Lines",
     nameZh: "随机打乱多行",
     nameEn: "Shuffle Lines",
@@ -1109,12 +1142,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Randomize the order of selected lines using the Fisher-Yates algorithm.",
     descriptionZh: "将选中的多行文本随机打乱排列顺序。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: Shuffle Lines\n  zh-CN: 随机打乱多行\nidentifier: com.flyclip.extension.shuffle-lines\ndescription:\n  en: Randomize the order of selected lines using the Fisher-Yates algorithm.\n  zh-CN: 将选中的多行文本随机打乱排列顺序。\nicon: iconify:tabler:arrows-shuffle\nactions:\n  - title:\n      en: Shuffle Lines\n      zh-CN: 随机打乱顺序\n    identifier: shuffle\n    javascript: \"\n\n      \\            const lines = flyclip.input.text.split(/\\\\r\\\\n|\\\\r|\\\\n/);\n\n      \\            for (let i = lines.length - 1; i > 0; i--) {\n\n      \\              const j = Math.floor(Math.random() * (i + 1));\n\n      \\              [lines[i], lines[j]] = [lines[j], lines[i]];\n\n      \\            }\n\n      \\            return lines.join(\\\"\\\\n\\\");\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
+    configYaml: "name:\n  en: Shuffle Lines\n  zh-CN: 随机打乱多行\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.shuffle-lines\ndescription:\n  en: Randomize the order of selected lines using the Fisher-Yates algorithm.\n  zh-CN: 将选中的多行文本随机打乱排列顺序。\nicon: iconify:tabler:arrows-shuffle\nactions:\n  - title:\n      en: Shuffle Lines\n      zh-CN: 随机打乱顺序\n    identifier: shuffle\n    javascript: \"\n\n      \\            const lines = flyclip.input.text.split(/\\\\r\\\\n|\\\\r|\\\\n/);\n\n      \\            for (let i = lines.length - 1; i > 0; i--) {\n\n      \\              const j = Math.floor(Math.random() * (i + 1));\n\n      \\              [lines[i], lines[j]] = [lines[j], lines[i]];\n\n      \\            }\n\n      \\            return lines.join(\\\"\\\\n\\\");\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.slugify",
+    version: "1.0.0",
     name: "Slugify",
     nameZh: "URL 别名化 (Slug)",
     nameEn: "Slugify",
@@ -1123,12 +1156,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Convert text into a URL-friendly, lowercase, hyphen-separated slug.",
     descriptionZh: "将选中文本转换为适合作为网页 URL 或文章别名的 slug 格式。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: Slugify\n  zh-CN: URL 别名化 (Slug)\nidentifier: com.flyclip.extension.slugify\ndescription:\n  en: Convert text into a URL-friendly, lowercase, hyphen-separated slug.\n  zh-CN: 将选中文本转换为适合作为网页 URL 或文章别名的 slug 格式。\nicon: iconify:tabler:slug\nactions:\n  - title:\n      en: Slugify\n      zh-CN: 转为 Slug\n    identifier: slugify\n    javascript: \"\n\n      \\            return flyclip.input.text\n\n      \\              .toString()\n\n      \\              .normalize('NFD')\n\n      \\              .replace(/[̀-ͯ]/g, '')\n\n      \\              .toLowerCase()\n\n      \\              .trim()\n\n      \\              .replace(/[^a-z0-9\\\\s-]/g, '')\n\n      \\              .replace(/[\\\\s_]+/g, '-')\n\n      \\              .replace(/\\\\-+/g, '-')\n\n      \\              .replace(/^-+|-+$/g, '');\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
+    configYaml: "name:\n  en: Slugify\n  zh-CN: URL 别名化 (Slug)\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.slugify\ndescription:\n  en: Convert text into a URL-friendly, lowercase, hyphen-separated slug.\n  zh-CN: 将选中文本转换为适合作为网页 URL 或文章别名的 slug 格式。\nicon: iconify:tabler:slug\nactions:\n  - title:\n      en: Slugify\n      zh-CN: 转为 Slug\n    identifier: slugify\n    javascript: \"\n\n      \\            return flyclip.input.text\n\n      \\              .toString()\n\n      \\              .normalize('NFD')\n\n      \\              .replace(/[̀-ͯ]/g, '')\n\n      \\              .toLowerCase()\n\n      \\              .trim()\n\n      \\              .replace(/[^a-z0-9\\\\s-]/g, '')\n\n      \\              .replace(/[\\\\s_]+/g, '-')\n\n      \\              .replace(/\\\\-+/g, '-')\n\n      \\              .replace(/^-+|-+$/g, '');\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.sort-lines",
+    version: "1.0.0",
     name: "Sort Lines",
     nameZh: "文本行排序与去重",
     nameEn: "Sort Lines",
@@ -1139,10 +1172,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "js",
-    configYaml: "name:\n  en: Sort Lines\n  zh-CN: 文本行排序与去重\ndescription:\n  en: Sort lines ascending, descending, or remove duplicate lines.\n  zh-CN: 多行文本升序、降序排序与行去重。\nidentifier: com.flyclip.extension.sort-lines\nicon: AZ\noptions:\n  - identifier: case_sensitive\n    label:\n      en: Case Sensitive Sort\n      zh: 区分大小写\n    type: boolean\n    default value: false\n\nactions:\n  - title: 升序排序 (A-Z)\n    identifier: sort_asc\n    javascript: |\n      const cs = flyclip.options.case_sensitive === \"1\" || flyclip.options.case_sensitive === true;\n      const lines = flyclip.input.text.split(/\\r\\n|\\r|\\n/);\n      lines.sort((a, b) => cs ? a.localeCompare(b, undefined, { sensitivity: 'case' }) : a.localeCompare(b));\n      return lines.join(\"\\n\");\n    requirements: [text]\n    after: paste-result\n\n  - title: 降序排序 (Z-A)\n    identifier: sort_desc\n    javascript: |\n      const cs = flyclip.options.case_sensitive === \"1\" || flyclip.options.case_sensitive === true;\n      const lines = flyclip.input.text.split(/\\r\\n|\\r|\\n/);\n      lines.sort((a, b) => cs ? b.localeCompare(a, undefined, { sensitivity: 'case' }) : b.localeCompare(a));\n      return lines.join(\"\\n\");\n    requirements: [text]\n    after: paste-result\n\n  - title: 行去重 (Unique)\n    identifier: unique\n    javascript: |\n      const cs = flyclip.options.case_sensitive === \"1\" || flyclip.options.case_sensitive === true;\n      const lines = flyclip.input.text.split(/\\r\\n|\\r|\\n/);\n      if (cs) {\n        return Array.from(new Set(lines)).join(\"\\n\");\n      } else {\n        const seen = new Set();\n        const result = [];\n        for (const line of lines) {\n          const lower = line.toLowerCase();\n          if (!seen.has(lower)) {\n            seen.add(lower);\n            result.push(line);\n          }\n        }\n        return result.join(\"\\n\");\n      }\n    requirements: [text]\n    after: paste-result"
+    configYaml: "name:\n  en: Sort Lines\n  zh-CN: 文本行排序与去重\ndescription:\n  en: Sort lines ascending, descending, or remove duplicate lines.\n  zh-CN: 多行文本升序、降序排序与行去重。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.sort-lines\nicon: AZ\noptions:\n  - identifier: case_sensitive\n    label:\n      en: Case Sensitive Sort\n      zh: 区分大小写\n    type: boolean\n    default value: false\n\nactions:\n  - title: 升序排序 (A-Z)\n    identifier: sort_asc\n    javascript: |\n      const cs = flyclip.options.case_sensitive === \"1\" || flyclip.options.case_sensitive === true;\n      const lines = flyclip.input.text.split(/\\r\\n|\\r|\\n/);\n      lines.sort((a, b) => cs ? a.localeCompare(b, undefined, { sensitivity: 'case' }) : a.localeCompare(b));\n      return lines.join(\"\\n\");\n    requirements: [text]\n    after: paste-result\n\n  - title: 降序排序 (Z-A)\n    identifier: sort_desc\n    javascript: |\n      const cs = flyclip.options.case_sensitive === \"1\" || flyclip.options.case_sensitive === true;\n      const lines = flyclip.input.text.split(/\\r\\n|\\r|\\n/);\n      lines.sort((a, b) => cs ? b.localeCompare(a, undefined, { sensitivity: 'case' }) : b.localeCompare(a));\n      return lines.join(\"\\n\");\n    requirements: [text]\n    after: paste-result\n\n  - title: 行去重 (Unique)\n    identifier: unique\n    javascript: |\n      const cs = flyclip.options.case_sensitive === \"1\" || flyclip.options.case_sensitive === true;\n      const lines = flyclip.input.text.split(/\\r\\n|\\r|\\n/);\n      if (cs) {\n        return Array.from(new Set(lines)).join(\"\\n\");\n      } else {\n        const seen = new Set();\n        const result = [];\n        for (const line of lines) {\n          const lower = line.toLowerCase();\n          if (!seen.has(lower)) {\n            seen.add(lower);\n            result.push(line);\n          }\n        }\n        return result.join(\"\\n\");\n      }\n    requirements: [text]\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.spotify-search",
+    version: "1.0.0",
     name: "Spotify Music Search",
     nameZh: "Spotify 音乐与播客",
     nameEn: "Spotify Music Search",
@@ -1151,12 +1185,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search tracks, albums, artists and podcasts on Spotify.",
     descriptionZh: "在 Spotify 快速检索歌曲、专辑、歌手与播客节目。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Spotify Music Search\n  zh-CN: Spotify 音乐与播客\nidentifier: com.flyclip.extension.spotify-search\ndescription:\n  en: Search tracks, albums, artists and podcasts on Spotify.\n  zh-CN: 在 Spotify 快速检索歌曲、专辑、歌手与播客节目。\nicon: iconify:simple-icons:spotify\nactions:\n  - title: Spotify\n    url: https://open.spotify.com/search/***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Spotify Music Search\n  zh-CN: Spotify 音乐与播客\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.spotify-search\ndescription:\n  en: Search tracks, albums, artists and podcasts on Spotify.\n  zh-CN: 在 Spotify 快速检索歌曲、专辑、歌手与播客节目。\nicon: iconify:simple-icons:spotify\nactions:\n  - title: Spotify\n    url: https://open.spotify.com/search/***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.stackoverflow",
+    version: "1.0.0",
     name: "Stack Overflow",
     nameZh: "Stack Overflow 编程问答",
     nameEn: "Stack Overflow",
@@ -1165,12 +1199,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search coding questions and solutions on Stack Overflow.",
     descriptionZh: "在 Stack Overflow 检索编程报错、算法与技术问答。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Stack Overflow\n  zh-CN: Stack Overflow 编程问答\nidentifier: com.flyclip.extension.stackoverflow\ndescription:\n  en: Search coding questions and solutions on Stack Overflow.\n  zh-CN: 在 Stack Overflow 检索编程报错、算法与技术问答。\nicon: iconify:simple-icons:stackoverflow\nactions:\n  - title: Stack Overflow\n    url: https://stackoverflow.com/search?q=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Stack Overflow\n  zh-CN: Stack Overflow 编程问答\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.stackoverflow\ndescription:\n  en: Search coding questions and solutions on Stack Overflow.\n  zh-CN: 在 Stack Overflow 检索编程报错、算法与技术问答。\nicon: iconify:simple-icons:stackoverflow\nactions:\n  - title: Stack Overflow\n    url: https://stackoverflow.com/search?q=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.startpage-search",
+    version: "1.0.0",
     name: "Startpage Search",
     nameZh: "Startpage 匿名搜索",
     nameEn: "Startpage Search",
@@ -1179,12 +1213,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search with Google search results with total privacy protection.",
     descriptionZh: "在不被记录 IP 与隐私的前提下获取 Google 高品质检索结果。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Startpage Search\n  zh-CN: Startpage 匿名搜索\nidentifier: com.flyclip.extension.startpage-search\ndescription:\n  en: Search with Google search results with total privacy protection.\n  zh-CN: 在不被记录 IP 与隐私的前提下获取 Google 高品质检索结果。\nicon: iconify:tabler:lock-square-rounded\nactions:\n  - title: Startpage\n    url: https://www.startpage.com/sp/search?query=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Startpage Search\n  zh-CN: Startpage 匿名搜索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.startpage-search\ndescription:\n  en: Search with Google search results with total privacy protection.\n  zh-CN: 在不被记录 IP 与隐私的前提下获取 Google 高品质检索结果。\nicon: iconify:tabler:lock-square-rounded\nactions:\n  - title: Startpage\n    url: https://www.startpage.com/sp/search?query=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.stranslate",
+    version: "1.0.0",
     name: "STranslate",
     nameZh: "STranslate 翻译",
     nameEn: "STranslate",
@@ -1195,10 +1229,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 2,
     type: "js",
-    configYaml: "name:\n  en: STranslate\n  zh-CN: STranslate 翻译\ndescription:\n  en: Trigger Windows open-source STranslate tool for deep translation.\n  zh-CN: 通过本地服务或命令行调用 Windows 开源神器 STranslate 进行即时翻译。\nidentifier: com.flyclip.extension.stranslate\nicon: ST\nplatforms: [windows] # 明确标记 Windows 平台，方便多设备 WebDAV 同步时按需启用\noptions:\n  - identifier: trigger_mode\n    label: 唤起方式\n    type: multiple\n    values: [http, cli]\n    value labels: [本地 HTTP 服务, 命令行 CLI 唤起]\n    default value: http\n  - identifier: port\n    label: HTTP 服务端口\n    type: string\n    default value: \"50020\"\n\nactions:\n  - title: STranslate\n    javascript: |\n      const text = flyclip.input.text.trim();\n      const mode = flyclip.options.trigger_mode || \"http\";\n      const port = flyclip.options.port || \"50020\";\n\n      if (mode === \"http\") {\n        try {\n          await flyclip.fetch(`http://127.0.0.1:${port}/translate_force`, {\n            method: \"POST\",\n            body: text\n          });\n        } catch (e) {\n          flyclip.run(\"STranslate\", [\"-t\", text]);\n        }\n      } else {\n        flyclip.run(\"STranslate\", [\"-t\", text]);\n      }\n    requirements: [text]"
+    configYaml: "name:\n  en: STranslate\n  zh-CN: STranslate 翻译\ndescription:\n  en: Trigger Windows open-source STranslate tool for deep translation.\n  zh-CN: 通过本地服务或命令行调用 Windows 开源神器 STranslate 进行即时翻译。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.stranslate\nicon: ST\nplatforms: [windows] # 明确标记 Windows 平台，方便多设备 WebDAV 同步时按需启用\noptions:\n  - identifier: trigger_mode\n    label: 唤起方式\n    type: multiple\n    values: [http, cli]\n    value labels: [本地 HTTP 服务, 命令行 CLI 唤起]\n    default value: http\n  - identifier: port\n    label: HTTP 服务端口\n    type: string\n    default value: \"50020\"\n\nactions:\n  - title: STranslate\n    javascript: |\n      const text = flyclip.input.text.trim();\n      const mode = flyclip.options.trigger_mode || \"http\";\n      const port = flyclip.options.port || \"50020\";\n\n      if (mode === \"http\") {\n        try {\n          await flyclip.fetch(`http://127.0.0.1:${port}/translate_force`, {\n            method: \"POST\",\n            body: text\n          });\n        } catch (e) {\n          flyclip.run(\"STranslate\", [\"-t\", text]);\n        }\n      } else {\n        flyclip.run(\"STranslate\", [\"-t\", text]);\n      }\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.sum-numbers",
+    version: "1.0.0",
     name: "Sum Numbers",
     nameZh: "数字提取与求和",
     nameEn: "Sum Numbers",
@@ -1207,12 +1242,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Find and calculate the sum, average, count, and min/max of all numbers in selected text.",
     descriptionZh: "自动提取选中文本中的全部数值，计算总和、均值与项数。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: Sum Numbers\n  zh-CN: 数字提取与求和\nidentifier: com.flyclip.extension.sum-numbers\ndescription:\n  en: Find and calculate the sum, average, count, and min/max of all numbers in\n    selected text.\n  zh-CN: 自动提取选中文本中的全部数值，计算总和、均值与项数。\nicon: iconify:tabler:sum\nactions:\n  - title:\n      en: Sum (求和)\n      zh-CN: 数字求和统计\n    identifier: calc_sum\n    javascript: \"\n\n      \\            const text = flyclip.input.text;\n\n      \\            // Match integers and floats (with optional negative sign and\n      commas)\n\n      \\            const numRegex = /[-+]?\\\\b\\\\d+(?:,\\\\d{3})*(?:\\\\.\\\\d+)?\\\\b/g;\n\n      \\            const matches = text.match(numRegex);\n\n\n      \\            if (!matches || matches.length === 0) {\n\n      \\              return \\\"[未在文本中发现数字]\\\";\n\n      \\            }\n\n\n      \\            const nums = matches.map(m => parseFloat(m.replace(/,/g,\n      ''))).filter(n => !isNaN(n));\n\n      \\            if (nums.length === 0) return \\\"[未发现有效数字]\\\";\n\n\n      \\            const sum = nums.reduce((acc, cur) => acc + cur, 0);\n\n      \\            const avg = sum / nums.length;\n\n      \\            const min = Math.min(...nums);\n\n      \\            const max = Math.max(...nums);\n\n\n      \\            const format = n => Number.isInteger(n) ? n.toString() :\n      n.toFixed(2);\n\n      \\            return `求和: ${format(sum)} | 个数: ${nums.length} | 均值:\n      ${format(avg)} | 范围: [${format(min)}, ${format(max)}]`;\n\n      \\          \"\n    requirements:\n      - text\n    after: show-result"
+    configYaml: "name:\n  en: Sum Numbers\n  zh-CN: 数字提取与求和\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.sum-numbers\ndescription:\n  en: Find and calculate the sum, average, count, and min/max of all numbers in\n    selected text.\n  zh-CN: 自动提取选中文本中的全部数值，计算总和、均值与项数。\nicon: iconify:tabler:sum\nactions:\n  - title:\n      en: Sum (求和)\n      zh-CN: 数字求和统计\n    identifier: calc_sum\n    javascript: \"\n\n      \\            const text = flyclip.input.text;\n\n      \\            // Match integers and floats (with optional negative sign and\n      commas)\n\n      \\            const numRegex = /[-+]?\\\\b\\\\d+(?:,\\\\d{3})*(?:\\\\.\\\\d+)?\\\\b/g;\n\n      \\            const matches = text.match(numRegex);\n\n\n      \\            if (!matches || matches.length === 0) {\n\n      \\              return \\\"[未在文本中发现数字]\\\";\n\n      \\            }\n\n\n      \\            const nums = matches.map(m => parseFloat(m.replace(/,/g,\n      ''))).filter(n => !isNaN(n));\n\n      \\            if (nums.length === 0) return \\\"[未发现有效数字]\\\";\n\n\n      \\            const sum = nums.reduce((acc, cur) => acc + cur, 0);\n\n      \\            const avg = sum / nums.length;\n\n      \\            const min = Math.min(...nums);\n\n      \\            const max = Math.max(...nums);\n\n\n      \\            const format = n => Number.isInteger(n) ? n.toString() :\n      n.toFixed(2);\n\n      \\            return `求和: ${format(sum)} | 个数: ${nums.length} | 均值:\n      ${format(avg)} | 范围: [${format(min)}, ${format(max)}]`;\n\n      \\          \"\n    requirements:\n      - text\n    after: show-result"
   },
   {
     id: "com.flyclip.extension.taobao-search",
+    version: "1.0.0",
     name: "Taobao Search",
     nameZh: "淘宝搜索",
     nameEn: "Taobao Search",
@@ -1221,12 +1256,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search items and deals on Taobao.",
     descriptionZh: "在淘宝网搜索选中的商品宝贝与优惠。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Taobao Search\n  zh-CN: 淘宝搜索\ndescription:\n  en: Search items and deals on Taobao.\n  zh-CN: 在淘宝网搜索选中的商品宝贝与优惠。\nidentifier: com.flyclip.extension.taobao-search\nicon: iconify:simple-icons:taobao\nactions:\n  - title: 淘宝\n    url: https://s.taobao.com/search?q=***\n    requirements: [text]"
+    configYaml: "name:\n  en: Taobao Search\n  zh-CN: 淘宝搜索\ndescription:\n  en: Search items and deals on Taobao.\n  zh-CN: 在淘宝网搜索选中的商品宝贝与优惠。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.taobao-search\nicon: iconify:simple-icons:taobao\nactions:\n  - title: 淘宝\n    url: https://s.taobao.com/search?q=***\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.text-statistics",
+    version: "1.0.0",
     name: "Text Statistics",
     nameZh: "字数与文本统计",
     nameEn: "Text Statistics",
@@ -1235,12 +1270,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Count characters, words, lines, and bytes in selected text.",
     descriptionZh: "实时统计字符数、词数、行数与字节大小并展示于提示栏。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: Text Statistics\n  zh-CN: 字数与文本统计\ndescription:\n  en: Count characters, words, lines, and bytes in selected text.\n  zh-CN: 实时统计字符数、词数、行数与字节大小并展示于提示栏。\nidentifier: com.flyclip.extension.text-statistics\nicon: 123\nactions:\n  - title: 字数统计\n    identifier: stats\n    javascript: |\n      const t = flyclip.input.text;\n      const chars = t.length;\n      const words = (t.match(/\\S+/g) || []).length;\n      const lines = t.split(/\\r\\n|\\r|\\n/).length;\n      const bytes = new TextEncoder().encode(t).length;\n      return `${chars} 字符 · ${words} 词 · ${lines} 行 · ${bytes} B`;\n    requirements: [text]\n    after: show-result"
+    configYaml: "name:\n  en: Text Statistics\n  zh-CN: 字数与文本统计\ndescription:\n  en: Count characters, words, lines, and bytes in selected text.\n  zh-CN: 实时统计字符数、词数、行数与字节大小并展示于提示栏。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.text-statistics\nicon: 123\nactions:\n  - title: 字数统计\n    identifier: stats\n    javascript: |\n      const t = flyclip.input.text;\n      const chars = t.length;\n      const words = (t.match(/\\S+/g) || []).length;\n      const lines = t.split(/\\r\\n|\\r|\\n/).length;\n      const bytes = new TextEncoder().encode(t).length;\n      return `${chars} 字符 · ${words} 词 · ${lines} 行 · ${bytes} B`;\n    requirements: [text]\n    after: show-result"
   },
   {
     id: "com.flyclip.extension.timestamp-converter",
+    version: "1.0.0",
     name: "Timestamp Converter",
     nameZh: "时间戳转换",
     nameEn: "Timestamp Converter",
@@ -1249,12 +1284,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Convert Unix epoch timestamps to local date-time strings.",
     descriptionZh: "Unix 时间戳转换为本地日期时间，或获取当前秒级时间戳。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: Timestamp Converter\n  zh-CN: 时间戳转换\ndescription:\n  en: Convert Unix epoch timestamps to local date-time strings.\n  zh-CN: Unix 时间戳转换为本地日期时间，或获取当前秒级时间戳。\nidentifier: com.flyclip.extension.timestamp-converter\nicon: ⏱️\nactions:\n  - title: 时间戳转日期 (To Date)\n    identifier: to_date\n    javascript: |\n      const s = flyclip.input.text.trim();\n      if (/^\\d{10}$/.test(s)) {\n        const d = new Date(parseInt(s, 10) * 1000);\n        return d.getFullYear() + '-' +\n          String(d.getMonth() + 1).padStart(2, '0') + '-' +\n          String(d.getDate()).padStart(2, '0') + ' ' +\n          String(d.getHours()).padStart(2, '0') + ':' +\n          String(d.getMinutes()).padStart(2, '0') + ':' +\n          String(d.getSeconds()).padStart(2, '0');\n      } else if (/^\\d{13}$/.test(s)) {\n        const d = new Date(parseInt(s, 10));\n        return d.getFullYear() + '-' +\n          String(d.getMonth() + 1).padStart(2, '0') + '-' +\n          String(d.getDate()).padStart(2, '0') + ' ' +\n          String(d.getHours()).padStart(2, '0') + ':' +\n          String(d.getMinutes()).padStart(2, '0') + ':' +\n          String(d.getSeconds()).padStart(2, '0') + '.' +\n          String(d.getMilliseconds()).padStart(3, '0');\n      } else {\n        return \"[无效的时间戳: 需为 10 位秒级或 13 位毫秒级数字]\";\n      }\n    requirements: [text]\n    after: paste-result\n\n  - title: 当前时间戳 (Now)\n    identifier: now\n    javascript: return Math.floor(Date.now() / 1000).toString();\n    requirements: [text]\n    after: paste-result"
+    configYaml: "name:\n  en: Timestamp Converter\n  zh-CN: 时间戳转换\ndescription:\n  en: Convert Unix epoch timestamps to local date-time strings.\n  zh-CN: Unix 时间戳转换为本地日期时间，或获取当前秒级时间戳。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.timestamp-converter\nicon: ⏱️\nactions:\n  - title: 时间戳转日期 (To Date)\n    identifier: to_date\n    javascript: |\n      const s = flyclip.input.text.trim();\n      if (/^\\d{10}$/.test(s)) {\n        const d = new Date(parseInt(s, 10) * 1000);\n        return d.getFullYear() + '-' +\n          String(d.getMonth() + 1).padStart(2, '0') + '-' +\n          String(d.getDate()).padStart(2, '0') + ' ' +\n          String(d.getHours()).padStart(2, '0') + ':' +\n          String(d.getMinutes()).padStart(2, '0') + ':' +\n          String(d.getSeconds()).padStart(2, '0');\n      } else if (/^\\d{13}$/.test(s)) {\n        const d = new Date(parseInt(s, 10));\n        return d.getFullYear() + '-' +\n          String(d.getMonth() + 1).padStart(2, '0') + '-' +\n          String(d.getDate()).padStart(2, '0') + ' ' +\n          String(d.getHours()).padStart(2, '0') + ':' +\n          String(d.getMinutes()).padStart(2, '0') + ':' +\n          String(d.getSeconds()).padStart(2, '0') + '.' +\n          String(d.getMilliseconds()).padStart(3, '0');\n      } else {\n        return \"[无效的时间戳: 需为 10 位秒级或 13 位毫秒级数字]\";\n      }\n    requirements: [text]\n    after: paste-result\n\n  - title: 当前时间戳 (Now)\n    identifier: now\n    javascript: return Math.floor(Date.now() / 1000).toString();\n    requirements: [text]\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.todoist-task",
+    version: "1.0.0",
     name: "Todoist Add Task",
     nameZh: "Todoist 快速添加待办",
     nameEn: "Todoist Add Task",
@@ -1263,12 +1298,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Add the selected text as a new task in Todoist web app.",
     descriptionZh: "将选中的文本快速添加为 Todoist 的新待办任务。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Todoist Add Task\n  zh-CN: Todoist 快速添加待办\nidentifier: com.flyclip.extension.todoist-task\ndescription:\n  en: Add the selected text as a new task in Todoist web app.\n  zh-CN: 将选中的文本快速添加为 Todoist 的新待办任务。\nicon: iconify:simple-icons:todoist\nactions:\n  - title: Todoist\n    url: https://todoist.com/add?text=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Todoist Add Task\n  zh-CN: Todoist 快速添加待办\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.todoist-task\ndescription:\n  en: Add the selected text as a new task in Todoist web app.\n  zh-CN: 将选中的文本快速添加为 Todoist 的新待办任务。\nicon: iconify:simple-icons:todoist\nactions:\n  - title: Todoist\n    url: https://todoist.com/add?text=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.traditional-simplified",
+    version: "1.0.0",
     name: "Traditional/Simplified",
     nameZh: "简繁中文转换",
     nameEn: "Traditional/Simplified",
@@ -1277,12 +1312,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Convert text between Traditional and Simplified Chinese with smart dictionary mapping.",
     descriptionZh: "在简体中文与繁体中文之间快速互转。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: Traditional/Simplified\n  zh-CN: 简繁中文转换\nidentifier: com.flyclip.extension.traditional-simplified\ndescription:\n  en: Convert text between Traditional and Simplified Chinese with smart\n    dictionary mapping.\n  zh-CN: 在简体中文与繁体中文之间快速互转。\nicon: iconify:tabler:language-hiragana\nactions:\n  - title:\n      en: To Simplified (转简体)\n      zh-CN: 转为简体中文\n    identifier: to_simplified\n    javascript: \"\n\n      \\            // Traditional to Simplified conversion\n\n      \\            const text = flyclip.input.text;\n\n      \\            // Native Intl or standard char map fallback\n\n      \\            const t2sMap = {\n\n      \\              \\\"萬\\\": \\\"万\\\", \\\"與\\\": \\\"与\\\", \\\"醜\\\": \\\"丑\\\", \\\"專\\\": \\\"专\\\",\n      \\\"業\\\": \\\"业\\\", \\\"叢\\\": \\\"丛\\\", \\\"東\\\": \\\"东\\\", \\\"絲\\\": \\\"丝\\\",\n\n      \\              \\\"丟\\\": \\\"丢\\\", \\\"兩\\\": \\\"两\\\", \\\"嚴\\\": \\\"严\\\", \\\"喪\\\": \\\"丧\\\",\n      \\\"個\\\": \\\"个\\\", \\\"豐\\\": \\\"丰\\\", \\\"臨\\\": \\\"临\\\", \\\"為\\\": \\\"为\\\",\n\n      \\              \\\"麗\\\": \\\"丽\\\", \\\"舉\\\": \\\"举\\\", \\\"麼\\\": \\\"么\\\", \\\"樂\\\": \\\"乐\\\",\n      \\\"喬\\\": \\\"乔\\\", \\\"習\\\": \\\"习\\\", \\\"鄉\\\": \\\"乡\\\", \\\"書\\\": \\\"书\\\",\n\n      \\              \\\"買\\\": \\\"买\\\", \\\"亂\\\": \\\"乱\\\", \\\"乾\\\": \\\"干\\\", \\\"了\\\": \\\"了\\\",\n      \\\"爭\\\": \\\"争\\\", \\\"於\\\": \\\"于\\\", \\\"虧\\\": \\\"亏\\\", \\\"雲\\\": \\\"云\\\",\n\n      \\              \\\"亞\\\": \\\"亚\\\", \\\"產\\\": \\\"产\\\", \\\"畝\\\": \\\"亩\\\", \\\"親\\\": \\\"亲\\\",\n      \\\"億\\\": \\\"亿\\\", \\\"僅\\\": \\\"仅\\\", \\\"從\\\": \\\"从\\\", \\\"侖\\\": \\\"仑\\\",\n\n      \\              \\\"倉\\\": \\\"仓\\\", \\\"儀\\\": \\\"仪\\\", \\\"們\\\": \\\"们\\\", \\\"價\\\": \\\"价\\\",\n      \\\"眾\\\": \\\"众\\\", \\\"優\\\": \\\"优\\\", \\\"會\\\": \\\"会\\\", \\\"伛\\\": \\\"伛\\\",\n\n      \\              \\\"傘\\\": \\\"伞\\\", \\\"偉\\\": \\\"伟\\\", \\\"傳\\\": \\\"传\\\", \\\"傷\\\": \\\"伤\\\",\n      \\\"體\\\": \\\"体\\\", \\\"倫\\\": \\\"伦\\\", \\\"伧\\\": \\\"伧\\\", \\\"偽\\\": \\\"伪\\\",\n\n      \\              \\\"佇\\\": \\\"伫\\\", \\\"僑\\\": \\\"侨\\\", \\\"儂\\\": \\\"侬\\\", \\\"儕\\\": \\\"侪\\\",\n      \\\"儂\\\": \\\"侬\\\", \\\"俊\\\": \\\"俊\\\", \\\"俗\\\": \\\"俗\\\", \\\"俠\\\": \\\"侠\\\",\n\n      \\              \\\"係\\\": \\\"系\\\", \\\"促\\\": \\\"促\\\", \\\"俄\\\": \\\"俄\\\", \\\"俊\\\": \\\"俊\\\",\n      \\\"俁\\\": \\\"俣\\\", \\\"係\\\": \\\"系\\\", \\\"俚\\\": \\\"俚\\\", \\\"保\\\": \\\"保\\\",\n\n      \\              \\\"俞\\\": \\\"俞\\\", \\\"俟\\\": \\\"俟\\\", \\\"信\\\": \\\"信\\\", \\\"修\\\": \\\"修\\\",\n      \\\"儼\\\": \\\"俨\\\", \\\"倆\\\": \\\"俩\\\", \\\"儷\\\": \\\"俪\\\", \\\"儉\\\": \\\"俭\\\",\n\n      \\              \\\"債\\\": \\\"债\\\", \\\"傾\\\": \\\"倾\\\", \\\"傴\\\": \\\"偻\\\", \\\"僅\\\": \\\"仅\\\",\n      \\\"僉\\\": \\\"佥\\\", \\\"像\\\": \\\"像\\\", \\\"僑\\\": \\\"侨\\\", \\\"僕\\\": \\\"仆\\\",\n\n      \\              \\\"僥\\\": \\\"侥\\\", \\\"僱\\\": \\\"雇\\\", \\\"價\\\": \\\"价\\\", \\\"儀\\\": \\\"仪\\\",\n      \\\"儂\\\": \\\"侬\\\", \\\"億\\\": \\\"亿\\\", \\\"儅\\\": \\\"当\\\", \\\"鬧\\\": \\\"闹\\\",\n\n      \\              \\\"廣\\\": \\\"广\\\", \\\"歸\\\": \\\"归\\\", \\\"當\\\": \\\"当\\\", \\\"發\\\": \\\"发\\\",\n      \\\"點\\\": \\\"点\\\", \\\"國\\\": \\\"国\\\", \\\"學\\\": \\\"学\\\", \\\"開\\\": \\\"开\\\",\n\n      \\              \\\"華\\\": \\\"华\\\", \\\"經\\\": \\\"经\\\", \\\"電\\\": \\\"电\\\", \\\"動\\\": \\\"动\\\",\n      \\\"應\\\": \\\"应\\\", \\\"長\\\": \\\"长\\\", \\\"時\\\": \\\"时\\\", \\\"機\\\": \\\"机\\\",\n\n      \\              \\\"車\\\": \\\"车\\\", \\\"見\\\": \\\"见\\\", \\\"語\\\": \\\"语\\\", \\\"認\\\": \\\"认\\\",\n      \\\"設\\\": \\\"设\\\", \\\"話\\\": \\\"话\\\", \\\"說\\\": \\\"说\\\", \\\"請\\\": \\\"请\\\",\n\n      \\              \\\"讀\\\": \\\"读\\\", \\\"誰\\\": \\\"谁\\\", \\\"調\\\": \\\"调\\\", \\\"諒\\\": \\\"谅\\\",\n      \\\"論\\\": \\\"论\\\", \\\"資\\\": \\\"资\\\", \\\"賽\\\": \\\"赛\\\", \\\"贊\\\": \\\"赞\\\",\n\n      \\              \\\"辦\\\": \\\"办\\\", \\\"邊\\\": \\\"边\\\", \\\"運\\\": \\\"运\\\", \\\"進\\\": \\\"进\\\",\n      \\\"遠\\\": \\\"远\\\", \\\"過\\\": \\\"过\\\", \\\"還\\\": \\\"还\\\", \\\"這\\\": \\\"这\\\",\n\n      \\              \\\"連\\\": \\\"连\\\", \\\"週\\\": \\\"周\\\", \\\"選\\\": \\\"选\\\", \\\"遺\\\": \\\"遗\\\",\n      \\\"郵\\\": \\\"邮\\\", \\\"鄉\\\": \\\"乡\\\", \\\"錢\\\": \\\"钱\\\", \\\"鐵\\\": \\\"铁\\\",\n\n      \\              \\\"錄\\\": \\\"录\\\", \\\"門\\\": \\\"门\\\", \\\"問\\\": \\\"问\\\", \\\"間\\\": \\\"间\\\",\n      \\\"關\\\": \\\"关\\\", \\\"隊\\\": \\\"队\\\", \\\"陽\\\": \\\"阳\\\", \\\"際\\\": \\\"际\\\",\n\n      \\              \\\"難\\\": \\\"难\\\", \\\"雙\\\": \\\"双\\\", \\\"雜\\\": \\\"杂\\\", \\\"雞\\\": \\\"鸡\\\",\n      \\\"頭\\\": \\\"头\\\", \\\"題\\\": \\\"题\\\", \\\"類\\\": \\\"类\\\", \\\"風\\\": \\\"风\\\",\n\n      \\              \\\"飛\\\": \\\"飞\\\", \\\"飽\\\": \\\"饱\\\", \\\"飾\\\": \\\"饰\\\", \\\"館\\\": \\\"馆\\\",\n      \\\"馬\\\": \\\"马\\\", \\\"體\\\": \\\"体\\\", \\\"高\\\": \\\"高\\\", \\\"髮\\\": \\\"发\\\",\n\n      \\              \\\"魚\\\": \\\"鱼\\\", \\\"鳥\\\": \\\"鸟\\\", \\\"點\\\": \\\"点\\\", \\\"齊\\\": \\\"齐\\\",\n      \\\"齒\\\": \\\"齿\\\", \\\"龍\\\": \\\"龙\\\", \\\"龜\\\": \\\"龟\\\"\n\n      \\            };\n\n      \\            return text.split('').map(c => t2sMap[c] || c).join('');\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result\n  - title:\n      en: To Traditional (转繁体)\n      zh-CN: 转为繁体中文\n    identifier: to_traditional\n    javascript: \"\n\n      \\            // Simplified to Traditional conversion\n\n      \\            const text = flyclip.input.text;\n\n      \\            const s2tMap = {\n\n      \\              \\\"万\\\": \\\"萬\\\", \\\"与\\\": \\\"與\\\", \\\"丑\\\": \\\"醜\\\", \\\"专\\\": \\\"專\\\",\n      \\\"业\\\": \\\"業\\\", \\\"丛\\\": \\\"叢\\\", \\\"东\\\": \\\"東\\\", \\\"丝\\\": \\\"絲\\\",\n\n      \\              \\\"丢\\\": \\\"丟\\\", \\\"两\\\": \\\"兩\\\", \\\"严\\\": \\\"嚴\\\", \\\"丧\\\": \\\"喪\\\",\n      \\\"个\\\": \\\"個\\\", \\\"丰\\\": \\\"豐\\\", \\\"临\\\": \\\"臨\\\", \\\"为\\\": \\\"為\\\",\n\n      \\              \\\"丽\\\": \\\"麗\\\", \\\"举\\\": \\\"舉\\\", \\\"么\\\": \\\"麼\\\", \\\"乐\\\": \\\"樂\\\",\n      \\\"乔\\\": \\\"喬\\\", \\\"习\\\": \\\"習\\\", \\\"乡\\\": \\\"鄉\\\", \\\"书\\\": \\\"書\\\",\n\n      \\              \\\"买\\\": \\\"買\\\", \\\"乱\\\": \\\"亂\\\", \\\"干\\\": \\\"乾\\\", \\\"争\\\": \\\"爭\\\",\n      \\\"于\\\": \\\"於\\\", \\\"亏\\\": \\\"虧\\\", \\\"云\\\": \\\"雲\\\", \\\"亚\\\": \\\"亞\\\",\n\n      \\              \\\"产\\\": \\\"產\\\", \\\"亩\\\": \\\"畝\\\", \\\"亲\\\": \\\"親\\\", \\\"亿\\\": \\\"億\\\",\n      \\\"仅\\\": \\\"僅\\\", \\\"从\\\": \\\"從\\\", \\\"仑\\\": \\\"侖\\\", \\\"仓\\\": \\\"倉\\\",\n\n      \\              \\\"仪\\\": \\\"儀\\\", \\\"们\\\": \\\"們\\\", \\\"价\\\": \\\"價\\\", \\\"众\\\": \\\"眾\\\",\n      \\\"优\\\": \\\"優\\\", \\\"会\\\": \\\"會\\\", \\\"伞\\\": \\\"傘\\\", \\\"伟\\\": \\\"偉\\\",\n\n      \\              \\\"传\\\": \\\"傳\\\", \\\"伤\\\": \\\"傷\\\", \\\"体\\\": \\\"體\\\", \\\"伦\\\": \\\"倫\\\",\n      \\\"伪\\\": \\\"偽\\\", \\\"伫\\\": \\\"佇\\\", \\\"侨\\\": \\\"僑\\\", \\\"侬\\\": \\\"儂\\\",\n\n      \\              \\\"侠\\\": \\\"俠\\\", \\\"债\\\": \\\"債\\\", \\\"倾\\\": \\\"傾\\\", \\\"佥\\\": \\\"僉\\\",\n      \\\"仆\\\": \\\"僕\\\", \\\"侥\\\": \\\"僥\\\", \\\"雇\\\": \\\"僱\\\", \\\"当\\\": \\\"當\\\",\n\n      \\              \\\"闹\\\": \\\"鬧\\\", \\\"广\\\": \\\"廣\\\", \\\"归\\\": \\\"歸\\\", \\\"发\\\": \\\"發\\\",\n      \\\"点\\\": \\\"點\\\", \\\"国\\\": \\\"國\\\", \\\"学\\\": \\\"學\\\", \\\"开\\\": \\\"開\\\",\n\n      \\              \\\"华\\\": \\\"華\\\", \\\"经\\\": \\\"經\\\", \\\"电\\\": \\\"電\\\", \\\"动\\\": \\\"動\\\",\n      \\\"应\\\": \\\"應\\\", \\\"长\\\": \\\"長\\\", \\\"时\\\": \\\"時\\\", \\\"机\\\": \\\"機\\\",\n\n      \\              \\\"车\\\": \\\"車\\\", \\\"见\\\": \\\"見\\\", \\\"语\\\": \\\"語\\\", \\\"认\\\": \\\"認\\\",\n      \\\"设\\\": \\\"設\\\", \\\"话\\\": \\\"話\\\", \\\"说\\\": \\\"說\\\", \\\"请\\\": \\\"請\\\",\n\n      \\              \\\"读\\\": \\\"讀\\\", \\\"谁\\\": \\\"誰\\\", \\\"调\\\": \\\"調\\\", \\\"谅\\\": \\\"諒\\\",\n      \\\"论\\\": \\\"論\\\", \\\"资\\\": \\\"資\\\", \\\"赛\\\": \\\"賽\\\", \\\"赞\\\": \\\"贊\\\",\n\n      \\              \\\"办\\\": \\\"辦\\\", \\\"边\\\": \\\"邊\\\", \\\"运\\\": \\\"運\\\", \\\"进\\\": \\\"進\\\",\n      \\\"远\\\": \\\"遠\\\", \\\"过\\\": \\\"過\\\", \\\"还\\\": \\\"還\\\", \\\"这\\\": \\\"這\\\",\n\n      \\              \\\"连\\\": \\\"連\\\", \\\"周\\\": \\\"週\\\", \\\"选\\\": \\\"選\\\", \\\"遗\\\": \\\"遺\\\",\n      \\\"邮\\\": \\\"郵\\\", \\\"钱\\\": \\\"錢\\\", \\\"铁\\\": \\\"鐵\\\", \\\"录\\\": \\\"錄\\\",\n\n      \\              \\\"门\\\": \\\"門\\\", \\\"问\\\": \\\"問\\\", \\\"间\\\": \\\"間\\\", \\\"关\\\": \\\"關\\\",\n      \\\"队\\\": \\\"隊\\\", \\\"阳\\\": \\\"陽\\\", \\\"际\\\": \\\"際\\\", \\\"难\\\": \\\"難\\\",\n\n      \\              \\\"双\\\": \\\"雙\\\", \\\"杂\\\": \\\"雜\\\", \\\"鸡\\\": \\\"雞\\\", \\\"头\\\": \\\"頭\\\",\n      \\\"题\\\": \\\"題\\\", \\\"类\\\": \\\"類\\\", \\\"风\\\": \\\"風\\\", \\\"飞\\\": \\\"飛\\\",\n\n      \\              \\\"饱\\\": \\\"飽\\\", \\\"饰\\\": \\\"飾\\\", \\\"馆\\\": \\\"館\\\", \\\"马\\\": \\\"馬\\\",\n      \\\"鱼\\\": \\\"魚\\\", \\\"鸟\\\": \\\"鳥\\\", \\\"齐\\\": \\\"齊\\\", \\\"齿\\\": \\\"齒\\\",\n\n      \\              \\\"龙\\\": \\\"龍\\\", \\\"龟\\\": \\\"龜\\\"\n\n      \\            };\n\n      \\            return text.split('').map(c => s2tMap[c] || c).join('');\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
+    configYaml: "name:\n  en: Traditional/Simplified\n  zh-CN: 简繁中文转换\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.traditional-simplified\ndescription:\n  en: Convert text between Traditional and Simplified Chinese with smart\n    dictionary mapping.\n  zh-CN: 在简体中文与繁体中文之间快速互转。\nicon: iconify:tabler:language-hiragana\nactions:\n  - title:\n      en: To Simplified (转简体)\n      zh-CN: 转为简体中文\n    identifier: to_simplified\n    javascript: \"\n\n      \\            // Traditional to Simplified conversion\n\n      \\            const text = flyclip.input.text;\n\n      \\            // Native Intl or standard char map fallback\n\n      \\            const t2sMap = {\n\n      \\              \\\"萬\\\": \\\"万\\\", \\\"與\\\": \\\"与\\\", \\\"醜\\\": \\\"丑\\\", \\\"專\\\": \\\"专\\\",\n      \\\"業\\\": \\\"业\\\", \\\"叢\\\": \\\"丛\\\", \\\"東\\\": \\\"东\\\", \\\"絲\\\": \\\"丝\\\",\n\n      \\              \\\"丟\\\": \\\"丢\\\", \\\"兩\\\": \\\"两\\\", \\\"嚴\\\": \\\"严\\\", \\\"喪\\\": \\\"丧\\\",\n      \\\"個\\\": \\\"个\\\", \\\"豐\\\": \\\"丰\\\", \\\"臨\\\": \\\"临\\\", \\\"為\\\": \\\"为\\\",\n\n      \\              \\\"麗\\\": \\\"丽\\\", \\\"舉\\\": \\\"举\\\", \\\"麼\\\": \\\"么\\\", \\\"樂\\\": \\\"乐\\\",\n      \\\"喬\\\": \\\"乔\\\", \\\"習\\\": \\\"习\\\", \\\"鄉\\\": \\\"乡\\\", \\\"書\\\": \\\"书\\\",\n\n      \\              \\\"買\\\": \\\"买\\\", \\\"亂\\\": \\\"乱\\\", \\\"乾\\\": \\\"干\\\", \\\"了\\\": \\\"了\\\",\n      \\\"爭\\\": \\\"争\\\", \\\"於\\\": \\\"于\\\", \\\"虧\\\": \\\"亏\\\", \\\"雲\\\": \\\"云\\\",\n\n      \\              \\\"亞\\\": \\\"亚\\\", \\\"產\\\": \\\"产\\\", \\\"畝\\\": \\\"亩\\\", \\\"親\\\": \\\"亲\\\",\n      \\\"億\\\": \\\"亿\\\", \\\"僅\\\": \\\"仅\\\", \\\"從\\\": \\\"从\\\", \\\"侖\\\": \\\"仑\\\",\n\n      \\              \\\"倉\\\": \\\"仓\\\", \\\"儀\\\": \\\"仪\\\", \\\"們\\\": \\\"们\\\", \\\"價\\\": \\\"价\\\",\n      \\\"眾\\\": \\\"众\\\", \\\"優\\\": \\\"优\\\", \\\"會\\\": \\\"会\\\", \\\"伛\\\": \\\"伛\\\",\n\n      \\              \\\"傘\\\": \\\"伞\\\", \\\"偉\\\": \\\"伟\\\", \\\"傳\\\": \\\"传\\\", \\\"傷\\\": \\\"伤\\\",\n      \\\"體\\\": \\\"体\\\", \\\"倫\\\": \\\"伦\\\", \\\"伧\\\": \\\"伧\\\", \\\"偽\\\": \\\"伪\\\",\n\n      \\              \\\"佇\\\": \\\"伫\\\", \\\"僑\\\": \\\"侨\\\", \\\"儂\\\": \\\"侬\\\", \\\"儕\\\": \\\"侪\\\",\n      \\\"儂\\\": \\\"侬\\\", \\\"俊\\\": \\\"俊\\\", \\\"俗\\\": \\\"俗\\\", \\\"俠\\\": \\\"侠\\\",\n\n      \\              \\\"係\\\": \\\"系\\\", \\\"促\\\": \\\"促\\\", \\\"俄\\\": \\\"俄\\\", \\\"俊\\\": \\\"俊\\\",\n      \\\"俁\\\": \\\"俣\\\", \\\"係\\\": \\\"系\\\", \\\"俚\\\": \\\"俚\\\", \\\"保\\\": \\\"保\\\",\n\n      \\              \\\"俞\\\": \\\"俞\\\", \\\"俟\\\": \\\"俟\\\", \\\"信\\\": \\\"信\\\", \\\"修\\\": \\\"修\\\",\n      \\\"儼\\\": \\\"俨\\\", \\\"倆\\\": \\\"俩\\\", \\\"儷\\\": \\\"俪\\\", \\\"儉\\\": \\\"俭\\\",\n\n      \\              \\\"債\\\": \\\"债\\\", \\\"傾\\\": \\\"倾\\\", \\\"傴\\\": \\\"偻\\\", \\\"僅\\\": \\\"仅\\\",\n      \\\"僉\\\": \\\"佥\\\", \\\"像\\\": \\\"像\\\", \\\"僑\\\": \\\"侨\\\", \\\"僕\\\": \\\"仆\\\",\n\n      \\              \\\"僥\\\": \\\"侥\\\", \\\"僱\\\": \\\"雇\\\", \\\"價\\\": \\\"价\\\", \\\"儀\\\": \\\"仪\\\",\n      \\\"儂\\\": \\\"侬\\\", \\\"億\\\": \\\"亿\\\", \\\"儅\\\": \\\"当\\\", \\\"鬧\\\": \\\"闹\\\",\n\n      \\              \\\"廣\\\": \\\"广\\\", \\\"歸\\\": \\\"归\\\", \\\"當\\\": \\\"当\\\", \\\"發\\\": \\\"发\\\",\n      \\\"點\\\": \\\"点\\\", \\\"國\\\": \\\"国\\\", \\\"學\\\": \\\"学\\\", \\\"開\\\": \\\"开\\\",\n\n      \\              \\\"華\\\": \\\"华\\\", \\\"經\\\": \\\"经\\\", \\\"電\\\": \\\"电\\\", \\\"動\\\": \\\"动\\\",\n      \\\"應\\\": \\\"应\\\", \\\"長\\\": \\\"长\\\", \\\"時\\\": \\\"时\\\", \\\"機\\\": \\\"机\\\",\n\n      \\              \\\"車\\\": \\\"车\\\", \\\"見\\\": \\\"见\\\", \\\"語\\\": \\\"语\\\", \\\"認\\\": \\\"认\\\",\n      \\\"設\\\": \\\"设\\\", \\\"話\\\": \\\"话\\\", \\\"說\\\": \\\"说\\\", \\\"請\\\": \\\"请\\\",\n\n      \\              \\\"讀\\\": \\\"读\\\", \\\"誰\\\": \\\"谁\\\", \\\"調\\\": \\\"调\\\", \\\"諒\\\": \\\"谅\\\",\n      \\\"論\\\": \\\"论\\\", \\\"資\\\": \\\"资\\\", \\\"賽\\\": \\\"赛\\\", \\\"贊\\\": \\\"赞\\\",\n\n      \\              \\\"辦\\\": \\\"办\\\", \\\"邊\\\": \\\"边\\\", \\\"運\\\": \\\"运\\\", \\\"進\\\": \\\"进\\\",\n      \\\"遠\\\": \\\"远\\\", \\\"過\\\": \\\"过\\\", \\\"還\\\": \\\"还\\\", \\\"這\\\": \\\"这\\\",\n\n      \\              \\\"連\\\": \\\"连\\\", \\\"週\\\": \\\"周\\\", \\\"選\\\": \\\"选\\\", \\\"遺\\\": \\\"遗\\\",\n      \\\"郵\\\": \\\"邮\\\", \\\"鄉\\\": \\\"乡\\\", \\\"錢\\\": \\\"钱\\\", \\\"鐵\\\": \\\"铁\\\",\n\n      \\              \\\"錄\\\": \\\"录\\\", \\\"門\\\": \\\"门\\\", \\\"問\\\": \\\"问\\\", \\\"間\\\": \\\"间\\\",\n      \\\"關\\\": \\\"关\\\", \\\"隊\\\": \\\"队\\\", \\\"陽\\\": \\\"阳\\\", \\\"際\\\": \\\"际\\\",\n\n      \\              \\\"難\\\": \\\"难\\\", \\\"雙\\\": \\\"双\\\", \\\"雜\\\": \\\"杂\\\", \\\"雞\\\": \\\"鸡\\\",\n      \\\"頭\\\": \\\"头\\\", \\\"題\\\": \\\"题\\\", \\\"類\\\": \\\"类\\\", \\\"風\\\": \\\"风\\\",\n\n      \\              \\\"飛\\\": \\\"飞\\\", \\\"飽\\\": \\\"饱\\\", \\\"飾\\\": \\\"饰\\\", \\\"館\\\": \\\"馆\\\",\n      \\\"馬\\\": \\\"马\\\", \\\"體\\\": \\\"体\\\", \\\"高\\\": \\\"高\\\", \\\"髮\\\": \\\"发\\\",\n\n      \\              \\\"魚\\\": \\\"鱼\\\", \\\"鳥\\\": \\\"鸟\\\", \\\"點\\\": \\\"点\\\", \\\"齊\\\": \\\"齐\\\",\n      \\\"齒\\\": \\\"齿\\\", \\\"龍\\\": \\\"龙\\\", \\\"龜\\\": \\\"龟\\\"\n\n      \\            };\n\n      \\            return text.split('').map(c => t2sMap[c] || c).join('');\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result\n  - title:\n      en: To Traditional (转繁体)\n      zh-CN: 转为繁体中文\n    identifier: to_traditional\n    javascript: \"\n\n      \\            // Simplified to Traditional conversion\n\n      \\            const text = flyclip.input.text;\n\n      \\            const s2tMap = {\n\n      \\              \\\"万\\\": \\\"萬\\\", \\\"与\\\": \\\"與\\\", \\\"丑\\\": \\\"醜\\\", \\\"专\\\": \\\"專\\\",\n      \\\"业\\\": \\\"業\\\", \\\"丛\\\": \\\"叢\\\", \\\"东\\\": \\\"東\\\", \\\"丝\\\": \\\"絲\\\",\n\n      \\              \\\"丢\\\": \\\"丟\\\", \\\"两\\\": \\\"兩\\\", \\\"严\\\": \\\"嚴\\\", \\\"丧\\\": \\\"喪\\\",\n      \\\"个\\\": \\\"個\\\", \\\"丰\\\": \\\"豐\\\", \\\"临\\\": \\\"臨\\\", \\\"为\\\": \\\"為\\\",\n\n      \\              \\\"丽\\\": \\\"麗\\\", \\\"举\\\": \\\"舉\\\", \\\"么\\\": \\\"麼\\\", \\\"乐\\\": \\\"樂\\\",\n      \\\"乔\\\": \\\"喬\\\", \\\"习\\\": \\\"習\\\", \\\"乡\\\": \\\"鄉\\\", \\\"书\\\": \\\"書\\\",\n\n      \\              \\\"买\\\": \\\"買\\\", \\\"乱\\\": \\\"亂\\\", \\\"干\\\": \\\"乾\\\", \\\"争\\\": \\\"爭\\\",\n      \\\"于\\\": \\\"於\\\", \\\"亏\\\": \\\"虧\\\", \\\"云\\\": \\\"雲\\\", \\\"亚\\\": \\\"亞\\\",\n\n      \\              \\\"产\\\": \\\"產\\\", \\\"亩\\\": \\\"畝\\\", \\\"亲\\\": \\\"親\\\", \\\"亿\\\": \\\"億\\\",\n      \\\"仅\\\": \\\"僅\\\", \\\"从\\\": \\\"從\\\", \\\"仑\\\": \\\"侖\\\", \\\"仓\\\": \\\"倉\\\",\n\n      \\              \\\"仪\\\": \\\"儀\\\", \\\"们\\\": \\\"們\\\", \\\"价\\\": \\\"價\\\", \\\"众\\\": \\\"眾\\\",\n      \\\"优\\\": \\\"優\\\", \\\"会\\\": \\\"會\\\", \\\"伞\\\": \\\"傘\\\", \\\"伟\\\": \\\"偉\\\",\n\n      \\              \\\"传\\\": \\\"傳\\\", \\\"伤\\\": \\\"傷\\\", \\\"体\\\": \\\"體\\\", \\\"伦\\\": \\\"倫\\\",\n      \\\"伪\\\": \\\"偽\\\", \\\"伫\\\": \\\"佇\\\", \\\"侨\\\": \\\"僑\\\", \\\"侬\\\": \\\"儂\\\",\n\n      \\              \\\"侠\\\": \\\"俠\\\", \\\"债\\\": \\\"債\\\", \\\"倾\\\": \\\"傾\\\", \\\"佥\\\": \\\"僉\\\",\n      \\\"仆\\\": \\\"僕\\\", \\\"侥\\\": \\\"僥\\\", \\\"雇\\\": \\\"僱\\\", \\\"当\\\": \\\"當\\\",\n\n      \\              \\\"闹\\\": \\\"鬧\\\", \\\"广\\\": \\\"廣\\\", \\\"归\\\": \\\"歸\\\", \\\"发\\\": \\\"發\\\",\n      \\\"点\\\": \\\"點\\\", \\\"国\\\": \\\"國\\\", \\\"学\\\": \\\"學\\\", \\\"开\\\": \\\"開\\\",\n\n      \\              \\\"华\\\": \\\"華\\\", \\\"经\\\": \\\"經\\\", \\\"电\\\": \\\"電\\\", \\\"动\\\": \\\"動\\\",\n      \\\"应\\\": \\\"應\\\", \\\"长\\\": \\\"長\\\", \\\"时\\\": \\\"時\\\", \\\"机\\\": \\\"機\\\",\n\n      \\              \\\"车\\\": \\\"車\\\", \\\"见\\\": \\\"見\\\", \\\"语\\\": \\\"語\\\", \\\"认\\\": \\\"認\\\",\n      \\\"设\\\": \\\"設\\\", \\\"话\\\": \\\"話\\\", \\\"说\\\": \\\"說\\\", \\\"请\\\": \\\"請\\\",\n\n      \\              \\\"读\\\": \\\"讀\\\", \\\"谁\\\": \\\"誰\\\", \\\"调\\\": \\\"調\\\", \\\"谅\\\": \\\"諒\\\",\n      \\\"论\\\": \\\"論\\\", \\\"资\\\": \\\"資\\\", \\\"赛\\\": \\\"賽\\\", \\\"赞\\\": \\\"贊\\\",\n\n      \\              \\\"办\\\": \\\"辦\\\", \\\"边\\\": \\\"邊\\\", \\\"运\\\": \\\"運\\\", \\\"进\\\": \\\"進\\\",\n      \\\"远\\\": \\\"遠\\\", \\\"过\\\": \\\"過\\\", \\\"还\\\": \\\"還\\\", \\\"这\\\": \\\"這\\\",\n\n      \\              \\\"连\\\": \\\"連\\\", \\\"周\\\": \\\"週\\\", \\\"选\\\": \\\"選\\\", \\\"遗\\\": \\\"遺\\\",\n      \\\"邮\\\": \\\"郵\\\", \\\"钱\\\": \\\"錢\\\", \\\"铁\\\": \\\"鐵\\\", \\\"录\\\": \\\"錄\\\",\n\n      \\              \\\"门\\\": \\\"門\\\", \\\"问\\\": \\\"問\\\", \\\"间\\\": \\\"間\\\", \\\"关\\\": \\\"關\\\",\n      \\\"队\\\": \\\"隊\\\", \\\"阳\\\": \\\"陽\\\", \\\"际\\\": \\\"際\\\", \\\"难\\\": \\\"難\\\",\n\n      \\              \\\"双\\\": \\\"雙\\\", \\\"杂\\\": \\\"雜\\\", \\\"鸡\\\": \\\"雞\\\", \\\"头\\\": \\\"頭\\\",\n      \\\"题\\\": \\\"題\\\", \\\"类\\\": \\\"類\\\", \\\"风\\\": \\\"風\\\", \\\"飞\\\": \\\"飛\\\",\n\n      \\              \\\"饱\\\": \\\"飽\\\", \\\"饰\\\": \\\"飾\\\", \\\"馆\\\": \\\"館\\\", \\\"马\\\": \\\"馬\\\",\n      \\\"鱼\\\": \\\"魚\\\", \\\"鸟\\\": \\\"鳥\\\", \\\"齐\\\": \\\"齊\\\", \\\"齿\\\": \\\"齒\\\",\n\n      \\              \\\"龙\\\": \\\"龍\\\", \\\"龟\\\": \\\"龜\\\"\n\n      \\            };\n\n      \\            return text.split('').map(c => s2tMap[c] || c).join('');\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.twitter-search",
+    version: "1.0.0",
     name: "X (Twitter) Search",
     nameZh: "X (Twitter) 动态搜索",
     nameEn: "X (Twitter) Search",
@@ -1291,12 +1326,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search real-time tweets, users, and hashtags on X (Twitter).",
     descriptionZh: "在 X (Twitter) 检索实时动态、推文、热门话题与用户。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: X (Twitter) Search\n  zh-CN: X (Twitter) 动态搜索\nidentifier: com.flyclip.extension.twitter-search\ndescription:\n  en: Search real-time tweets, users, and hashtags on X (Twitter).\n  zh-CN: 在 X (Twitter) 检索实时动态、推文、热门话题与用户。\nicon: iconify:simple-icons:x\nactions:\n  - title: X (Twitter)\n    url: https://x.com/search?q=***&f=live\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: X (Twitter) Search\n  zh-CN: X (Twitter) 动态搜索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.twitter-search\ndescription:\n  en: Search real-time tweets, users, and hashtags on X (Twitter).\n  zh-CN: 在 X (Twitter) 检索实时动态、推文、热门话题与用户。\nicon: iconify:simple-icons:x\nactions:\n  - title: X (Twitter)\n    url: https://x.com/search?q=***&f=live\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.urban-dictionary",
+    version: "1.0.0",
     name: "Urban Dictionary",
     nameZh: "Urban 俚语词典",
     nameEn: "Urban Dictionary",
@@ -1305,12 +1340,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Look up slang and idioms on Urban Dictionary.",
     descriptionZh: "在 Urban Dictionary 查询英语流行俚语与俗语含义。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Urban Dictionary\n  zh-CN: Urban 俚语词典\ndescription:\n  en: Look up slang and idioms on Urban Dictionary.\n  zh-CN: 在 Urban Dictionary 查询英语流行俚语与俗语含义。\nidentifier: com.flyclip.extension.urban-dictionary\nicon: UD\nactions:\n  - title: Urban Dict\n    url: https://www.urbandictionary.com/define.php?term={flyclip text}\n    requirements: [text]"
+    configYaml: "name:\n  en: Urban Dictionary\n  zh-CN: Urban 俚语词典\ndescription:\n  en: Look up slang and idioms on Urban Dictionary.\n  zh-CN: 在 Urban Dictionary 查询英语流行俚语与俗语含义。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.urban-dictionary\nicon: UD\nactions:\n  - title: Urban Dict\n    url: https://www.urbandictionary.com/define.php?term={flyclip text}\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.url-encode",
+    version: "1.0.0",
     name: "URL Encode",
     nameZh: "URL 编解码",
     nameEn: "URL Encode",
@@ -1319,12 +1354,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Percent-encode and decode URL parameters.",
     descriptionZh: "URL 百分号编码与反向解码。",
     hasOptions: false,
-    
     type: "js",
-    configYaml: "name:\n  en: URL Encode\n  zh-CN: URL 编解码\ndescription:\n  en: Percent-encode and decode URL parameters.\n  zh-CN: URL 百分号编码与反向解码。\nidentifier: com.flyclip.extension.url-encode\nicon: \"%20\"\nactions:\n  - title: URL 编码\n    identifier: encode\n    javascript: return encodeURIComponent(flyclip.input.text);\n    requirements: [text]\n    after: paste-result\n\n  - title: URL 解码\n    identifier: decode\n    javascript: |\n      try {\n        return decodeURIComponent(flyclip.input.text);\n      } catch (e) {\n        return flyclip.input.text;\n      }\n    requirements: [text]\n    after: paste-result"
+    configYaml: "name:\n  en: URL Encode\n  zh-CN: URL 编解码\ndescription:\n  en: Percent-encode and decode URL parameters.\n  zh-CN: URL 百分号编码与反向解码。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.url-encode\nicon: \"%20\"\nactions:\n  - title: URL 编码\n    identifier: encode\n    javascript: return encodeURIComponent(flyclip.input.text);\n    requirements: [text]\n    after: paste-result\n\n  - title: URL 解码\n    identifier: decode\n    javascript: |\n      try {\n        return decodeURIComponent(flyclip.input.text);\n      } catch (e) {\n        return flyclip.input.text;\n      }\n    requirements: [text]\n    after: paste-result"
   },
   {
     id: "com.flyclip.extension.v2ex-search",
+    version: "1.0.0",
     name: "V2EX Community",
     nameZh: "V2EX 程序员社区搜索",
     nameEn: "V2EX Community",
@@ -1333,12 +1368,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search discussions and questions on V2EX developer community.",
     descriptionZh: "在 V2EX 开发者创意社区检索主题与交流讨论。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: V2EX Community\n  zh-CN: V2EX 程序员社区搜索\nidentifier: com.flyclip.extension.v2ex-search\ndescription:\n  en: Search discussions and questions on V2EX developer community.\n  zh-CN: 在 V2EX 开发者创意社区检索主题与交流讨论。\nicon: iconify:simple-icons:v2ex\nactions:\n  - title: V2EX\n    url: https://www.google.com/search?q=site:v2ex.com/t/***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: V2EX Community\n  zh-CN: V2EX 程序员社区搜索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.v2ex-search\ndescription:\n  en: Search discussions and questions on V2EX developer community.\n  zh-CN: 在 V2EX 开发者创意社区检索主题与交流讨论。\nicon: iconify:simple-icons:v2ex\nactions:\n  - title: V2EX\n    url: https://www.google.com/search?q=site:v2ex.com/t/***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.wayback-machine",
+    version: "1.0.0",
     name: "Wayback Machine Archive",
     nameZh: "Wayback Machine 网页时光机",
     nameEn: "Wayback Machine Archive",
@@ -1347,12 +1382,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "View historical snapshots of the selected URL or submit a new capture to Internet Archive.",
     descriptionZh: "在 Internet Archive 查看该网址的历史快照存档，或提交即时网页备份。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Wayback Machine Archive\n  zh-CN: Wayback Machine 网页时光机\nidentifier: com.flyclip.extension.wayback-machine\ndescription:\n  en: View historical snapshots of the selected URL or submit a new capture to\n    Internet Archive.\n  zh-CN: 在 Internet Archive 查看该网址的历史快照存档，或提交即时网页备份。\nicon: iconify:tabler:history\nactions:\n  - title:\n      en: View History Snapshots\n      zh-CN: 查看历史快照\n    url: https://web.archive.org/web/*/{flyclip text}\n    requirements:\n      - text\n  - title:\n      en: Save to Archive Now\n      zh-CN: 立即归档快照\n    url: https://web.archive.org/save/{flyclip text}\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Wayback Machine Archive\n  zh-CN: Wayback Machine 网页时光机\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.wayback-machine\ndescription:\n  en: View historical snapshots of the selected URL or submit a new capture to\n    Internet Archive.\n  zh-CN: 在 Internet Archive 查看该网址的历史快照存档，或提交即时网页备份。\nicon: iconify:tabler:history\nactions:\n  - title:\n      en: View History Snapshots\n      zh-CN: 查看历史快照\n    url: https://web.archive.org/web/*/{flyclip text}\n    requirements:\n      - text\n  - title:\n      en: Save to Archive Now\n      zh-CN: 立即归档快照\n    url: https://web.archive.org/save/{flyclip text}\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.wikipedia",
+    version: "1.0.0",
     name: "Wikipedia",
     nameZh: "维基百科",
     nameEn: "Wikipedia",
@@ -1363,10 +1398,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "url",
-    configYaml: "name:\n  en: Wikipedia\n  zh-CN: 维基百科\ndescription:\n  en: Search Wikipedia encyclopedia in multiple languages.\n  zh-CN: 在维基百科中搜索选中文本词条。\nidentifier: com.flyclip.extension.wikipedia\nicon: iconify:simple-icons:wikipedia\noptions:\n  - identifier: lang\n    label:\n      en: Language Edition\n      zh: 语言版本\n    type: multiple\n    values:\n      - zh\n      - en\n      - ja\n      - de\n      - fr\n      - es\n      - ru\n    value labels:\n      - 中文 (zh)\n      - English (en)\n      - 日本語 (ja)\n      - Deutsch (de)\n      - Français (fr)\n      - Español (es)\n      - Русский (ru)\n    default value: zh\n\nactions:\n  - title: Wikipedia\n    url: https://{flyclip option lang}.wikipedia.org/wiki/{flyclip text}\n    requirements: [text]"
+    configYaml: "name:\n  en: Wikipedia\n  zh-CN: 维基百科\ndescription:\n  en: Search Wikipedia encyclopedia in multiple languages.\n  zh-CN: 在维基百科中搜索选中文本词条。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.wikipedia\nicon: iconify:simple-icons:wikipedia\noptions:\n  - identifier: lang\n    label:\n      en: Language Edition\n      zh: 语言版本\n    type: multiple\n    values:\n      - zh\n      - en\n      - ja\n      - de\n      - fr\n      - es\n      - ru\n    value labels:\n      - 中文 (zh)\n      - English (en)\n      - 日本語 (ja)\n      - Deutsch (de)\n      - Français (fr)\n      - Español (es)\n      - Русский (ru)\n    default value: zh\n\nactions:\n  - title: Wikipedia\n    url: https://{flyclip option lang}.wikipedia.org/wiki/{flyclip text}\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.wolfram-alpha",
+    version: "1.0.0",
     name: "Wolfram|Alpha",
     nameZh: "Wolfram|Alpha 计算知识引擎",
     nameEn: "Wolfram|Alpha",
@@ -1375,12 +1411,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Calculate expert-level answers using Wolfram Alpha AI and curated knowledge algorithms.",
     descriptionZh: "使用 Wolfram Alpha 进行高级数学推导、科学公式计算与常识推理。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Wolfram|Alpha\n  zh-CN: Wolfram|Alpha 计算知识引擎\nidentifier: com.flyclip.extension.wolfram-alpha\ndescription:\n  en: Calculate expert-level answers using Wolfram Alpha AI and curated knowledge\n    algorithms.\n  zh-CN: 使用 Wolfram Alpha 进行高级数学推导、科学公式计算与常识推理。\nicon: iconify:simple-icons:wolfram\nactions:\n  - title: Wolfram|Alpha\n    url: https://www.wolframalpha.com/input?i=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Wolfram|Alpha\n  zh-CN: Wolfram|Alpha 计算知识引擎\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.wolfram-alpha\ndescription:\n  en: Calculate expert-level answers using Wolfram Alpha AI and curated knowledge\n    algorithms.\n  zh-CN: 使用 Wolfram Alpha 进行高级数学推导、科学公式计算与常识推理。\nicon: iconify:simple-icons:wolfram\nactions:\n  - title: Wolfram|Alpha\n    url: https://www.wolframalpha.com/input?i=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.xiaohongshu",
+    version: "1.0.0",
     name: "Xiaohongshu (RED)",
     nameZh: "小红书搜索与直达",
     nameEn: "Xiaohongshu (RED)",
@@ -1389,12 +1425,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search lifestyle, shopping notes and travel guides on Xiaohongshu (RED).",
     descriptionZh: "在小红书快速检索生活方式、数码好物与经验笔记。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Xiaohongshu (RED)\n  zh-CN: 小红书搜索与直达\nidentifier: com.flyclip.extension.xiaohongshu\ndescription:\n  en: Search lifestyle, shopping notes and travel guides on Xiaohongshu (RED).\n  zh-CN: 在小红书快速检索生活方式、数码好物与经验笔记。\nicon: iconify:simple-icons:xiaohongshu\nactions:\n  - title: 小红书\n    url: https://www.xiaohongshu.com/search_result?keyword=***&type=51\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Xiaohongshu (RED)\n  zh-CN: 小红书搜索与直达\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.xiaohongshu\ndescription:\n  en: Search lifestyle, shopping notes and travel guides on Xiaohongshu (RED).\n  zh-CN: 在小红书快速检索生活方式、数码好物与经验笔记。\nicon: iconify:simple-icons:xiaohongshu\nactions:\n  - title: 小红书\n    url: https://www.xiaohongshu.com/search_result?keyword=***&type=51\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.yandex-search",
+    version: "1.0.0",
     name: "Yandex Search",
     nameZh: "Yandex 搜索",
     nameEn: "Yandex Search",
@@ -1403,12 +1439,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search the web with Yandex, the leading Eastern European search engine.",
     descriptionZh: "使用 Yandex 搜索引擎查找网页、俄文资源与多语言内容。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Yandex Search\n  zh-CN: Yandex 搜索\nidentifier: com.flyclip.extension.yandex-search\ndescription:\n  en: Search the web with Yandex, the leading Eastern European search engine.\n  zh-CN: 使用 Yandex 搜索引擎查找网页、俄文资源与多语言内容。\nicon: iconify:simple-icons:yandex\nactions:\n  - title: Yandex\n    url: https://yandex.com/search/?text=***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Yandex Search\n  zh-CN: Yandex 搜索\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.yandex-search\ndescription:\n  en: Search the web with Yandex, the leading Eastern European search engine.\n  zh-CN: 使用 Yandex 搜索引擎查找网页、俄文资源与多语言内容。\nicon: iconify:simple-icons:yandex\nactions:\n  - title: Yandex\n    url: https://yandex.com/search/?text=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.flyclip.extension.youdao-dict",
+    version: "1.0.0",
     name: "Youdao Dictionary",
     nameZh: "有道词典",
     nameEn: "Youdao Dictionary",
@@ -1417,12 +1453,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Look up words in Youdao Dictionary.",
     descriptionZh: "有道词典划词查词与权威翻译释义。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Youdao Dictionary\n  zh-CN: 有道词典\ndescription:\n  en: Look up words in Youdao Dictionary.\n  zh-CN: 有道词典划词查词与权威翻译释义。\nidentifier: com.flyclip.extension.youdao-dict\nicon: 有道\nactions:\n  - title: 有道词典\n    url: https://dict.youdao.com/search?q={flyclip text}\n    requirements: [text]"
+    configYaml: "name:\n  en: Youdao Dictionary\n  zh-CN: 有道词典\ndescription:\n  en: Look up words in Youdao Dictionary.\n  zh-CN: 有道词典划词查词与权威翻译释义。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.youdao-dict\nicon: 有道\nactions:\n  - title: 有道词典\n    url: https://dict.youdao.com/search?q={flyclip text}\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.youtube-search",
+    version: "1.0.0",
     name: "YouTube Search",
     nameZh: "YouTube",
     nameEn: "YouTube Search",
@@ -1431,12 +1467,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search videos on YouTube.",
     descriptionZh: "在 YouTube 上搜索全球精彩视频。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: YouTube Search\n  zh-CN: YouTube\ndescription:\n  en: Search videos on YouTube.\n  zh-CN: 在 YouTube 上搜索全球精彩视频。\nidentifier: com.flyclip.extension.youtube-search\nicon: iconify:simple-icons:youtube\nactions:\n  - title: YouTube\n    url: https://www.youtube.com/results?search_query=***\n    requirements: [text]"
+    configYaml: "name:\n  en: YouTube Search\n  zh-CN: YouTube\ndescription:\n  en: Search videos on YouTube.\n  zh-CN: 在 YouTube 上搜索全球精彩视频。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.youtube-search\nicon: iconify:simple-icons:youtube\nactions:\n  - title: YouTube\n    url: https://www.youtube.com/results?search_query=***\n    requirements: [text]"
   },
   {
     id: "com.flyclip.extension.zhihu-search",
+    version: "1.0.0",
     name: "Zhihu Search",
     nameZh: "知乎搜索",
     nameEn: "Zhihu Search",
@@ -1445,8 +1481,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     description: "Search questions and discussions on Zhihu.",
     descriptionZh: "在知乎搜索相关问题、高赞回答与专栏文章。",
     hasOptions: false,
-    
     type: "url",
-    configYaml: "name:\n  en: Zhihu Search\n  zh-CN: 知乎搜索\ndescription:\n  en: Search questions and discussions on Zhihu.\n  zh-CN: 在知乎搜索相关问题、高赞回答与专栏文章。\nidentifier: com.flyclip.extension.zhihu-search\nicon: iconify:simple-icons:zhihu\nactions:\n  - title: 知乎\n    url: https://www.zhihu.com/search?type=content&q=***\n    requirements: [text]"
+    configYaml: "name:\n  en: Zhihu Search\n  zh-CN: 知乎搜索\ndescription:\n  en: Search questions and discussions on Zhihu.\n  zh-CN: 在知乎搜索相关问题、高赞回答与专栏文章。\nversion: \"1.0.0\"\nidentifier: com.flyclip.extension.zhihu-search\nicon: iconify:simple-icons:zhihu\nactions:\n  - title: 知乎\n    url: https://www.zhihu.com/search?type=content&q=***\n    requirements: [text]"
   },
 ];

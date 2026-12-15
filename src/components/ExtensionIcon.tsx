@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Timer, Puzzle } from "lucide-react";
+import { Timer, Puzzle, Mail } from "lucide-react";
 
 interface Props {
   icon: string;
@@ -115,6 +115,7 @@ const SVG_ICONS: Record<string, (color: string) => React.ReactNode> = {
 };
 
 export default function ExtensionIcon({ icon, name, className = "w-5 h-5", size = 20 }: Props) {
+  if (icon === "mail") return <Mail size={size} className={className} aria-hidden="true" />;
   // Normalize key from iconify strings (e.g. "iconify:simple-icons:amazon" -> "amazon")
   let normalizedKey = "";
   if (icon.startsWith("iconify:")) {

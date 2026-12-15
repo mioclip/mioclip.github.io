@@ -13,7 +13,6 @@ export default function GuideActionsPage() {
         { title: "Cut", desc: "Cut selected text to clipboard and remove from input (requires editable area)." },
         { title: "Paste", desc: "Paste current clipboard content to replace selection." },
         { title: "Open Link", desc: "Automatically lights up when selection is a valid URL, opening in default browser." },
-        { title: "Send Email", desc: "Lights up for email addresses, launching the default Windows mail client." },
         { title: "Trim Whitespace", desc: "Removes extra leading and trailing whitespace/newlines from selection." },
         { title: "Select All", desc: "Provides a quick select-all shortcut in the hold-to-paste menu." },
       ]
@@ -22,7 +21,6 @@ export default function GuideActionsPage() {
         { title: "剪切 (Cut)", desc: "剪切选中文本到剪贴板并从源文本区域移除（需目标输入框可编辑）。" },
         { title: "粘贴 (Paste)", desc: "将剪贴板当前内容直接粘贴替换选区。" },
         { title: "打开网址 (Open Link)", desc: "当选区为合法 HTTP/HTTPS 链接时智能亮起，使用系统默认浏览器秒级打开。" },
-        { title: "发送邮件 (Send Email)", desc: "当选区为电子邮箱格式时智能亮起，呼出 Windows 默认邮件客户端。" },
         { title: "去除首尾空格 (Trim)", desc: "消除选中文本两端多余的空格与换行符并替换粘贴。" },
         { title: "全选 (Select All)", desc: "在长按空白区域呼出的粘贴菜单中提供全选当前文档快捷操作。" },
       ];

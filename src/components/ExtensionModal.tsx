@@ -1,4 +1,5 @@
 "use client";
+import CopyInstallLink from './CopyInstallLink';
 
 import { ExtensionItem, getExtensionPackageName } from "@/data/extensions";
 import { X, Copy, Check, Download, PackagePlus, ArrowRight, ExternalLink } from "lucide-react";
@@ -16,7 +17,8 @@ interface Props {
 export default function ExtensionModal({ extension, autoTriggerInstall, onClose }: Props) {
   const [copied, setCopied] = useState(false);
   const [schemeInvoked, setSchemeInvoked] = useState(false);
-  const { lang, t } = useI18n();
+  const { lang, getLocalizedHref } = useI18n();
+  const zh = lang === "zh";
 
   useEffect(() => {
     if (extension && autoTriggerInstall) {
@@ -53,27 +55,29 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
       <div className="w-full max-w-2xl bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
         <div className="p-5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--well)]">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <div className="w-10 h-10 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center justify-center font-bold text-[var(--accent)] flex-shrink-0">
               <ExtensionIcon icon={extension.icon} name={extension.name} className="w-5 h-5" size={20} />
             </div>
             <div>
               <h3 className="font-bold text-[var(--foreground)] text-lg">
                 {lang === "en" ? (extension.nameEn || extension.name) : (extension.nameZh || extension.name)}
+                {extension.version && <span className="ml-2 text-xs font-normal text-[var(--secondary)]">v{extension.version}</span>}
               </h3>
-              <p className="text-xs text-[var(--secondary)] font-mono">{extension.id}</p>
+              <p className="break-all text-xs text-[var(--secondary)] font-mono">{extension.id}</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--secondary)] hover:text-[var(--foreground)] hover:bg-white/10 transition-colors"
+            aria-label={zh ? "关闭" : "Close"}
+            className="shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-[var(--secondary)] hover:text-[var(--foreground)] hover:bg-white/10 transition-colors"
           >
             <X size={18} />
           </button>
         </div>
 
         {/* Body */}
-        <div className="p-6 overflow-y-auto space-y-6 text-sm text-[var(--secondary)]">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-6 text-sm text-[var(--secondary)]">
           {/* Active Invocation Banner if triggered */}
           {schemeInvoked && (
             <div className="p-4 rounded-xl bg-[var(--card-hover)] border border-[var(--border)] text-xs sm:text-sm text-[var(--accent)] space-y-2 animate-in fade-in duration-300">
@@ -94,14 +98,14 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
                 {lang === "zh" ? (
                   <>
                     若您的浏览器弹出授权提示，请点击「打开 FlyClip」。若您的电脑尚未安装 FlyClip，可{" "}
-                    <Link href="/download" className="text-[var(--accent)] underline hover:text-[var(--accent)]">下载客户端</Link>
-                    {" "}或直接选择下方【方式二：下载离线扩展包】。
+                    <Link href={getLocalizedHref("/download")} className="text-[var(--accent)] underline hover:text-[var(--accent)]">下载客户端</Link>
+                    {" "}。便携版请使用下方方案 2。
                   </>
                 ) : (
                   <>
                     If prompted by your browser, click &quot;Open FlyClip&quot;. If FlyClip is not yet installed on your PC, you can{" "}
-                    <Link href="/download" className="text-[var(--accent)] underline hover:text-[var(--accent)]">Download Client</Link>
-                    {" "}or choose Method 2 below to download offline package.
+                    <Link href={getLocalizedHref("/download")} className="text-[var(--accent)] underline hover:text-[var(--accent)]">Download Client</Link>
+                    {" "}. For the portable version, use option 2 below.
                   </>
                 )}
               </p>
@@ -123,63 +127,50 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
               {lang === "zh" ? "安装与更新方式" : "Installation Methods"}
             </span>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {/* Method 1 */}
-              <div className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] space-y-2 flex flex-col justify-between">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-1.5 font-bold text-[var(--foreground)] text-xs">
-                    <PackagePlus size={15} strokeWidth={1.75} aria-hidden="true" />
-                    <span>{lang === "zh" ? "方式一：一键唤起安装 (绑定更新源)" : "Method 1: One-Click Install (Auto Updates)"}</span>
+            <ol className="divide-y divide-[var(--border)] rounded-xl border border-[var(--border)]">
+              {[
+                {
+                  title: zh ? "方案 1 · 一键安装" : "Option 1 · One-click install",
+                  badge: zh ? "安装版推荐" : "Recommended for installed FlyClip",
+                  hint: zh ? "点击后，在浏览器提示中选择「打开 FlyClip」。" : "When your browser prompts you, choose Open FlyClip.",
+                  action: <a href={schemeInstallUrl} onClick={() => setSchemeInvoked(true)} className="inline-flex min-h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--action)] px-3 text-xs font-semibold text-[var(--action-text)] hover:bg-[var(--action-hover)]">
+                    <PackagePlus size={15} aria-hidden="true" />{zh ? "一键安装" : "Install"}
+                  </a>,
+                },
+                {
+                  title: zh ? "方案 2 · 从链接安装" : "Option 2 · Install from link",
+                  badge: zh ? "便携版推荐" : "Recommended for portable FlyClip",
+                  hint: zh ? "在 FlyClip 的「扩展中心 → 安装扩展 → 从链接安装」粘贴链接，确认安装。" : "In FlyClip, choose Extensions → Install extension → Install from link, paste the link and confirm.",
+                  action: <CopyInstallLink url={packageUrl} zh={zh} />,
+                },
+                {
+                  title: zh ? "方案 3 · 下载离线包" : "Option 3 · Offline package",
+                  badge: zh ? "不推荐" : "Not recommended",
+                  hint: zh ? "下载后将文件拖入扩展中心。离线安装不记录更新来源，后续需手动下载新版本。" : "Drag the downloaded file into Extensions. Offline installs require manual updates.",
+                  action: <a href={downloadUrl} download={`${pkgName}.flyclipextz`} className="inline-flex min-h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border)] px-2 text-xs font-medium text-[var(--foreground)] hover:bg-[var(--surface-hover)]">
+                    <Download size={15} aria-hidden="true" />{zh ? "下载离线包" : "Download"}
+                  </a>,
+                },
+              ].map(({ title, badge, hint, action }, index) => (
+                <li key={title} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-3 sm:gap-5 sm:p-4">
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <strong className="text-[var(--foreground)]">{title}</strong>
+                      <span className={`rounded-md px-2 py-0.5 text-xs font-medium ${index === 2 ? "bg-[var(--well)] text-[var(--secondary)]" : "bg-[var(--doc-highlight-soft)] text-[var(--doc-highlight)]"}`}>{badge}</span>
+                    </div>
+                    <p className="text-xs leading-relaxed">{hint}</p>
                   </div>
-                  <p className="text-[11px] text-[var(--secondary)] leading-relaxed">
-                    {lang === "zh"
-                      ? "呼出 flyclip:// 协议，自动绑定官方更新源，支持后续无感自动更新。"
-                      : "Triggers flyclip:// protocol, automatically connects to official update source for updates."}
-                  </p>
-                </div>
-                <a
-                  href={schemeInstallUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setSchemeInvoked(true)}
-                  className="w-full py-2 px-3 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-md "
-                >
-                  <PackagePlus size={15} strokeWidth={1.75} aria-hidden="true" />
-                  <span>{lang === "zh" ? "一键安装到 FlyClip" : "Install to FlyClip"}</span>
-                  <ExternalLink size={12} />
-                </a>
-              </div>
-
-              {/* Method 2 */}
-              <div className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] space-y-2 flex flex-col justify-between">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-1.5 font-bold text-[var(--foreground)] text-xs">
-                    <Download size={14} className="text-[var(--accent)]" />
-                    <span>{lang === "zh" ? "方式二：下载离线包 (.flyclipextz)" : "Method 2: Offline Package (.flyclipextz)"}</span>
-                  </div>
-                  <p className="text-[11px] text-[var(--secondary)] leading-relaxed">
-                    {lang === "zh"
-                      ? `下载 ${pkgName}.flyclipextz 文件，双击或拖入 FlyClip 窗口即可完成安装。`
-                      : `Download ${pkgName}.flyclipextz and double-click or drag into FlyClip to install.`}
-                  </p>
-                </div>
-                <a
-                  href={downloadUrl}
-                  download={`${pkgName}.flyclipextz`}
-                  className="w-full py-2 px-3 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-slate-400 text-[var(--foreground)] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
-                >
-                  <Download size={13} />
-                  <span>{lang === "zh" ? "下载离线文件" : "Download File"}</span>
-                </a>
-              </div>
-            </div>
+                  <div className="flex justify-end sm:[&>*]:w-28">{action}</div>
+                </li>
+              ))}
+            </ol>
           </div>
 
           {/* Snippet Viewer */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-xs font-semibold text-[var(--secondary)] uppercase tracking-wider">
-                {lang === "zh" ? "方式三：划选即装 Snippet (直接用鼠标划选下方文本)" : "Method 3: Text Snippet (Select text below to install)"}
+                {lang === "zh" ? "扩展配置代码" : "Extension configuration"}
               </span>
               <div className="flex items-center gap-3">
                 <a
@@ -210,23 +201,13 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
         {/* Footer */}
         <div className="p-4 border-t border-[var(--border)] bg-[var(--well)] flex items-center justify-between gap-3">
           <Link
-            href="/download"
+            href={getLocalizedHref("/download")}
             className="text-xs text-[var(--accent)] hover:text-[var(--accent)] flex items-center gap-1 font-medium"
           >
             <span>{lang === "zh" ? "还没有 FlyClip 客户端？立即下载" : "Need FlyClip client? Download now"}</span>
             <ArrowRight size={13} />
           </Link>
-          <div className="flex items-center gap-2">
-            <a
-              href={schemeInstallUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-medium text-xs sm:text-sm transition-colors flex items-center gap-1.5 shadow-md "
-            >
-              <PackagePlus size={15} strokeWidth={1.75} aria-hidden="true" />
-              <span>{lang === "zh" ? "一键安装" : "Install"}</span>
-              <ExternalLink size={12} />
-            </a>
+          <div className="flex items-center flex-wrap gap-2">
             <button
               onClick={onClose}
               className="px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--card-hover)] text-[var(--secondary)] font-medium text-xs sm:text-sm transition-colors"

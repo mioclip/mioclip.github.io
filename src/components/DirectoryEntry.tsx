@@ -1,7 +1,8 @@
 "use client";
+import CopyInstallLink from './CopyInstallLink';
 
 import { ExtensionItem, getExtensionPackageName } from "@/data/extensions";
-import { Download, Settings, PackagePlus } from "lucide-react";
+import { Settings, PackagePlus } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageContext";
 import ExtensionIcon from "@/components/ExtensionIcon";
 
@@ -15,7 +16,6 @@ export default function DirectoryEntry({ extension, onOpenModal }: Props) {
   const pkgName = getExtensionPackageName(extension.id);
   const packageUrl = `https://flyclip-app.github.io/downloads/extensions/${pkgName}.flyclipextz`;
   const schemeInstallUrl = `flyclip://install-extension?url=${encodeURIComponent(packageUrl)}&id=${encodeURIComponent(extension.id)}&name=${encodeURIComponent(extension.name)}`;
-  const downloadUrl = `/downloads/extensions/${pkgName}.flyclipextz`;
 
   const handleInstallClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -47,17 +47,7 @@ export default function DirectoryEntry({ extension, onOpenModal }: Props) {
   const typeBadge = getTypeBadge(extension.type);
 
   return (
-    <div className="flex items-center gap-3 sm:gap-4 py-2.5 px-3 rounded-xl hover:bg-[var(--well)] border border-transparent hover:border-[var(--border)] transition-colors group">
-      {/* Download Icon Button */}
-      <a
-        href={downloadUrl}
-        download={`${pkgName}.flyclipextz`}
-        title={lang === "zh" ? `下载离线安装包 (${pkgName}.flyclipextz)` : `Download ${pkgName}.flyclipextz`}
-        className="w-8 h-8 rounded-lg bg-[var(--well)] border border-[var(--border)] hover:border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] flex items-center justify-center flex-shrink-0 transition-colors shadow-sm"
-      >
-        <Download size={14} />
-      </a>
-
+    <div className="flex flex-wrap items-center gap-3 sm:gap-4 py-2.5 px-3 rounded-xl hover:bg-[var(--well)] border border-transparent hover:border-[var(--border)] transition-colors group">
       {/* Extension Icon */}
       <div
         onClick={() => onOpenModal(extension, false)}
@@ -91,15 +81,16 @@ export default function DirectoryEntry({ extension, onOpenModal }: Props) {
       </div>
 
       {/* Quick Install Action Button */}
-      <div className="flex-shrink-0">
+      <div className="flex w-full sm:w-auto shrink-0 justify-end items-center gap-2">
+        <CopyInstallLink url={packageUrl} zh={lang === 'zh'} />
         <button
           onClick={handleInstallClick}
           aria-label={lang === "zh" ? "一键安装" : "Install"}
           title={lang === "zh" ? "一键呼起 FlyClip 客户端安装" : "One-click install into FlyClip"}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--card-hover)] hover:bg-[var(--surface-subtle)] text-[var(--foreground)] text-xs font-semibold transition-all shadow-sm active:scale-95"
+          className="inline-flex min-h-9 items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--card-hover)] hover:bg-[var(--surface-subtle)] text-[var(--foreground)] text-xs font-semibold transition-all shadow-sm active:scale-95"
         >
           <PackagePlus size={15} strokeWidth={1.75} aria-hidden="true" />
-          <span className="hidden sm:inline">{lang === "zh" ? "一键安装" : "Install"}</span>
+          <span className="whitespace-nowrap">{lang === "zh" ? "一键安装" : "Install"}</span>
         </button>
       </div>
     </div>

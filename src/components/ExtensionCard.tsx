@@ -1,7 +1,8 @@
 "use client";
+import CopyInstallLink from './CopyInstallLink';
 
 import { ExtensionItem, getExtensionPackageName } from "@/data/extensions";
-import { Download, Eye, Settings, PackagePlus } from "lucide-react";
+import { Eye, Settings, PackagePlus } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageContext";
 import ExtensionIcon from "@/components/ExtensionIcon";
 
@@ -15,7 +16,6 @@ export default function ExtensionCard({ extension, onOpenModal }: Props) {
   const pkgName = getExtensionPackageName(extension.id);
   const packageUrl = `https://flyclip-app.github.io/downloads/extensions/${pkgName}.flyclipextz`;
   const schemeInstallUrl = `flyclip://install-extension?url=${encodeURIComponent(packageUrl)}&id=${encodeURIComponent(extension.id)}&name=${encodeURIComponent(extension.name)}`;
-  const downloadUrl = `/downloads/extensions/${pkgName}.flyclipextz`;
 
   const handleInstallClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -113,6 +113,7 @@ export default function ExtensionCard({ extension, onOpenModal }: Props) {
 
         {/* Actions */}
         <div className="pt-3 border-t border-[var(--border)] flex items-center gap-2">
+          <CopyInstallLink url={packageUrl} zh={lang === 'zh'} />
           <button
             onClick={handleInstallClick}
             title={lang === "zh" ? "一键打开安装引导并唤起客户端" : "One-click install into FlyClip"}
@@ -122,14 +123,7 @@ export default function ExtensionCard({ extension, onOpenModal }: Props) {
             <span>{t("extensions.installBtn")}</span>
           </button>
 
-          <a
-            href={downloadUrl}
-            download={`${pkgName}.flyclipextz`}
-            title={lang === "zh" ? "下载离线 .flyclipextz 文件" : "Download offline .flyclipextz file"}
-            className="p-1.5 rounded-lg bg-[var(--well)] border border-[var(--border)] hover:border-slate-400 text-[var(--secondary)] hover:text-[var(--foreground)] transition-colors"
-          >
-            <Download size={14} />
-          </a>
+
 
           <button
             onClick={() => onOpenModal(extension, false)}
