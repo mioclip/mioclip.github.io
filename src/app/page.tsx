@@ -49,8 +49,8 @@ export default function Home() {
 
           <p className="mt-7 text-[13px] text-[var(--ink-muted)]">
             {lang === "zh"
-              ? "Windows · Rust + NSH 高性能原生 · 兼容 PopClip 扩展 · GPL-3.0 开源"
-              : "Windows · Native Rust + NSH · PopClip-Compatible Extensions · GPL-3.0 open source"}
+              ? "Windows · Rust + NSH 原生（无 Electron / WebView） · 兼容 PopClip 扩展 · GPL-3.0 开源"
+              : "Windows · Native Rust + NSH (Zero Electron / WebView) · PopClip-Compatible Extensions · GPL-3.0 open source"}
           </p>
         </div>
 
