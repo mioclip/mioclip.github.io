@@ -5,7 +5,7 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageContext";
 
 export default function DevOverviewPage() {
-  const { lang } = useI18n();
+  const { lang, getLocalizedHref } = useI18n();
 
   if (lang === "en") {
     return (
@@ -43,10 +43,30 @@ export default function DevOverviewPage() {
             </p>
           </div>
           <Link
-            href="/dev/ai-skill"
+            href={getLocalizedHref("/dev/ai-skill")}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold text-xs transition-colors shrink-0"
           >
             <span>Explore AI Skill</span>
+            <ArrowRight size={14} />
+          </Link>
+        </div>
+
+        {/* Rule Subscription Callout */}
+        <div className="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
+              <span>flyclip.rules/v1</span>
+            </div>
+            <h4 className="text-base font-bold text-[var(--foreground)]">Author Capture Rule Subscriptions</h4>
+            <p className="text-xs text-[var(--secondary)]">
+              Create subscribable JSON manifests for website exclusions, per-app modes, custom copy/paste shortcuts, trigger filters, and borderless titlebar safe zones.
+            </p>
+          </div>
+          <Link
+            href={getLocalizedHref("/dev/rules")}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card-hover)] hover:bg-[var(--well)] text-[var(--foreground)] border border-[var(--border)] font-semibold text-xs transition-colors shrink-0"
+          >
+            <span>Rule Subscription Spec</span>
             <ArrowRight size={14} />
           </Link>
         </div>
@@ -113,10 +133,30 @@ actions:
           </p>
         </div>
         <Link
-          href="/dev/ai-skill"
+          href={getLocalizedHref("/dev/ai-skill")}
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold text-xs transition-colors shrink-0"
         >
           <span>查看 AI Skill 指南</span>
+          <ArrowRight size={14} />
+        </Link>
+      </div>
+
+      {/* Rule Subscription Callout */}
+      <div className="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
+            <span>flyclip.rules/v1</span>
+          </div>
+          <h4 className="text-base font-bold text-[var(--foreground)]">编写可订阅的取词策略与深度适配规则集</h4>
+          <p className="text-xs text-[var(--secondary)]">
+            使用标准 JSON 声明网页屏蔽、应用策略、终端专用复制/粘贴快捷键、手势屏蔽与无边框标题栏防误触，并通过 <code>flyclip://subscribe-rules</code> 分发给所有用户。
+          </p>
+        </div>
+        <Link
+          href={getLocalizedHref("/dev/rules")}
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card-hover)] hover:bg-[var(--well)] text-[var(--foreground)] border border-[var(--border)] font-semibold text-xs transition-colors shrink-0"
+        >
+          <span>查看订阅规则集规范</span>
           <ArrowRight size={14} />
         </Link>
       </div>

@@ -11,7 +11,7 @@ export function getGuideNav(lang: Language): NavSection[] {
           { title: "Basics & Triggers", href: "/guide/basics" },
           { title: "Built-in Quick Actions", href: "/guide/actions" },
           { title: "Extension Management", href: "/guide/extensions" },
-          { title: "Exclusion Rules (Apps & URLs)", href: "/guide/rules" },
+          { title: "Rule Subscriptions & Exclusions", href: "/guide/rules" },
           { title: "Preferences & Settings", href: "/guide/settings" },
           { title: "Troubleshooting FAQ", href: "/guide/troubleshooting" },
         ],
@@ -35,7 +35,7 @@ export function getGuideNav(lang: Language): NavSection[] {
         { title: "基础与触发机制 (Basics)", href: "/guide/basics" },
         { title: "内置快捷动作 (Built-in Actions)", href: "/guide/actions" },
         { title: "扩展安装与管理 (Extensions)", href: "/guide/extensions" },
-        { title: "排除规则设置 (Rules)", href: "/guide/rules" },
+        { title: "规则订阅与排除设置 (Rules)", href: "/guide/rules" },
         { title: "偏好设置 (Settings)", href: "/guide/settings" },
         { title: "常见问题排查 (Troubleshooting)", href: "/guide/troubleshooting" },
       ],
@@ -59,6 +59,7 @@ export function getDevNav(lang: Language): NavSection[] {
         items: [
           { title: "Overview & Workflow", href: "/dev" },
           { title: "AI Skill for Assistants", href: "/dev/ai-skill", badge: "AI" },
+          { title: "Rule Subscription Spec", href: "/dev/rules", badge: "New" },
           { title: "Live Extension Generator", href: "/dev/generator", badge: "Live" },
           { title: "Package Structure (.flyclipext)", href: "/dev/packages" },
           { title: "Config Specification", href: "/dev/config" },
@@ -85,6 +86,7 @@ export function getDevNav(lang: Language): NavSection[] {
       items: [
         { title: "概述与开发流程 (Overview)", href: "/dev" },
         { title: "AI 扩展开发 Skill 指南", href: "/dev/ai-skill", badge: "AI" },
+        { title: "订阅规则集开发规范", href: "/dev/rules", badge: "New" },
         { title: "在线扩展生成器", href: "/dev/generator", badge: "Live" },
         { title: "扩展包结构 (.flyclipext)", href: "/dev/packages" },
         { title: "Config 配置文件规范", href: "/dev/config" },

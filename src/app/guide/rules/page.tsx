@@ -5,16 +5,16 @@ import { ArrowRight, ArrowLeft, Shield, Globe, Monitor, Zap, CheckCircle2, Spark
 import { useI18n } from "@/i18n/LanguageContext";
 
 export default function GuideRulesPage() {
-  const { lang } = useI18n();
+  const { lang, getLocalizedHref } = useI18n();
 
   if (lang === "en") {
     return (
       <div className="space-y-8 text-[var(--secondary)] leading-relaxed text-sm sm:text-base">
         <div>
-          <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">User Guide / Exclusion Rules</div>
-          <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">Exclusion Rules (Apps & Websites)</h1>
+          <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">User Guide / Rules & Subscriptions</div>
+          <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">Rule Subscriptions & Exclusions (Apps & Websites)</h1>
           <p className="text-[var(--secondary)]">
-            Configure applications and websites where FlyClip should not pop up automatically, preventing interference with in-app native menus while keeping manual hotkeys functional.
+            Manage built-in &amp; community <strong>Rule Subscriptions</strong>, per-application capture modes, and website exclusion patterns so FlyClip stays fast and unobtrusive everywhere.
           </p>
         </div>
 
@@ -22,7 +22,33 @@ export default function GuideRulesPage() {
         <div className="p-4 rounded-xl bg-[var(--card-hover)] border border-[var(--border)] flex items-start gap-3">
           <Zap className="text-[var(--accent)] mt-0.5 flex-shrink-0" size={18} />
           <div className="text-xs sm:text-sm text-[var(--secondary)]">
-            <strong className="text-[var(--foreground)]">Manual Hotkey is Always Available:</strong> In excluded applications or suppressed websites, FlyClip only silences automatic popups upon mouse selection. Pressing your global hotkey (default: <code className="text-[var(--foreground)] bg-[var(--card-hover)] px-1.5 py-0.5 rounded">Ctrl + Alt + Q</code>) will always bring up the action bar on demand.
+            <strong className="text-[var(--foreground)]">Manual Priority & Global Hotkey:</strong> Local rules added in <strong>Apps</strong> or <strong>Websites</strong> always override any subscribed rule. Even in silent/disabled apps, pressing your global hotkey (default: <code className="text-[var(--foreground)] bg-[var(--card-hover)] px-1.5 py-0.5 rounded">Ctrl + Alt + Q</code>) brings up the toolbar on demand.
+          </div>
+        </div>
+
+        {/* Section 0: Rule Subscriptions */}
+        <div className="space-y-4">
+          <div className="flex items-center gap-2 border-b border-[var(--border)] pb-2">
+            <Sparkles className="text-[var(--accent)]" size={20} />
+            <h2 className="text-xl font-bold text-[var(--foreground)]">1. Rule Subscriptions (`规则订阅`)</h2>
+          </div>
+          <p className="text-xs sm:text-sm text-[var(--secondary)]">
+            FlyClip comes pre-subscribed to the official ruleset (<code>flyclip-app/flyclip-rules</code>) and checks for updates automatically on startup via ETag caching.
+          </p>
+          <div className="grid sm:grid-cols-2 gap-3 text-xs">
+            <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)]">Multiple Ways to Subscribe</h3>
+              <p className="text-[var(--secondary)]">Add an HTTPS <code>rules.json</code> URL, import/drag-drop a local <code>.json</code> file, or click a <code>flyclip://subscribe-rules?url=...</code> link.</p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)]">Clean Child Rules & Help Popover</h3>
+              <p className="text-[var(--secondary)]">Subscriptions start collapsed. Expand to toggle individual rules, or click the <strong>!</strong> button on any item to inspect its description and matched targets.</p>
+            </div>
+          </div>
+          <div className="text-xs">
+            <Link href={getLocalizedHref("/dev/rules")} className="text-[var(--accent)] font-semibold hover:underline">
+              Learn how to create and publish your own rule subscription (`flyclip.rules/v1`) →
+            </Link>
           </div>
         </div>
 
@@ -30,11 +56,26 @@ export default function GuideRulesPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 border-b border-[var(--border)] pb-2">
             <Monitor className="text-[var(--accent)]" size={20} />
-            <h2 className="text-xl font-bold text-[var(--foreground)]">1. Application Exclusion Rules</h2>
+            <h2 className="text-xl font-bold text-[var(--foreground)]">2. Application Rules & Capture Modes</h2>
           </div>
           <p className="text-xs sm:text-sm text-[var(--secondary)]">
-            Suppress automatic popups in IDEs (like VS Code, IntelliJ), graphic design tools (Photoshop, AutoCAD), or games:
+            Override capture behavior for specific executables with 3 per-app modes (local app rules always take precedence over subscriptions):
           </p>
+
+          <div className="grid sm:grid-cols-3 gap-3 text-xs">
+            <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)]">Disabled (`完全静默`)</h3>
+              <p className="text-[var(--secondary)]">Completely disables automatic selection, hold, and double-click triggers (ideal for remote desktop or full-screen games).</p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)]">Non-invasive (`无感取词`)</h3>
+              <p className="text-[var(--secondary)]">Reads selections purely via UI Automation without ever injecting automatic Ctrl+C keystrokes on mouse release.</p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)]">Clipboard (`剪贴板增强`)</h3>
+              <p className="text-[var(--secondary)]">Forces clipboard copy fallback when UI Automation yields nothing, even with non-standard cursors.</p>
+            </div>
+          </div>
 
           <div className="grid sm:grid-cols-2 gap-3">
             <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
@@ -61,7 +102,7 @@ export default function GuideRulesPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 border-b border-[var(--border)] pb-2">
             <Globe className="text-[var(--accent)]" size={20} />
-            <h2 className="text-xl font-bold text-[var(--foreground)]">2. Website & Domain Rules</h2>
+            <h2 className="text-xl font-bold text-[var(--foreground)]">3. Website & Domain Rules</h2>
           </div>
           <p className="text-xs sm:text-sm text-[var(--secondary)]">
             Silence popups on rich web applications like Figma, Notion, Google Docs, or GitHub Code Editor:
@@ -111,7 +152,7 @@ export default function GuideRulesPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 border-b border-[var(--border)] pb-2">
             <Shield className="text-[var(--accent)]" size={20} />
-            <h2 className="text-xl font-bold text-[var(--foreground)]">3. Supported Browsers & Architecture</h2>
+            <h2 className="text-xl font-bold text-[var(--foreground)]">4. Supported Browsers & Architecture</h2>
           </div>
           <div className="grid sm:grid-cols-2 gap-3">
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
@@ -146,31 +187,72 @@ export default function GuideRulesPage() {
 
   return (
     <div className="space-y-8 text-[var(--secondary)] leading-relaxed text-sm sm:text-base">
-      <div>
-        <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">User Guide / Exclusion Rules</div>
-        <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">排除规则系统 (Exclusion Rules)</h1>
-        <p className="text-[var(--secondary)]">
-          通过排除规则，您可以指定在特定的应用程序或网站中静默自动划词弹窗，彻底避免与软件自带的原生快捷栏冲突。
-        </p>
-      </div>
-
-      {/* 核心亮点提示 */}
-      <div className="p-4 rounded-xl bg-[var(--card-hover)] border border-[var(--border)] flex items-start gap-3">
-        <Zap className="text-[var(--accent)] mt-0.5 flex-shrink-0" size={18} />
-        <div className="text-xs sm:text-sm text-[var(--secondary)]">
-          <strong className="text-[var(--foreground)]">全局快捷键随时生效：</strong> 在被排除的应用或网址中，FlyClip 仅静默鼠标自动选词弹窗。使用全局快捷键（默认 <code className="text-[var(--foreground)] bg-[var(--card-hover)] px-1.5 py-0.5 rounded">Ctrl + Alt + Q</code>）始终可以主动呼出动作栏。
+        <div>
+          <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">用户使用指南 / 规则订阅与排除</div>
+          <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">规则订阅与排除设置 (Rules & Subscriptions)</h1>
+          <p className="text-[var(--secondary)]">
+            通过内置与社区的 <strong>规则订阅源</strong>、本地 <strong>应用取词策略</strong> 与 <strong>网址屏蔽规则</strong>，精细控制 FlyClip 在不同软件与网页中的弹窗行为与取词方式。
+          </p>
         </div>
-      </div>
 
-      {/* 第一部分：应用排除规则 */}
-      <div className="space-y-4">
-        <div className="flex items-center gap-2 border-b border-[var(--border)] pb-2">
-          <Monitor className="text-[var(--accent)]" size={20} />
-          <h2 className="text-xl font-bold text-[var(--foreground)]">1. 应用程序排除规则</h2>
+        {/* 核心亮点提示 */}
+        <div className="p-4 rounded-xl bg-[var(--card-hover)] border border-[var(--border)] flex items-start gap-3">
+          <Zap className="text-[var(--accent)] mt-0.5 flex-shrink-0" size={18} />
+          <div className="text-xs sm:text-sm text-[var(--secondary)]">
+            <strong className="text-[var(--foreground)]">用户本地规则优先 &amp; 快捷键随时生效：</strong>您在「应用规则 / 网址规则」中手动添加的条目永远优先于所有订阅源；即便应用被设为「完全静默」，使用全局快捷键（默认 <code className="text-[var(--foreground)] bg-[var(--card-hover)] px-1.5 py-0.5 rounded">Ctrl + Alt + Q</code>）仍可随时呼出动作栏。
+          </div>
         </div>
-        <p className="text-xs sm:text-sm text-[var(--secondary)]">
-          在代码编辑器（VS Code、JetBrains）、设计软件（Photoshop、Figma Desktop）、全屏游戏等频繁选词场景中屏蔽自动弹窗：
-        </p>
+
+        {/* 第零部分：规则订阅 */}
+        <div className="space-y-4">
+          <div className="flex items-center gap-2 border-b border-[var(--border)] pb-2">
+            <Sparkles className="text-[var(--accent)]" size={20} />
+            <h2 className="text-xl font-bold text-[var(--foreground)]">1. 规则订阅源 (Subscriptions)</h2>
+          </div>
+          <p className="text-xs sm:text-sm text-[var(--secondary)]">
+            FlyClip 默认内置并开启官方规则订阅（<code>flyclip-app/flyclip-rules</code>），每次启动自动通过 ETag 条件请求静默同步最新适配（例如远程控制静默、Office / WPS 深度适配、SSH 终端快捷方式等）。
+          </p>
+          <div className="grid sm:grid-cols-2 gap-3 text-xs">
+            <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)]">多种订阅导入方式</h3>
+              <p className="text-[var(--secondary)]">支持输入在线 HTTPS 清单链接、拖入或导入本地 <code>.json</code> 文件，以及网页端点击 <code>flyclip://subscribe-rules?url=...</code> 一键拉起订阅。</p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)]">清爽子规则与 ! 帮助浮框</h3>
+              <p className="text-[var(--secondary)]">订阅卡片默认折叠；展开后可单独开关每一条规则，点击右侧 <strong>!</strong> 图标可弹出浮框查看详细说明与匹配进程。</p>
+            </div>
+          </div>
+          <div className="text-xs">
+            <Link href={getLocalizedHref("/dev/rules")} className="text-[var(--accent)] font-semibold hover:underline">
+              开发者手册：查看如何编写、测试并发布你自己的订阅规则集 (`flyclip.rules/v1`) →
+            </Link>
+          </div>
+        </div>
+
+        {/* 第一部分：应用规则 */}
+        <div className="space-y-4">
+          <div className="flex items-center gap-2 border-b border-[var(--border)] pb-2">
+            <Monitor className="text-[var(--accent)]" size={20} />
+            <h2 className="text-xl font-bold text-[var(--foreground)]">2. 本地应用规则与取词模式</h2>
+          </div>
+          <p className="text-xs sm:text-sm text-[var(--secondary)]">
+            你可以为任意进程单独指定取词模式，手动添加的规则会直接覆写订阅里的默认策略：
+          </p>
+
+          <div className="grid sm:grid-cols-3 gap-3 text-xs">
+            <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)]">完全静默 (Disabled)</h3>
+              <p className="text-[var(--secondary)]">彻底屏蔽鼠标划词、双击与长按弹出，适合远程控制客户端、全屏游戏与全屏演示工具。</p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)]">无感取词 (Non-invasive)</h3>
+              <p className="text-[var(--secondary)]">仅通过 UIA 无感读取选区，严禁松手时自动注入 Ctrl+C，避免触发 Excel 蚂蚁线或打断自带浮动栏。</p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)]">剪贴板增强 (Clipboard)</h3>
+              <p className="text-[var(--secondary)]">针对不支持 UIA 或使用非标准光标的老旧自绘软件，强制启用剪贴板回退抓取选区。</p>
+            </div>
+          </div>
 
         <div className="grid sm:grid-cols-2 gap-3">
           <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
@@ -197,7 +279,7 @@ export default function GuideRulesPage() {
       <div className="space-y-4">
         <div className="flex items-center gap-2 border-b border-[var(--border)] pb-2">
           <Globe className="text-[var(--accent)]" size={20} />
-          <h2 className="text-xl font-bold text-[var(--foreground)]">2. 网站与 URL 规则</h2>
+          <h2 className="text-xl font-bold text-[var(--foreground)]">3. 网站与 URL 规则</h2>
         </div>
         <p className="text-xs sm:text-sm text-[var(--secondary)]">
           针对 Figma、Notion、语雀、飞书文档、Google Docs 或特定网页路径进行精细化控制：
@@ -247,7 +329,7 @@ export default function GuideRulesPage() {
       <div className="space-y-4">
         <div className="flex items-center gap-2 border-b border-[var(--border)] pb-2">
           <Shield className="text-[var(--accent)]" size={20} />
-          <h2 className="text-xl font-bold text-[var(--foreground)]">3. 浏览器支持与缓存架构</h2>
+          <h2 className="text-xl font-bold text-[var(--foreground)]">4. 浏览器支持与缓存架构</h2>
         </div>
         <div className="grid sm:grid-cols-2 gap-3">
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">

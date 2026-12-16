@@ -6,17 +6,18 @@ import { ArrowLeft, ArrowRight, Bot, Check, Copy, ExternalLink, Sparkles, Termin
 import { useI18n } from "@/i18n/LanguageContext";
 
 export default function DevAiSkillPage() {
-  const { lang } = useI18n();
-  const [copiedUrl, setCopiedUrl] = useState(false);
+  const { lang, getLocalizedHref } = useI18n();
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [copiedPrompt, setCopiedPrompt] = useState<number | null>(null);
 
   const rawSkillUrl = "https://raw.githubusercontent.com/flyclip-app/flyclip-extensions/main/SKILL.md";
+  const rawRulesSkillUrl = "https://raw.githubusercontent.com/flyclip-app/flyclip-rules/main/SKILL.md";
 
-  const copyToClipboard = (text: string, type: "url" | number) => {
+  const copyToClipboard = (text: string, type: string | number) => {
     navigator.clipboard.writeText(text);
-    if (type === "url") {
-      setCopiedUrl(true);
-      setTimeout(() => setCopiedUrl(false), 2000);
+    if (typeof type === "string") {
+      setCopiedKey(type);
+      setTimeout(() => setCopiedKey(null), 2000);
     } else {
       setCopiedPrompt(type);
       setTimeout(() => setCopiedPrompt(null), 2000);
@@ -41,6 +42,12 @@ export default function DevAiSkillPage() {
       prompt: lang === "en"
         ? "Create a FlyClip JavaScript snippet extension that converts the selected text to snake_case and replaces the selection directly."
         : "帮我写一个 FlyClip JavaScript 扩展 Snippet：将选中文本转换为下划线命名法（snake_case），执行后自动粘贴替换所选文本。"
+    },
+    {
+      title: lang === "en" ? "Custom Capture Rule Subscription Pack (flyclip.rules/v1)" : "制作专属取词适配订阅规则集 (flyclip.rules/v1)",
+      prompt: lang === "en"
+        ? "Create a flyclip.rules/v1 JSON subscription manifest that silences remote desktop apps, switches PuTTY/MobaXterm to Ctrl+Insert / Shift+Insert with autoCopyMs, disables Hold gestures in Figma Desktop, and excludes figma.com except docs.figma.com."
+        : "帮我生成一份 flyclip.rules/v1 订阅规则集 JSON：静默远控软件、把 Xshell/MobaXterm 适配为 Ctrl+Insert / Shift+Insert 并开启划词自动复制、在 Figma 客户端里仅禁用长按手势、并在浏览器中屏蔽 figma.com 但放行 docs.figma.com。"
     }
   ];
 
@@ -58,34 +65,71 @@ export default function DevAiSkillPage() {
           </p>
         </div>
 
-        {/* Skill URL Card */}
-        <div className="p-5 rounded-2xl bg-gradient-to-br from-[var(--card-hover)] to-[var(--card)] border border-[var(--border)] space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <div className="text-xs font-semibold text-[var(--accent)] uppercase">Official AI Skill File</div>
-              <div className="text-base font-bold text-[var(--foreground)]">SKILL.md (Direct Raw Link)</div>
+        {/* Skill URL Cards */}
+        <div className="grid gap-4">
+          <div className="p-5 rounded-2xl bg-gradient-to-br from-[var(--card-hover)] to-[var(--card)] border border-[var(--border)] space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div className="text-xs font-semibold text-[var(--accent)] uppercase">Extension Developer Skill</div>
+                <div className="text-base font-bold text-[var(--foreground)]">flyclip-extensions/SKILL.md (Extensions &amp; Rule Summary)</div>
+              </div>
+              <div className="flex items-center gap-2">
+                <a
+                  href="https://github.com/flyclip-app/flyclip-extensions/blob/main/SKILL.md"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] hover:bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
+                >
+                  <span>View on GitHub</span>
+                  <ExternalLink size={12} />
+                </a>
+                <button
+                  onClick={() => copyToClipboard(rawSkillUrl, "ext")}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-xs font-semibold text-[var(--action-text)] transition-colors"
+                >
+                  {copiedKey === "ext" ? <Check size={14} /> : <Copy size={14} />}
+                  <span>{copiedKey === "ext" ? "Copied URL!" : "Copy Skill URL"}</span>
+                </button>
+              </div>
             </div>
-            <div className="flex items-center gap-2">
-              <a
-                href="https://github.com/flyclip-app/flyclip-extensions/blob/main/SKILL.md"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] hover:bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
-              >
-                <span>View on GitHub</span>
-                <ExternalLink size={12} />
-              </a>
-              <button
-                onClick={() => copyToClipboard(rawSkillUrl, "url")}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-xs font-semibold text-[var(--action-text)] transition-colors"
-              >
-                {copiedUrl ? <Check size={14} /> : <Copy size={14} />}
-                <span>{copiedUrl ? "Copied URL!" : "Copy Skill URL"}</span>
-              </button>
+            <div className="p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)] break-all select-all">
+              {rawSkillUrl}
             </div>
           </div>
-          <div className="p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)] break-all select-all">
-            {rawSkillUrl}
+
+          <div className="p-5 rounded-2xl bg-gradient-to-br from-[var(--card-hover)] to-[var(--card)] border border-[var(--border)] space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div className="text-xs font-semibold text-[var(--accent)] uppercase">Rule Subscription Skill (flyclip.rules/v1)</div>
+                <div className="text-base font-bold text-[var(--foreground)]">flyclip-rules/SKILL.md (App Adapters, Matchers &amp; Shortcuts)</div>
+              </div>
+              <div className="flex items-center gap-2">
+                <a
+                  href="https://github.com/flyclip-app/flyclip-rules/blob/main/SKILL.md"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] hover:bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
+                >
+                  <span>View on GitHub</span>
+                  <ExternalLink size={12} />
+                </a>
+                <button
+                  onClick={() => copyToClipboard(rawRulesSkillUrl, "rules")}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-xs font-semibold text-[var(--action-text)] transition-colors"
+                >
+                  {copiedKey === "rules" ? <Check size={14} /> : <Copy size={14} />}
+                  <span>{copiedKey === "rules" ? "Copied URL!" : "Copy Rules Skill URL"}</span>
+                </button>
+              </div>
+            </div>
+            <div className="p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)] break-all select-all">
+              {rawRulesSkillUrl}
+            </div>
+            <div className="text-xs">
+              <Link href={getLocalizedHref("/dev/rules")} className="text-[var(--accent)] font-semibold hover:underline">
+                Read the full flyclip.rules/v1 Authoring Specification →
+              </Link>
+            </div>
           </div>
         </div>
 
@@ -195,34 +239,71 @@ export default function DevAiSkillPage() {
         </p>
       </div>
 
-      {/* Skill URL Card */}
-      <div className="p-5 rounded-2xl bg-gradient-to-br from-[var(--card-hover)] to-[var(--card)] border border-[var(--border)] space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div className="text-xs font-semibold text-[var(--accent)] uppercase">官方 AI Skill 规则文件</div>
-            <div className="text-base font-bold text-[var(--foreground)]">SKILL.md (直接 Raw 在线引用链接)</div>
+      {/* Skill URL Cards */}
+      <div className="grid gap-4">
+        <div className="p-5 rounded-2xl bg-gradient-to-br from-[var(--card-hover)] to-[var(--card)] border border-[var(--border)] space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div className="text-xs font-semibold text-[var(--accent)] uppercase">官方扩展开发 Skill</div>
+              <div className="text-base font-bold text-[var(--foreground)]">flyclip-extensions/SKILL.md (扩展与规则集开发)</div>
+            </div>
+            <div className="flex items-center gap-2">
+              <a
+                href="https://github.com/flyclip-app/flyclip-extensions/blob/main/SKILL.md"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] hover:bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
+              >
+                <span>在 GitHub 查看</span>
+                <ExternalLink size={12} />
+              </a>
+              <button
+                onClick={() => copyToClipboard(rawSkillUrl, "ext")}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-xs font-semibold text-[var(--action-text)] transition-colors"
+              >
+                {copiedKey === "ext" ? <Check size={14} /> : <Copy size={14} />}
+                <span>{copiedKey === "ext" ? "已复制链接！" : "复制扩展 Skill 链接"}</span>
+              </button>
+            </div>
           </div>
-          <div className="flex items-center gap-2">
-            <a
-              href="https://github.com/flyclip-app/flyclip-extensions/blob/main/SKILL.md"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] hover:bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
-            >
-              <span>在 GitHub 查看</span>
-              <ExternalLink size={12} />
-            </a>
-            <button
-              onClick={() => copyToClipboard(rawSkillUrl, "url")}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-xs font-semibold text-[var(--action-text)] transition-colors"
-            >
-              {copiedUrl ? <Check size={14} /> : <Copy size={14} />}
-              <span>{copiedUrl ? "已复制链接！" : "复制 Skill 在线链接"}</span>
-            </button>
+          <div className="p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)] break-all select-all">
+            {rawSkillUrl}
           </div>
         </div>
-        <div className="p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)] break-all select-all">
-          {rawSkillUrl}
+
+        <div className="p-5 rounded-2xl bg-gradient-to-br from-[var(--card-hover)] to-[var(--card)] border border-[var(--border)] space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div className="text-xs font-semibold text-[var(--accent)] uppercase">订阅规则集专属 Skill (`flyclip.rules/v1`)</div>
+              <div className="text-base font-bold text-[var(--foreground)]">flyclip-rules/SKILL.md (应用适配 / 快捷键 / 手势 / 窗口匹配)</div>
+            </div>
+            <div className="flex items-center gap-2">
+              <a
+                href="https://github.com/flyclip-app/flyclip-rules/blob/main/SKILL.md"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] hover:bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
+              >
+                <span>在 GitHub 查看</span>
+                <ExternalLink size={12} />
+              </a>
+              <button
+                onClick={() => copyToClipboard(rawRulesSkillUrl, "rules")}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-xs font-semibold text-[var(--action-text)] transition-colors"
+              >
+                {copiedKey === "rules" ? <Check size={14} /> : <Copy size={14} />}
+                <span>{copiedKey === "rules" ? "已复制链接！" : "复制规则 Skill 链接"}</span>
+              </button>
+            </div>
+          </div>
+          <div className="p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)] break-all select-all">
+            {rawRulesSkillUrl}
+          </div>
+          <div className="text-xs">
+            <Link href={getLocalizedHref("/dev/rules")} className="text-[var(--accent)] font-semibold hover:underline">
+              阅读完整的 `flyclip.rules/v1` 订阅规则集制作文档 →
+            </Link>
+          </div>
         </div>
       </div>
 
