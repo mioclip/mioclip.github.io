@@ -21,7 +21,7 @@ export default function Footer() {
               <span className="font-semibold tracking-tight">MioClip</span>
               <span className="text-[var(--ink-muted)]">· GPL-3.0</span>
             </div>
-            <p className="max-w-lg leading-relaxed text-[var(--ink-muted)]">{lang === "zh" ? "Windows 原生划词工具条。" : "The native selection toolbar for Windows."}</p>
+            <p className="max-w-lg leading-relaxed text-[var(--ink-muted)]">{lang === "zh" ? "对标 macOS PopClip 的 Windows 原生划词工具条。" : "The native PopClip-style selection toolbar for Windows."}</p>
           </div>
 
           <nav className="flex flex-wrap items-center gap-x-4 gap-y-2.5 text-[var(--ink-secondary)] sm:gap-x-6">

@@ -10,7 +10,7 @@ export default function Home() {
   const zh = lang === "zh";
   const destinations = [
     { href: "/guide", icon: BookOpen, title: zh ? "从一次划词开始" : "Start with a selection", detail: zh ? "设置触发方式，决定哪些应用和网站可以弹出工具条。" : "Choose your trigger and where the toolbar appears." },
-    { href: "/extensions", icon: Layers, title: zh ? "挑选常用动作" : "Choose your actions", detail: zh ? "为工具条添加翻译、搜索和文本处理扩展。" : "Add translation, search, and text tools to your toolbar." },
+    { href: "/extensions", icon: Layers, title: zh ? "挑选常用动作" : "Choose your actions", detail: zh ? "内置 95+ 扩展并兼容 PopClip 扩展语法，覆盖翻译、搜索与文本处理。" : "Pick from 95+ built-in & PopClip-compatible extensions for translation, search, and text tools." },
     { href: "/dev", icon: Braces, title: zh ? "写一个自己的扩展" : "Build an extension", detail: zh ? "把选中的文字交给脚本，让自己的工作流程也能一键启动。" : "Pass selected text to a script and run your own workflow." },
   ];
   return (
@@ -19,14 +19,19 @@ export default function Home() {
       <section className="hero-radial mx-auto max-w-6xl px-4 pb-24 pt-20 sm:px-6 sm:pb-32 sm:pt-28 lg:px-8">
         <div className="mx-auto max-w-4xl text-center"
         >
+          <p className="mb-4 text-[13px] font-semibold tracking-wide text-[var(--accent-text)]">
+            {lang === "zh"
+              ? "对标 macOS PopClip · Windows 原生体验"
+              : "The PopClip Experience · Built Natively for Windows"}
+          </p>
           <h1 className="text-balance text-[38px] font-semibold leading-[1.06] tracking-[-0.035em] text-[var(--ink)] sm:text-[56px] lg:text-[68px]">
             {lang === "zh" ? "选中文字，常用操作就在手边。" : "Your tools, right beside the text."}
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-pretty text-[17px] leading-[1.48] text-[var(--ink-secondary)] sm:text-[21px]">
             {lang === "zh"
-              ? "在正在使用的 Windows 应用里划选文字，用旁边的工具条复制、搜索或翻译。"
-              : "Select a passage in your Windows app to copy, search, or translate it right where you work."}
+              ? "把 macOS PopClip 的顺滑划词工作流原生带到 Windows：选中文字即刻弹出轻量工具条，复制、搜索、翻译或一键运行扩展。"
+              : "Bring macOS PopClip's fluid workflow natively to Windows: select any text to copy, search, translate, or trigger compatible extensions right beside your cursor."}
           </p>
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-6">
@@ -44,8 +49,8 @@ export default function Home() {
 
           <p className="mt-7 text-[13px] text-[var(--ink-muted)]">
             {lang === "zh"
-              ? "Windows · Rust + NSH 高性能原生 · GPL-3.0 开源"
-              : "Windows · Native Rust + NSH · GPL-3.0 open source"}
+              ? "Windows · Rust + NSH 高性能原生 · 兼容 PopClip 扩展 · GPL-3.0 开源"
+              : "Windows · Native Rust + NSH · PopClip-Compatible Extensions · GPL-3.0 open source"}
           </p>
         </div>
 
