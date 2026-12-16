@@ -44,8 +44,8 @@ export default function Home() {
 
           <p className="mt-7 text-[13px] text-[var(--ink-muted)]">
             {lang === "zh"
-              ? "Windows · GPL-3.0 开源"
-              : "Windows · GPL-3.0 open source"}
+              ? "Windows · Rust + NSH 高性能原生 · GPL-3.0 开源"
+              : "Windows · Native Rust + NSH · GPL-3.0 open source"}
           </p>
         </div>
 
@@ -54,9 +54,14 @@ export default function Home() {
         >
           <div className="overflow-hidden rounded-[20px] shadow-[var(--stage-shadow)]">
             <img
-              src="/images/flyclip-settings.webp"
-              alt={lang === "zh" ? "FlyClip 桌面端主界面预览" : "FlyClip desktop application preview"}
-              className="block w-full object-cover"
+              src={lang === "zh" ? "/images/banner-zh.webp" : "/images/banner-en.webp"}
+              alt={lang === "zh" ? "FlyClip 高性能原生桌面概览海报" : "FlyClip native Windows workbench overview poster"}
+              className="block w-full object-cover dark:hidden"
+            />
+            <img
+              src={lang === "zh" ? "/images/banner-zh-dark.webp" : "/images/banner-en-dark.webp"}
+              alt={lang === "zh" ? "FlyClip 高性能原生桌面概览海报（深色模式）" : "FlyClip native Windows workbench overview poster (Dark mode)"}
+              className="hidden w-full object-cover dark:block"
             />
           </div>
         </div>
