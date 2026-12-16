@@ -43,7 +43,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const getLocalizedHref = useCallback(
     (href: string): string => {
       // External links or hash links
-      if (href.startsWith("http") || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("flyclip:")) {
+      if (href.startsWith("http") || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("mioclip:")) {
         return href;
       }
 
@@ -62,7 +62,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   const switchLanguage = useCallback(
     (targetLang: Language) => {
-      localStorage.setItem("flyclip_lang", targetLang);
+      localStorage.setItem("mioclip_lang", targetLang);
       document.documentElement.lang = targetLang === "zh" ? "zh-CN" : "en";
 
       let targetPath = pathname;

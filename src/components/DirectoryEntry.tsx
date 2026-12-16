@@ -14,8 +14,8 @@ interface Props {
 export default function DirectoryEntry({ extension, onOpenModal }: Props) {
   const { lang } = useI18n();
   const pkgName = getExtensionPackageName(extension.id);
-  const packageUrl = `https://flyclip-app.github.io/downloads/extensions/${pkgName}.flyclipextz`;
-  const schemeInstallUrl = `flyclip://install-extension?url=${encodeURIComponent(packageUrl)}&id=${encodeURIComponent(extension.id)}&name=${encodeURIComponent(extension.name)}`;
+  const packageUrl = `https://mioclip.github.io/downloads/extensions/${pkgName}.mioclipextz`;
+  const schemeInstallUrl = `mioclip://install-extension?url=${encodeURIComponent(packageUrl)}&id=${encodeURIComponent(extension.id)}&name=${encodeURIComponent(extension.name)}`;
 
   const handleInstallClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -86,7 +86,7 @@ export default function DirectoryEntry({ extension, onOpenModal }: Props) {
         <button
           onClick={handleInstallClick}
           aria-label={lang === "zh" ? "一键安装" : "Install"}
-          title={lang === "zh" ? "一键呼起 FlyClip 客户端安装" : "One-click install into FlyClip"}
+          title={lang === "zh" ? "一键呼起 MioClip 客户端安装" : "One-click install into MioClip"}
           className="inline-flex min-h-9 items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--card-hover)] hover:bg-[var(--surface-subtle)] text-[var(--foreground)] text-xs font-semibold transition-all shadow-sm active:scale-95"
         >
           <PackagePlus size={15} strokeWidth={1.75} aria-hidden="true" />

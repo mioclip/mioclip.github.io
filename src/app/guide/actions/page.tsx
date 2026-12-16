@@ -36,8 +36,8 @@ export default function GuideActionsPage() {
         </h1>
         <p className="text-[var(--secondary)]">
           {lang === "en"
-            ? "FlyClip comes with core clipboard and text manipulation tools built-in, working immediately out of the box."
-            : "FlyClip 原生内置了常用的剪贴板基础操作，无需额外安装扩展即可开箱即用。"}
+            ? "MioClip comes with core clipboard and text manipulation tools built-in, working immediately out of the box."
+            : "MioClip 原生内置了常用的剪贴板基础操作，无需额外安装扩展即可开箱即用。"}
         </p>
       </div>
 

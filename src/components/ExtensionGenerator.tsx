@@ -22,7 +22,7 @@ function highlightJavaScript(code: string): string {
       "(?<comment>\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)",
       "(?<string>`(?:\\\\[\\s\\S]|[^`\\\\])*`|\"(?:\\\\[\\s\\S]|[^\"\\\\])*\"|'(?:\\\\[\\s\\S]|[^'\\\\])*')",
       "\\b(?<keyword>async|await|break|case|catch|class|const|continue|debugger|default|delete|do|else|export|extends|finally|for|function|if|import|in|instanceof|let|new|return|super|switch|this|throw|try|typeof|var|void|while|with|yield)\\b",
-      "\\b(?<flyclip>flyclip|popclip|pressKey|fetch|run|input|options|text|matched|modifiers|process)\\b",
+      "\\b(?<mioclip>mioclip|popclip|pressKey|fetch|run|input|options|text|matched|modifiers|process)\\b",
       "\\b(?<builtin>JSON|Math|Date|String|Array|Object|Promise|RegExp|Set|Map|TextEncoder|TextDecoder|encodeURIComponent|decodeURIComponent|btoa|atob|parseInt|parseFloat|console)\\b",
       "\\b(?<boolean>true|false|null|undefined|NaN|Infinity)\\b",
       "\\b(?<number>0x[\\da-fA-F]+|0b[01]+|0o[0-7]+|\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)\\b",
@@ -49,7 +49,7 @@ function highlightJavaScript(code: string): string {
       html += `<span class="text-emerald-400">${matchedText}</span>`;
     } else if (groups.keyword) {
       html += `<span class="text-purple-400 font-semibold">${matchedText}</span>`;
-    } else if (groups.flyclip) {
+    } else if (groups.mioclip) {
       html += `<span class="text-[var(--ink-secondary)] font-bold">${matchedText}</span>`;
     } else if (groups.builtin) {
       html += `<span class="text-amber-300">${matchedText}</span>`;
@@ -117,32 +117,32 @@ export default function ExtensionGenerator() {
       return [
         {
           name: "Uppercase Transform",
-          code: `// Get selected text and convert to uppercase\nconst text = flyclip.input.text;\nreturn text.toUpperCase();`,
+          code: `// Get selected text and convert to uppercase\nconst text = mioclip.input.text;\nreturn text.toUpperCase();`,
           after: "paste-result",
         },
         {
           name: "Simulate Key (Ctrl+C)",
-          code: `// Simulate keyboard shortcut combo\nflyclip.pressKey("ctrl c");`,
+          code: `// Simulate keyboard shortcut combo\nmioclip.pressKey("ctrl c");`,
           after: "none",
         },
         {
           name: "Regex Clean Spaces",
-          code: `// Collapse duplicate whitespace into single spaces\nconst text = flyclip.input.text;\nreturn text.replace(/\\s+/g, ' ').trim();`,
+          code: `// Collapse duplicate whitespace into single spaces\nconst text = mioclip.input.text;\nreturn text.replace(/\\s+/g, ' ').trim();`,
           after: "paste-result",
         },
         {
           name: "HTTP API Call",
-          code: `// Send local or remote HTTP request\nconst text = flyclip.input.text.trim();\nconst port = flyclip.options.port || "50020";\n\ntry {\n  const res = await flyclip.fetch(\`http://127.0.0.1:\${port}/text?content=\${encodeURIComponent(text)}\`);\n} catch (e) {\n  flyclip.run("cmd", ["/c", "start", \`pot:translate?text=\${encodeURIComponent(text)}\`]);\n}`,
+          code: `// Send local or remote HTTP request\nconst text = mioclip.input.text.trim();\nconst port = mioclip.options.port || "50020";\n\ntry {\n  const res = await mioclip.fetch(\`http://127.0.0.1:\${port}/text?content=\${encodeURIComponent(text)}\`);\n} catch (e) {\n  mioclip.run("cmd", ["/c", "start", \`pot:translate?text=\${encodeURIComponent(text)}\`]);\n}`,
           after: "none",
         },
         {
           name: "CLI Execution (Run App)",
-          code: `// Run local executable via native sub-process\nconst text = flyclip.input.text;\nflyclip.run("notepad.exe", [text]);`,
+          code: `// Run local executable via native sub-process\nconst text = mioclip.input.text;\nmioclip.run("notepad.exe", [text]);`,
           after: "none",
         },
         {
           name: "Word Count (Show Result)",
-          code: `// Count characters and display in floating palette\nconst text = flyclip.input.text;\nconst chars = text.length;\nconst words = (text.match(/\\S+/g) || []).length;\nreturn \`\${chars} chars · \${words} words\`;`,
+          code: `// Count characters and display in floating palette\nconst text = mioclip.input.text;\nconst chars = text.length;\nconst words = (text.match(/\\S+/g) || []).length;\nreturn \`\${chars} chars · \${words} words\`;`,
           after: "show-result",
         },
       ];
@@ -150,32 +150,32 @@ export default function ExtensionGenerator() {
     return [
       {
         name: "文本转换 (大写)",
-        code: `// 获取选中文本并转换为大写\nconst text = flyclip.input.text;\nreturn text.toUpperCase();`,
+        code: `// 获取选中文本并转换为大写\nconst text = mioclip.input.text;\nreturn text.toUpperCase();`,
         after: "paste-result",
       },
       {
         name: "模拟快捷键 (Ctrl+C)",
-        code: `// 使用 JS 模拟触发快捷键组合\nflyclip.pressKey("ctrl c");`,
+        code: `// 使用 JS 模拟触发快捷键组合\nmioclip.pressKey("ctrl c");`,
         after: "none",
       },
       {
         name: "正则清理 (消除多余空格)",
-        code: `// 使用正则将连续多余空格压缩为单个空格\nconst text = flyclip.input.text;\nreturn text.replace(/\\s+/g, ' ').trim();`,
+        code: `// 使用正则将连续多余空格压缩为单个空格\nconst text = mioclip.input.text;\nreturn text.replace(/\\s+/g, ' ').trim();`,
         after: "paste-result",
       },
       {
         name: "HTTP 请求 (API 翻译/调用)",
-        code: `// 发送本地或远程 HTTP 请求\nconst text = flyclip.input.text.trim();\nconst port = flyclip.options.port || "50020";\n\ntry {\n  const res = await flyclip.fetch(\`http://127.0.0.1:\${port}/text?content=\${encodeURIComponent(text)}\`);\n} catch (e) {\n  flyclip.run("cmd", ["/c", "start", \`pot:translate?text=\${encodeURIComponent(text)}\`]);\n}`,
+        code: `// 发送本地或远程 HTTP 请求\nconst text = mioclip.input.text.trim();\nconst port = mioclip.options.port || "50020";\n\ntry {\n  const res = await mioclip.fetch(\`http://127.0.0.1:\${port}/text?content=\${encodeURIComponent(text)}\`);\n} catch (e) {\n  mioclip.run("cmd", ["/c", "start", \`pot:translate?text=\${encodeURIComponent(text)}\`]);\n}`,
         after: "none",
       },
       {
         name: "命令行调用 (运行本地程序)",
-        code: `// 跨平台调用本地可执行文件\nconst text = flyclip.input.text;\nflyclip.run("notepad.exe", [text]);`,
+        code: `// 跨平台调用本地可执行文件\nconst text = mioclip.input.text;\nmioclip.run("notepad.exe", [text]);`,
         after: "none",
       },
       {
         name: "字数统计 (提示栏显示)",
-        code: `// 统计字数并在 FlyClip 提示栏浮层中展示\nconst text = flyclip.input.text;\nconst chars = text.length;\nconst words = (text.match(/\\S+/g) || []).length;\nreturn \`\${chars} 字符 · \${words} 词\`;`,
+        code: `// 统计字数并在 MioClip 提示栏浮层中展示\nconst text = mioclip.input.text;\nconst chars = text.length;\nconst words = (text.match(/\\S+/g) || []).length;\nreturn \`\${chars} 字符 · \${words} 词\`;`,
         after: "show-result",
       },
     ];
@@ -183,7 +183,7 @@ export default function ExtensionGenerator() {
 
   const [nameEn, setNameEn] = useState("Uppercase Converter");
   const [nameZh, setNameZh] = useState("大小写转换");
-  const [id, setId] = useState("com.flyclip.extension.uppercase");
+  const [id, setId] = useState("com.mioclip.extension.uppercase");
   const [icon, setIcon] = useState("Aa");
   const [descEn, setDescEn] = useState("Quickly convert selected text to uppercase");
   const [descZh, setDescZh] = useState("选中文本快速转换为大写");
@@ -191,10 +191,10 @@ export default function ExtensionGenerator() {
 
   // Action Contents
   const [jsCode, setJsCode] = useState(
-    `// Convert text to uppercase\nconst text = flyclip.input.text;\nreturn text.toUpperCase();`
+    `// Convert text to uppercase\nconst text = mioclip.input.text;\nreturn text.toUpperCase();`
   );
   const [urlTemplate, setUrlTemplate] = useState("https://www.google.com/search?q=***");
-  const [psCode, setPsCode] = useState("Write-Host -NoNewline $env:FLYCLIP_TEXT.ToUpper()");
+  const [psCode, setPsCode] = useState("Write-Host -NoNewline $env:MIOCLIP_TEXT.ToUpper()");
   const [keyCombo, setKeyCombo] = useState("ctrl c");
 
   const [afterStep, setAfterStep] = useState("paste-result");
@@ -325,10 +325,10 @@ export default function ExtensionGenerator() {
     URL.revokeObjectURL(url);
   };
 
-  const handleInstallToFlyClip = () => {
-    const snippet = `# flyclip\n${generateYaml}`;
+  const handleInstallToMioClip = () => {
+    const snippet = `# mioclip\n${generateYaml}`;
     const displayName = lang === "en" ? (nameEn || nameZh) : (nameZh || nameEn);
-    const schemeUrl = `flyclip://install-extension?name=${encodeURIComponent(displayName)}&data=${encodeURIComponent(snippet)}`;
+    const schemeUrl = `mioclip://install-extension?name=${encodeURIComponent(displayName)}&data=${encodeURIComponent(snippet)}`;
     try {
       window.open(schemeUrl, "_blank");
       setInstalled(true);
@@ -363,15 +363,15 @@ export default function ExtensionGenerator() {
 
         <div className="flex items-center gap-2">
           <button
-            onClick={handleInstallToFlyClip}
+            onClick={handleInstallToMioClip}
             className="px-3.5 py-2 rounded-xl bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] text-xs font-semibold flex items-center gap-1.5 transition-all shadow-md  active:scale-95"
-            title={lang === "en" ? "One-click install into FlyClip" : "一键唤起 FlyClip 客户端安装此扩展"}
+            title={lang === "en" ? "One-click install into MioClip" : "一键唤起 MioClip 客户端安装此扩展"}
           >
             <PackagePlus size={15} strokeWidth={1.75} aria-hidden="true" />
             <span>
               {installed
                 ? lang === "en" ? "Launched..." : "已唤起安装..."
-                : lang === "en" ? "One-Click Install" : "一键安装到 FlyClip"}
+                : lang === "en" ? "One-Click Install" : "一键安装到 MioClip"}
             </span>
           </button>
         </div>
@@ -397,7 +397,7 @@ export default function ExtensionGenerator() {
                   value={nameEn}
                   onChange={(e) => {
                     setNameEn(e.target.value);
-                    setId(`com.flyclip.extension.${e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`);
+                    setId(`com.mioclip.extension.${e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`);
                   }}
                   className="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--border)]"
                 />
@@ -620,8 +620,8 @@ export default function ExtensionGenerator() {
                       className="absolute inset-0 w-full h-full p-3 m-0 bg-transparent text-transparent caret-[var(--ink-secondary)] font-mono text-xs leading-5 whitespace-pre-wrap break-all focus:outline-none resize-none z-10 selection:bg-[var(--card-hover)] selection:text-[var(--foreground)]"
                       placeholder={
                         lang === "en"
-                          ? "// Enter JavaScript code here. Access flyclip.input.text, flyclip.pressKey, flyclip.fetch, etc."
-                          : "// 在此输入 JavaScript 代码，支持 flyclip.input.text, flyclip.pressKey, flyclip.fetch, flyclip.run 等"
+                          ? "// Enter JavaScript code here. Access mioclip.input.text, mioclip.pressKey, mioclip.fetch, etc."
+                          : "// 在此输入 JavaScript 代码，支持 mioclip.input.text, mioclip.pressKey, mioclip.fetch, mioclip.run 等"
                       }
                     />
                   </div>
@@ -632,11 +632,11 @@ export default function ExtensionGenerator() {
                 <p>
                   {lang === "en" ? (
                     <>
-                      <strong>Standard JS APIs</strong>: <code>flyclip.input.text</code> (selected text), <code>flyclip.pressKey(&quot;ctrl c&quot;)</code> (simulate keys), <code>flyclip.options.*</code> (parameters), <code>return &quot;result&quot;</code> (auto-replaces selection with <code>after: paste-result</code>), <code>await flyclip.fetch()</code> (HTTP fetch), <code>flyclip.run()</code> (native sub-process).
+                      <strong>Standard JS APIs</strong>: <code>mioclip.input.text</code> (selected text), <code>mioclip.pressKey(&quot;ctrl c&quot;)</code> (simulate keys), <code>mioclip.options.*</code> (parameters), <code>return &quot;result&quot;</code> (auto-replaces selection with <code>after: paste-result</code>), <code>await mioclip.fetch()</code> (HTTP fetch), <code>mioclip.run()</code> (native sub-process).
                     </>
                   ) : (
                     <>
-                      <strong>JS 常用 API 说明</strong>：<code>flyclip.input.text</code>（选中文本）、<code>flyclip.pressKey(&quot;ctrl c&quot;)</code>（模拟快捷键）、<code>flyclip.options.*</code>（配置项）、<code>return &quot;结果&quot;</code>（配合 <code>after: paste-result</code> 自动替换选区）、<code>await flyclip.fetch(url, options)</code>（HTTP 请求）、<code>flyclip.run(cmd, args)</code>（唤起本地程序）。
+                      <strong>JS 常用 API 说明</strong>：<code>mioclip.input.text</code>（选中文本）、<code>mioclip.pressKey(&quot;ctrl c&quot;)</code>（模拟快捷键）、<code>mioclip.options.*</code>（配置项）、<code>return &quot;结果&quot;</code>（配合 <code>after: paste-result</code> 自动替换选区）、<code>await mioclip.fetch(url, options)</code>（HTTP 请求）、<code>mioclip.run(cmd, args)</code>（唤起本地程序）。
                     </>
                   )}
                 </p>
@@ -648,8 +648,8 @@ export default function ExtensionGenerator() {
             <div className="space-y-2">
               <label className="block text-xs font-medium text-[var(--secondary)]">
                 {lang === "en"
-                  ? <>URL Template (supports <code>***</code> or <code>&#123;flyclip text&#125;</code> placeholders)</>
-                  : <>URL 模板 (支持 <code>***</code> 或 <code>&#123;flyclip text&#125;</code> 占位符)</>}
+                  ? <>URL Template (supports <code>***</code> or <code>&#123;mioclip text&#125;</code> placeholders)</>
+                  : <>URL 模板 (支持 <code>***</code> 或 <code>&#123;mioclip text&#125;</code> 占位符)</>}
               </label>
               <input
                 type="text"
@@ -660,8 +660,8 @@ export default function ExtensionGenerator() {
               />
               <p className="text-[11px] text-[var(--secondary)]">
                 {lang === "en"
-                  ? "Example: https://example.com/search?q={flyclip text}&lang={flyclip option target_lang}"
-                  : "支持参数替换，例如：https://example.com/search?q={flyclip text}&lang={flyclip option target_lang}"}
+                  ? "Example: https://example.com/search?q={mioclip text}&lang={mioclip option target_lang}"
+                  : "支持参数替换，例如：https://example.com/search?q={mioclip text}&lang={mioclip option target_lang}"}
               </p>
             </div>
           )}
@@ -670,15 +670,15 @@ export default function ExtensionGenerator() {
             <div className="space-y-2">
               <label className="block text-xs font-medium text-[var(--secondary)]">
                 {lang === "en"
-                  ? <>PowerShell Command (Receives <code>$env:FLYCLIP_TEXT</code>)</>
-                  : <>PowerShell 脚本命令 (接收 <code>$env:FLYCLIP_TEXT</code>)</>}
+                  ? <>PowerShell Command (Receives <code>$env:MIOCLIP_TEXT</code>)</>
+                  : <>PowerShell 脚本命令 (接收 <code>$env:MIOCLIP_TEXT</code>)</>}
               </label>
               <textarea
                 value={psCode}
                 onChange={(e) => setPsCode(e.target.value)}
                 rows={4}
                 className="w-full px-3 py-2 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-amber-300 focus:outline-none focus:border-amber-500"
-                placeholder="Write-Host -NoNewline $env:FLYCLIP_TEXT.ToUpper()"
+                placeholder="Write-Host -NoNewline $env:MIOCLIP_TEXT.ToUpper()"
               />
             </div>
           )}
@@ -862,17 +862,17 @@ export default function ExtensionGenerator() {
           <div className="pt-4 border-t border-[var(--border)] mt-4 space-y-3">
             <button
               type="button"
-              onClick={handleInstallToFlyClip}
+              onClick={handleInstallToMioClip}
               className="w-full py-2.5 px-4 rounded-xl bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg  active:scale-95"
             >
               <PackagePlus size={15} strokeWidth={1.75} aria-hidden="true" />
-              <span>{lang === "en" ? "Install Snippet to FlyClip" : "直接载入 Snippet 到 FlyClip 安装"}</span>
+              <span>{lang === "en" ? "Install Snippet to MioClip" : "直接载入 Snippet 到 MioClip 安装"}</span>
             </button>
             <p className="text-[11px] text-[var(--secondary)] text-center leading-normal">
               {lang === "en" ? (
-                <>Tip: Create folder <code>{nameEn || "Extension"}.flyclipext/</code> and save this content as <code>Config.yaml</code> to test locally.</>
+                <>Tip: Create folder <code>{nameEn || "Extension"}.mioclipext/</code> and save this content as <code>Config.yaml</code> to test locally.</>
               ) : (
-                <>提示：创建文件夹 <code>{nameEn || nameZh}.flyclipext/</code> 并将此文件保存为 <code>Config.yaml</code> 放入其中，即可直接作为本地扩展使用。</>
+                <>提示：创建文件夹 <code>{nameEn || nameZh}.mioclipext/</code> 并将此文件保存为 <code>Config.yaml</code> 放入其中，即可直接作为本地扩展使用。</>
               )}
             </p>
           </div>

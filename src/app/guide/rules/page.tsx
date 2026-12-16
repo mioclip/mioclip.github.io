@@ -14,7 +14,7 @@ export default function GuideRulesPage() {
           <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">User Guide / Rules & Subscriptions</div>
           <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">Rule Subscriptions & Exclusions (Apps & Websites)</h1>
           <p className="text-[var(--secondary)]">
-            Manage built-in &amp; community <strong>Rule Subscriptions</strong>, per-application capture modes, and website exclusion patterns so FlyClip stays fast and unobtrusive everywhere.
+            Manage built-in &amp; community <strong>Rule Subscriptions</strong>, per-application capture modes, and website exclusion patterns so MioClip stays fast and unobtrusive everywhere.
           </p>
         </div>
 
@@ -33,12 +33,12 @@ export default function GuideRulesPage() {
             <h2 className="text-xl font-bold text-[var(--foreground)]">1. Rule Subscriptions (`规则订阅`)</h2>
           </div>
           <p className="text-xs sm:text-sm text-[var(--secondary)]">
-            FlyClip comes pre-subscribed to the official ruleset (<code>flyclip-app/flyclip-rules</code>) and checks for updates automatically on startup via ETag caching.
+            MioClip comes pre-subscribed to the official ruleset (<code>mioclip/mioclip-rules</code>) and checks for updates automatically on startup via ETag caching.
           </p>
           <div className="grid sm:grid-cols-2 gap-3 text-xs">
             <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
               <h3 className="font-bold text-[var(--foreground)]">Multiple Ways to Subscribe</h3>
-              <p className="text-[var(--secondary)]">Add an HTTPS <code>rules.json</code> URL, import/drag-drop a local <code>.json</code> file, or click a <code>flyclip://subscribe-rules?url=...</code> link.</p>
+              <p className="text-[var(--secondary)]">Add an HTTPS <code>rules.json</code> URL, import/drag-drop a local <code>.json</code> file, or click a <code>mioclip://subscribe-rules?url=...</code> link.</p>
             </div>
             <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
               <h3 className="font-bold text-[var(--foreground)]">Clean Child Rules & Help Popover</h3>
@@ -47,7 +47,7 @@ export default function GuideRulesPage() {
           </div>
           <div className="text-xs">
             <Link href={getLocalizedHref("/dev/rules")} className="text-[var(--accent)] font-semibold hover:underline">
-              Learn how to create and publish your own rule subscription (`flyclip.rules/v1`) →
+              Learn how to create and publish your own rule subscription (`mioclip.rules/v1`) →
             </Link>
           </div>
         </div>
@@ -191,7 +191,7 @@ export default function GuideRulesPage() {
           <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">用户使用指南 / 规则订阅与排除</div>
           <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">规则订阅与排除设置 (Rules & Subscriptions)</h1>
           <p className="text-[var(--secondary)]">
-            通过内置与社区的 <strong>规则订阅源</strong>、本地 <strong>应用取词策略</strong> 与 <strong>网址屏蔽规则</strong>，精细控制 FlyClip 在不同软件与网页中的弹窗行为与取词方式。
+            通过内置与社区的 <strong>规则订阅源</strong>、本地 <strong>应用取词策略</strong> 与 <strong>网址屏蔽规则</strong>，精细控制 MioClip 在不同软件与网页中的弹窗行为与取词方式。
           </p>
         </div>
 
@@ -210,12 +210,12 @@ export default function GuideRulesPage() {
             <h2 className="text-xl font-bold text-[var(--foreground)]">1. 规则订阅源 (Subscriptions)</h2>
           </div>
           <p className="text-xs sm:text-sm text-[var(--secondary)]">
-            FlyClip 默认内置并开启官方规则订阅（<code>flyclip-app/flyclip-rules</code>），每次启动自动通过 ETag 条件请求静默同步最新适配（例如远程控制静默、Office / WPS 深度适配、SSH 终端快捷方式等）。
+            MioClip 默认内置并开启官方规则订阅（<code>mioclip/mioclip-rules</code>），每次启动自动通过 ETag 条件请求静默同步最新适配（例如远程控制静默、Office / WPS 深度适配、SSH 终端快捷方式等）。
           </p>
           <div className="grid sm:grid-cols-2 gap-3 text-xs">
             <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
               <h3 className="font-bold text-[var(--foreground)]">多种订阅导入方式</h3>
-              <p className="text-[var(--secondary)]">支持输入在线 HTTPS 清单链接、拖入或导入本地 <code>.json</code> 文件，以及网页端点击 <code>flyclip://subscribe-rules?url=...</code> 一键拉起订阅。</p>
+              <p className="text-[var(--secondary)]">支持输入在线 HTTPS 清单链接、拖入或导入本地 <code>.json</code> 文件，以及网页端点击 <code>mioclip://subscribe-rules?url=...</code> 一键拉起订阅。</p>
             </div>
             <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
               <h3 className="font-bold text-[var(--foreground)]">清爽子规则与 ! 帮助浮框</h3>
@@ -224,7 +224,7 @@ export default function GuideRulesPage() {
           </div>
           <div className="text-xs">
             <Link href={getLocalizedHref("/dev/rules")} className="text-[var(--accent)] font-semibold hover:underline">
-              开发者手册：查看如何编写、测试并发布你自己的订阅规则集 (`flyclip.rules/v1`) →
+              开发者手册：查看如何编写、测试并发布你自己的订阅规则集 (`mioclip.rules/v1`) →
             </Link>
           </div>
         </div>

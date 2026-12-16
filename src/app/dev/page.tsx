@@ -12,9 +12,9 @@ export default function DevOverviewPage() {
       <div className="space-y-8 text-[var(--secondary)] leading-relaxed text-sm sm:text-base">
         <div>
           <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">Developer Reference / Overview</div>
-          <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">FlyClip Extension Development</h1>
+          <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">MioClip Extension Development</h1>
           <p className="text-[var(--secondary)]">
-            FlyClip adopts a clean, declarative extension model. You can build complete, high-performance Windows text selection extensions using YAML, JavaScript, or PowerShell in minutes.
+            MioClip adopts a clean, declarative extension model. You can build complete, high-performance Windows text selection extensions using YAML, JavaScript, or PowerShell in minutes.
           </p>
         </div>
 
@@ -27,7 +27,7 @@ export default function DevOverviewPage() {
             <li><strong>Declarative Simplicity</strong>: No build steps or bundlers required — create a single <code>Config.yaml</code> to run immediately.</li>
             <li><strong>Lightweight QuickJS Engine</strong>: Built-in JavaScript execution engine without Node.js or WebView2 bloat.</li>
             <li><strong>Configurable Options</strong>: Declaratively add checkboxes, segmented selectors, text inputs, and secret keys in the UI.</li>
-            <li><strong>PopClip Converter & Migration</strong>: Dedicated online migration tools to upgrade legacy PopClip packages into modern FlyClip extensions.</li>
+            <li><strong>PopClip Converter & Migration</strong>: Dedicated online migration tools to upgrade legacy PopClip packages into modern MioClip extensions.</li>
           </ul>
         </div>
 
@@ -37,7 +37,7 @@ export default function DevOverviewPage() {
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
               <span>New AI Skill Available</span>
             </div>
-            <h4 className="text-base font-bold text-[var(--foreground)]">Develop FlyClip Extensions with AI Assistants</h4>
+            <h4 className="text-base font-bold text-[var(--foreground)]">Develop MioClip Extensions with AI Assistants</h4>
             <p className="text-xs text-[var(--secondary)]">
               Load our official <code>SKILL.md</code> into Cursor, Claude, ChatGPT, Antigravity, or Cline to generate custom extensions from natural language prompts in seconds.
             </p>
@@ -55,7 +55,7 @@ export default function DevOverviewPage() {
         <div className="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
-              <span>flyclip.rules/v1</span>
+              <span>mioclip.rules/v1</span>
             </div>
             <h4 className="text-base font-bold text-[var(--foreground)]">Author Capture Rule Subscriptions</h4>
             <p className="text-xs text-[var(--secondary)]">
@@ -74,11 +74,11 @@ export default function DevOverviewPage() {
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">Quick Example: Bing Search Extension</h2>
           <p className="text-xs sm:text-sm text-[var(--secondary)]">
-            Save this in <code>%APPDATA%\flyclip\extensions\MySearch.flyclipext\Config.yaml</code>:
+            Save this in <code>%LOCALAPPDATA%\com.unifan.mioclip\extensions\MySearch.mioclipext\Config.yaml</code>:
           </p>
           <div className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)]">
             <pre>{`name: Bing Search
-identifier: com.flyclip.extension.bing
+identifier: com.mioclip.extension.bing
 icon: iconify:simple-icons:microsoftbing
 actions:
   - title: Bing
@@ -102,9 +102,9 @@ actions:
     <div className="space-y-8 text-[var(--secondary)] leading-relaxed text-sm sm:text-base">
       <div>
         <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">Developer Reference / Overview</div>
-        <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">FlyClip 扩展开发概述</h1>
+        <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">MioClip 扩展开发概述</h1>
         <p className="text-[var(--secondary)]">
-          FlyClip 采用简洁直观的声明式扩展模型。开发者可以使用 YAML、JSON 或脚本，在几分钟内构建出功能完备的 Windows 划词动作扩展。
+          MioClip 采用简洁直观的声明式扩展模型。开发者可以使用 YAML、JSON 或脚本，在几分钟内构建出功能完备的 Windows 划词动作扩展。
         </p>
       </div>
 
@@ -145,11 +145,11 @@ actions:
       <div className="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
-            <span>flyclip.rules/v1</span>
+            <span>mioclip.rules/v1</span>
           </div>
           <h4 className="text-base font-bold text-[var(--foreground)]">编写可订阅的取词策略与深度适配规则集</h4>
           <p className="text-xs text-[var(--secondary)]">
-            使用标准 JSON 声明网页屏蔽、应用策略、终端专用复制/粘贴快捷键、手势屏蔽与无边框标题栏防误触，并通过 <code>flyclip://subscribe-rules</code> 分发给所有用户。
+            使用标准 JSON 声明网页屏蔽、应用策略、终端专用复制/粘贴快捷键、手势屏蔽与无边框标题栏防误触，并通过 <code>mioclip://subscribe-rules</code> 分发给所有用户。
           </p>
         </div>
         <Link
@@ -164,11 +164,11 @@ actions:
       <div className="space-y-4">
         <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">快速构建一个搜索扩展</h2>
         <p className="text-xs sm:text-sm text-[var(--secondary)]">
-          在 <code>%APPDATA%\flyclip\extensions\MySearch.flyclipext\Config.yaml</code> 中写入：
+          在 <code>%LOCALAPPDATA%\com.unifan.mioclip\extensions\MySearch.mioclipext\Config.yaml</code> 中写入：
         </p>
         <div className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)]">
           <pre>{`name: 必应搜索
-identifier: com.flyclip.extension.bing
+identifier: com.mioclip.extension.bing
 icon: iconify:simple-icons:microsoftbing
 actions:
   - title: 必应

@@ -9,7 +9,7 @@ export default function DownloadPage() {
   const { t, lang } = useI18n();
 
   const copyWinget = () => {
-    navigator.clipboard.writeText("winget install FlyClip.FlyClip");
+    navigator.clipboard.writeText("winget install MioClip.MioClip");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -42,13 +42,13 @@ export default function DownloadPage() {
             </p>
           </div>
           <a
-            href="https://github.com/flyclip-app/flyclip/releases/latest"
+            href="https://github.com/mioclip/mioclip/releases/latest"
             target="_blank"
             rel="noreferrer"
             className="w-full py-3 px-4 rounded-xl bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold text-sm flex items-center justify-center gap-2 shadow-lg  transition-all"
           >
             <Download size={16} />
-            <span>{lang === "zh" ? "下载 64位 安装包 (约 12MB)" : "Download 64-bit Installer (~12MB)"}</span>
+            <span>{lang === "zh" ? "下载 64 位安装包 (.exe)" : "Download 64-bit Installer (.exe)"}</span>
           </a>
         </div>
 
@@ -64,7 +64,7 @@ export default function DownloadPage() {
             </p>
           </div>
           <a
-            href="https://github.com/flyclip-app/flyclip/releases/latest"
+            href="https://github.com/mioclip/mioclip/releases/latest"
             target="_blank"
             rel="noreferrer"
             className="w-full py-3 px-4 rounded-xl bg-[var(--well)] border border-[var(--border)] hover:bg-[var(--card-hover)] text-[var(--foreground)] hover:text-[var(--foreground)] font-semibold text-sm flex items-center justify-center gap-2 transition-all"
@@ -85,7 +85,7 @@ export default function DownloadPage() {
           {lang === "zh" ? "在 PowerShell 中执行以下命令快速安装或无缝更新：" : "Run this command in PowerShell to install or update:"}
         </p>
         <div className="flex items-center justify-between p-3.5 rounded-xl bg-[var(--well)] border border-[var(--border)] font-mono text-xs sm:text-sm text-[var(--accent)]">
-          <code>winget install FlyClip.FlyClip</code>
+          <code>winget install MioClip.MioClip</code>
           <button
             onClick={copyWinget}
             className="p-1.5 rounded-lg bg-[var(--card)] hover:bg-[var(--card-hover)] text-[var(--secondary)] hover:text-[var(--foreground)] transition-colors"
@@ -112,7 +112,7 @@ export default function DownloadPage() {
               </tr>
               <tr>
                 <td className="py-2.5 font-semibold text-[var(--secondary)]">{lang === "zh" ? "内存与磁盘" : "Footprint"}</td>
-                <td className="py-2.5 text-[var(--foreground)]">{lang === "zh" ? "空闲内存 ~15 MB，磁盘 ~30 MB" : "RAM ~15 MB, Disk ~30 MB"}</td>
+                <td className="py-2.5 text-[var(--foreground)]">{lang === "zh" ? "极低常驻内存，原生轻量编译（0% 空闲 CPU）" : "Ultra-low resident memory, native lightweight binary (0% idle CPU)"}</td>
               </tr>
               <tr>
                 <td className="py-2.5 font-semibold text-[var(--secondary)]">{lang === "zh" ? "开源协议" : "License"}</td>

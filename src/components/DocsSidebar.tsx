@@ -43,7 +43,7 @@ export default function DocsSidebar({ sections, basePath }: Props) {
           {isOpen ? <X size={16} /> : <Menu size={16} />}
           <span>{lang === "zh" ? "文档导航目录" : "Documentation Menu"}</span>
         </button>
-        <span className="text-xs text-[var(--secondary)]">FlyClip Docs</span>
+        <span className="text-xs text-[var(--secondary)]">MioClip Docs</span>
       </div>
 
       {/* Sidebar Content */}

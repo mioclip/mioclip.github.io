@@ -14,7 +14,7 @@ export default function GuideInstallationPage() {
           <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">User Guide / Installation</div>
           <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">Welcome & Installation Guide</h1>
           <p className="text-[var(--secondary)]">
-            FlyClip is a native text selection action and clipboard tool built for Windows 10 & 11. This guide walks you through setup and initial configuration.
+            MioClip is a native text selection action and clipboard tool built for Windows 10 & 11. This guide walks you through setup and initial configuration.
           </p>
         </div>
 
@@ -48,8 +48,8 @@ export default function GuideInstallationPage() {
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">First Launch</h2>
           <ol className="list-decimal pl-5 space-y-3">
-            <li>Run <code>flyclip.exe</code>. The app will minimize to the <strong>Windows System Tray (bottom right notification area)</strong>.</li>
-            <li>Select any text in your browser, editor, or app with your mouse. The FlyClip action bar will appear above your cursor.</li>
+            <li>Run <code>mioclip.exe</code>. The app will minimize to the <strong>Windows System Tray (bottom right notification area)</strong>.</li>
+            <li>Select any text in your browser, editor, or app with your mouse. The MioClip action bar will appear above your cursor.</li>
             <li>Right-click the tray icon to access <strong>Preferences</strong> or quit the application.</li>
           </ol>
         </div>
@@ -71,7 +71,7 @@ export default function GuideInstallationPage() {
         <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">User Guide / Installation</div>
         <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">欢迎与安装指南</h1>
         <p className="text-[var(--secondary)]">
-          FlyClip 是一款专为 Windows 10 与 Windows 11 设计的原生划词动作工具。本文将引导您完成安装与初始化配置。
+          MioClip 是一款专为 Windows 10 与 Windows 11 设计的原生划词动作工具。本文将引导您完成安装与初始化配置。
         </p>
       </div>
 
@@ -86,7 +86,7 @@ export default function GuideInstallationPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <h3 className="font-bold text-[var(--foreground)] text-sm">方式一：Windows 安装包 (.msi)</h3>
-            <p className="text-xs text-[var(--secondary)]">标准安装程序，自动注册开机自启、开始菜单与 <code>.flyclipext</code> 文件扩展名关联。</p>
+            <p className="text-xs text-[var(--secondary)]">标准安装程序，自动注册开机自启、开始菜单与 <code>.mioclipext</code> 文件扩展名关联。</p>
             <Link href="/download" className="inline-flex items-center gap-1 text-xs text-[var(--accent)] hover:text-[var(--accent)] font-semibold pt-1">
               前往下载 .msi <ArrowRight size={12} />
             </Link>
@@ -105,8 +105,8 @@ export default function GuideInstallationPage() {
       <div className="space-y-4">
         <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">首次启动</h2>
         <ol className="list-decimal pl-5 space-y-3">
-          <li>运行 <code>flyclip.exe</code> 后，软件将自动常驻于 Windows <strong>系统托盘（右下角任务栏通知区域）</strong>。</li>
-          <li>在任意文本框、浏览器或文档编辑器中用鼠标划选一段文本，FlyClip 动作栏将立即在鼠标上方浮现。</li>
+          <li>运行 <code>mioclip.exe</code> 后，软件将自动常驻于 Windows <strong>系统托盘（右下角任务栏通知区域）</strong>。</li>
+          <li>在任意文本框、浏览器或文档编辑器中用鼠标划选一段文本，MioClip 动作栏将立即在鼠标上方浮现。</li>
           <li>右键点击右下角托盘图标，可选择「偏好设置」或「退出程序」。</li>
         </ol>
       </div>

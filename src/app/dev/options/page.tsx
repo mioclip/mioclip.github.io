@@ -14,7 +14,7 @@ export default function DevOptionsPage() {
           <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">Developer Reference / Options</div>
           <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">Options & Parameter Schema</h1>
           <p className="text-[var(--secondary)]">
-            FlyClip allows developers to declare configurable fields via the <code>options</code> property, rendered automatically as interactive controls in preferences.
+            MioClip allows developers to declare configurable fields via the <code>options</code> property, rendered automatically as interactive controls in preferences.
           </p>
         </div>
 
@@ -91,7 +91,7 @@ export default function DevOptionsPage() {
         <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">Developer Reference / Options</div>
         <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">参数选项规范 (Options Specification)</h1>
         <p className="text-[var(--secondary)]">
-          FlyClip 允许开发者通过 <code>options</code> 字段为扩展提供直观的图形化设置面板。
+          MioClip 允许开发者通过 <code>options</code> 字段为扩展提供直观的图形化设置面板。
         </p>
       </div>
 

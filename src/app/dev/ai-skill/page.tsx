@@ -10,8 +10,8 @@ export default function DevAiSkillPage() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [copiedPrompt, setCopiedPrompt] = useState<number | null>(null);
 
-  const rawSkillUrl = "https://raw.githubusercontent.com/flyclip-app/flyclip-extensions/main/SKILL.md";
-  const rawRulesSkillUrl = "https://raw.githubusercontent.com/flyclip-app/flyclip-rules/main/SKILL.md";
+  const rawSkillUrl = "https://raw.githubusercontent.com/mioclip/mioclip-extensions/main/SKILL.md";
+  const rawRulesSkillUrl = "https://raw.githubusercontent.com/mioclip/mioclip-rules/main/SKILL.md";
 
   const copyToClipboard = (text: string, type: string | number) => {
     navigator.clipboard.writeText(text);
@@ -28,26 +28,26 @@ export default function DevAiSkillPage() {
     {
       title: lang === "en" ? "AI Text Polish (DeepSeek / OpenAI)" : "AI 文本润色 (DeepSeek / OpenAI)",
       prompt: lang === "en"
-        ? "Create a FlyClip extension using JavaScript and DeepSeek API: when text is selected, call the API to polish the text and paste the result. Support configuring the API Key in FlyClip settings options."
-        : "帮我写一个 FlyClip 扩展：选中文本后调用 DeepSeek API 进行文案润色，处理完后直接粘贴替换，并在 FlyClip 设置里支持配置 API Key。"
+        ? "Create a MioClip extension using JavaScript and DeepSeek API: when text is selected, call the API to polish the text and paste the result. Support configuring the API Key in MioClip settings options."
+        : "帮我写一个 MioClip 扩展：选中文本后调用 DeepSeek API 进行文案润色，处理完后直接粘贴替换，并在 MioClip 设置里支持配置 API Key。"
     },
     {
       title: lang === "en" ? "GitHub Commit Quick Opener" : "GitHub Commit 跳转与提取",
       prompt: lang === "en"
-        ? "Create a FlyClip URL extension that triggers only when a 7+ character git commit hash (hexadecimal) is selected, opening https://github.com/my-org/my-repo/commit/{text} in the browser."
-        : "帮我写一个 FlyClip 扩展：通过正则仅匹配 7 位以上的 Git Commit Hash（十六进制字符），点击后在默认浏览器中打开对应 GitHub 仓库的提交记录页面。"
+        ? "Create a MioClip URL extension that triggers only when a 7+ character git commit hash (hexadecimal) is selected, opening https://github.com/my-org/my-repo/commit/{text} in the browser."
+        : "帮我写一个 MioClip 扩展：通过正则仅匹配 7 位以上的 Git Commit Hash（十六进制字符），点击后在默认浏览器中打开对应 GitHub 仓库的提交记录页面。"
     },
     {
       title: lang === "en" ? "Snake Case & Camel Case Converter" : "代码命名风格转换器 (snake_case)",
       prompt: lang === "en"
-        ? "Create a FlyClip JavaScript snippet extension that converts the selected text to snake_case and replaces the selection directly."
-        : "帮我写一个 FlyClip JavaScript 扩展 Snippet：将选中文本转换为下划线命名法（snake_case），执行后自动粘贴替换所选文本。"
+        ? "Create a MioClip JavaScript snippet extension that converts the selected text to snake_case and replaces the selection directly."
+        : "帮我写一个 MioClip JavaScript 扩展 Snippet：将选中文本转换为下划线命名法（snake_case），执行后自动粘贴替换所选文本。"
     },
     {
-      title: lang === "en" ? "Custom Capture Rule Subscription Pack (flyclip.rules/v1)" : "制作专属取词适配订阅规则集 (flyclip.rules/v1)",
+      title: lang === "en" ? "Custom Capture Rule Subscription Pack (mioclip.rules/v1)" : "制作专属取词适配订阅规则集 (mioclip.rules/v1)",
       prompt: lang === "en"
-        ? "Create a flyclip.rules/v1 JSON subscription manifest that silences remote desktop apps, switches PuTTY/MobaXterm to Ctrl+Insert / Shift+Insert with autoCopyMs, disables Hold gestures in Figma Desktop, and excludes figma.com except docs.figma.com."
-        : "帮我生成一份 flyclip.rules/v1 订阅规则集 JSON：静默远控软件、把 Xshell/MobaXterm 适配为 Ctrl+Insert / Shift+Insert 并开启划词自动复制、在 Figma 客户端里仅禁用长按手势、并在浏览器中屏蔽 figma.com 但放行 docs.figma.com。"
+        ? "Create a mioclip.rules/v1 JSON subscription manifest that silences remote desktop apps, switches PuTTY/MobaXterm to Ctrl+Insert / Shift+Insert with autoCopyMs, disables Hold gestures in Figma Desktop, and excludes figma.com except docs.figma.com."
+        : "帮我生成一份 mioclip.rules/v1 订阅规则集 JSON：静默远控软件、把 Xshell/MobaXterm 适配为 Ctrl+Insert / Shift+Insert 并开启划词自动复制、在 Figma 客户端里仅禁用长按手势、并在浏览器中屏蔽 figma.com 但放行 docs.figma.com。"
     }
   ];
 
@@ -61,7 +61,7 @@ export default function DevAiSkillPage() {
             <span>AI Extension Developer Skill</span>
           </h1>
           <p className="text-[var(--secondary)]">
-            Supercharge your AI assistants (Cursor, Claude, ChatGPT, Antigravity, Cline, Copilot) with the official FlyClip Extension Skill to design, build, and debug extensions in seconds.
+            Supercharge your AI assistants (Cursor, Claude, ChatGPT, Antigravity, Cline, Copilot) with the official MioClip Extension Skill to design, build, and debug extensions in seconds.
           </p>
         </div>
 
@@ -71,11 +71,11 @@ export default function DevAiSkillPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="text-xs font-semibold text-[var(--accent)] uppercase">Extension Developer Skill</div>
-                <div className="text-base font-bold text-[var(--foreground)]">flyclip-extensions/SKILL.md (Extensions &amp; Rule Summary)</div>
+                <div className="text-base font-bold text-[var(--foreground)]">mioclip-extensions/SKILL.md (Extensions &amp; Rule Summary)</div>
               </div>
               <div className="flex items-center gap-2">
                 <a
-                  href="https://github.com/flyclip-app/flyclip-extensions/blob/main/SKILL.md"
+                  href="https://github.com/mioclip/mioclip-extensions/blob/main/SKILL.md"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] hover:bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
@@ -100,12 +100,12 @@ export default function DevAiSkillPage() {
           <div className="p-5 rounded-2xl bg-gradient-to-br from-[var(--card-hover)] to-[var(--card)] border border-[var(--border)] space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <div className="text-xs font-semibold text-[var(--accent)] uppercase">Rule Subscription Skill (flyclip.rules/v1)</div>
-                <div className="text-base font-bold text-[var(--foreground)]">flyclip-rules/SKILL.md (App Adapters, Matchers &amp; Shortcuts)</div>
+                <div className="text-xs font-semibold text-[var(--accent)] uppercase">Rule Subscription Skill (mioclip.rules/v1)</div>
+                <div className="text-base font-bold text-[var(--foreground)]">mioclip-rules/SKILL.md (App Adapters, Matchers &amp; Shortcuts)</div>
               </div>
               <div className="flex items-center gap-2">
                 <a
-                  href="https://github.com/flyclip-app/flyclip-rules/blob/main/SKILL.md"
+                  href="https://github.com/mioclip/mioclip-rules/blob/main/SKILL.md"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] hover:bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
@@ -127,7 +127,7 @@ export default function DevAiSkillPage() {
             </div>
             <div className="text-xs">
               <Link href={getLocalizedHref("/dev/rules")} className="text-[var(--accent)] font-semibold hover:underline">
-                Read the full flyclip.rules/v1 Authoring Specification →
+                Read the full mioclip.rules/v1 Authoring Specification →
               </Link>
             </div>
           </div>
@@ -167,17 +167,17 @@ export default function DevAiSkillPage() {
                 <span>Antigravity / Cline / Roo Code</span>
               </div>
               <p className="text-xs text-[var(--secondary)]">
-                Place the skill in your local <code>.skills/</code> directory or prompt the assistant with the raw URL to automatically activate the FlyClip developer persona.
+                Place the skill in your local <code>.skills/</code> directory or prompt the assistant with the raw URL to automatically activate the MioClip developer persona.
               </p>
             </div>
 
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <div className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-amber-400" />
-                <span>Instant Installation in FlyClip</span>
+                <span>Instant Installation in MioClip</span>
               </div>
               <p className="text-xs text-[var(--secondary)]">
-                Once the AI outputs a <code># flyclip</code> snippet, copy the text and highlight it on screen. FlyClip will automatically show the &ldquo;Install Extension&rdquo; action bar!
+                Once the AI outputs a <code># mioclip</code> snippet, copy the text and highlight it on screen. MioClip will automatically show the &ldquo;Install Extension&rdquo; action bar!
               </p>
             </div>
           </div>
@@ -235,7 +235,7 @@ export default function DevAiSkillPage() {
           <span>AI 扩展开发 Skill 指南</span>
         </h1>
         <p className="text-[var(--secondary)]">
-          通过官方专为大模型定制的 <strong>FlyClip Extension Developer Skill</strong>，将你的 AI 编码助手（Cursor、Claude、ChatGPT、Antigravity、Cline、Copilot 等）武装为 FlyClip 扩展开发专家，一句话生成、调试与转换任意扩展！
+          通过官方专为大模型定制的 <strong>MioClip Extension Developer Skill</strong>，将你的 AI 编码助手（Cursor、Claude、ChatGPT、Antigravity、Cline、Copilot 等）武装为 MioClip 扩展开发专家，一句话生成、调试与转换任意扩展！
         </p>
       </div>
 
@@ -245,11 +245,11 @@ export default function DevAiSkillPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="text-xs font-semibold text-[var(--accent)] uppercase">官方扩展开发 Skill</div>
-              <div className="text-base font-bold text-[var(--foreground)]">flyclip-extensions/SKILL.md (扩展与规则集开发)</div>
+              <div className="text-base font-bold text-[var(--foreground)]">mioclip-extensions/SKILL.md (扩展与规则集开发)</div>
             </div>
             <div className="flex items-center gap-2">
               <a
-                href="https://github.com/flyclip-app/flyclip-extensions/blob/main/SKILL.md"
+                href="https://github.com/mioclip/mioclip-extensions/blob/main/SKILL.md"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] hover:bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
@@ -274,12 +274,12 @@ export default function DevAiSkillPage() {
         <div className="p-5 rounded-2xl bg-gradient-to-br from-[var(--card-hover)] to-[var(--card)] border border-[var(--border)] space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div className="text-xs font-semibold text-[var(--accent)] uppercase">订阅规则集专属 Skill (`flyclip.rules/v1`)</div>
-              <div className="text-base font-bold text-[var(--foreground)]">flyclip-rules/SKILL.md (应用适配 / 快捷键 / 手势 / 窗口匹配)</div>
+              <div className="text-xs font-semibold text-[var(--accent)] uppercase">订阅规则集专属 Skill (`mioclip.rules/v1`)</div>
+              <div className="text-base font-bold text-[var(--foreground)]">mioclip-rules/SKILL.md (应用适配 / 快捷键 / 手势 / 窗口匹配)</div>
             </div>
             <div className="flex items-center gap-2">
               <a
-                href="https://github.com/flyclip-app/flyclip-rules/blob/main/SKILL.md"
+                href="https://github.com/mioclip/mioclip-rules/blob/main/SKILL.md"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] hover:bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
@@ -301,7 +301,7 @@ export default function DevAiSkillPage() {
           </div>
           <div className="text-xs">
             <Link href={getLocalizedHref("/dev/rules")} className="text-[var(--accent)] font-semibold hover:underline">
-              阅读完整的 `flyclip.rules/v1` 订阅规则集制作文档 →
+              阅读完整的 `mioclip.rules/v1` 订阅规则集制作文档 →
             </Link>
           </div>
         </div>
@@ -331,7 +331,7 @@ export default function DevAiSkillPage() {
               <span>Claude / ChatGPT / Claude Code</span>
             </div>
             <p className="text-xs text-[var(--secondary)]">
-              在 Claude Projects 中上传 <code>SKILL.md</code> 作为项目知识库，或在 ChatGPT 自定义指令中贴入，AI 即可精准遵循 FlyClip API 规范。
+              在 Claude Projects 中上传 <code>SKILL.md</code> 作为项目知识库，或在 ChatGPT 自定义指令中贴入，AI 即可精准遵循 MioClip API 规范。
             </p>
           </div>
 
@@ -348,10 +348,10 @@ export default function DevAiSkillPage() {
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <div className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-amber-400" />
-              <span>FlyClip 一键复制安装</span>
+              <span>MioClip 一键复制安装</span>
             </div>
             <p className="text-xs text-[var(--secondary)]">
-              AI 输出 <code># flyclip</code> 代码段后，直接在屏幕上选中该 YAML 文本，FlyClip 会自动识别并弹出「安装扩展」气泡，点击即可瞬间安装生效！
+              AI 输出 <code># mioclip</code> 代码段后，直接在屏幕上选中该 YAML 文本，MioClip 会自动识别并弹出「安装扩展」气泡，点击即可瞬间安装生效！
             </p>
           </div>
         </div>

@@ -14,7 +14,7 @@ export default function DevActionsPage() {
           <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">Developer Reference / Actions</div>
           <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">Action Categories & Examples</h1>
           <p className="text-[var(--secondary)]">
-            FlyClip follows a clean cross-platform layered architecture. To ensure consistency and high performance, JavaScript and URL actions are strongly recommended.
+            MioClip follows a clean cross-platform layered architecture. To ensure consistency and high performance, JavaScript and URL actions are strongly recommended.
           </p>
         </div>
 
@@ -25,7 +25,7 @@ export default function DevActionsPage() {
             <span>Zero Heavy Runtime Guarantee</span>
           </div>
           <p>
-            FlyClip <strong>never relies on WebView2 (150MB+ RAM overhead)</strong> and <strong>does not require Node.js</strong>. Built with a Rust statically-linked QuickJS engine with &lt;1ms cold start and &lt;1.5MB resident memory increment.
+            MioClip <strong>never relies on WebView2</strong> and <strong>does not require Node.js</strong>. Built with a Rust statically-linked QuickJS engine featuring sub-millisecond cold start and minimal resident memory overhead.
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export default function DevActionsPage() {
             </h3>
             <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--accent)]">
               <pre>{`name: Google Search
-identifier: com.flyclip.extension.google-search
+identifier: com.mioclip.extension.google-search
 description: Search selected text on Google
 icon: iconify:simple-icons:google
 actions:
@@ -102,13 +102,13 @@ actions:
             </h3>
             <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
               <pre>{`name: CamelCase Convert
-identifier: com.flyclip.extension.camel-case
+identifier: com.mioclip.extension.camel-case
 description: Convert text with underscores or spaces to camelCase
 icon: Aa
 actions:
   - title: CamelCase
     javascript: |
-      const text = flyclip.input.text.trim();
+      const text = mioclip.input.text.trim();
       return text.replace(/[-_\\s]+(.)?/g, (_, c) => c ? c.toUpperCase() : "");
     requirements: [text]
     after: paste-result`}</pre>
@@ -119,16 +119,16 @@ actions:
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
             <h3 className="font-bold text-[var(--foreground)] text-base flex items-center gap-2">
               <Terminal size={16} />
-              <span>Example 3: Cross-Platform Native Command (flyclip.run)</span>
+              <span>Example 3: Cross-Platform Native Command (mioclip.run)</span>
             </h3>
             <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
               <pre>{`name: Git Status
-identifier: com.flyclip.extension.git-status
+identifier: com.mioclip.extension.git-status
 icon: iconify:simple-icons:git
 actions:
   - title: Git Status
     javascript: |
-      const res = flyclip.run("git", ["status", "--short"]);
+      const res = mioclip.run("git", ["status", "--short"]);
       if (res.code !== 0) {
         return \`Git Error: \${res.stderr}\`;
       }
@@ -159,7 +159,7 @@ actions:
         <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">Developer Reference / Actions</div>
         <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">动作分类标准与开发示例</h1>
         <p className="text-[var(--secondary)]">
-          FlyClip 遵循严格的跨平台分层架构。为保证全平台一致性与轻量性能，强烈推荐优先使用 JavaScript 与 URL 动作。
+          MioClip 遵循严格的跨平台分层架构。为保证全平台一致性与轻量性能，强烈推荐优先使用 JavaScript 与 URL 动作。
         </p>
       </div>
 
@@ -170,7 +170,7 @@ actions:
           <span>零笨重依赖架构保证 (Zero Heavy Runtime)</span>
         </div>
         <p>
-          FlyClip <strong>绝不依赖 WebView2 (150MB+ 内存开销)</strong>，也<strong>无需用户电脑安装 Node.js</strong>。内置由 Rust 静态编译的高性能 QuickJS 引擎，冷启动耗时 &lt; 1ms，常驻内存增量 &lt; 1.5MB。
+          MioClip <strong>绝不依赖 WebView2</strong>，也<strong>无需用户电脑安装 Node.js</strong>。内置由 Rust 静态编译的高性能 QuickJS 引擎，冷启动可达亚毫秒级，常驻内存增量极低。
         </p>
       </div>
 
@@ -229,7 +229,7 @@ actions:
           </h3>
           <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--accent)]">
             <pre>{`name: 百度搜索
-identifier: com.flyclip.extension.baidu-search
+identifier: com.mioclip.extension.baidu-search
 description: 在百度中搜索选中文本
 icon: iconify:simple-icons:baidu
 actions:
@@ -247,13 +247,13 @@ actions:
           </h3>
           <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
             <pre>{`name: 驼峰命名转换
-identifier: com.flyclip.extension.camel-case
+identifier: com.mioclip.extension.camel-case
 description: 将下划线或空格文本转换为 camelCase
 icon: Aa
 actions:
   - title: 转换为驼峰
     javascript: |
-      const text = flyclip.input.text.trim();
+      const text = mioclip.input.text.trim();
       return text.replace(/[-_\\s]+(.)?/g, (_, c) => c ? c.toUpperCase() : "");
     requirements: [text]
     after: paste-result`}</pre>
@@ -264,16 +264,16 @@ actions:
         <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
           <h3 className="font-bold text-[var(--foreground)] text-base flex items-center gap-2">
             <Terminal size={16} />
-            <span>示例 3：JavaScript 跨平台调用本地 CLI 命令 (flyclip.run)</span>
+            <span>示例 3：JavaScript 跨平台调用本地 CLI 命令 (mioclip.run)</span>
           </h3>
           <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
             <pre>{`name: Git 状态速览
-identifier: com.flyclip.extension.git-status
+identifier: com.mioclip.extension.git-status
 icon: iconify:simple-icons:git
 actions:
   - title: Git 状态
     javascript: |
-      const res = flyclip.run("git", ["status", "--short"]);
+      const res = mioclip.run("git", ["status", "--short"]);
       if (res.code !== 0) {
         return \`Git 错误: \${res.stderr}\`;
       }

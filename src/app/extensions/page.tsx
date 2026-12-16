@@ -102,7 +102,7 @@ export default function ExtensionsPage() {
       {/* Top Header */}
       <div className="mb-6 space-y-1">
         <h1 className="text-3xl sm:text-4xl font-extrabold text-[var(--foreground)] tracking-tight">
-          {lang === "zh" ? "FlyClip 官方扩展目录" : "FlyClip Extensions Directory"}
+          {lang === "zh" ? "MioClip 官方扩展目录" : "MioClip Extensions Directory"}
         </h1>
         <p className="text-[var(--secondary)] text-sm">
           {lang === "zh"

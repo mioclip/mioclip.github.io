@@ -14,7 +14,7 @@ export default function DevConfigPage() {
           <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">Developer Reference / Config</div>
           <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">Config.yaml Manifest Specification</h1>
           <p className="text-[var(--secondary)]">
-            <code>Config.yaml</code> is the core metadata file of a FlyClip extension, defining its name, icon, options, and actions.
+            <code>Config.yaml</code> is the core metadata file of a MioClip extension, defining its name, icon, options, and actions.
           </p>
         </div>
 
@@ -38,7 +38,7 @@ export default function DevConfigPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">identifier</td>
                   <td className="py-3 px-3">String</td>
-                  <td className="py-3 px-3">Unique reverse-DNS identifier, e.g. <code>com.flyclip.extension.my-ext</code>.</td>
+                  <td className="py-3 px-3">Unique reverse-DNS identifier, e.g. <code>com.mioclip.extension.my-ext</code>.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">icon</td>
@@ -154,7 +154,7 @@ export default function DevConfigPage() {
             <span>Activation Requirements & Narrowing (<code>requirements</code>)</span>
           </h2>
           <p className="text-xs sm:text-sm text-[var(--secondary)]">
-            <code>requirements</code> defines when an action should appear and how the input text is automatically narrowed/extracted before reaching your code. PopClip and FlyClip are 100% compatible with the following specification:
+            <code>requirements</code> defines when an action should appear and how the input text is automatically narrowed/extracted before reaching your code. PopClip and MioClip are 100% compatible with the following specification:
           </p>
 
           <div className="overflow-x-auto">
@@ -163,7 +163,7 @@ export default function DevConfigPage() {
                 <tr className="border-b border-[var(--border)] text-[var(--secondary)]">
                   <th className="py-2.5 px-3">Requirement</th>
                   <th className="py-2.5 px-3">Trigger Condition</th>
-                  <th className="py-2.5 px-3">Input Text Narrowing (<code>flyclip.input.text</code>)</th>
+                  <th className="py-2.5 px-3">Input Text Narrowing (<code>mioclip.input.text</code>)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border)] text-[var(--secondary)]">
@@ -219,7 +219,7 @@ export default function DevConfigPage() {
             <span>Multilingual Localization (i18n in Config.yaml)</span>
           </h2>
           <p className="text-xs sm:text-sm text-[var(--secondary)]">
-            Both <strong>PopClip</strong> and <strong>FlyClip</strong> natively support multilingual dictionary maps for <code>name</code>, <code>description</code>, <code>title</code>, and <code>options[].label</code>. The client automatically selects the best matching language based on the user&apos;s system/app language (with fallback to <code>en</code>):
+            Both <strong>PopClip</strong> and <strong>MioClip</strong> natively support multilingual dictionary maps for <code>name</code>, <code>description</code>, <code>title</code>, and <code>options[].label</code>. The client automatically selects the best matching language based on the user&apos;s system/app language (with fallback to <code>en</code>):
           </p>
 
           <div className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)]">
@@ -235,7 +235,7 @@ description:
   en: Convert selected text between UPPER, lower, camelCase, snake_case.
   zh-CN: 选中文本在各种大小写与命名风格之间快速转换。
 
-identifier: com.flyclip.extension.case-converter
+identifier: com.mioclip.extension.case-converter
 icon: Aa
 
 options:
@@ -256,7 +256,7 @@ actions:
   - title:
       en: Convert to UPPER
       zh-CN: 转换为大写
-    javascript: return flyclip.input.text.toUpperCase();
+    javascript: return mioclip.input.text.toUpperCase();
     requirements: [text]
     after: paste-result`}</pre>
           </div>
@@ -282,7 +282,7 @@ actions:
         <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">Developer Reference / Config</div>
         <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">Config.yaml 配置文件规范</h1>
         <p className="text-[var(--secondary)]">
-          <code>Config.yaml</code> 是 FlyClip 扩展的核心元数据文件，定义了扩展名、图标、选项与动作。
+          <code>Config.yaml</code> 是 MioClip 扩展的核心元数据文件，定义了扩展名、图标、选项与动作。
         </p>
       </div>
 
@@ -306,7 +306,7 @@ actions:
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">identifier</td>
                 <td className="py-3 px-3">String</td>
-                <td className="py-3 px-3">全局唯一反向域名标识符，例如 <code>com.flyclip.extension.my-ext</code>。</td>
+                <td className="py-3 px-3">全局唯一反向域名标识符，例如 <code>com.mioclip.extension.my-ext</code>。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">icon</td>
@@ -422,7 +422,7 @@ actions:
           <span>匹配门禁与文本收窄规范 (<code>requirements</code>)</span>
         </h2>
         <p className="text-xs sm:text-sm text-[var(--secondary)]">
-          <code>requirements</code> 决定了动作在何时弹出，并在传递给扩展代码前自动对选中文本进行提取与收窄。PopClip 与 FlyClip 100% 遵循此标准：
+          <code>requirements</code> 决定了动作在何时弹出，并在传递给扩展代码前自动对选中文本进行提取与收窄。PopClip 与 MioClip 100% 遵循此标准：
         </p>
 
         <div className="overflow-x-auto">
@@ -431,7 +431,7 @@ actions:
               <tr className="border-b border-[var(--border)] text-[var(--secondary)]">
                 <th className="py-2.5 px-3">规则值</th>
                 <th className="py-2.5 px-3">触发与显示条件</th>
-                <th className="py-2.5 px-3">文本收窄效果 (<code>flyclip.input.text</code>)</th>
+                <th className="py-2.5 px-3">文本收窄效果 (<code>mioclip.input.text</code>)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border)] text-[var(--secondary)]">
@@ -487,7 +487,7 @@ actions:
           <span>多语言本地化配置 (i18n 支持)</span>
         </h2>
         <p className="text-xs sm:text-sm text-[var(--secondary)]">
-          <strong>PopClip 与 FlyClip 原生 100% 支持</strong>在 <code>Config.yaml</code> 中直接使用多语言字典映射配置 <code>name</code>（扩展名）、<code>description</code>（描述）、<code>title</code>（动作标题）以及 <code>options[].label</code>（设置项标签）。客户端会根据当前用户的系统/软件语言自动匹配显示（缺省回退至 <code>en</code>）：
+          <strong>PopClip 与 MioClip 原生 100% 支持</strong>在 <code>Config.yaml</code> 中直接使用多语言字典映射配置 <code>name</code>（扩展名）、<code>description</code>（描述）、<code>title</code>（动作标题）以及 <code>options[].label</code>（设置项标签）。客户端会根据当前用户的系统/软件语言自动匹配显示（缺省回退至 <code>en</code>）：
         </p>
 
         <div className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)]">
@@ -503,7 +503,7 @@ description:
   en: Convert selected text between UPPER, lower, camelCase, snake_case.
   zh-CN: 选中文本在各种大小写与命名风格之间快速转换。
 
-identifier: com.flyclip.extension.case-converter
+identifier: com.mioclip.extension.case-converter
 icon: Aa
 
 options:
@@ -524,7 +524,7 @@ actions:
   - title:
       en: Convert to UPPER
       zh-CN: 转换为大写
-    javascript: return flyclip.input.text.toUpperCase();
+    javascript: return mioclip.input.text.toUpperCase();
     requirements: [text]
     after: paste-result`}</pre>
         </div>

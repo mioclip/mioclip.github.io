@@ -2,122 +2,122 @@ const fs = require('fs');
 const path = require('path');
 const YAML = require('yaml');
 
-const extRepoDir = path.resolve(__dirname, '../../flyclip-extensions/extensions');
+const extRepoDir = path.resolve(__dirname, '../../mioclip-extensions/extensions');
 const outputFile = path.resolve(__dirname, '../src/data/extensions.ts');
 
 if (!fs.existsSync(extRepoDir)) {
-  console.warn(`[WARN] flyclip-extensions repo not found at ${extRepoDir}, keeping existing extensions.ts`);
+  console.warn(`[WARN] mioclip-extensions repo not found at ${extRepoDir}, keeping existing extensions.ts`);
   process.exit(0);
 }
 
-const folders = fs.readdirSync(extRepoDir).filter(f => f.endsWith('.flyclipext'));
+const folders = fs.readdirSync(extRepoDir).filter(f => f.endsWith('.mioclipext'));
 
 const categoryMap = {
-  'com.flyclip.extension.send-email': 'text_tools',
+  'com.mioclip.extension.send-email': 'text_tools',
   // Translation
-  'com.flyclip.extension.pot-desktop': 'translation',
-  'com.flyclip.extension.stranslate': 'translation',
-  'com.flyclip.extension.google-translate': 'translation',
-  'com.flyclip.extension.deepl-translate': 'translation',
-  'com.flyclip.extension.baidu-translate': 'translation',
-  'com.flyclip.extension.youdao-dict': 'translation',
-  'com.flyclip.extension.wikipedia': 'translation',
-  'com.flyclip.extension.mdn-web-docs': 'translation',
-  'com.flyclip.extension.urban-dictionary': 'translation',
-  'com.flyclip.extension.traditional-simplified': 'translation',
+  'com.mioclip.extension.pot-desktop': 'translation',
+  'com.mioclip.extension.stranslate': 'translation',
+  'com.mioclip.extension.google-translate': 'translation',
+  'com.mioclip.extension.deepl-translate': 'translation',
+  'com.mioclip.extension.baidu-translate': 'translation',
+  'com.mioclip.extension.youdao-dict': 'translation',
+  'com.mioclip.extension.wikipedia': 'translation',
+  'com.mioclip.extension.mdn-web-docs': 'translation',
+  'com.mioclip.extension.urban-dictionary': 'translation',
+  'com.mioclip.extension.traditional-simplified': 'translation',
 
   // Search & AI & Academic
-  'com.flyclip.extension.google-search': 'search_ai',
-  'com.flyclip.extension.baidu-search': 'search_ai',
-  'com.flyclip.extension.bing-search': 'search_ai',
-  'com.flyclip.extension.duckduckgo': 'search_ai',
-  'com.flyclip.extension.github-search': 'search_ai',
-  'com.flyclip.extension.chatgpt': 'search_ai',
-  'com.flyclip.extension.claude': 'search_ai',
-  'com.flyclip.extension.deepseek': 'search_ai',
-  'com.flyclip.extension.zhihu-search': 'search_ai',
-  'com.flyclip.extension.bilibili-search': 'search_ai',
-  'com.flyclip.extension.youtube-search': 'search_ai',
-  'com.flyclip.extension.xiaohongshu': 'search_ai',
-  'com.flyclip.extension.twitter-search': 'search_ai',
-  'com.flyclip.extension.reddit-search': 'search_ai',
-  'com.flyclip.extension.hackernews-search': 'search_ai',
-  'com.flyclip.extension.medium-search': 'search_ai',
-  'com.flyclip.extension.v2ex-search': 'search_ai',
-  'com.flyclip.extension.google-scholar': 'search_ai',
-  'com.flyclip.extension.pubmed': 'search_ai',
-  'com.flyclip.extension.arxiv-search': 'search_ai',
-  'com.flyclip.extension.wolfram-alpha': 'search_ai',
-  'com.flyclip.extension.brave-search': 'search_ai',
-  'com.flyclip.extension.kagi-search': 'search_ai',
-  'com.flyclip.extension.startpage-search': 'search_ai',
-  'com.flyclip.extension.ecosia-search': 'search_ai',
-  'com.flyclip.extension.yandex-search': 'search_ai',
+  'com.mioclip.extension.google-search': 'search_ai',
+  'com.mioclip.extension.baidu-search': 'search_ai',
+  'com.mioclip.extension.bing-search': 'search_ai',
+  'com.mioclip.extension.duckduckgo': 'search_ai',
+  'com.mioclip.extension.github-search': 'search_ai',
+  'com.mioclip.extension.chatgpt': 'search_ai',
+  'com.mioclip.extension.claude': 'search_ai',
+  'com.mioclip.extension.deepseek': 'search_ai',
+  'com.mioclip.extension.zhihu-search': 'search_ai',
+  'com.mioclip.extension.bilibili-search': 'search_ai',
+  'com.mioclip.extension.youtube-search': 'search_ai',
+  'com.mioclip.extension.xiaohongshu': 'search_ai',
+  'com.mioclip.extension.twitter-search': 'search_ai',
+  'com.mioclip.extension.reddit-search': 'search_ai',
+  'com.mioclip.extension.hackernews-search': 'search_ai',
+  'com.mioclip.extension.medium-search': 'search_ai',
+  'com.mioclip.extension.v2ex-search': 'search_ai',
+  'com.mioclip.extension.google-scholar': 'search_ai',
+  'com.mioclip.extension.pubmed': 'search_ai',
+  'com.mioclip.extension.arxiv-search': 'search_ai',
+  'com.mioclip.extension.wolfram-alpha': 'search_ai',
+  'com.mioclip.extension.brave-search': 'search_ai',
+  'com.mioclip.extension.kagi-search': 'search_ai',
+  'com.mioclip.extension.startpage-search': 'search_ai',
+  'com.mioclip.extension.ecosia-search': 'search_ai',
+  'com.mioclip.extension.yandex-search': 'search_ai',
 
   // Text Tools
-  'com.flyclip.extension.cut': 'text_tools',
-  'com.flyclip.extension.case-converter': 'text_tools',
-  'com.flyclip.extension.base64': 'text_tools',
-  'com.flyclip.extension.url-encode': 'text_tools',
-  'com.flyclip.extension.html-encode': 'text_tools',
-  'com.flyclip.extension.json-formatter': 'text_tools',
-  'com.flyclip.extension.text-statistics': 'text_tools',
-  'com.flyclip.extension.sort-lines': 'text_tools',
-  'com.flyclip.extension.join-lines': 'text_tools',
-  'com.flyclip.extension.remove-spaces': 'text_tools',
-  'com.flyclip.extension.full-half-width': 'text_tools',
-  'com.flyclip.extension.timestamp-converter': 'text_tools',
-  'com.flyclip.extension.markdown-tools': 'text_tools',
-  'com.flyclip.extension.link-cleaner': 'text_tools',
-  'com.flyclip.extension.open-urls': 'text_tools',
-  'com.flyclip.extension.copy-urls': 'text_tools',
-  'com.flyclip.extension.sum-numbers': 'text_tools',
-  'com.flyclip.extension.slugify': 'text_tools',
-  'com.flyclip.extension.comma-list': 'text_tools',
-  'com.flyclip.extension.shuffle-lines': 'text_tools',
-  'com.flyclip.extension.reverse-lines': 'text_tools',
-  'com.flyclip.extension.poor-text': 'text_tools',
-  'com.flyclip.extension.rot13': 'text_tools',
-  'com.flyclip.extension.shorten-link': 'text_tools',
+  'com.mioclip.extension.cut': 'text_tools',
+  'com.mioclip.extension.case-converter': 'text_tools',
+  'com.mioclip.extension.base64': 'text_tools',
+  'com.mioclip.extension.url-encode': 'text_tools',
+  'com.mioclip.extension.html-encode': 'text_tools',
+  'com.mioclip.extension.json-formatter': 'text_tools',
+  'com.mioclip.extension.text-statistics': 'text_tools',
+  'com.mioclip.extension.sort-lines': 'text_tools',
+  'com.mioclip.extension.join-lines': 'text_tools',
+  'com.mioclip.extension.remove-spaces': 'text_tools',
+  'com.mioclip.extension.full-half-width': 'text_tools',
+  'com.mioclip.extension.timestamp-converter': 'text_tools',
+  'com.mioclip.extension.markdown-tools': 'text_tools',
+  'com.mioclip.extension.link-cleaner': 'text_tools',
+  'com.mioclip.extension.open-urls': 'text_tools',
+  'com.mioclip.extension.copy-urls': 'text_tools',
+  'com.mioclip.extension.sum-numbers': 'text_tools',
+  'com.mioclip.extension.slugify': 'text_tools',
+  'com.mioclip.extension.comma-list': 'text_tools',
+  'com.mioclip.extension.shuffle-lines': 'text_tools',
+  'com.mioclip.extension.reverse-lines': 'text_tools',
+  'com.mioclip.extension.poor-text': 'text_tools',
+  'com.mioclip.extension.rot13': 'text_tools',
+  'com.mioclip.extension.shorten-link': 'text_tools',
 
   // Developer
-  'com.flyclip.extension.calculate': 'developer',
-  'com.flyclip.extension.regex101': 'developer',
-  'com.flyclip.extension.ip-lookup': 'developer',
-  'com.flyclip.extension.hash-generator': 'developer',
-  'com.flyclip.extension.iconify-search': 'developer',
-  'com.flyclip.extension.stackoverflow': 'developer',
-  'com.flyclip.extension.devdocs': 'developer',
-  'com.flyclip.extension.npm-search': 'developer',
-  'com.flyclip.extension.pypi-search': 'developer',
-  'com.flyclip.extension.crates-io': 'developer',
-  'com.flyclip.extension.dockerhub': 'developer',
-  'com.flyclip.extension.caniuse': 'developer',
-  'com.flyclip.extension.cyberchef': 'developer',
-  'com.flyclip.extension.regexr': 'developer',
-  'com.flyclip.extension.doi-resolver': 'developer',
+  'com.mioclip.extension.calculate': 'developer',
+  'com.mioclip.extension.regex101': 'developer',
+  'com.mioclip.extension.ip-lookup': 'developer',
+  'com.mioclip.extension.hash-generator': 'developer',
+  'com.mioclip.extension.iconify-search': 'developer',
+  'com.mioclip.extension.stackoverflow': 'developer',
+  'com.mioclip.extension.devdocs': 'developer',
+  'com.mioclip.extension.npm-search': 'developer',
+  'com.mioclip.extension.pypi-search': 'developer',
+  'com.mioclip.extension.crates-io': 'developer',
+  'com.mioclip.extension.dockerhub': 'developer',
+  'com.mioclip.extension.caniuse': 'developer',
+  'com.mioclip.extension.cyberchef': 'developer',
+  'com.mioclip.extension.regexr': 'developer',
+  'com.mioclip.extension.doi-resolver': 'developer',
 
   // Shopping & Media & Notes & Location
-  'com.flyclip.extension.jd-search': 'shopping',
-  'com.flyclip.extension.taobao-search': 'shopping',
-  'com.flyclip.extension.douban-search': 'shopping',
-  'com.flyclip.extension.imdb': 'shopping',
-  'com.flyclip.extension.amazon': 'shopping',
-  'com.flyclip.extension.ebay-search': 'shopping',
-  'com.flyclip.extension.convert-currency': 'shopping',
-  'com.flyclip.extension.goodreads': 'shopping',
-  'com.flyclip.extension.rotten-tomatoes': 'shopping',
-  'com.flyclip.extension.spotify-search': 'shopping',
-  'com.flyclip.extension.obsidian-capture': 'shopping',
-  'com.flyclip.extension.notion-search': 'shopping',
-  'com.flyclip.extension.todoist-task': 'shopping',
-  'com.flyclip.extension.raindrop-bookmark': 'shopping',
-  'com.flyclip.extension.pocket-save': 'shopping',
-  'com.flyclip.extension.wayback-machine': 'shopping',
-  'com.flyclip.extension.archive-today': 'shopping',
-  'com.flyclip.extension.google-maps': 'shopping',
-  'com.flyclip.extension.openstreetmap': 'shopping',
-  'com.flyclip.extension.amap-search': 'shopping',
+  'com.mioclip.extension.jd-search': 'shopping',
+  'com.mioclip.extension.taobao-search': 'shopping',
+  'com.mioclip.extension.douban-search': 'shopping',
+  'com.mioclip.extension.imdb': 'shopping',
+  'com.mioclip.extension.amazon': 'shopping',
+  'com.mioclip.extension.ebay-search': 'shopping',
+  'com.mioclip.extension.convert-currency': 'shopping',
+  'com.mioclip.extension.goodreads': 'shopping',
+  'com.mioclip.extension.rotten-tomatoes': 'shopping',
+  'com.mioclip.extension.spotify-search': 'shopping',
+  'com.mioclip.extension.obsidian-capture': 'shopping',
+  'com.mioclip.extension.notion-search': 'shopping',
+  'com.mioclip.extension.todoist-task': 'shopping',
+  'com.mioclip.extension.raindrop-bookmark': 'shopping',
+  'com.mioclip.extension.pocket-save': 'shopping',
+  'com.mioclip.extension.wayback-machine': 'shopping',
+  'com.mioclip.extension.archive-today': 'shopping',
+  'com.mioclip.extension.google-maps': 'shopping',
+  'com.mioclip.extension.openstreetmap': 'shopping',
+  'com.mioclip.extension.amap-search': 'shopping',
 };
 
 function determineType(parsed) {
@@ -146,7 +146,7 @@ for (const folder of folders) {
     continue;
   }
 
-  const id = parsed.identifier || `com.flyclip.extension.${folder.toLowerCase().replace(/\.flyclipext$/, '')}`;
+  const id = parsed.identifier || `com.mioclip.extension.${folder.toLowerCase().replace(/\.mioclipext$/, '')}`;
 
   // Extract bilingual names directly from Config.yaml
   let nameEn = '';
@@ -182,7 +182,7 @@ for (const folder of folders) {
   const category = categoryMap[id] || 'developer';
 
   items.push({
-    folderName: folder.replace(/\.flyclipext$/, ''),
+    folderName: folder.replace(/\.mioclipext$/, ''),
     id,
     version: parsed.version == null ? undefined : String(parsed.version),
     name: defaultName,
@@ -200,8 +200,8 @@ for (const folder of folders) {
 }
 
 // Generate TS output
-let tsContent = `// Automatically generated by scripts/sync-extensions.js from flyclip-extensions repository.
-// DO NOT EDIT MANUALLY. Modify Config.yaml in flyclip-extensions instead.
+let tsContent = `// Automatically generated by scripts/sync-extensions.js from mioclip-extensions repository.
+// DO NOT EDIT MANUALLY. Modify Config.yaml in mioclip-extensions instead.
 
 export interface ExtensionItem {
   id: string;
@@ -251,4 +251,4 @@ for (const item of items) {
 tsContent += `];\n`;
 
 fs.writeFileSync(outputFile, tsContent, 'utf8');
-console.log(`[SUCCESS] Synced ${items.length} extensions from flyclip-extensions into ${outputFile}`);
+console.log(`[SUCCESS] Synced ${items.length} extensions from mioclip-extensions into ${outputFile}`);

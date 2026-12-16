@@ -31,11 +31,11 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
   if (!extension) return null;
 
   const pkgName = getExtensionPackageName(extension.id);
-  const packageUrl = `https://flyclip-app.github.io/downloads/extensions/${pkgName}.flyclipextz`;
-  const schemeInstallUrl = `flyclip://install-extension?url=${encodeURIComponent(packageUrl)}&id=${encodeURIComponent(extension.id)}&name=${encodeURIComponent(extension.name)}`;
-  const snippetContent = `# flyclip\n${extension.configYaml}`;
-  const schemeDataUrl = `flyclip://install-extension?name=${encodeURIComponent(extension.name)}&data=${encodeURIComponent(snippetContent)}`;
-  const downloadUrl = `/downloads/extensions/${pkgName}.flyclipextz`;
+  const packageUrl = `https://mioclip.github.io/downloads/extensions/${pkgName}.mioclipextz`;
+  const schemeInstallUrl = `mioclip://install-extension?url=${encodeURIComponent(packageUrl)}&id=${encodeURIComponent(extension.id)}&name=${encodeURIComponent(extension.name)}`;
+  const snippetContent = `# mioclip\n${extension.configYaml}`;
+  const schemeDataUrl = `mioclip://install-extension?name=${encodeURIComponent(extension.name)}&data=${encodeURIComponent(snippetContent)}`;
+  const downloadUrl = `/downloads/extensions/${pkgName}.mioclipextz`;
 
   const handleCopy = () => {
     navigator.clipboard.writeText(snippetContent);
@@ -84,7 +84,7 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 font-bold text-[var(--foreground)]">
                   <PackagePlus size={15} strokeWidth={1.75} aria-hidden="true" />
-                  <span>{lang === "zh" ? "正在尝试呼起 FlyClip 客户端安装..." : "Attempting to launch FlyClip client..."}</span>
+                  <span>{lang === "zh" ? "正在尝试呼起 MioClip 客户端安装..." : "Attempting to launch MioClip client..."}</span>
                 </div>
                 <button
                   onClick={triggerScheme}
@@ -97,13 +97,13 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
               <p className="text-xs text-[var(--secondary)] leading-relaxed">
                 {lang === "zh" ? (
                   <>
-                    若您的浏览器弹出授权提示，请点击「打开 FlyClip」。若您的电脑尚未安装 FlyClip，可{" "}
+                    若您的浏览器弹出授权提示，请点击「打开 MioClip」。若您的电脑尚未安装 MioClip，可{" "}
                     <Link href={getLocalizedHref("/download")} className="text-[var(--accent)] underline hover:text-[var(--accent)]">下载客户端</Link>
                     {" "}。便携版请使用下方方案 2。
                   </>
                 ) : (
                   <>
-                    If prompted by your browser, click &quot;Open FlyClip&quot;. If FlyClip is not yet installed on your PC, you can{" "}
+                    If prompted by your browser, click &quot;Open MioClip&quot;. If MioClip is not yet installed on your PC, you can{" "}
                     <Link href={getLocalizedHref("/download")} className="text-[var(--accent)] underline hover:text-[var(--accent)]">Download Client</Link>
                     {" "}. For the portable version, use option 2 below.
                   </>
@@ -131,23 +131,23 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
               {[
                 {
                   title: zh ? "方案 1 · 一键安装" : "Option 1 · One-click install",
-                  badge: zh ? "安装版推荐" : "Recommended for installed FlyClip",
-                  hint: zh ? "点击后，在浏览器提示中选择「打开 FlyClip」。" : "When your browser prompts you, choose Open FlyClip.",
+                  badge: zh ? "安装版推荐" : "Recommended for installed MioClip",
+                  hint: zh ? "点击后，在浏览器提示中选择「打开 MioClip」。" : "When your browser prompts you, choose Open MioClip.",
                   action: <a href={schemeInstallUrl} onClick={() => setSchemeInvoked(true)} className="inline-flex min-h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--action)] px-3 text-xs font-semibold text-[var(--action-text)] hover:bg-[var(--action-hover)]">
                     <PackagePlus size={15} aria-hidden="true" />{zh ? "一键安装" : "Install"}
                   </a>,
                 },
                 {
                   title: zh ? "方案 2 · 从链接安装" : "Option 2 · Install from link",
-                  badge: zh ? "便携版推荐" : "Recommended for portable FlyClip",
-                  hint: zh ? "在 FlyClip 的「扩展中心 → 安装扩展 → 从链接安装」粘贴链接，确认安装。" : "In FlyClip, choose Extensions → Install extension → Install from link, paste the link and confirm.",
+                  badge: zh ? "便携版推荐" : "Recommended for portable MioClip",
+                  hint: zh ? "在 MioClip 的「扩展中心 → 安装扩展 → 从链接安装」粘贴链接，确认安装。" : "In MioClip, choose Extensions → Install extension → Install from link, paste the link and confirm.",
                   action: <CopyInstallLink url={packageUrl} zh={zh} />,
                 },
                 {
                   title: zh ? "方案 3 · 下载离线包" : "Option 3 · Offline package",
                   badge: zh ? "不推荐" : "Not recommended",
                   hint: zh ? "下载后将文件拖入扩展中心。离线安装不记录更新来源，后续需手动下载新版本。" : "Drag the downloaded file into Extensions. Offline installs require manual updates.",
-                  action: <a href={downloadUrl} download={`${pkgName}.flyclipextz`} className="inline-flex min-h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border)] px-2 text-xs font-medium text-[var(--foreground)] hover:bg-[var(--surface-hover)]">
+                  action: <a href={downloadUrl} download={`${pkgName}.mioclipextz`} className="inline-flex min-h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border)] px-2 text-xs font-medium text-[var(--foreground)] hover:bg-[var(--surface-hover)]">
                     <Download size={15} aria-hidden="true" />{zh ? "下载离线包" : "Download"}
                   </a>,
                 },
@@ -204,7 +204,7 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
             href={getLocalizedHref("/download")}
             className="text-xs text-[var(--accent)] hover:text-[var(--accent)] flex items-center gap-1 font-medium"
           >
-            <span>{lang === "zh" ? "还没有 FlyClip 客户端？立即下载" : "Need FlyClip client? Download now"}</span>
+            <span>{lang === "zh" ? "还没有 MioClip 客户端？立即下载" : "Need MioClip client? Download now"}</span>
             <ArrowRight size={13} />
           </Link>
           <div className="flex items-center flex-wrap gap-2">

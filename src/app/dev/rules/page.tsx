@@ -6,8 +6,8 @@ import { ArrowLeft, ArrowRight, Check, Copy, ExternalLink, Layers, Shield, Spark
 import { useI18n } from "@/i18n/LanguageContext";
 
 const MANIFEST_SKELETON = `{
-  "$schema": "https://raw.githubusercontent.com/flyclip-app/flyclip-rules/main/schema/flyclip.rules.v1.schema.json",
-  "schema": "flyclip.rules/v1",
+  "$schema": "https://raw.githubusercontent.com/mioclip/mioclip-rules/main/schema/mioclip.rules.v1.schema.json",
+  "schema": "mioclip.rules/v1",
   "id": "my-team-rules",
   "name": {
     "zh": "团队定制取词规则集",
@@ -18,7 +18,7 @@ const MANIFEST_SKELETON = `{
     "en": "Adapters for SSH terminals, remote desktops, design tools, and websites."
   },
   "author": "Your Name",
-  "homepage": "https://github.com/your-org/your-flyclip-rules",
+  "homepage": "https://github.com/your-org/your-mioclip-rules",
   "version": "1.0.0",
   "updatedAt": "2026-12-16T02:00:00Z",
   "minAppVersion": "0.1.0",
@@ -76,11 +76,11 @@ export default function DevRulesPage() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const schemaUrl =
-    "https://raw.githubusercontent.com/flyclip-app/flyclip-rules/main/schema/flyclip.rules.v1.schema.json";
+    "https://raw.githubusercontent.com/mioclip/mioclip-rules/main/schema/mioclip.rules.v1.schema.json";
   const officialRulesUrl =
-    "https://raw.githubusercontent.com/flyclip-app/flyclip-rules/main/rules/official.json";
+    "https://raw.githubusercontent.com/mioclip/mioclip-rules/main/rules/official.json";
   const deepLinkExample =
-    "flyclip://subscribe-rules?url=https%3A%2F%2Fraw.githubusercontent.com%2Fflyclip-app%2Fflyclip-rules%2Fmain%2Frules%2Fofficial.json";
+    "mioclip://subscribe-rules?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmioclip%2Fmioclip-rules%2Fmain%2Frules%2Fofficial.json";
 
   const copyText = (key: string, text: string) => {
     navigator.clipboard.writeText(text);
@@ -96,10 +96,10 @@ export default function DevRulesPage() {
             Developer Reference / Rule Subscriptions
           </div>
           <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">
-            Rule Subscription Specification (`flyclip.rules/v1`)
+            Rule Subscription Specification (`mioclip.rules/v1`)
           </h1>
           <p className="text-[var(--secondary)]">
-            Publish declarative JSON rule subscriptions to teach FlyClip how to adapt to any desktop application, terminal, design tool, or website—without modifying client code or shipping app-specific workarounds.
+            Publish declarative JSON rule subscriptions to teach MioClip how to adapt to any desktop application, terminal, design tool, or website—without modifying client code or shipping app-specific workarounds.
           </p>
         </div>
 
@@ -114,7 +114,7 @@ export default function DevRulesPage() {
           <div className="space-y-1.5">
             <div className="font-bold text-[var(--foreground)]">One-Click Deep Link Format</div>
             <div className="font-mono text-[11px] text-[var(--accent)] break-all select-all bg-[var(--well)] p-2 rounded-lg border border-[var(--border)]">
-              flyclip://subscribe-rules?url=&lt;url_encoded_json&gt;
+              mioclip://subscribe-rules?url=&lt;url_encoded_json&gt;
             </div>
           </div>
         </div>
@@ -128,15 +128,15 @@ export default function DevRulesPage() {
           <div className="grid sm:grid-cols-3 gap-3 text-xs">
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
               <div className="font-bold text-[var(--foreground)]">Remote HTTPS URL</div>
-              <p>Host a JSON file (&le; 2 MB) on GitHub Raw, JSDelivr, Gitee, or Cloudflare R2. FlyClip sends conditional ETag checks at cold launch and syncs every <code>ttlSec</code>.</p>
+              <p>Host a JSON file (&le; 2 MB) on GitHub Raw, JSDelivr, Gitee, or Cloudflare R2. MioClip sends conditional ETag checks at cold launch and syncs every <code>ttlSec</code>.</p>
             </div>
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
               <div className="font-bold text-[var(--foreground)]">One-Click Subscribe Link</div>
-              <p>Share <code>flyclip://subscribe-rules?url=...</code> on websites or READMEs. Clicking it launches FlyClip and opens the preview checklist.</p>
+              <p>Share <code>mioclip://subscribe-rules?url=...</code> on websites or READMEs. Clicking it launches MioClip and opens the preview checklist.</p>
             </div>
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
               <div className="font-bold text-[var(--foreground)]">Local JSON File</div>
-              <p>Drag &amp; drop any <code>.json</code> rule manifest into FlyClip&apos;s Subscriptions page or pick from disk for offline team sharing.</p>
+              <p>Drag &amp; drop any <code>.json</code> rule manifest into MioClip&apos;s Subscriptions page or pick from disk for offline team sharing.</p>
             </div>
           </div>
           <div className="p-3.5 rounded-xl bg-[var(--well)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -168,12 +168,12 @@ export default function DevRulesPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border)]">
-                <tr><td className="p-3 font-mono text-[var(--accent)]">schema</td><td className="p-3 font-mono">string</td><td className="p-3">Yes</td><td className="p-3">Format identifier: <code>&quot;flyclip.rules/v1&quot;</code></td></tr>
+                <tr><td className="p-3 font-mono text-[var(--accent)]">schema</td><td className="p-3 font-mono">string</td><td className="p-3">Yes</td><td className="p-3">Format identifier: <code>&quot;mioclip.rules/v1&quot;</code></td></tr>
                 <tr><td className="p-3 font-mono text-[var(--accent)]">id</td><td className="p-3 font-mono">string</td><td className="p-3">Yes</td><td className="p-3">Unique slug matching <code>^[a-z0-9][a-z0-9._-]{"{1,63}"}$</code></td></tr>
                 <tr><td className="p-3 font-mono text-[var(--accent)]">name</td><td className="p-3 font-mono">string | {"{zh,en}"}</td><td className="p-3">Yes</td><td className="p-3">Subscription title displayed in UI</td></tr>
                 <tr><td className="p-3 font-mono text-[var(--accent)]">description</td><td className="p-3 font-mono">string | {"{zh,en}"}</td><td className="p-3">No</td><td className="p-3">Subtitle shown on subscription card</td></tr>
                 <tr><td className="p-3 font-mono text-[var(--accent)]">version</td><td className="p-3 font-mono">string</td><td className="p-3">Yes</td><td className="p-3">Manifest version shown to users (e.g. <code>&quot;1.2.0&quot;</code>)</td></tr>
-                <tr><td className="p-3 font-mono text-[var(--accent)]">minAppVersion</td><td className="p-3 font-mono">string</td><td className="p-3">No</td><td className="p-3">Minimum FlyClip version required for this manifest</td></tr>
+                <tr><td className="p-3 font-mono text-[var(--accent)]">minAppVersion</td><td className="p-3 font-mono">string</td><td className="p-3">No</td><td className="p-3">Minimum MioClip version required for this manifest</td></tr>
                 <tr><td className="p-3 font-mono text-[var(--accent)]">ttlSec</td><td className="p-3 font-mono">integer</td><td className="p-3">No</td><td className="p-3">Cache interval in seconds (clamped <code>300..604800</code>, default <code>43200</code>)</td></tr>
                 <tr><td className="p-3 font-mono text-[var(--accent)]">rules</td><td className="p-3 font-mono">RuleItem[]</td><td className="p-3">Yes</td><td className="p-3">Ordered list of rule items</td></tr>
               </tbody>
@@ -261,7 +261,7 @@ export default function DevRulesPage() {
                 <tr><td className="p-3 font-mono text-[var(--accent)]">cursorExempt</td><td className="p-3 font-mono">boolean</td><td className="p-3">Allows clipboard fallback/deferred capture under custom cursor handles.</td></tr>
                 <tr><td className="p-3 font-mono text-[var(--accent)]">allowCtrlC / allowDeferred</td><td className="p-3 font-mono">boolean</td><td className="p-3">Disables synthetic copy keystrokes or empty deferred toolbars.</td></tr>
                 <tr><td className="p-3 font-mono text-[var(--accent)]">copyShortcut</td><td className="p-3 font-mono">ctrl+c | ctrl+insert | ctrl+shift+c | none</td><td className="p-3">Keystroke injected during clipboard capture and <code>before: copy</code>.</td></tr>
-                <tr><td className="p-3 font-mono text-[var(--accent)]">pasteShortcut</td><td className="p-3 font-mono">ctrl+v | shift+insert | ctrl+shift+v</td><td className="p-3">Keystroke injected by Paste, <code>paste-result</code>, and <code>flyclip.paste()</code>.</td></tr>
+                <tr><td className="p-3 font-mono text-[var(--accent)]">pasteShortcut</td><td className="p-3 font-mono">ctrl+v | shift+insert | ctrl+shift+v</td><td className="p-3">Keystroke injected by Paste, <code>paste-result</code>, and <code>mioclip.paste()</code>.</td></tr>
                 <tr><td className="p-3 font-mono text-[var(--accent)]">pasteSettleMs</td><td className="p-3 font-mono">integer (10..2000)</td><td className="p-3">Wait time (default <code>150</code> ms) before restoring the clipboard after pasting.</td></tr>
                 <tr><td className="p-3 font-mono text-[var(--accent)]">autoCopyMs / stagedWriteMs</td><td className="p-3 font-mono">integer</td><td className="p-3">Auto-copy terminal polling window &amp; multi-stage clipboard write wait.</td></tr>
                 <tr><td className="p-3 font-mono text-[var(--accent)]">preferPlace</td><td className="p-3 font-mono">auto | below | above</td><td className="p-3">Preferred toolbar position relative to selection.</td></tr>
@@ -278,7 +278,7 @@ export default function DevRulesPage() {
             <span>6. Forward Compatibility &amp; Versioning</span>
           </h2>
           <p className="text-xs sm:text-sm">
-            If a rule relies on newer FlyClip capabilities, set <code>minAppVersion</code> or bump item <code>apiVersion</code>. Older FlyClip releases isolate only that rule with an <strong>Upgrade Required</strong> prompt while keeping every other rule in the subscription running seamlessly.
+            If a rule relies on newer MioClip capabilities, set <code>minAppVersion</code> or bump item <code>apiVersion</code>. Older MioClip releases isolate only that rule with an <strong>Upgrade Required</strong> prompt while keeping every other rule in the subscription running seamlessly.
           </p>
         </div>
 
@@ -334,10 +334,10 @@ export default function DevRulesPage() {
           开发者参考 / 订阅规则集开发规范
         </div>
         <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">
-          订阅规则集制作指南 (`flyclip.rules/v1`)
+          订阅规则集制作指南 (`mioclip.rules/v1`)
         </h1>
         <p className="text-[var(--secondary)]">
-          无需改动 FlyClip 客户端源码，只需编写一份声明式 JSON 规则清单（支持 <strong>网址屏蔽</strong>、<strong>应用策略</strong> 与 <strong>深度适配原语</strong>），即可发布为在线订阅或本地规则包，覆盖终端、设计软件、远程桌面及各种特殊输入控件。
+          无需改动 MioClip 客户端源码，只需编写一份声明式 JSON 规则清单（支持 <strong>网址屏蔽</strong>、<strong>应用策略</strong> 与 <strong>深度适配原语</strong>），即可发布为在线订阅或本地规则包，覆盖终端、设计软件、远程桌面及各种特殊输入控件。
         </p>
       </div>
 
@@ -352,7 +352,7 @@ export default function DevRulesPage() {
         <div className="space-y-1.5">
           <div className="font-bold text-[var(--foreground)]">一键安装协议链接格式</div>
           <div className="font-mono text-[11px] text-[var(--accent)] break-all select-all bg-[var(--well)] p-2 rounded-lg border border-[var(--border)]">
-            flyclip://subscribe-rules?url=&lt;经过 URL 编码的规则地址&gt;
+            mioclip://subscribe-rules?url=&lt;经过 URL 编码的规则地址&gt;
           </div>
         </div>
       </div>
@@ -370,11 +370,11 @@ export default function DevRulesPage() {
           </div>
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
             <div className="font-bold text-[var(--foreground)]">一键协议拉起订阅</div>
-            <p>在网页或 README 放置 <code>flyclip://subscribe-rules?url=...</code> 链接，点击后会唤醒 FlyClip 并弹出预览勾选窗。</p>
+            <p>在网页或 README 放置 <code>mioclip://subscribe-rules?url=...</code> 链接，点击后会唤醒 MioClip 并弹出预览勾选窗。</p>
           </div>
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
             <div className="font-bold text-[var(--foreground)]">本地文件拖入导入</div>
-            <p>直接将本地编写的 <code>.json</code> 文件拖入 FlyClip「规则管理 → 规则订阅」界面或点击导入本地规则即可预览并启用。</p>
+            <p>直接将本地编写的 <code>.json</code> 文件拖入 MioClip「规则管理 → 规则订阅」界面或点击导入本地规则即可预览并启用。</p>
           </div>
         </div>
         <div className="p-3.5 rounded-xl bg-[var(--well)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -406,12 +406,12 @@ export default function DevRulesPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border)]">
-              <tr><td className="p-3 font-mono text-[var(--accent)]">schema</td><td className="p-3 font-mono">string</td><td className="p-3">是</td><td className="p-3">固定填写 <code>&quot;flyclip.rules/v1&quot;</code></td></tr>
-              <tr><td className="p-3 font-mono text-[var(--accent)]">id</td><td className="p-3 font-mono">string</td><td className="p-3">是</td><td className="p-3">订阅源唯一 ID，符合 <code>^[a-z0-9][a-z0-9._-]{"{1,63}"}$</code>（请勿使用 <code>flyclip-official</code>）</td></tr>
+              <tr><td className="p-3 font-mono text-[var(--accent)]">schema</td><td className="p-3 font-mono">string</td><td className="p-3">是</td><td className="p-3">固定填写 <code>&quot;mioclip.rules/v1&quot;</code></td></tr>
+              <tr><td className="p-3 font-mono text-[var(--accent)]">id</td><td className="p-3 font-mono">string</td><td className="p-3">是</td><td className="p-3">订阅源唯一 ID，符合 <code>^[a-z0-9][a-z0-9._-]{"{1,63}"}$</code>（请勿使用 <code>mioclip-official</code>）</td></tr>
               <tr><td className="p-3 font-mono text-[var(--accent)]">name</td><td className="p-3 font-mono">string | {"{zh,en}"}</td><td className="p-3">是</td><td className="p-3">订阅名称，推荐双语对象写法</td></tr>
               <tr><td className="p-3 font-mono text-[var(--accent)]">description</td><td className="p-3 font-mono">string | {"{zh,en}"}</td><td className="p-3">否</td><td className="p-3">展示在订阅卡片标题下方</td></tr>
               <tr><td className="p-3 font-mono text-[var(--accent)]">version</td><td className="p-3 font-mono">string</td><td className="p-3">是</td><td className="p-3">规则包版本号（如 <code>&quot;1.2.0&quot;</code>）</td></tr>
-              <tr><td className="p-3 font-mono text-[var(--accent)]">minAppVersion</td><td className="p-3 font-mono">string</td><td className="p-3">否</td><td className="p-3">整份规则集所需的最低 FlyClip 版本</td></tr>
+              <tr><td className="p-3 font-mono text-[var(--accent)]">minAppVersion</td><td className="p-3 font-mono">string</td><td className="p-3">否</td><td className="p-3">整份规则集所需的最低 MioClip 版本</td></tr>
               <tr><td className="p-3 font-mono text-[var(--accent)]">ttlSec</td><td className="p-3 font-mono">integer</td><td className="p-3">否</td><td className="p-3">自动检查更新间隔（秒），有效范围 <code>300..604800</code>，默认 <code>43200</code></td></tr>
               <tr><td className="p-3 font-mono text-[var(--accent)]">rules</td><td className="p-3 font-mono">RuleItem[]</td><td className="p-3">是</td><td className="p-3">规则条目列表</td></tr>
             </tbody>
@@ -499,7 +499,7 @@ export default function DevRulesPage() {
               <tr><td className="p-3 font-mono text-[var(--accent)]">cursorExempt</td><td className="p-3 font-mono">boolean</td><td className="p-3">豁免光标形状门禁，允许在自绘光标软件（如 WPS、PDF 阅读器）中延迟/回退取词。</td></tr>
               <tr><td className="p-3 font-mono text-[var(--accent)]">allowCtrlC / allowDeferred</td><td className="p-3 font-mono">boolean</td><td className="p-3">彻底禁止模拟复制按键或禁止无文本时弹出空工具条。</td></tr>
               <tr><td className="p-3 font-mono text-[var(--accent)]">copyShortcut</td><td className="p-3 font-mono">ctrl+c | ctrl+insert | ctrl+shift+c | none</td><td className="p-3">指定剪贴板回退取词与 <code>before: copy</code> 注入的复制快捷键。</td></tr>
-              <tr><td className="p-3 font-mono text-[var(--accent)]">pasteShortcut</td><td className="p-3 font-mono">ctrl+v | shift+insert | ctrl+shift+v</td><td className="p-3">指定内置粘贴、<code>paste-result</code> 与 <code>flyclip.paste()</code> 注入的粘贴快捷键。</td></tr>
+              <tr><td className="p-3 font-mono text-[var(--accent)]">pasteShortcut</td><td className="p-3 font-mono">ctrl+v | shift+insert | ctrl+shift+v</td><td className="p-3">指定内置粘贴、<code>paste-result</code> 与 <code>mioclip.paste()</code> 注入的粘贴快捷键。</td></tr>
               <tr><td className="p-3 font-mono text-[var(--accent)]">pasteSettleMs</td><td className="p-3 font-mono">integer (10..2000)</td><td className="p-3">自动粘贴并开启「恢复剪贴板」时，等待目标软件读走剪贴板的延迟（默认 150ms）。</td></tr>
               <tr><td className="p-3 font-mono text-[var(--accent)]">autoCopyMs / stagedWriteMs</td><td className="p-3 font-mono">integer</td><td className="p-3">终端划选自动写入监听窗口期 &amp; 多阶段剪贴板写入等待时间（ms）。</td></tr>
               <tr><td className="p-3 font-mono text-[var(--accent)]">preferPlace</td><td className="p-3 font-mono">auto | below | above</td><td className="p-3">期望工具条停靠方向（Word / WPS 可设为 <code>below</code> 避开顶部原生浮动工具栏）。</td></tr>

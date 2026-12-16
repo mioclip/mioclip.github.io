@@ -15,7 +15,7 @@ export default function Navbar() {
   const { lang, switchLanguage, getLocalizedHref, t } = useI18n();
 
   useEffect(() => {
-    const saved = localStorage.getItem("flyclip_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const saved = localStorage.getItem("mioclip_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     setTheme(saved);
     document.documentElement.setAttribute("data-theme", saved);
   }, []);
@@ -34,7 +34,7 @@ export default function Navbar() {
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
     setTheme(next);
-    localStorage.setItem("flyclip_theme", next);
+    localStorage.setItem("mioclip_theme", next);
     document.documentElement.setAttribute("data-theme", next);
   };
 
@@ -51,8 +51,8 @@ export default function Navbar() {
         <div className="mx-auto flex h-[52px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <Link href={getLocalizedHref("/")} className="flex items-center gap-3 group">
-          <img src="/flyclip-icon.png" width="30" height="30" alt="" />
-          <span className="font-bold text-xl tracking-tight text-[var(--foreground)]">FlyClip</span>
+          <img src="/mioclip-icon.png" width="30" height="30" alt="" />
+          <span className="font-bold text-xl tracking-tight text-[var(--foreground)]">MioClip</span>
         </Link>
 
         {/* Desktop Nav */}
@@ -139,7 +139,7 @@ export default function Navbar() {
           </button>
 
           <a
-            href="https://github.com/flyclip-app/flyclip"
+            href="https://github.com/mioclip/mioclip"
             target="_blank"
             rel="noreferrer"
             className="w-9 h-9 flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--well)] text-[var(--secondary)] hover:text-[var(--foreground)] hover:border-[var(--border)] transition-colors"

@@ -55,12 +55,12 @@ export default function Home() {
           <div className="overflow-hidden rounded-[20px] shadow-[var(--stage-shadow)]">
             <img
               src={lang === "zh" ? "/images/banner-zh.webp" : "/images/banner-en.webp"}
-              alt={lang === "zh" ? "FlyClip 高性能原生桌面概览海报" : "FlyClip native Windows workbench overview poster"}
+              alt={lang === "zh" ? "MioClip 高性能原生桌面概览海报" : "MioClip native Windows workbench overview poster"}
               className="block w-full object-cover dark:hidden"
             />
             <img
               src={lang === "zh" ? "/images/banner-zh-dark.webp" : "/images/banner-en-dark.webp"}
-              alt={lang === "zh" ? "FlyClip 高性能原生桌面概览海报（深色模式）" : "FlyClip native Windows workbench overview poster (Dark mode)"}
+              alt={lang === "zh" ? "MioClip 高性能原生桌面概览海报（深色模式）" : "MioClip native Windows workbench overview poster (Dark mode)"}
               className="hidden w-full object-cover dark:block"
             />
           </div>

@@ -17,8 +17,8 @@ export default function DevGeneratorPage() {
         </h1>
         <p className="text-[var(--secondary)]">
           {lang === "en"
-            ? "Visually configure and generate compliant FlyClip Config.yaml extension manifests in real time."
-            : "通过下方可视化表单快速配置并实时生成符合 FlyClip 原生规范的 Config.yaml。"}
+            ? "Visually configure and generate compliant MioClip Config.yaml extension manifests in real time."
+            : "通过下方可视化表单快速配置并实时生成符合 MioClip 原生规范的 Config.yaml。"}
         </p>
       </div>
 

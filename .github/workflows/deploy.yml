@@ -17,8 +17,8 @@ jobs:
           path: site
       - uses: actions/checkout@v4
         with:
-          repository: flyclip-app/flyclip-extensions
-          path: flyclip-extensions
+          repository: mioclip/mioclip-extensions
+          path: mioclip-extensions
       - uses: actions/setup-node@v4
         with:
           node-version: 24

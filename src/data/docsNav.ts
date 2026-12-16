@@ -19,7 +19,7 @@ export function getGuideNav(lang: Language): NavSection[] {
       {
         title: "Ecosystem & Resources",
         items: [
-          { title: "Extension Hub (40+)", href: "/extensions" },
+          { title: "Extension Hub (95+)", href: "/extensions" },
           { title: "Developer Reference", href: "/dev" },
           { title: "Download Center", href: "/download" },
         ],
@@ -43,7 +43,7 @@ export function getGuideNav(lang: Language): NavSection[] {
     {
       title: "产品与生态",
       items: [
-        { title: "扩展中心 (40+)", href: "/extensions" },
+        { title: "扩展中心 (95+)", href: "/extensions" },
         { title: "开发者参考 (Reference)", href: "/dev" },
         { title: "下载中心 (Download)", href: "/download" },
       ],
@@ -61,7 +61,7 @@ export function getDevNav(lang: Language): NavSection[] {
           { title: "AI Skill for Assistants", href: "/dev/ai-skill", badge: "AI" },
           { title: "Rule Subscription Spec", href: "/dev/rules", badge: "New" },
           { title: "Live Extension Generator", href: "/dev/generator", badge: "Live" },
-          { title: "Package Structure (.flyclipext)", href: "/dev/packages" },
+          { title: "Package Structure (.mioclipext)", href: "/dev/packages" },
           { title: "Config Specification", href: "/dev/config" },
           { title: "Options & Schema", href: "/dev/options" },
           { title: "Action Types & Scripts", href: "/dev/actions" },
@@ -88,7 +88,7 @@ export function getDevNav(lang: Language): NavSection[] {
         { title: "AI 扩展开发 Skill 指南", href: "/dev/ai-skill", badge: "AI" },
         { title: "订阅规则集开发规范", href: "/dev/rules", badge: "New" },
         { title: "在线扩展生成器", href: "/dev/generator", badge: "Live" },
-        { title: "扩展包结构 (.flyclipext)", href: "/dev/packages" },
+        { title: "扩展包结构 (.mioclipext)", href: "/dev/packages" },
         { title: "Config 配置文件规范", href: "/dev/config" },
         { title: "参数选项定义 (Options)", href: "/dev/options" },
         { title: "动作类型与脚本 (Actions)", href: "/dev/actions" },

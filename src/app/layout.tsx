@@ -5,11 +5,11 @@ import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://flyclip-app.github.io"),
-  title: "FlyClip - Windows 极速划词快捷动作工具 | 40+ 丰富扩展生态",
-  description: "专为 Windows 打造的下一代划词动作与剪贴板增强工具。零延迟划选弹窗、40+ 官方精选扩展、全功能参数配置选项、内置轻量 QuickJS 与跨平台原生引擎。",
+  metadataBase: new URL("https://mioclip.github.io"),
+  title: "MioClip - Windows 极速划词快捷动作工具 | 95+ 丰富扩展生态",
+  description: "专为 Windows 打造的下一代划词动作与剪贴板增强工具。零延迟划选弹窗、95+ 官方精选扩展、全功能参数配置选项、内置轻量 QuickJS 与跨平台原生引擎。",
   icons: {
-    apple: "/flyclip-icon.png",
+    apple: "/mioclip-icon.png",
   },
   alternates: {
     canonical: "/",

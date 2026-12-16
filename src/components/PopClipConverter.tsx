@@ -88,50 +88,50 @@ function modernizeJavaScript(code: string): { code: string; changed: boolean } {
   let updated = code;
   let changed = false;
 
-  // popclip.input.matchedText -> flyclip.input.matched
+  // popclip.input.matchedText -> mioclip.input.matched
   if (updated.includes("popclip.input.matchedText")) {
-    updated = updated.replace(/popclip\.input\.matchedText/g, "flyclip.input.matched");
+    updated = updated.replace(/popclip\.input\.matchedText/g, "mioclip.input.matched");
     changed = true;
   }
-  // popclip.input.text -> flyclip.input.text
+  // popclip.input.text -> mioclip.input.text
   if (updated.includes("popclip.input.text")) {
-    updated = updated.replace(/popclip\.input\.text/g, "flyclip.input.text");
+    updated = updated.replace(/popclip\.input\.text/g, "mioclip.input.text");
     changed = true;
   }
-  // popclip.copyText( -> flyclip.copy(
+  // popclip.copyText( -> mioclip.copy(
   if (updated.includes("popclip.copyText(")) {
-    updated = updated.replace(/popclip\.copyText\(/g, "flyclip.copy(");
+    updated = updated.replace(/popclip\.copyText\(/g, "mioclip.copy(");
     changed = true;
   }
-  // popclip.pasteText( -> flyclip.paste(
+  // popclip.pasteText( -> mioclip.paste(
   if (updated.includes("popclip.pasteText(")) {
-    updated = updated.replace(/popclip\.pasteText\(/g, "flyclip.paste(");
+    updated = updated.replace(/popclip\.pasteText\(/g, "mioclip.paste(");
     changed = true;
   }
-  // pasteboard.text = ... -> flyclip.copy(...)
+  // pasteboard.text = ... -> mioclip.copy(...)
   const pbWriteRegex = /pasteboard\.text\s*=\s*([^;\n]+);?/g;
   if (pbWriteRegex.test(updated)) {
-    updated = updated.replace(pbWriteRegex, "flyclip.copy($1);");
+    updated = updated.replace(pbWriteRegex, "mioclip.copy($1);");
     changed = true;
   }
-  // pasteboard.text (read) -> flyclip.readClipboard()
+  // pasteboard.text (read) -> mioclip.readClipboard()
   if (updated.includes("pasteboard.text")) {
-    updated = updated.replace(/pasteboard\.text/g, "flyclip.readClipboard()");
+    updated = updated.replace(/pasteboard\.text/g, "mioclip.readClipboard()");
     changed = true;
   }
-  // popclip.openUrl -> flyclip.openUrl
+  // popclip.openUrl -> mioclip.openUrl
   if (updated.includes("popclip.openUrl")) {
-    updated = updated.replace(/popclip\.openUrl/g, "flyclip.openUrl");
+    updated = updated.replace(/popclip\.openUrl/g, "mioclip.openUrl");
     changed = true;
   }
-  // popclip.options. -> flyclip.options.
+  // popclip.options. -> mioclip.options.
   if (updated.includes("popclip.options.")) {
-    updated = updated.replace(/popclip\.options\./g, "flyclip.options.");
+    updated = updated.replace(/popclip\.options\./g, "mioclip.options.");
     changed = true;
   }
-  // popclip.showText -> flyclip.showText
+  // popclip.showText -> mioclip.showText
   if (updated.includes("popclip.showText")) {
-    updated = updated.replace(/popclip\.showText/g, "flyclip.showText");
+    updated = updated.replace(/popclip\.showText/g, "mioclip.showText");
     changed = true;
   }
 
@@ -194,24 +194,24 @@ export default function PopClipConverter() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Convert raw object or plist dictionary into FlyClip Extension Model
-  const convertDictToFlyClip = (dict: Record<string, any>, originalFormat: "plist" | "yaml" | "json"): ConversionReport => {
+  // Convert raw object or plist dictionary into MioClip Extension Model
+  const convertDictToMioClip = (dict: Record<string, any>, originalFormat: "plist" | "yaml" | "json"): ConversionReport => {
     const warnings: string[] = [];
     const fixes: string[] = [];
     const files: { name: string; content: string | Uint8Array }[] = [];
 
     const name = dict["Extension Name"] || dict["name"] || dict["title"] || "未命名扩展";
-    let id = dict["Extension Identifier"] || dict["identifier"] || dict["id"] || `com.flyclip.extension.${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+    let id = dict["Extension Identifier"] || dict["identifier"] || dict["id"] || `com.mioclip.extension.${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
     const desc = dict["Extension Description"] || dict["description"] || "";
     const icon = dict["Icon"] || dict["icon"] || "";
 
-    const flyclipConfig: Record<string, any> = {
+    const mioclipConfig: Record<string, any> = {
       name,
       identifier: id,
     };
 
-    if (desc) flyclipConfig.description = desc;
-    if (icon) flyclipConfig.icon = icon;
+    if (desc) mioclipConfig.description = desc;
+    if (icon) mioclipConfig.icon = icon;
 
     // Plist specific notices
     if (originalFormat === "plist") {
@@ -221,7 +221,7 @@ export default function PopClipConverter() {
     // Convert Options
     const rawOptions = dict["Options"] || dict["options"];
     if (Array.isArray(rawOptions) && rawOptions.length > 0) {
-      flyclipConfig.options = rawOptions.map((opt: any) => {
+      mioclipConfig.options = rawOptions.map((opt: any) => {
         const optId = opt["Option Identifier"] || opt["identifier"] || opt["id"];
         const optLabel = opt["Option Label"] || opt["label"] || optId;
         const optType = (opt["Option Type"] || opt["type"] || "string").toLowerCase();
@@ -237,14 +237,14 @@ export default function PopClipConverter() {
         if (optDefault !== undefined) convertedOpt["default value"] = String(optDefault);
         return convertedOpt;
       });
-      fixes.push(`已标准化 ${flyclipConfig.options.length} 个配置选项 (Options)`);
+      fixes.push(`已标准化 ${mioclipConfig.options.length} 个配置选项 (Options)`);
     }
 
     // Convert Actions
     const rawActions = dict["Actions"] || dict["actions"] || (dict["URL"] || dict["url"] || dict["javascript"] || dict["Script"] ? [dict] : []);
 
     if (Array.isArray(rawActions) && rawActions.length > 0) {
-      flyclipConfig.actions = rawActions.map((act: any) => {
+      mioclipConfig.actions = rawActions.map((act: any) => {
         const title = act["Title"] || act["title"] || name;
         const convertedAct: Record<string, any> = { title };
 
@@ -253,8 +253,8 @@ export default function PopClipConverter() {
         if (rawUrl) {
           let cleanUrl = rawUrl;
           if (cleanUrl.includes("{popclip text}")) {
-            cleanUrl = cleanUrl.replace(/\{popclip text\}/g, "{flyclip text}");
-            fixes.push("已将 URL 占位符 {popclip text} 升级为 {flyclip text}");
+            cleanUrl = cleanUrl.replace(/\{popclip text\}/g, "{mioclip text}");
+            fixes.push("已将 URL 占位符 {popclip text} 升级为 {mioclip text}");
           }
           convertedAct.url = cleanUrl;
         }
@@ -265,19 +265,19 @@ export default function PopClipConverter() {
           const { code, changed } = modernizeJavaScript(rawJs);
           convertedAct.javascript = code;
           if (changed) {
-            fixes.push(`已自动将动作「${title}」中的 popclip API 升级为标准 flyclip API`);
+            fixes.push(`已自动将动作「${title}」中的 popclip API 升级为标准 mioclip API`);
           }
         }
 
         // 3. AppleScript / Shell detection
         if (act["AppleScript"] || act["applescript"] || act["AppleScript File"]) {
           warnings.push(`动作「${title}」包含 macOS 专属 AppleScript，Windows 无法直接运行，已生成 JS 骨架待人工重写`);
-          convertedAct.javascript = `// 原动作使用了 macOS AppleScript，请根据 Windows 场景改写为 JS 或 flyclip.run\n// 例如：const res = flyclip.run("notepad.exe", [flyclip.input.text]);\nreturn flyclip.input.text;`;
+          convertedAct.javascript = `// 原动作使用了 macOS AppleScript，请根据 Windows 场景改写为 JS 或 mioclip.run\n// 例如：const res = mioclip.run("notepad.exe", [mioclip.input.text]);\nreturn mioclip.input.text;`;
         }
 
         if (act["Shell Script"] || act["shell script"] || act["Script File"] || act["POSIX Script"]) {
-          warnings.push(`动作「${title}」包含 POSIX Shell 脚本，建议使用 flyclip.run("cmd", [args]) 重构为跨平台 JS`);
-          convertedAct.javascript = `// 原动作使用了 POSIX Shell 脚本，推荐改写为原生 JS + flyclip.run\nconst res = flyclip.run("cmd", ["/c", "echo", flyclip.input.text]);\nreturn res.stdout.trim();`;
+          warnings.push(`动作「${title}」包含 POSIX Shell 脚本，建议使用 mioclip.run("cmd", [args]) 重构为跨平台 JS`);
+          convertedAct.javascript = `// 原动作使用了 POSIX Shell 脚本，推荐改写为原生 JS + mioclip.run\nconst res = mioclip.run("cmd", ["/c", "echo", mioclip.input.text]);\nreturn res.stdout.trim();`;
         }
 
         // 3.1 macOS Shortcuts / Automator Services
@@ -292,12 +292,12 @@ export default function PopClipConverter() {
 
         // 3.2 HTML capture
         if (act["Capture HTML"] || act["pass html"] || act["capture html"]) {
-          warnings.push(`动作「${title}」声明了 capture html / pass html，FlyClip 当前聚焦纯文本处理，富文本 HTML 捕获暂不支持`);
+          warnings.push(`动作「${title}」声明了 capture html / pass html，MioClip 当前聚焦纯文本处理，富文本 HTML 捕获暂不支持`);
         }
 
         // 3.3 Node / npm require detection
         if (rawJs && (rawJs.includes("require(") || rawJs.includes("from '") || rawJs.includes("from \""))) {
-          warnings.push(`动作「${title}」JS 中检测到外部 require/import 模块依赖。FlyClip 内置极速轻量 QuickJS，无需 node_modules，网络请求请改用内置的 await flyclip.fetch()`);
+          warnings.push(`动作「${title}」JS 中检测到外部 require/import 模块依赖。MioClip 内置极速轻量 QuickJS，无需 node_modules，网络请求请改用内置的 await mioclip.fetch()`);
         }
 
         // 4. Key Combo
@@ -347,13 +347,13 @@ export default function PopClipConverter() {
       });
     }
 
-    const yamlOutput = `# flyclip extension manifest\n# Converted automatically by FlyClip DevTools\n` + objectToYaml(flyclipConfig);
+    const yamlOutput = `# mioclip extension manifest\n# Converted automatically by MioClip DevTools\n` + objectToYaml(mioclipConfig);
 
     return {
       originalFormat,
       name,
       id,
-      actionsCount: flyclipConfig.actions?.length || 0,
+      actionsCount: mioclipConfig.actions?.length || 0,
       warnings,
       fixes,
       yamlOutput,
@@ -378,7 +378,7 @@ export default function PopClipConverter() {
         // XML plist
         const fullXml = trimmed.includes("<plist") ? trimmed : `<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0">${trimmed}</plist>`;
         const parsed = parsePlistXml(fullXml);
-        res = convertDictToFlyClip(parsed, "plist");
+        res = convertDictToMioClip(parsed, "plist");
       } else {
         // Assume YAML-like key-value / snippet
         // Very basic simple YAML-like parser or JS modernize
@@ -388,38 +388,38 @@ export default function PopClipConverter() {
           res = {
             originalFormat: "yaml",
             name: "已转换 JavaScript 脚本",
-            id: "com.flyclip.extension.custom-script",
+            id: "com.mioclip.extension.custom-script",
             actionsCount: 1,
             warnings: [],
-            fixes: ["已将 JS 脚本中的 popclip.* 自动重写为 flyclip.*"],
-            yamlOutput: `# flyclip inline action\nactions:\n  - title: 自定义脚本\n    javascript: |\n${code.split("\n").map(l => "      " + l).join("\n")}\n`,
+            fixes: ["已将 JS 脚本中的 popclip.* 自动重写为 mioclip.*"],
+            yamlOutput: `# mioclip inline action\nactions:\n  - title: 自定义脚本\n    javascript: |\n${code.split("\n").map(l => "      " + l).join("\n")}\n`,
             files: [],
           };
         } else {
           // Text contains YAML headers
           let cleanYaml = trimmed;
           if (cleanYaml.includes("{popclip text}")) {
-            cleanYaml = cleanYaml.replace(/\{popclip text\}/g, "{flyclip text}");
+            cleanYaml = cleanYaml.replace(/\{popclip text\}/g, "{mioclip text}");
           }
           if (cleanYaml.includes("popclip.input.")) {
-            cleanYaml = cleanYaml.replace(/popclip\.input\.matchedText/g, "flyclip.input.matched");
-            cleanYaml = cleanYaml.replace(/popclip\.input\.text/g, "flyclip.input.text");
+            cleanYaml = cleanYaml.replace(/popclip\.input\.matchedText/g, "mioclip.input.matched");
+            cleanYaml = cleanYaml.replace(/popclip\.input\.text/g, "mioclip.input.text");
           }
           if (cleanYaml.includes("popclip.copyText(")) {
-            cleanYaml = cleanYaml.replace(/popclip\.copyText\(/g, "flyclip.copy(");
+            cleanYaml = cleanYaml.replace(/popclip\.copyText\(/g, "mioclip.copy(");
           }
           if (cleanYaml.includes("popclip.pasteText(")) {
-            cleanYaml = cleanYaml.replace(/popclip\.pasteText\(/g, "flyclip.paste(");
+            cleanYaml = cleanYaml.replace(/popclip\.pasteText\(/g, "mioclip.paste(");
           }
 
           res = {
             originalFormat: "yaml",
             name: "已转换配置",
-            id: "com.flyclip.extension.converted",
+            id: "com.mioclip.extension.converted",
             actionsCount: 1,
             warnings: [],
             fixes: ["已完成 YAML 语法与 API 现代规范化"],
-            yamlOutput: cleanYaml.startsWith("# flyclip") ? cleanYaml : `# flyclip extension manifest\n${cleanYaml}`,
+            yamlOutput: cleanYaml.startsWith("# mioclip") ? cleanYaml : `# mioclip extension manifest\n${cleanYaml}`,
             files: [],
           };
         }
@@ -446,13 +446,13 @@ export default function PopClipConverter() {
         const text = await file.text();
         const fullXml = text.includes("<plist") ? text : `<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0">${text}</plist>`;
         const parsed = parsePlistXml(fullXml);
-        const res = convertDictToFlyClip(parsed, "plist");
+        const res = convertDictToMioClip(parsed, "plist");
         setReport(res);
       } else if (file.name.endsWith(".yaml") || file.name.endsWith(".yml") || file.name.endsWith(".json")) {
         const text = await file.text();
         setInputText(text);
         handleConvertText();
-      } else if (file.name.endsWith(".popclipextz") || file.name.endsWith(".zip") || file.name.endsWith(".flyclipextz")) {
+      } else if (file.name.endsWith(".popclipextz") || file.name.endsWith(".zip") || file.name.endsWith(".mioclipextz")) {
         const zip = new JSZip();
         const loadedZip = await zip.loadAsync(file);
 
@@ -491,24 +491,24 @@ export default function PopClipConverter() {
         let res: ConversionReport;
         if (isPlist) {
           const parsed = parsePlistXml(configContent);
-          res = convertDictToFlyClip(parsed, "plist");
+          res = convertDictToMioClip(parsed, "plist");
         } else {
           setInputText(configContent);
           const { code } = modernizeJavaScript(configContent);
           let cleanYaml = configContent;
-          if (cleanYaml.includes("{popclip text}")) cleanYaml = cleanYaml.replace(/\{popclip text\}/g, "{flyclip text}");
-          if (cleanYaml.includes("popclip.input.")) cleanYaml = cleanYaml.replace(/popclip\.input\.matchedText/g, "flyclip.input.matched").replace(/popclip\.input\.text/g, "flyclip.input.text");
-          if (cleanYaml.includes("popclip.copyText(")) cleanYaml = cleanYaml.replace(/popclip\.copyText\(/g, "flyclip.copy(");
-          if (cleanYaml.includes("popclip.pasteText(")) cleanYaml = cleanYaml.replace(/popclip\.pasteText\(/g, "flyclip.paste(");
+          if (cleanYaml.includes("{popclip text}")) cleanYaml = cleanYaml.replace(/\{popclip text\}/g, "{mioclip text}");
+          if (cleanYaml.includes("popclip.input.")) cleanYaml = cleanYaml.replace(/popclip\.input\.matchedText/g, "mioclip.input.matched").replace(/popclip\.input\.text/g, "mioclip.input.text");
+          if (cleanYaml.includes("popclip.copyText(")) cleanYaml = cleanYaml.replace(/popclip\.copyText\(/g, "mioclip.copy(");
+          if (cleanYaml.includes("popclip.pasteText(")) cleanYaml = cleanYaml.replace(/popclip\.pasteText\(/g, "mioclip.paste(");
 
           res = {
             originalFormat: "yaml",
             name: "已转换扩展包",
-            id: "com.flyclip.extension.converted-package",
+            id: "com.mioclip.extension.converted-package",
             actionsCount: 1,
             warnings: [],
             fixes: ["已完成压缩包内 Config.yaml 与 JS 脚本的现代规范化"],
-            yamlOutput: cleanYaml.startsWith("# flyclip") ? cleanYaml : `# flyclip extension manifest\n${cleanYaml}`,
+            yamlOutput: cleanYaml.startsWith("# mioclip") ? cleanYaml : `# mioclip extension manifest\n${cleanYaml}`,
             files: accompanyingFiles,
           };
         }
@@ -529,8 +529,8 @@ export default function PopClipConverter() {
     }
   };
 
-  // Download .flyclipextz archive
-  const handleDownloadFlyclipExtz = async () => {
+  // Download .mioclipextz archive
+  const handleDownloadMioclipExtz = async () => {
     if (!report) return;
     const zip = new JSZip();
     zip.file("Config.yaml", report.yamlOutput);
@@ -546,7 +546,7 @@ export default function PopClipConverter() {
     const safeName = (report.name || "extension").replace(/[^a-zA-Z0-9_\-\u4e00-\u9fa5]+/g, "_");
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
-    link.download = `${safeName}.flyclipextz`;
+    link.download = `${safeName}.mioclipextz`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -751,7 +751,7 @@ popclip.pasteText();`);
                   <span>{copied ? t("converter.copied") : t("converter.copyYaml")}</span>
                 </button>
                 <button
-                  onClick={handleDownloadFlyclipExtz}
+                  onClick={handleDownloadMioclipExtz}
                   className="px-3 py-1.5 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-xs font-semibold text-[var(--action-text)] flex items-center gap-1.5 transition-colors shadow-sm"
                 >
                   <Download size={14} />
@@ -771,7 +771,7 @@ popclip.pasteText();`);
               <strong>{lang === "zh" ? "安装方式：" : "Installation: "}</strong>{t("converter.installGuide")}
             </div>
             <a
-              href={`flyclip://install-extension?name=${encodeURIComponent(report.name)}&data=${encodeURIComponent(report.yamlOutput)}`}
+              href={`mioclip://install-extension?name=${encodeURIComponent(report.name)}&data=${encodeURIComponent(report.yamlOutput)}`}
               className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-bold transition-colors"
             >
               <span>{t("converter.oneClickInstall")}</span>

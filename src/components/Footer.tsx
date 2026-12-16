@@ -14,11 +14,11 @@ export default function Footer() {
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-[var(--ink)]">
               <img
-                src="/flyclip-icon.png"
-                alt="FlyClip"
+                src="/mioclip-icon.png"
+                alt="MioClip"
                 className="h-5 w-5 rounded-[5px] object-cover"
               />
-              <span className="font-semibold tracking-tight">FlyClip</span>
+              <span className="font-semibold tracking-tight">MioClip</span>
               <span className="text-[var(--ink-muted)]">· GPL-3.0</span>
             </div>
             <p className="max-w-lg leading-relaxed text-[var(--ink-muted)]">{lang === "zh" ? "Windows 原生划词工具条。" : "The native selection toolbar for Windows."}</p>

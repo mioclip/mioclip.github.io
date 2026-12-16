@@ -8,8 +8,8 @@ export default function HeroDemo() {
   const { lang } = useI18n();
   const [text, setText] = useState(
     lang === "en"
-      ? "FlyClip provides instant text actions on Windows with zero latency."
-      : "FlyClip 专为 Windows 打造，提供零延迟的即时文本划词动作体验。"
+      ? "MioClip provides instant text actions on Windows with zero latency."
+      : "MioClip 专为 Windows 打造，提供零延迟的即时文本划词动作体验。"
   );
   const [output, setOutput] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -17,13 +17,13 @@ export default function HeroDemo() {
 
   const samples = lang === "en"
     ? [
-        { icon: Globe, label: "Translate Demo", value: "FlyClip provides instant text actions on Windows with zero latency." },
+        { icon: Globe, label: "Translate Demo", value: "MioClip provides instant text actions on Windows with zero latency." },
         { icon: Calculator, label: "Math Calc", value: "128 * 1024 / 4" },
         { icon: Type, label: "Case Convert", value: "get_user_profile_data" },
         { icon: Clock, label: "Unix Timestamp", value: "1773676800" },
       ]
     : [
-        { icon: Globe, label: "翻译示例", value: "FlyClip provides instant text actions on Windows with zero latency." },
+        { icon: Globe, label: "翻译示例", value: "MioClip provides instant text actions on Windows with zero latency." },
         { icon: Calculator, label: "数学计算", value: "128 * 1024 / 4" },
         { icon: Type, label: "命名转换", value: "get_user_profile_data" },
         { icon: Clock, label: "Unix 时间戳", value: "1773676800" },
@@ -38,8 +38,8 @@ export default function HeroDemo() {
     } else if (type === "translate") {
       setOutput(
         lang === "en"
-          ? "Translation: FlyClip is an ultra-fast text selection action tool for Windows."
-          : "Google 翻译: FlyClip 在 Windows 上提供零延迟的即时文本划词动作。"
+          ? "Translation: MioClip is an ultra-fast text selection action tool for Windows."
+          : "Google 翻译: MioClip 在 Windows 上提供零延迟的即时文本划词动作。"
       );
     } else if (type === "upper") {
       const upper = text.toUpperCase();
@@ -93,7 +93,7 @@ export default function HeroDemo() {
         ))}
       </div>
 
-      {/* Simulated Desktop Editor & Floating FlyClip Bar */}
+      {/* Simulated Desktop Editor & Floating MioClip Bar */}
       <div className="relative pt-10">
         {/* Floating Bar */}
         <div className="absolute top-0 left-6 z-20 flex items-center gap-1 p-1.5 bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-2xl animate-in fade-in zoom-in-95 duration-200">

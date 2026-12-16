@@ -14,7 +14,7 @@ export default function GuideSettingsPage() {
           <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">User Guide / Settings</div>
           <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">Preferences & Settings</h1>
           <p className="text-[var(--secondary)]">
-            Customize FlyClip&apos;s interactions, visual appearance, and system integration through the Preferences panel.
+            Customize MioClip&apos;s interactions, visual appearance, and system integration through the Preferences panel.
           </p>
         </div>
 
@@ -24,7 +24,7 @@ export default function GuideSettingsPage() {
           <div className="space-y-4">
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
               <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">Start with Windows</h3>
-              <p className="text-xs text-[var(--secondary)]">When enabled, FlyClip launches automatically in the system tray on startup, ready at all times.</p>
+              <p className="text-xs text-[var(--secondary)]">When enabled, MioClip launches automatically in the system tray on startup, ready at all times.</p>
             </div>
 
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
@@ -64,7 +64,7 @@ export default function GuideSettingsPage() {
         <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">User Guide / Settings</div>
         <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">偏好设置 (Settings)</h1>
         <p className="text-[var(--secondary)]">
-          通过偏好设置面板，您可以随心所欲定制 FlyClip 的交互行为、显示样式与系统集成。
+          通过偏好设置面板，您可以随心所欲定制 MioClip 的交互行为、显示样式与系统集成。
         </p>
       </div>
 
@@ -74,7 +74,7 @@ export default function GuideSettingsPage() {
         <div className="space-y-4">
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
             <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">开机自动启动 (Start with Windows)</h3>
-            <p className="text-xs text-[var(--secondary)]">开启后 FlyClip 会在系统启动时自动在托盘中常驻运行，随时待命。</p>
+            <p className="text-xs text-[var(--secondary)]">开启后 MioClip 会在系统启动时自动在托盘中常驻运行，随时待命。</p>
           </div>
 
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
