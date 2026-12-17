@@ -43,7 +43,7 @@ export default function DevConfigPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">icon</td>
                   <td className="py-3 px-3">String</td>
-                  <td className="py-3 px-3">Icon declaration. Supports text (e.g. <code>GT</code>) or Iconify IDs (e.g. <code>iconify:mdi:translate</code>).</td>
+                  <td className="py-3 px-3">Icon declaration. Supports inline <code>&lt;svg&gt;</code> (≤ 8 KB, ≤ 128 primitives, <code>currentColor</code> recommended), 90+ built-in offline Lucide icon names (with offline <code>iconify:</code> fallback), or <code>text</code> / <code>text:&lt;label&gt;</code>.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">description</td>
@@ -95,7 +95,7 @@ export default function DevConfigPage() {
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">icon</td>
                   <td className="py-3 px-3">String</td>
                   <td className="py-3 px-3">
-                    Icon identifier: built-in (<code>copy</code>, <code>paste</code>, <code>search</code>, <code>link</code>, <code>mail</code>, <code>upper</code>, <code>lower</code>), glyph text (e.g. <code>Aa</code>), or <code>iconify:mdi:translate</code>.
+                    Icon identifier: inline <code>&lt;svg&gt;</code> (≤ 8 KB), built-in Lucide icons (<code>copy</code>, <code>paste</code>, <code>search</code>, <code>translate</code>, <code>sparkles</code>, <code>code</code>, etc.), <code>text</code> / <code>text:AI</code>, or offline-mapped <code>iconify:...</code>.
                   </td>
                 </tr>
                 <tr>
@@ -311,7 +311,7 @@ actions:
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">icon</td>
                 <td className="py-3 px-3">String</td>
-                <td className="py-3 px-3">图标声明。支持纯文本（如 <code>GT</code>）或 Iconify 图标（如 <code>iconify:mdi:translate</code>）。</td>
+                <td className="py-3 px-3">图标声明。支持内联 <code>&lt;svg&gt;</code>（≤ 8 KB、≤ 128 图元，建议 <code>currentColor</code> 自适应明暗主题）、90+ 内置离线 Lucide 图标名（支持 <code>iconify:</code> 离线回退），以及 <code>text</code> / <code>text:&lt;短文本&gt;</code>。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">description</td>
@@ -363,7 +363,7 @@ actions:
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">icon</td>
                 <td className="py-3 px-3">String</td>
                 <td className="py-3 px-3">
-                  动作图标：内置关键字（<code>copy</code>、<code>paste</code>、<code>search</code>、<code>link</code>、<code>mail</code>、<code>upper</code>、<code>lower</code>）、自定义单字（如 <code>Aa</code>）或 <code>iconify:...</code>。
+                  动作图标：内联 <code>&lt;svg&gt;</code>（≤ 8 KB）、内置图标名（<code>copy</code>、<code>paste</code>、<code>search</code>、<code>translate</code>、<code>sparkles</code>、<code>code</code> 等）、<code>text</code> / <code>text:译</code>，或离线映射的 <code>iconify:...</code>。
                 </td>
               </tr>
               <tr>

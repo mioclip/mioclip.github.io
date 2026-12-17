@@ -41,6 +41,16 @@ export default function GuideSettingsPage() {
               <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">Global Passive Hotkey</h3>
               <p className="text-xs text-[var(--secondary)]">Customize global shortcut keys for passive trigger mode (e.g., <code>Ctrl+Alt+Q</code> or <code>Alt+Space</code>).</p>
             </div>
+
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">Click Feedback</h3>
+              <p className="text-xs text-[var(--secondary)]">Choose between displaying an Apple-style confirmation capsule pill after clicking a toolbar action (default) or disabling click confirmation feedback.</p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">Silent Startup</h3>
+              <p className="text-xs text-[var(--secondary)]">Launch directly into the system tray with a brief status HUD banner instead of opening the main window on startup.</p>
+            </div>
           </div>
         </div>
 
@@ -90,6 +100,16 @@ export default function GuideSettingsPage() {
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
             <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">全局被动唤醒热键 (Passive Hotkey)</h3>
             <p className="text-xs text-[var(--secondary)]">自定义被动模式下的键盘快捷键组合（例如 <code>Ctrl+Alt+Q</code> 或 <code>Alt+Space</code>）。</p>
+          </div>
+
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+            <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">点击反馈 (Click Feedback)</h3>
+            <p className="text-xs text-[var(--secondary)]">点击弹出条动作后，可选择展示 Apple 风格确认胶囊提示（默认）或关闭点击确认反馈。</p>
+          </div>
+
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+            <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">静默启动 (Silent Startup)</h3>
+            <p className="text-xs text-[var(--secondary)]">启动时不弹出主设置窗口，仅驻留后台托盘并显示一条轻量就绪提示横幅。</p>
           </div>
         </div>
       </div>

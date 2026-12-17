@@ -68,6 +68,21 @@ export default function GuideExtensionsPage() {
           </div>
         </div>
 
+        {/* Extension Management & Custom Icons */}
+        <div className="space-y-4">
+          <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">Extension Management &amp; Appearance</h2>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)] text-sm">Source Badges &amp; Batch Cloud Updates</h3>
+              <p className="text-xs text-[var(--secondary)]">Extensions are clearly tagged as Cloud (updatable), Local, or Built-in. Click the cloud-download toolbar button to check and upgrade all cloud extensions at once, or click the trash button to safely uninstall external extensions.</p>
+            </div>
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)] text-sm">Standalone Icon Customizer</h3>
+              <p className="text-xs text-[var(--secondary)]">Click any extension icon tile or palette button to customize its toolbar appearance (90+ built-in icons, short custom text, or inline &lt;svg&gt; up to 8 KB) with a live capsule preview and one-click reset.</p>
+            </div>
+          </div>
+        </div>
+
         {/* URL Scheme Protocol Spec */}
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">mioclip:// Protocol Specification</h2>
@@ -166,6 +181,21 @@ export default function GuideExtensionsPage() {
             <p className="text-xs sm:text-sm text-[var(--secondary)]">
               在系统扩展目录 <code>%LOCALAPPDATA%\com.unifan.mioclip\extensions\</code> 下新建 <code>MyTool.mioclipext</code> 文件夹并放置 <code>Config.yaml</code> 即可进行实时本地调试。
             </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Extension Management & Custom Icons */}
+      <div className="space-y-4">
+        <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">扩展管理、批量更新与图标自定义</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+            <h3 className="font-bold text-[var(--foreground)] text-sm">来源徽章、批量更新与卸载</h3>
+            <p className="text-xs text-[var(--secondary)]">列表清晰区分云端、本地与内置扩展。顶部提供「更新所有云端扩展」一键检测并批量升级；所有外部扩展支持通过删除按钮安全卸载并清理关联配置。</p>
+          </div>
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+            <h3 className="font-bold text-[var(--foreground)] text-sm">独立图标外观定制</h3>
+            <p className="text-xs text-[var(--secondary)]">点击扩展图标或调色板按钮可打开独立的外观弹窗，支持从 90+ 内置图标库、自定义短文字（如 <code>译</code> / <code>AI</code>）或 ≤ 8 KB 内联 SVG 中切换并实时预览，随时恢复默认。</p>
           </div>
         </div>
       </div>
