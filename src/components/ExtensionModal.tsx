@@ -3,7 +3,7 @@ import CopyInstallLink from './CopyInstallLink';
 
 import { ExtensionItem, getExtensionPackageName } from "@/data/extensions";
 import { X, Copy, Check, Download, PackagePlus, ArrowRight, ExternalLink } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useI18n } from "@/i18n/LanguageContext";
 import ExtensionIcon from "@/components/ExtensionIcon";
@@ -17,6 +17,7 @@ interface Props {
 export default function ExtensionModal({ extension, autoTriggerInstall, onClose }: Props) {
   const [copied, setCopied] = useState(false);
   const [schemeInvoked, setSchemeInvoked] = useState(false);
+  const backdropMouseDownRef = useRef(false);
   const { lang, getLocalizedHref } = useI18n();
   const zh = lang === "zh";
 
@@ -27,6 +28,35 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
       setSchemeInvoked(false);
     }
   }, [extension, autoTriggerInstall]);
+
+  useEffect(() => {
+    if (!extension) return;
+
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+    const prevBodyPaddingRight = body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - html.clientWidth;
+
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+      body.style.paddingRight = prevBodyPaddingRight;
+    };
+  }, [extension, onClose]);
 
   if (!extension) return null;
 
@@ -51,7 +81,20 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
+    <div
+      role="dialog"
+      aria-modal="true"
+      onMouseDown={(e) => {
+        backdropMouseDownRef.current = e.target === e.currentTarget;
+      }}
+      onClick={(e) => {
+        if (backdropMouseDownRef.current && e.target === e.currentTarget) {
+          onClose();
+        }
+        backdropMouseDownRef.current = false;
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm overscroll-contain animate-in fade-in duration-200"
+    >
       <div className="w-full max-w-2xl bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
         <div className="p-5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--well)]">
@@ -77,7 +120,7 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
         </div>
 
         {/* Body */}
-        <div className="p-4 sm:p-6 overflow-y-auto space-y-6 text-sm text-[var(--secondary)]">
+        <div className="p-4 sm:p-6 overflow-y-auto overscroll-contain space-y-6 text-sm text-[var(--secondary)]">
           {/* Active Invocation Banner if triggered */}
           {schemeInvoked && (
             <div className="p-4 rounded-xl bg-[var(--card-hover)] border border-[var(--border)] text-xs sm:text-sm text-[var(--accent)] space-y-2 animate-in fade-in duration-300">
