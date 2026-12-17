@@ -1,9 +1,24 @@
 const fs = require('fs');
 const path = require('path');
 const YAML = require('yaml');
+const JSZip = require('jszip');
 
 const extRepoDir = path.resolve(__dirname, '../../mioclip-extensions/extensions');
 const outputFile = path.resolve(__dirname, '../src/data/extensions.ts');
+const downloadsDir = path.resolve(__dirname, '../public/downloads/extensions');
+
+function addDirToZip(zip, dirPath, prefix = '') {
+  const entries = fs.readdirSync(dirPath, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
+  for (const entry of entries) {
+    const fullPath = path.join(dirPath, entry.name);
+    const relPath = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      addDirToZip(zip, fullPath, relPath);
+    } else if (entry.isFile()) {
+      zip.file(relPath, fs.readFileSync(fullPath), { date: new Date(0) });
+    }
+  }
+}
 
 if (!fs.existsSync(extRepoDir)) {
   console.warn(`[WARN] mioclip-extensions repo not found at ${extRepoDir}, keeping existing extensions.ts`);
@@ -251,5 +266,40 @@ for (const item of items) {
 
 tsContent += `];\n`;
 
-fs.writeFileSync(outputFile, tsContent, 'utf8');
-console.log(`[SUCCESS] Synced ${items.length} extensions from mioclip-extensions into ${outputFile}`);
+async function main() {
+  fs.writeFileSync(outputFile, tsContent, 'utf8');
+
+  fs.mkdirSync(downloadsDir, { recursive: true });
+  const expectedArchives = new Set();
+
+  for (const folder of folders) {
+    const folderPath = path.join(extRepoDir, folder);
+    const baseName = folder.replace(/\.mioclipext$/, '');
+    const archiveName = `${baseName}.mioclipextz`;
+    expectedArchives.add(archiveName);
+
+    const zip = new JSZip();
+    addDirToZip(zip, folderPath);
+    const buffer = await zip.generateAsync({
+      type: 'nodebuffer',
+      compression: 'DEFLATE',
+      compressionOptions: { level: 9 },
+    });
+    fs.writeFileSync(path.join(downloadsDir, archiveName), buffer);
+  }
+
+  for (const existing of fs.readdirSync(downloadsDir)) {
+    if (existing.endsWith('.mioclipextz') && !expectedArchives.has(existing)) {
+      fs.unlinkSync(path.join(downloadsDir, existing));
+    }
+  }
+
+  console.log(
+    `[SUCCESS] Synced ${items.length} extensions and packed ${expectedArchives.size} .mioclipextz archives`
+  );
+}
+
+main().catch((err) => {
+  console.error('[ERROR] Failed to sync extensions:', err);
+  process.exit(1);
+});
