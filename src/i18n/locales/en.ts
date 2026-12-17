@@ -46,7 +46,7 @@ export const en = {
   download: {
     title: "Download MioClip for Windows",
     subtitle: "Built for Windows 10 & 11 (64-bit). Available in both standalone installer and zero-install portable zip packages.",
-    latestRelease: "Latest Release: v0.1.1",
+    latestRelease: "Latest Release: v0.1.2",
     releaseDate: "Release Date: 2026-08",
     installerTitle: "Windows Standard Setup (.exe)",
     installerDesc: "Recommended for most users. Automatically configures Start Menu shortcuts, system tray auto-launch, and global protocol handlers.",

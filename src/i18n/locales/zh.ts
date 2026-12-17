@@ -46,7 +46,7 @@ export const zh = {
   download: {
     title: "下载 MioClip 客户端",
     subtitle: "适配 Windows 10 / 11 (64-bit)，支持绿色便携免安装与标准安装包。",
-    latestRelease: "最新正式版本: v0.1.1",
+    latestRelease: "最新正式版本: v0.1.2",
     releaseDate: "发布日期: 2026-08",
     installerTitle: "Windows 标准安装包 (.exe)",
     installerDesc: "推荐常规用户使用。支持自动创建开始菜单、开机自启并提供托盘常驻守护。",
