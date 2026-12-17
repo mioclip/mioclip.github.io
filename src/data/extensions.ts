@@ -65,6 +65,7 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.json-formatter": "JSONFormatter",
   "com.mioclip.extension.kagi-search": "KagiSearch",
   "com.mioclip.extension.link-cleaner": "LinkCleaner",
+  "com.mioclip.extension.manggo": "ManggoTranslate",
   "com.mioclip.extension.markdown-tools": "MarkdownTools",
   "com.mioclip.extension.mdn-web-docs": "MDNWebDocs",
   "com.mioclip.extension.medium-search": "MediumSearch",
@@ -790,6 +791,21 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: false,
     type: "js",
     configYaml: "name:\n  en: Link Cleaner\n  zh-CN: 链接参数清洗\nversion: \"1.0.0\"\nidentifier: com.mioclip.extension.link-cleaner\ndescription:\n  en: Remove tracking query parameters (utm_*, spm, ref, fbclid, etc.) from\n    selected URLs.\n  zh-CN: 自动剔除选中文本/链接中冗余的追踪参数（如 utm_*, spm, ref, fbclid 等）。\nicon: iconify:tabler:link-off\nactions:\n  - title:\n      en: Clean URL\n      zh-CN: 清洗链接\n    identifier: clean_url\n    javascript: \"\n\n      \\            const input = mioclip.input.text.trim();\n\n      \\            const trackingKeys = new Set([\n\n      \\              'utm_source', 'utm_medium', 'utm_campaign', 'utm_term',\n      'utm_content',\n\n      \\              'spm', 'spm_id_from', 'from_source', 'from', 'ref',\n      'source',\n\n      \\              'fbclid', 'gclid', 'gclsrc', 'dclid', 'msclkid', 'twclid',\n\n      \\              '_hsenc', '_hsmi', 'mc_cid', 'mc_eid', 'yclid', 'igshid',\n\n      \\              'si', 'feature', 'share_source', 'share_medium',\n      'vd_source'\n\n      \\            ]);\n\n\n      \\            function cleanSingleUrl(raw) {\n\n      \\              try {\n\n      \\                const url = new URL(raw);\n\n      \\                const params = new URLSearchParams(url.search);\n\n      \\                const toDelete = [];\n\n      \\                for (const key of params.keys()) {\n\n      \\                  if (trackingKeys.has(key.toLowerCase()) ||\n      key.toLowerCase().startsWith('utm_')) {\n\n      \\                    toDelete.push(key);\n\n      \\                  }\n\n      \\                }\n\n      \\                toDelete.forEach(k => params.delete(k));\n\n      \\                url.search = params.toString();\n\n      \\                return url.toString();\n\n      \\              } catch (e) {\n\n      \\                return raw;\n\n      \\              }\n\n      \\            }\n\n\n      \\            // Replace URLs in text\n\n      \\            const urlRegex = /https?:\\\\/\\\\/[^\\\\s]+/gi;\n\n      \\            return input.replace(urlRegex, match =>\n      cleanSingleUrl(match));\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
+  },
+  {
+    id: "com.mioclip.extension.manggo",
+    version: "1.0.0",
+    name: "Manggo",
+    nameZh: "Manggo 翻译",
+    nameEn: "Manggo",
+    category: "translation",
+    icon: "translate",
+    description: "Invoke Windows Manggo via CLI arguments (translate, replace, read aloud, or open input window).",
+    descriptionZh: "通过命令行直接调用 Windows 端 Manggo（支持划词翻译、译文复制、替换、朗读与输入翻译）。",
+    hasOptions: true,
+    optionsCount: 2,
+    type: "js",
+    configYaml: "name:\n  en: Manggo\n  zh-CN: Manggo 翻译\ndescription:\n  en: Invoke Windows Manggo via CLI arguments (translate, replace, read aloud, or open input window).\n  zh-CN: 通过命令行直接调用 Windows 端 Manggo（支持划词翻译、译文复制、替换、朗读与输入翻译）。\nversion: \"1.0.0\"\nidentifier: com.mioclip.extension.manggo\nicon: translate\nplatforms: [windows]\noptions:\n  - identifier: exe_path\n    label:\n      en: Manggo Executable\n      zh-CN: Manggo 可执行文件路径\n    description:\n      en: Auto-detected from MANGGO_EXE, Windows installation records, or %LOCALAPPDATA%\\Programs\\Manggo\\Manggo.exe. Customize or browse for portable builds.\n      zh-CN: 自动检测 MANGGO_EXE 环境变量、系统安装记录或 %LOCALAPPDATA%\\Programs\\Manggo\\Manggo.exe，也可手动浏览选择便携版。\n    type: path\n    filters: [exe]\n    default value: \"%LOCALAPPDATA%\\\\Programs\\\\Manggo\\\\Manggo.exe\"\n    detect:\n      env: [MANGGO_EXE]\n      app names: [com.pylogmon.Manggo, Manggo]\n      executable: Manggo.exe\n      candidates:\n        - \"%LOCALAPPDATA%\\\\Programs\\\\Manggo\\\\Manggo.exe\"\n        - \"%PROGRAMFILES%\\\\Manggo\\\\Manggo.exe\"\n\n  - identifier: action\n    label:\n      en: Action Mode\n      zh-CN: 调用动作\n    type: multiple\n    values:\n      - selection-text\n      - input-translation\n      - selection-translate-copy\n      - selection-translate-replace\n      - selection-read-aloud\n    value labels:\n      - 划词翻译传入原文 (selection-text)\n      - 打开输入翻译窗口 (input-translation)\n      - 翻译并复制译文 (selection-translate-copy)\n      - 翻译并替换选中原文 (selection-translate-replace)\n      - 朗读选中文字 (selection-read-aloud)\n    default value: selection-text\n\nactions:\n  - title:\n      en: Manggo\n      zh-CN: Manggo 翻译\n    javascript: |\n      const exe = (mioclip.options.exe_path || \"\").trim();\n      const action = (mioclip.options.action || \"selection-text\").trim();\n      const text = mioclip.input.text;\n\n      if (!exe) {\n        mioclip.showFailure(\"请先在扩展设置中配置 Manggo.exe 路径\");\n        return;\n      }\n      if (action === \"selection-text\" && !text.trim()) {\n        return;\n      }\n\n      const args = [\"--action\", action];\n      if (action === \"selection-text\" || action === \"input-translation\") {\n        args.push(text);\n      }\n\n      const res = mioclip.spawn(exe, args);\n      if (!res.ok) {\n        mioclip.showFailure(`启动 Manggo 失败: ${res.error}`);\n      }\n    requirements: [text]"
   },
   {
     id: "com.mioclip.extension.markdown-tools",

@@ -15,6 +15,7 @@ const folders = fs.readdirSync(extRepoDir).filter(f => f.endsWith('.mioclipext')
 const categoryMap = {
   'com.mioclip.extension.send-email': 'text_tools',
   // Translation
+  'com.mioclip.extension.manggo': 'translation',
   'com.mioclip.extension.pot-desktop': 'translation',
   'com.mioclip.extension.stranslate': 'translation',
   'com.mioclip.extension.google-translate': 'translation',

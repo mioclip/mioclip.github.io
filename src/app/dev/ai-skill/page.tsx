@@ -48,6 +48,12 @@ export default function DevAiSkillPage() {
       prompt: lang === "en"
         ? "Create a mioclip.rules/v1 JSON subscription manifest that silences remote desktop apps, switches PuTTY/MobaXterm to Ctrl+Insert / Shift+Insert with autoCopyMs, disables Hold gestures in Figma Desktop, and excludes figma.com except docs.figma.com."
         : "帮我生成一份 mioclip.rules/v1 订阅规则集 JSON：静默远控软件、把 Xshell/MobaXterm 适配为 Ctrl+Insert / Shift+Insert 并开启划词自动复制、在 Figma 客户端里仅禁用长按手势、并在浏览器中屏蔽 figma.com 但放行 docs.figma.com。"
+    },
+    {
+      title: lang === "en" ? "Desktop App CLI Integration (Path Auto-Detection + spawn)" : "本地桌面软件 CLI 联动 (路径自动检测 + spawn)",
+      prompt: lang === "en"
+        ? "Create a Windows MioClip extension that invokes my local translator/tool CLI with selected text. Declare a type: path option with env/registry/candidate detect rules and launch it non-blockingly with mioclip.spawn."
+        : "帮我写一个 Windows MioClip 扩展：选中文字后通过命令行调用本地翻译/工具软件。请使用 type: path 与 detect 自动检测安装路径（支持手动浏览），并用 mioclip.spawn 非阻塞拉起程序。"
     }
   ];
 

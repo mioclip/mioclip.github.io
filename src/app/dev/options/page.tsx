@@ -19,7 +19,7 @@ export default function DevOptionsPage() {
         </div>
 
         <div className="space-y-6">
-          <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">Four Supported Option Types</h2>
+          <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">Five Supported Option Types</h2>
 
           <div className="space-y-4">
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
@@ -68,6 +68,26 @@ export default function DevOptionsPage() {
   type: secret`}</pre>
               </div>
             </div>
+
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+              <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">5. File &amp; Executable Path (path / file)</h3>
+              <p className="text-xs text-[var(--secondary)]">
+                Renders a text field paired with a native file picker button. Supports <code>%ENV%</code> expansion (e.g. <code>%LOCALAPPDATA%</code>), optional <code>filters</code> (unrestricted by default; <code>All Files (*.*)</code> is always selectable), and declarative Windows <code>detect</code> auto-detection across environment variables, registry <code>App Paths</code> / <code>Uninstall</code> entries, and fallback candidates.
+              </p>
+              <div className="p-3 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--foreground)]">
+                <pre>{`- identifier: exe_path
+  label: Tool Executable
+  type: path
+  filters: [exe]
+  default value: "%LOCALAPPDATA%\\\\Programs\\\\MyTool\\\\MyTool.exe"
+  detect:
+    env: [MYTOOL_EXE]
+    app names: [com.example.MyTool, MyTool]
+    executable: MyTool.exe
+    candidates:
+      - "%LOCALAPPDATA%\\\\Programs\\\\MyTool\\\\MyTool.exe"`}</pre>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -96,7 +116,7 @@ export default function DevOptionsPage() {
       </div>
 
       <div className="space-y-6">
-        <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">支持的 4 种选项类型</h2>
+        <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">支持的 5 种选项类型</h2>
 
         <div className="space-y-4">
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
@@ -143,6 +163,26 @@ export default function DevOptionsPage() {
               <pre>{`- identifier: api_key
   label: OpenAI API Key
   type: secret`}</pre>
+            </div>
+          </div>
+
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+            <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">5. 文件与程序路径 (path / file)</h3>
+            <p className="text-xs text-[var(--secondary)]">
+              渲染为路径输入框与原生文件浏览按钮。支持 <code>%ENV%</code> 环境变量动态展开、可选 <code>filters</code>（默认不限制文件后缀，文件对话框始终可选 <code>All Files (*.*)</code>），以及通过 <code>detect</code> 声明式自动检测安装路径（依次读取环境变量、Windows 注册表 <code>App Paths</code> / <code>Uninstall</code> 记录与候选路径）。
+            </p>
+            <div className="p-3 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--foreground)]">
+              <pre>{`- identifier: exe_path
+  label: 可执行文件路径
+  type: path
+  filters: [exe]
+  default value: "%LOCALAPPDATA%\\\\Programs\\\\MyTool\\\\MyTool.exe"
+  detect:
+    env: [MYTOOL_EXE]
+    app names: [com.example.MyTool, MyTool]
+    executable: MyTool.exe
+    candidates:
+      - "%LOCALAPPDATA%\\\\Programs\\\\MyTool\\\\MyTool.exe"`}</pre>
             </div>
           </div>
         </div>

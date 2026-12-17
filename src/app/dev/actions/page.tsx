@@ -47,7 +47,7 @@ export default function DevActionsPage() {
                   <td className="py-3 px-3 font-mono text-[var(--foreground)] font-bold">JavaScript / TS</td>
                   <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-[var(--doc-highlight-soft)] text-[var(--doc-highlight)] font-semibold text-xs">Primary Choice</span></td>
                   <td className="py-3 px-3"><span className="text-[var(--foreground)] font-medium">Universal</span></td>
-                  <td className="py-3 px-3">Recommended. Embedded QuickJS with cross-platform native process and async HTTP fetch.</td>
+                  <td className="py-3 px-3">Recommended. Embedded QuickJS with cross-platform native commands (<code>mioclip.run</code> / <code>mioclip.spawn</code>) and async HTTP fetch.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)] font-bold">URL Template</td>
@@ -136,6 +136,9 @@ actions:
     requirements: [text]
     after: show-result`}</pre>
             </div>
+            <p className="text-xs text-[var(--secondary)]">
+              Tip: When triggering desktop GUI applications rather than capturing CLI output, use <code>mioclip.spawn(exe, args)</code> so QuickJS returns immediately and completes Windows foreground activation handoff.
+            </p>
           </div>
         </div>
 
@@ -192,7 +195,7 @@ actions:
                 <td className="py-3 px-3 font-mono text-[var(--foreground)] font-bold">JavaScript / TS</td>
                 <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-[var(--doc-highlight-soft)] text-[var(--doc-highlight)] font-semibold text-xs">推荐首选</span></td>
                 <td className="py-3 px-3"><span className="text-[var(--foreground)] font-medium">全平台通用</span></td>
-                <td className="py-3 px-3">核心推荐。内嵌 QuickJS，支持调用跨平台本地命令与网络请求。</td>
+                <td className="py-3 px-3">核心推荐。内嵌 QuickJS，支持调用跨平台本地命令（<code>mioclip.run</code> / <code>mioclip.spawn</code>）与网络请求。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)] font-bold">URL 模板动作</td>
@@ -281,6 +284,9 @@ actions:
     requirements: [text]
     after: show-result`}</pre>
           </div>
+          <p className="text-xs text-[var(--secondary)]">
+            提示：如果是直接唤起外部桌面 GUI 应用而非等待命令行输出，请改用 <code>mioclip.spawn(exe, args)</code>，避免阻塞线程并自动完成 Windows 前台窗口权限交接。
+          </p>
         </div>
       </div>
 

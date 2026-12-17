@@ -120,9 +120,15 @@ export default function DevMigrationPage() {
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-semibold text-[var(--foreground)]">CLI Command Execution</td>
-                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.run(cmd, args)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.run(cmd, args?, opts?)</td>
                   <td className="py-3 px-3 text-[var(--secondary)]"><Terminal size={15} className="inline align-text-bottom" aria-hidden="true" /> Sandbox restricted</td>
-                  <td className="py-3 px-3"><Sparkles size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>Synchronous (No await)</strong>: Returns <code>&#123; stdout, stderr, code &#125;</code> directly.</td>
+                  <td className="py-3 px-3"><Sparkles size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>Synchronous (No await)</strong>: Returns <code>&#123; stdout, stderr, code &#125;</code> directly; supports <code>&#123; showWindow &#125;</code>.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-semibold text-[var(--foreground)]">Detached Desktop App Launch</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.spawn(cmd, args?, opts?)</td>
+                  <td className="py-3 px-3 text-[var(--secondary)]">macOS AppleScript / open</td>
+                  <td className="py-3 px-3"><Sparkles size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>Non-blocking + Foreground Handoff</strong>: Launches external GUI apps reliably on first click without blocking scripts.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-semibold text-[var(--foreground)]">HTTP Network Fetch</td>
@@ -261,9 +267,15 @@ export default function DevMigrationPage() {
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-[var(--foreground)]">调用本地 CLI 命令行</td>
-                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.run(cmd, args)</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.run(cmd, args?, opts?)</td>
                 <td className="py-3 px-3 text-[var(--secondary)]"><Terminal size={15} className="inline align-text-bottom" aria-hidden="true" /> 受沙盒限制无法直接调用</td>
-                <td className="py-3 px-3"><Sparkles size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>同步函数（无需 await）</strong>：直接返回 <code>&#123; stdout, stderr, code &#125;</code>。</td>
+                <td className="py-3 px-3"><Sparkles size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>同步函数（无需 await）</strong>：直接返回 <code>&#123; stdout, stderr, code &#125;</code>，支持 <code>&#123; showWindow &#125;</code>。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-semibold text-[var(--foreground)]">非阻塞拉起桌面应用</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.spawn(cmd, args?, opts?)</td>
+                <td className="py-3 px-3 text-[var(--secondary)]">macOS AppleScript / open</td>
+                <td className="py-3 px-3"><Sparkles size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>非阻塞 + 前台权限交接</strong>：拉起外部 GUI 工具不卡顿，且确保首次点击顺利激活弹窗。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-[var(--foreground)]">网络 HTTP 请求</td>

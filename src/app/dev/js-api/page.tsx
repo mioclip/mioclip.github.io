@@ -91,9 +91,14 @@ export default function DevJsApiPage() {
                   <td className="py-3 px-3">Simulates hardware keyboard shortcuts (e.g. <code>&quot;ctrl c&quot;</code>).</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.run(cmd, args)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.run(cmd, args?, opts?)</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                   <td className="py-3 px-3">Synchronously runs a local executable CLI tool and returns <code>&#123; stdout, stderr, code &#125;</code>.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.spawn(cmd, args?, opts?)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                  <td className="py-3 px-3">Detaches and launches a desktop GUI app or CLI tool without blocking, returning <code>&#123; ok, pid, error &#125;</code> with automatic Windows foreground handoff.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.fetch(url, opts)</td>
@@ -196,28 +201,41 @@ return prefix + " " + mioclip.input.text;`}</pre>
           </div>
         </div>
 
-        {/* 5. mioclip.run */}
+        {/* 5. mioclip.run & mioclip.spawn */}
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
             <Terminal className="text-[var(--secondary)]" size={20} />
-            <span>5. Run Native Commands (mioclip.run)</span>
+            <span>5. Native Commands &amp; Detached App Launch (mioclip.run / mioclip.spawn)</span>
           </h2>
           <p className="text-xs sm:text-sm text-[var(--secondary)]">
-            Spawns a native sub-process via the Rust host layer synchronously to run local CLI utilities and capture stdout/stderr without requiring await.
+            Use <code>mioclip.run</code> when you need to wait for a CLI command and capture <code>stdout</code>/<code>stderr</code>. Use <code>mioclip.spawn</code> when launching desktop GUI apps or background tools so the script finishes immediately and grants Windows foreground focus (<code>AllowSetForegroundWindow(ASFW_ANY)</code>) on the very first click.
           </p>
 
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
             <div className="font-mono text-xs text-[var(--doc-highlight)]">
-              <strong>Signature:</strong> <code>mioclip.run(command: string, args?: string[]): &#123; stdout: string, stderr: string, code: number &#125;</code>
+              <strong>mioclip.run:</strong> <code>mioclip.run(command: string, args?: string[], options?: &#123; showWindow?: boolean, hideWindow?: boolean &#125;): &#123; stdout: string, stderr: string, code: number &#125;</code>
             </div>
 
             <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
-              <pre>{`// Example: Run git status and capture output
-const res = mioclip.run("git", ["status", "--short"]);
+              <pre>{`// Example: Run git status and capture output (console hidden by default on Windows)
+const res = mioclip.run("git", ["status", "--short"], { showWindow: false });
 if (res.code !== 0) {
   return "Git error: " + res.stderr;
 }
 return res.stdout.trim() || "Working tree clean";`}</pre>
+            </div>
+
+            <div className="font-mono text-xs text-[var(--doc-highlight)] pt-2 border-t border-[var(--border)]">
+              <strong>mioclip.spawn:</strong> <code>mioclip.spawn(command: string, args?: string[], options?: &#123; showWindow?: boolean, hideWindow?: boolean &#125;): &#123; ok: boolean, pid: number, error: string &#125;</code>
+            </div>
+
+            <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
+              <pre>{`// Example: Launch a single-instance desktop translator with foreground handoff
+const exe = (mioclip.options.exe_path || "").trim();
+const proc = mioclip.spawn(exe, ["--action", "selection-text", mioclip.input.text]);
+if (!proc.ok) {
+  mioclip.showFailure(\`Launch failed: \${proc.error}\`);
+}`}</pre>
             </div>
           </div>
         </div>
@@ -408,9 +426,14 @@ if (res.ok) {
                 <td className="py-3 px-3">底层硬件级模拟键盘按键输入（如 <code>&quot;ctrl c&quot;</code>）。</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.run(cmd, args)</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.run(cmd, args?, opts?)</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                <td className="py-3 px-3">跨平台拉起并执行本地外部命令行工具并捕获 <code>&#123; stdout, stderr, code &#125;</code>。</td>
+                <td className="py-3 px-3">跨平台同步执行本地命令行工具并捕获 <code>&#123; stdout, stderr, code &#125;</code>。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.spawn(cmd, args?, opts?)</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                <td className="py-3 px-3">非阻塞分离拉起桌面应用或进程，返回 <code>&#123; ok, pid, error &#125;</code>，并自动完成 Windows 前台激活交接。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.fetch(url, opts)</td>
@@ -518,28 +541,41 @@ mioclip.pressKey("ctrl c");`}</pre>
         </div>
       </div>
 
-      {/* 5. mioclip.run */}
+      {/* 5. mioclip.run & mioclip.spawn */}
       <div className="space-y-4">
         <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
           <Terminal className="text-[var(--secondary)]" size={20} />
-          <span>5. 执行本地命令行工具 (mioclip.run)</span>
+          <span>5. 执行本地命令与非阻塞拉起应用 (mioclip.run / mioclip.spawn)</span>
         </h2>
         <p className="text-xs sm:text-sm text-[var(--secondary)]">
-          通过 Rust 宿主在底层跨平台派生外部进程，用于调用本地可执行文件、系统工具或 CLI 命令。
+          需要等待命令退出并读取 <code>stdout</code>/<code>stderr</code> 时使用 <code>mioclip.run</code>；如果是拉起桌面 GUI 工具或后台程序，优先使用 <code>mioclip.spawn</code>——不会阻塞扩展线程，且在 Windows 上会自动执行 <code>AllowSetForegroundWindow(ASFW_ANY)</code> 前台交接，确保单实例应用首次点击即可顺畅弹出窗口。
         </p>
 
         <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
           <div className="font-mono text-xs text-[var(--doc-highlight)]">
-            <strong>函数签名：</strong> <code>mioclip.run(command: string, args?: string[]): &#123; stdout: string, stderr: string, code: number &#125;</code>
+            <strong>mioclip.run 签名：</strong> <code>mioclip.run(command: string, args?: string[], options?: &#123; showWindow?: boolean, hideWindow?: boolean &#125;): &#123; stdout: string, stderr: string, code: number &#125;</code>
           </div>
 
           <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
-            <pre>{`// 示例：调用本地 git 命令行工具并捕获输出
-const res = mioclip.run("git", ["status", "--short"]);
+            <pre>{`// 示例：调用本地 git 命令行工具并捕获输出（Windows 默认隐藏控制台黑框）
+const res = mioclip.run("git", ["status", "--short"], { showWindow: false });
 if (res.code !== 0) {
   return "Git 错误: " + res.stderr;
 }
 return res.stdout.trim() || "工作区干净";`}</pre>
+          </div>
+
+          <div className="font-mono text-xs text-[var(--doc-highlight)] pt-2 border-t border-[var(--border)]">
+            <strong>mioclip.spawn 签名：</strong> <code>mioclip.spawn(command: string, args?: string[], options?: &#123; showWindow?: boolean, hideWindow?: boolean &#125;): &#123; ok: boolean, pid: number, error: string &#125;</code>
+          </div>
+
+          <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
+            <pre>{`// 示例：非阻塞拉起桌面翻译器并自动完成 Windows 前台权限交接
+const exe = (mioclip.options.exe_path || "").trim();
+const proc = mioclip.spawn(exe, ["--action", "selection-text", mioclip.input.text]);
+if (!proc.ok) {
+  mioclip.showFailure(\`启动失败: \${proc.error}\`);
+}`}</pre>
           </div>
         </div>
       </div>
