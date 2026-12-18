@@ -1579,7 +1579,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     name: "Sotto",
     nameZh: "Sotto 翻译",
     nameEn: "Sotto",
-    category: "developer",
+    category: "translation",
     icon: "<svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.5 1.75h7A2.75 2.75 0 0 1 14.25 4.5v5a2.75 2.75 0 0 1-2.75 2.75H7.2c-.4 0-.7.1-1.05.35L3.85 14.35c-.35.25-.75.02-.75-.4v-1.7a2.75 2.75 0 0 1-1.35-2.75v-5A2.75 2.75 0 0 1 4.5 1.75Z\"/><path d=\"M9.7 5.05c-.43-.5-1.05-.7-1.64-.7-.94 0-1.6.52-1.6 1.25 0 1.62 3.4.94 3.4 2.73 0 .78-.74 1.29-1.7 1.29-.75 0-1.44-.28-1.91-.82\"/></svg>",
     description: "Invoke Windows Sotto via CLI (--translate-stdin) to pop up instant translation for selected text.",
     descriptionZh: "通过命令行标准输入（--translate-stdin）调用 Windows 端 Sotto 弹出划词翻译浮窗。",

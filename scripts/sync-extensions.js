@@ -32,6 +32,7 @@ const categoryMap = {
   // Translation
   'com.mioclip.extension.manggo': 'translation',
   'com.mioclip.extension.pot-desktop': 'translation',
+  'com.mioclip.extension.sotto': 'translation',
   'com.mioclip.extension.stranslate': 'translation',
   'com.mioclip.extension.google-translate': 'translation',
   'com.mioclip.extension.deepl-translate': 'translation',
