@@ -152,7 +152,6 @@ const categoryMap = {
   'com.mioclip.extension.notion-search': 'shopping',
   'com.mioclip.extension.todoist-task': 'shopping',
   'com.mioclip.extension.raindrop-bookmark': 'shopping',
-  'com.mioclip.extension.pocket-save': 'shopping',
   'com.mioclip.extension.wayback-machine': 'shopping',
   'com.mioclip.extension.archive-today': 'shopping',
   'com.mioclip.extension.google-maps': 'shopping',

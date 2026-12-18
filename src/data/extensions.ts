@@ -94,7 +94,6 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.paste-and-match": "PasteAndMatch",
   "com.mioclip.extension.perplexity": "Perplexity",
   "com.mioclip.extension.pinyin": "Pinyin",
-  "com.mioclip.extension.pocket-save": "PocketSave",
   "com.mioclip.extension.poor-text": "PoorText",
   "com.mioclip.extension.pot-desktop": "PotTranslate",
   "com.mioclip.extension.pubmed": "PubMed",
@@ -198,7 +197,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.archive-today",
-    version: "1.0.1",
+    version: "1.0.2",
     name: "Archive.today Web Snapshot",
     nameZh: "Archive.today 网页快照/去墙",
     nameEn: "Archive.today Web Snapshot",
@@ -208,7 +207,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     descriptionZh: "在 Archive.today / Archive.is 永久归档网页，绕过阅读限制与失效链接。",
     hasOptions: false,
     type: "url",
-    configYaml: "name:\n  en: Archive.today Web Snapshot\n  zh-CN: Archive.today 网页快照/去墙\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.archive-today\ndescription:\n  en: View or archive web pages on Archive.today (Archive.is), bypassing paywalls\n    and anti-adblockers.\n  zh-CN: 在 Archive.today / Archive.is 永久归档网页，绕过阅读限制与失效链接。\nicon: camera\nactions:\n  - title: Archive.today\n    url: https://archive.today/?run=1&url=***\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Archive.today Web Snapshot\n  zh-CN: Archive.today 网页快照/去墙\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.archive-today\ndescription:\n  en: View or archive web pages on Archive.today (Archive.is), bypassing paywalls\n    and anti-adblockers.\n  zh-CN: 在 Archive.today / Archive.is 永久归档网页，绕过阅读限制与失效链接。\nicon: camera\nactions:\n  - title: Archive.today\n    url: https://archive.today/?run=1&url=***\n    requirements:\n      - url"
   },
   {
     id: "com.mioclip.extension.arxiv-search",
@@ -369,17 +368,18 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.case-converter",
-    version: "1.0.1",
+    version: "1.0.2",
     name: "Case Converter",
     nameZh: "大小写转换",
     nameEn: "Case Converter",
     category: "text_tools",
     icon: "text:Aa",
-    description: "Convert text between UPPER, lower, Title, camelCase, snake_case, kebab-case.",
-    descriptionZh: "全能大小写命名风格转换（大写/小写/词首/小驼峰/下划线/连字符）。",
-    hasOptions: false,
+    description: "Convert text between UPPER, lower, Title, Sentence, camelCase, snake_case, kebab-case. Enable the styles you want on the bar.",
+    descriptionZh: "全能大小写命名风格转换（大写/小写/句首/词首/小驼峰/下划线/连字符），可在设置中自由开关要显示的按钮。",
+    hasOptions: true,
+    optionsCount: 7,
     type: "js",
-    configYaml: "name:\n  en: Case Converter\n  zh-CN: 大小写转换\ndescription:\n  en: Convert text between UPPER, lower, Title, camelCase, snake_case, kebab-case.\n  zh-CN: 全能大小写命名风格转换（大写/小写/词首/小驼峰/下划线/连字符）。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.case-converter\nicon: 'text:Aa'\nactions:\n  - title: 大写 (UPPER)\n    identifier: uppercase\n    javascript: return mioclip.input.text.toUpperCase();\n    requirements: [text]\n    after: paste-result\n\n  - title: 小写 (lower)\n    identifier: lowercase\n    javascript: return mioclip.input.text.toLowerCase();\n    requirements: [text]\n    after: paste-result\n\n  - title: 词首大写 (Title)\n    identifier: titlecase\n    javascript: return mioclip.input.text.replace(/\\w\\S*/g, (w) => w.charAt(0).toUpperCase() + w.substr(1).toLowerCase());\n    requirements: [text]\n    after: paste-result\n\n  - title: 驼峰 (camelCase)\n    identifier: camelcase\n    javascript: |\n      const words = mioclip.input.text.split(/[^a-zA-Z0-9]+/).filter(Boolean);\n      if (words.length === 0) return mioclip.input.text;\n      const first = words[0].toLowerCase();\n      const rest = words.slice(1).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('');\n      return first + rest;\n    requirements: [text]\n    after: paste-result\n\n  - title: 下划线 (snake_case)\n    identifier: snakecase\n    javascript: |\n      return mioclip.input.text\n        .replace(/([a-z0-9])([A-Z])/g, '$1_$2')\n        .replace(/[^a-zA-Z0-9]+/g, '_')\n        .replace(/^_+|_+$/g, '')\n        .toLowerCase();\n    requirements: [text]\n    after: paste-result\n\n  - title: 连字符 (kebab-case)\n    identifier: kebabcase\n    javascript: |\n      return mioclip.input.text\n        .replace(/([a-z0-9])([A-Z])/g, '$1-$2')\n        .replace(/[^a-zA-Z0-9]+/g, '-')\n        .replace(/^-+|-+$/g, '')\n        .toLowerCase();\n    requirements: [text]\n    after: paste-result"
+    configYaml: "name:\n  en: Case Converter\n  zh-CN: 大小写转换\ndescription:\n  en: Convert text between UPPER, lower, Title, Sentence, camelCase, snake_case, kebab-case. Enable the styles you want on the bar.\n  zh-CN: 全能大小写命名风格转换（大写/小写/句首/词首/小驼峰/下划线/连字符），可在设置中自由开关要显示的按钮。\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.case-converter\nicon: 'text:Aa'\noptions:\n  - identifier: uppercase\n    label: \"UPPER (全大写)\"\n    type: boolean\n    default value: true\n  - identifier: lowercase\n    label: \"lower (全小写)\"\n    type: boolean\n    default value: true\n  - identifier: camelcase\n    label: \"camelCase (小驼峰)\"\n    type: boolean\n    default value: true\n  - identifier: titlecase\n    label: \"Title Case (词首大写)\"\n    type: boolean\n    default value: false\n  - identifier: sentencecase\n    label: \"Sentence case (句首大写)\"\n    type: boolean\n    default value: false\n  - identifier: snakecase\n    label: \"snake_case (下划线)\"\n    type: boolean\n    default value: false\n  - identifier: kebabcase\n    label: \"kebab-case (连字符)\"\n    type: boolean\n    default value: false\nactions:\n  - title: 大写 (UPPER)\n    identifier: uppercase\n    javascript: return mioclip.input.text.toUpperCase();\n    requirements: [text, option-uppercase=1]\n    after: paste-result\n\n  - title: 小写 (lower)\n    identifier: lowercase\n    javascript: return mioclip.input.text.toLowerCase();\n    requirements: [text, option-lowercase=1]\n    after: paste-result\n\n  - title: 驼峰 (camelCase)\n    identifier: camelcase\n    javascript: |\n      const words = mioclip.input.text.split(/[^a-zA-Z0-9]+/).filter(Boolean);\n      if (words.length === 0) return mioclip.input.text;\n      const first = words[0].toLowerCase();\n      const rest = words.slice(1).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('');\n      return first + rest;\n    requirements: [text, option-camelcase=1]\n    after: paste-result\n\n  - title: 词首大写 (Title)\n    identifier: titlecase\n    javascript: return mioclip.input.text.replace(/\\w\\S*/g, (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());\n    requirements: [text, option-titlecase=1]\n    after: paste-result\n\n  - title: 句首大写 (Sentence)\n    identifier: sentencecase\n    javascript: |\n      return mioclip.input.text\n        .toLowerCase()\n        .replace(/(^\\s*[a-z])|([.!?]\\s+[a-z])/g, (m) => m.toUpperCase());\n    requirements: [text, option-sentencecase=1]\n    after: paste-result\n\n  - title: 下划线 (snake_case)\n    identifier: snakecase\n    javascript: |\n      return mioclip.input.text\n        .replace(/([a-z0-9])([A-Z])/g, '$1_$2')\n        .replace(/[^a-zA-Z0-9]+/g, '_')\n        .replace(/^_+|_+$/g, '')\n        .toLowerCase();\n    requirements: [text, option-snakecase=1]\n    after: paste-result\n\n  - title: 连字符 (kebab-case)\n    identifier: kebabcase\n    javascript: |\n      return mioclip.input.text\n        .replace(/([a-z0-9])([A-Z])/g, '$1-$2')\n        .replace(/[^a-zA-Z0-9]+/g, '-')\n        .replace(/^-+|-+$/g, '')\n        .toLowerCase();\n    requirements: [text, option-kebabcase=1]\n    after: paste-result"
   },
   {
     id: "com.mioclip.extension.chatgpt",
@@ -454,7 +454,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.copy-urls",
-    version: "1.0.1",
+    version: "1.0.2",
     name: "Copy URLs",
     nameZh: "提取所有网址",
     nameEn: "Copy URLs",
@@ -464,7 +464,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     descriptionZh: "仅提取选中文本中的所有网址，整理为换行清单并存入剪贴板。",
     hasOptions: false,
     type: "js",
-    configYaml: "name:\n  en: Copy URLs\n  zh-CN: 提取所有网址\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.copy-urls\ndescription:\n  en: Extract and copy only URL links found in selected text to clipboard as a\n    clean list.\n  zh-CN: 仅提取选中文本中的所有网址，整理为换行清单并存入剪贴板。\nicon: copy\nactions:\n  - title:\n      en: Copy URLs List\n      zh-CN: 提取网址清单\n    identifier: copy_urls\n    javascript: \"\n\n      \\            const text = mioclip.input.text;\n\n      \\            const urlRegex = /https?:\\\\/\\\\/[^\\\\s'\\\"<>()]+/gi;\n\n      \\            const matches = text.match(urlRegex) || [];\n\n      \\            const uniqueUrls = Array.from(new Set(matches));\n\n\n      \\            if (uniqueUrls.length === 0) {\n\n      \\              return \\\"[选中文本中没有找到 URL]\\\";\n\n      \\            }\n\n\n      \\            return uniqueUrls.join(\\\"\\\\n\\\");\n\n      \\          \"\n    requirements:\n      - text\n    after: copy-result"
+    configYaml: "name:\n  en: Copy URLs\n  zh-CN: 提取所有网址\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.copy-urls\ndescription:\n  en: Extract and copy only URL links found in selected text to clipboard as a\n    clean list.\n  zh-CN: 仅提取选中文本中的所有网址，整理为换行清单并存入剪贴板。\nicon: copy\nactions:\n  - title:\n      en: Copy URLs List\n      zh-CN: 提取网址清单\n    identifier: copy_urls\n    javascript: \"\n\n      \\            const text = mioclip.input.text;\n\n      \\            const urlRegex = /https?:\\\\/\\\\/[^\\\\s'\\\"<>()]+/gi;\n\n      \\            const matches = text.match(urlRegex) || [];\n\n      \\            const uniqueUrls = Array.from(new Set(matches));\n\n\n      \\            if (uniqueUrls.length === 0) {\n\n      \\              return \\\"[选中文本中没有找到 URL]\\\";\n\n      \\            }\n\n\n      \\            return uniqueUrls.join(\\\"\\\\n\\\");\n\n      \\          \"\n    requirements:\n      - urls\n    after: copy-result"
   },
   {
     id: "com.mioclip.extension.crates-io",
@@ -496,17 +496,17 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.cyberchef",
-    version: "1.0.1",
+    version: "1.0.2",
     name: "CyberChef",
     nameZh: "CyberChef 数据分析工具",
     nameEn: "CyberChef",
     category: "developer",
     icon: "wrench",
     description: "Send selected text directly into the CyberChef Cyber Swiss Army Knife for advanced decoding and analysis.",
-    descriptionZh: "将选中文本投递到 CyberChef 网页版进行高级数据清洗、解码与逆向分析。",
+    descriptionZh: "将选中文本 Base64 编码后投递到 CyberChef 网页版进行高级数据清洗、解码与逆向分析。",
     hasOptions: false,
-    type: "url",
-    configYaml: "name:\n  en: CyberChef\n  zh-CN: CyberChef 数据分析工具\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.cyberchef\ndescription:\n  en: Send selected text directly into the CyberChef Cyber Swiss Army Knife for\n    advanced decoding and analysis.\n  zh-CN: 将选中文本投递到 CyberChef 网页版进行高级数据清洗、解码与逆向分析。\nicon: wrench\nactions:\n  - title: CyberChef\n    url: https://gchq.github.io/CyberChef/#input={mioclip text}\n    requirements:\n      - text"
+    type: "js",
+    configYaml: "name:\n  en: CyberChef\n  zh-CN: CyberChef 数据分析工具\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.cyberchef\ndescription:\n  en: Send selected text directly into the CyberChef Cyber Swiss Army Knife for advanced decoding and analysis.\n  zh-CN: 将选中文本 Base64 编码后投递到 CyberChef 网页版进行高级数据清洗、解码与逆向分析。\nicon: wrench\nactions:\n  - title: CyberChef\n    identifier: cyberchef\n    javascript: |\n      const b64 = btoa(unescape(encodeURIComponent(mioclip.input.text)));\n      mioclip.openUrl(`https://gchq.github.io/CyberChef/#input=${encodeURIComponent(b64)}`);\n    requirements:\n      - text"
   },
   {
     id: "com.mioclip.extension.deepl-translate",
@@ -826,7 +826,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.hash-generator",
-    version: "1.0.1",
+    version: "1.0.2",
     name: "Hash Generator",
     nameZh: "哈希值计算",
     nameEn: "Hash Generator",
@@ -837,7 +837,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "powershell",
-    configYaml: "name:\n  en: Hash Generator\n  zh-CN: 哈希值计算\ndescription:\n  en: Calculate MD5 and SHA-256 hashes of selected text.\n  zh-CN: 快速计算文本的 MD5 与 SHA-256 哈希值。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.hash-generator\nicon: hash\noptions:\n  - identifier: uppercase\n    label:\n      en: Output Uppercase Hex\n      zh: 输出大写十六进制\n    type: boolean\n    default value: false\n\nactions:\n  - title: MD5\n    identifier: md5\n    shell script: |\n      $bytes = [System.Text.Encoding]::UTF8.GetBytes($env:MIOCLIP_TEXT)\n      $md5 = [System.Security.Cryptography.MD5]::Create().ComputeHash($bytes)\n      $hex = [BitConverter]::ToString($md5).Replace('-', '')\n      if ($env:MIOCLIP_OPTION_UPPERCASE -ne \"1\") { $hex = $hex.ToLower() }\n      Write-Host -NoNewline $hex\n    requirements: [text]\n    after: paste-result\n\n  - title: SHA256\n    identifier: sha256\n    shell script: |\n      $bytes = [System.Text.Encoding]::UTF8.GetBytes($env:MIOCLIP_TEXT)\n      $sha = [System.Security.Cryptography.SHA256]::Create().ComputeHash($bytes)\n      $hex = [BitConverter]::ToString($sha).Replace('-', '')\n      if ($env:MIOCLIP_OPTION_UPPERCASE -ne \"1\") { $hex = $hex.ToLower() }\n      Write-Host -NoNewline $hex\n    requirements: [text]\n    after: paste-result"
+    configYaml: "name:\n  en: Hash Generator\n  zh-CN: 哈希值计算\ndescription:\n  en: Calculate MD5 and SHA-256 hashes of selected text.\n  zh-CN: 快速计算文本的 MD5 与 SHA-256 哈希值。\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.hash-generator\nicon: hash\noptions:\n  - identifier: uppercase\n    label:\n      en: Output Uppercase Hex\n      zh: 输出大写十六进制\n    type: boolean\n    default value: false\n\nactions:\n  - title: MD5\n    identifier: md5\n    shell script: |\n      $bytes = [System.Text.Encoding]::UTF8.GetBytes($env:MIOCLIP_TEXT)\n      $md5 = [System.Security.Cryptography.MD5]::Create().ComputeHash($bytes)\n      $hex = [BitConverter]::ToString($md5).Replace('-', '')\n      if ($env:MIOCLIP_OPTION_UPPERCASE -ne \"1\") { $hex = $hex.ToLower() }\n      [Console]::Write($hex)\n    requirements: [text]\n    after: paste-result\n\n  - title: SHA256\n    identifier: sha256\n    shell script: |\n      $bytes = [System.Text.Encoding]::UTF8.GetBytes($env:MIOCLIP_TEXT)\n      $sha = [System.Security.Cryptography.SHA256]::Create().ComputeHash($bytes)\n      $hex = [BitConverter]::ToString($sha).Replace('-', '')\n      if ($env:MIOCLIP_OPTION_UPPERCASE -ne \"1\") { $hex = $hex.ToLower() }\n      [Console]::Write($hex)\n    requirements: [text]\n    after: paste-result"
   },
   {
     id: "com.mioclip.extension.html-encode",
@@ -912,7 +912,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.join-lines",
-    version: "1.0.1",
+    version: "1.0.2",
     name: "Join Lines",
     nameZh: "多行合并为单行",
     nameEn: "Join Lines",
@@ -923,7 +923,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "js",
-    configYaml: "name:\n  en: Join Lines\n  zh-CN: 多行合并为单行\ndescription:\n  en: Join multi-line text into a single line with custom delimiters.\n  zh-CN: 多行合并为单行，支持指定逗号、空格、分号等分隔符。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.join-lines\nicon: alignLeft\noptions:\n  - identifier: delimiter\n    label:\n      en: Delimiter\n      zh: 分隔符类型\n    type: multiple\n    values:\n      - comma_space\n      - comma\n      - space\n      - semicolon\n    value labels:\n      - 逗号空格 (\", \")\n      - 纯逗号 (\",\")\n      - 空格 (\" \")\n      - 分号 (\"; \")\n    default value: comma_space\n\nactions:\n  - title: 合并为单行\n    identifier: join\n    javascript: |\n      const lines = mioclip.input.text.split(/\\r\\n|\\r|\\n/).filter(l => l.trim().length > 0);\n      const delimMap = {\n        comma: \",\",\n        space: \" \",\n        semicolon: \"; \",\n        comma_space: \", \"\n      };\n      const delim = delimMap[mioclip.options.delimiter] || \", \";\n      return lines.join(delim);\n    requirements: [text]\n    after: paste-result"
+    configYaml: "name:\n  en: Join Lines\n  zh-CN: 多行合并为单行\ndescription:\n  en: Join multi-line text into a single line with custom delimiters.\n  zh-CN: 多行合并为单行，支持指定逗号、空格、分号等分隔符。\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.join-lines\nicon: alignLeft\noptions:\n  - identifier: delimiter\n    label:\n      en: Delimiter\n      zh: 分隔符类型\n    type: multiple\n    values:\n      - comma_space\n      - comma\n      - space\n      - semicolon\n    value labels:\n      - 逗号空格 (\", \")\n      - 纯逗号 (\",\")\n      - 空格 (\" \")\n      - 分号 (\"; \")\n    default value: comma_space\n\nactions:\n  - title: 合并为单行\n    identifier: join\n    javascript: |\n      const lines = mioclip.input.text.split(/\\r\\n|\\r|\\n/).filter(l => l.trim().length > 0);\n      const delimMap = {\n        comma: \",\",\n        space: \" \",\n        semicolon: \"; \",\n        comma_space: \", \"\n      };\n      const delim = delimMap[mioclip.options.delimiter] || \", \";\n      return lines.join(delim);\n    regex: '(?s)^.*\\r?\\n.*$'\n    requirements: [text]\n    after: paste-result"
   },
   {
     id: "com.mioclip.extension.json-formatter",
@@ -955,7 +955,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.link-cleaner",
-    version: "1.0.1",
+    version: "1.0.2",
     name: "Link Cleaner",
     nameZh: "链接参数清洗",
     nameEn: "Link Cleaner",
@@ -965,7 +965,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     descriptionZh: "自动剔除选中文本/链接中冗余的追踪参数（如 utm_*, spm, ref, fbclid 等）。",
     hasOptions: false,
     type: "js",
-    configYaml: "name:\n  en: Link Cleaner\n  zh-CN: 链接参数清洗\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.link-cleaner\ndescription:\n  en: Remove tracking query parameters (utm_*, spm, ref, fbclid, etc.) from\n    selected URLs.\n  zh-CN: 自动剔除选中文本/链接中冗余的追踪参数（如 utm_*, spm, ref, fbclid 等）。\nicon: unlink\nactions:\n  - title:\n      en: Clean URL\n      zh-CN: 清洗链接\n    identifier: clean_url\n    javascript: \"\n\n      \\            const input = mioclip.input.text.trim();\n\n      \\            const trackingKeys = new Set([\n\n      \\              'utm_source', 'utm_medium', 'utm_campaign', 'utm_term',\n      'utm_content',\n\n      \\              'spm', 'spm_id_from', 'from_source', 'from', 'ref',\n      'source',\n\n      \\              'fbclid', 'gclid', 'gclsrc', 'dclid', 'msclkid', 'twclid',\n\n      \\              '_hsenc', '_hsmi', 'mc_cid', 'mc_eid', 'yclid', 'igshid',\n\n      \\              'si', 'feature', 'share_source', 'share_medium',\n      'vd_source'\n\n      \\            ]);\n\n\n      \\            function cleanSingleUrl(raw) {\n\n      \\              try {\n\n      \\                const url = new URL(raw);\n\n      \\                const params = new URLSearchParams(url.search);\n\n      \\                const toDelete = [];\n\n      \\                for (const key of params.keys()) {\n\n      \\                  if (trackingKeys.has(key.toLowerCase()) ||\n      key.toLowerCase().startsWith('utm_')) {\n\n      \\                    toDelete.push(key);\n\n      \\                  }\n\n      \\                }\n\n      \\                toDelete.forEach(k => params.delete(k));\n\n      \\                url.search = params.toString();\n\n      \\                return url.toString();\n\n      \\              } catch (e) {\n\n      \\                return raw;\n\n      \\              }\n\n      \\            }\n\n\n      \\            // Replace URLs in text\n\n      \\            const urlRegex = /https?:\\\\/\\\\/[^\\\\s]+/gi;\n\n      \\            return input.replace(urlRegex, match =>\n      cleanSingleUrl(match));\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
+    configYaml: "name:\n  en: Link Cleaner\n  zh-CN: 链接参数清洗\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.link-cleaner\ndescription:\n  en: Remove tracking query parameters (utm_*, spm, ref, fbclid, etc.) from selected URLs.\n  zh-CN: 自动剔除选中文本/链接中冗余的追踪参数（如 utm_*, spm, ref, fbclid 等）。\nicon: unlink\nactions:\n  - title:\n      en: Clean URL\n      zh-CN: 清洗链接\n    identifier: clean_url\n    javascript: |\n      const input = mioclip.input.text.trim();\n      const trackingKeys = new Set([\n        \"utm_source\", \"utm_medium\", \"utm_campaign\", \"utm_term\", \"utm_content\",\n        \"spm\", \"spm_id_from\", \"from_source\", \"from\", \"ref\", \"source\",\n        \"fbclid\", \"gclid\", \"gclsrc\", \"dclid\", \"msclkid\", \"twclid\",\n        \"_hsenc\", \"_hsmi\", \"mc_cid\", \"mc_eid\", \"yclid\", \"igshid\",\n        \"si\", \"feature\", \"share_source\", \"share_medium\", \"vd_source\",\n      ]);\n\n      function cleanSingleUrl(raw) {\n        const hashIdx = raw.indexOf(\"#\");\n        const baseAndQuery = hashIdx >= 0 ? raw.slice(0, hashIdx) : raw;\n        const hash = hashIdx >= 0 ? raw.slice(hashIdx) : \"\";\n        const qIdx = baseAndQuery.indexOf(\"?\");\n        if (qIdx < 0) return raw;\n        const base = baseAndQuery.slice(0, qIdx);\n        const query = baseAndQuery.slice(qIdx + 1);\n        const kept = query.split(\"&\").filter((part) => {\n          if (!part) return false;\n          const eq = part.indexOf(\"=\");\n          const rawKey = eq >= 0 ? part.slice(0, eq) : part;\n          let key = rawKey.toLowerCase();\n          try {\n            key = decodeURIComponent(rawKey).toLowerCase();\n          } catch (_) {}\n          return !trackingKeys.has(key) && !key.startsWith(\"utm_\");\n        });\n        return base + (kept.length > 0 ? \"?\" + kept.join(\"&\") : \"\") + hash;\n      }\n\n      const urlRegex = /https?:\\/\\/[^\\s'\"<>()]+/gi;\n      return input.replace(urlRegex, (match) => cleanSingleUrl(match));\n    requirements:\n      - urls\n    after: paste-result"
   },
   {
     id: "com.mioclip.extension.logseq",
@@ -998,17 +998,18 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.markdown-tools",
-    version: "1.0.1",
+    version: "1.0.2",
     name: "Markdown Tools",
     nameZh: "Markdown 格式化",
     nameEn: "Markdown Tools",
     category: "text_tools",
     icon: "text:MD",
-    description: "Wrap text in Markdown bold, inline code, code blocks, or blockquotes.",
-    descriptionZh: "快速为选中文本添加 Markdown 粗体、行内代码、代码块或引用标记。",
-    hasOptions: false,
+    description: "Wrap text in Markdown bold, inline code, code blocks, or blockquotes. Enable the actions you need in options.",
+    descriptionZh: "快速为选中文本添加 Markdown 粗体、行内代码、代码块或引用标记，可在设置中自由勾选显示的按钮。",
+    hasOptions: true,
+    optionsCount: 4,
     type: "js",
-    configYaml: "name:\n  en: Markdown Tools\n  zh-CN: Markdown 格式化\ndescription:\n  en: Wrap text in Markdown bold, inline code, code blocks, or blockquotes.\n  zh-CN: 快速为选中文本添加 Markdown 粗体、行内代码、代码块或引用标记。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.markdown-tools\nicon: 'text:MD'\nactions:\n  - title: 粗体 (**text**)\n    identifier: bold\n    javascript: return `**${mioclip.input.text}**`;\n    requirements: [text]\n    after: paste-result\n\n  - title: 行内代码 (`code`)\n    identifier: inline_code\n    javascript: return `\\`${mioclip.input.text}\\``;\n    requirements: [text]\n    after: paste-result\n\n  - title: 代码块 (```code```)\n    identifier: code_block\n    javascript: return \"```\\n\" + mioclip.input.text + \"\\n```\";\n    requirements: [text]\n    after: paste-result\n\n  - title: 引用 (> quote)\n    identifier: quote\n    javascript: |\n      return mioclip.input.text\n        .split(/\\r\\n|\\r|\\n/)\n        .map(line => `> ${line}`)\n        .join(\"\\n\");\n    requirements: [text]\n    after: paste-result"
+    configYaml: "name:\n  en: Markdown Tools\n  zh-CN: Markdown 格式化\ndescription:\n  en: Wrap text in Markdown bold, inline code, code blocks, or blockquotes. Enable the actions you need in options.\n  zh-CN: 快速为选中文本添加 Markdown 粗体、行内代码、代码块或引用标记，可在设置中自由勾选显示的按钮。\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.markdown-tools\nicon: 'text:MD'\noptions:\n  - identifier: bold\n    label: \"**粗体** (Bold)\"\n    type: boolean\n    default value: true\n  - identifier: inline_code\n    label: \"`行内代码` (Inline Code)\"\n    type: boolean\n    default value: true\n  - identifier: code_block\n    label: \"```代码块``` (Code Block)\"\n    type: boolean\n    default value: false\n  - identifier: quote\n    label: \"> 引用 (Blockquote)\"\n    type: boolean\n    default value: false\nactions:\n  - title: 粗体 (**text**)\n    identifier: bold\n    javascript: return `**${mioclip.input.text}**`;\n    requirements: [text, option-bold=1]\n    after: paste-result\n\n  - title: 行内代码 (`code`)\n    identifier: inline_code\n    javascript: return `\\`${mioclip.input.text}\\``;\n    requirements: [text, option-inline_code=1]\n    after: paste-result\n\n  - title: 代码块 (```code```)\n    identifier: code_block\n    javascript: return \"```\\n\" + mioclip.input.text + \"\\n```\";\n    requirements: [text, option-code_block=1]\n    after: paste-result\n\n  - title: 引用 (> quote)\n    identifier: quote\n    javascript: |\n      return mioclip.input.text\n        .split(/\\r\\n|\\r|\\n/)\n        .map(line => `> ${line}`)\n        .join(\"\\n\");\n    requirements: [text, option-quote=1]\n    after: paste-result"
   },
   {
     id: "com.mioclip.extension.mdn-web-docs",
@@ -1173,7 +1174,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.open-urls",
-    version: "1.0.1",
+    version: "1.0.2",
     name: "Open URLs",
     nameZh: "批量打开链接",
     nameEn: "Open URLs",
@@ -1183,7 +1184,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     descriptionZh: "正则提取选中文本中的所有网址并批量在默认浏览器中打开。",
     hasOptions: false,
     type: "js",
-    configYaml: "name:\n  en: Open URLs\n  zh-CN: 批量打开链接\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.open-urls\ndescription:\n  en: Extract all web URLs from selected text and open them simultaneously in your\n    default browser.\n  zh-CN: 正则提取选中文本中的所有网址并批量在默认浏览器中打开。\nicon: externalLink\nactions:\n  - title:\n      en: Open All URLs\n      zh-CN: 打开所有链接\n    identifier: open_all\n    javascript: \"\n\n      \\            const text = mioclip.input.text;\n\n      \\            const urlRegex = /https?:\\\\/\\\\/[^\\\\s'\\\"<>()]+/gi;\n\n      \\            const matches = text.match(urlRegex) || [];\n\n      \\            const uniqueUrls = Array.from(new Set(matches));\n\n\n      \\            if (uniqueUrls.length === 0) {\n\n      \\              return \\\"[未检测到有效 URL 链接]\\\";\n\n      \\            }\n\n\n      \\            // Open each URL using mioclip or system browser\n\n      \\            uniqueUrls.forEach(url => {\n\n      \\              if (typeof mioclip.openUrl === 'function') {\n\n      \\                mioclip.openUrl(url);\n\n      \\              }\n\n      \\            });\n\n\n      \\            return `已打开 ${uniqueUrls.length} 个网页链接`;\n\n      \\          \"\n    requirements:\n      - text\n    after: show-result"
+    configYaml: "name:\n  en: Open URLs\n  zh-CN: 批量打开链接\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.open-urls\ndescription:\n  en: Extract all web URLs from selected text and open them simultaneously in your\n    default browser.\n  zh-CN: 正则提取选中文本中的所有网址并批量在默认浏览器中打开。\nicon: externalLink\nactions:\n  - title:\n      en: Open All URLs\n      zh-CN: 打开所有链接\n    identifier: open_all\n    javascript: \"\n\n      \\            const text = mioclip.input.text;\n\n      \\            const urlRegex = /https?:\\\\/\\\\/[^\\\\s'\\\"<>()]+/gi;\n\n      \\            const matches = text.match(urlRegex) || [];\n\n      \\            const uniqueUrls = Array.from(new Set(matches));\n\n\n      \\            if (uniqueUrls.length === 0) {\n\n      \\              return \\\"[未检测到有效 URL 链接]\\\";\n\n      \\            }\n\n\n      \\            // Open each URL using mioclip or system browser\n\n      \\            uniqueUrls.forEach(url => {\n\n      \\              if (typeof mioclip.openUrl === 'function') {\n\n      \\                mioclip.openUrl(url);\n\n      \\              }\n\n      \\            });\n\n\n      \\            return `已打开 ${uniqueUrls.length} 个网页链接`;\n\n      \\          \"\n    requirements:\n      - urls\n    after: show-result"
   },
   {
     id: "com.mioclip.extension.paste-and-enter",
@@ -1242,20 +1243,6 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     optionsCount: 2,
     type: "js",
     configYaml: "name:\n  en: Chinese Pinyin\n  zh-CN: 汉字转拼音\ndescription:\n  en: Convert selected Chinese characters to Pinyin with optional tone marks.\n  zh-CN: 将选中的中文汉字快速转换为拼音（支持带声调或纯字母），结果可展示、复制或直接粘贴替换。\nversion: \"1.0.0\"\nidentifier: com.mioclip.extension.pinyin\nicon: 'text:拼'\noptions:\n  - identifier: tone\n    label:\n      en: Keep tone marks\n      zh-CN: 保留声调符号 (如 pīn yīn)\n    type: boolean\n    default value: true\n  - identifier: outputMode\n    label:\n      en: Result Action\n      zh-CN: 结果处理方式\n    type: multiple\n    values:\n      - show\n      - copy\n      - paste\n    value labels:\n      - 气泡显示 (Show)\n      - 复制到剪贴板 (Copy)\n      - 直接粘贴替换 (Paste)\n    default value: show\nactions:\n  - title:\n      en: Pinyin\n      zh-CN: 转拼音\n    identifier: pinyin\n    javascript file: pinyin.js\n    requirements: [text]"
-  },
-  {
-    id: "com.mioclip.extension.pocket-save",
-    version: "1.0.1",
-    name: "Save to Pocket",
-    nameZh: "Pocket 稍后读",
-    nameEn: "Save to Pocket",
-    category: "shopping",
-    icon: "bookmark",
-    description: "Save the selected URL to Pocket for comfortable offline reading.",
-    descriptionZh: "将选中文章链接一键保存到 Pocket 稍后读。",
-    hasOptions: false,
-    type: "url",
-    configYaml: "name:\n  en: Save to Pocket\n  zh-CN: Pocket 稍后读\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.pocket-save\ndescription:\n  en: Save the selected URL to Pocket for comfortable offline reading.\n  zh-CN: 将选中文章链接一键保存到 Pocket 稍后读。\nicon: bookmark\nactions:\n  - title: Pocket\n    url: https://getpocket.com/save?url=***\n    requirements:\n      - text"
   },
   {
     id: "com.mioclip.extension.poor-text",
@@ -1331,7 +1318,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.raindrop-bookmark",
-    version: "1.0.1",
+    version: "1.0.2",
     name: "Raindrop.io Bookmarks",
     nameZh: "Raindrop.io 云书签保存",
     nameEn: "Raindrop.io Bookmarks",
@@ -1341,7 +1328,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     descriptionZh: "将选中链接或网页一键收藏至 Raindrop.io 跨平台云书签。",
     hasOptions: false,
     type: "url",
-    configYaml: "name:\n  en: Raindrop.io Bookmarks\n  zh-CN: Raindrop.io 云书签保存\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.raindrop-bookmark\ndescription:\n  en: Quickly save the selected URL or page to Raindrop.io cloud bookmark manager.\n  zh-CN: 将选中链接或网页一键收藏至 Raindrop.io 跨平台云书签。\nicon: bookmark\nactions:\n  - title: Raindrop.io\n    url: https://app.raindrop.io/add?link=***\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Raindrop.io Bookmarks\n  zh-CN: Raindrop.io 云书签保存\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.raindrop-bookmark\ndescription:\n  en: Quickly save the selected URL or page to Raindrop.io cloud bookmark manager.\n  zh-CN: 将选中链接或网页一键收藏至 Raindrop.io 跨平台云书签。\nicon: bookmark\nactions:\n  - title: Raindrop.io\n    url: https://app.raindrop.io/add?link=***\n    requirements:\n      - url"
   },
   {
     id: "com.mioclip.extension.readwise",
@@ -1416,7 +1403,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.reverse-lines",
-    version: "1.0.1",
+    version: "1.0.2",
     name: "Reverse Lines",
     nameZh: "多行倒序排列",
     nameEn: "Reverse Lines",
@@ -1426,7 +1413,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     descriptionZh: "将选中的多行文本自底向上颠倒逆序排列。",
     hasOptions: false,
     type: "js",
-    configYaml: "name:\n  en: Reverse Lines\n  zh-CN: 多行倒序排列\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.reverse-lines\ndescription:\n  en: Reverse the order of selected lines (bottom to top).\n  zh-CN: 将选中的多行文本自底向上颠倒逆序排列。\nicon: arrowUpDown\nactions:\n  - title:\n      en: Reverse Order\n      zh-CN: 倒序排列\n    identifier: reverse\n    javascript: \"\n\n      \\            return mioclip.input.text\n\n      \\              .split(/\\\\r\\\\n|\\\\r|\\\\n/)\n\n      \\              .reverse()\n\n      \\              .join(\\\"\\\\n\\\");\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
+    configYaml: "name:\n  en: Reverse Lines\n  zh-CN: 多行倒序排列\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.reverse-lines\ndescription:\n  en: Reverse the order of selected lines (bottom to top).\n  zh-CN: 将选中的多行文本自底向上颠倒逆序排列。\nicon: arrowUpDown\nactions:\n  - title:\n      en: Reverse Order\n      zh-CN: 倒序排列\n    identifier: reverse\n    javascript: \"\n\n      \\            return mioclip.input.text\n\n      \\              .split(/\\\\r\\\\n|\\\\r|\\\\n/)\n\n      \\              .reverse()\n\n      \\              .join(\\\"\\\\n\\\");\n\n      \\          \"\n    regex: '(?s)^.*\\r?\\n.*$'\n    requirements:\n      - text\n    after: paste-result"
   },
   {
     id: "com.mioclip.extension.reverso",
@@ -1530,7 +1517,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.shorten-link",
-    version: "1.0.1",
+    version: "1.0.2",
     name: "Shorten Link (is.gd)",
     nameZh: "is.gd 快速生成短链接",
     nameEn: "Shorten Link (is.gd)",
@@ -1540,11 +1527,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     descriptionZh: "通过 is.gd 免费服务将选中的长网址缩短为便携短链。",
     hasOptions: false,
     type: "js",
-    configYaml: "name:\n  en: Shorten Link (is.gd)\n  zh-CN: is.gd 快速生成短链接\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.shorten-link\ndescription:\n  en: Shorten the selected URL using the is.gd API.\n  zh-CN: 通过 is.gd 免费服务将选中的长网址缩短为便携短链。\nicon: link\nactions:\n  - title:\n      en: Shorten URL\n      zh-CN: 生成短链接\n    identifier: shorten\n    javascript: \"\n\n      \\            const url = mioclip.input.text.trim();\n\n      \\            if (!url.startsWith('http://') &&\n      !url.startsWith('https://')) {\n\n      \\              return \\\"[请选中以 http:// 或 https:// 开头的网址]\\\";\n\n      \\            }\n\n      \\            try {\n\n      \\              const res = await\n      mioclip.http.get(`https://is.gd/create.php?format=simple&url=${encodeURIC\\\n      omponent(url)}`);\n\n      \\              return res.data.trim();\n\n      \\            } catch (err) {\n\n      \\              return \\\"[生成短链失败: \\\" + err.message + \\\"]\\\";\n\n      \\            }\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
+    configYaml: "name:\n  en: Shorten Link (is.gd)\n  zh-CN: is.gd 快速生成短链接\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.shorten-link\ndescription:\n  en: Shorten the selected URL using the is.gd API.\n  zh-CN: 通过 is.gd 免费服务将选中的长网址缩短为便携短链。\nicon: link\nactions:\n  - title:\n      en: Shorten URL\n      zh-CN: 生成短链接\n    identifier: shorten\n    javascript: |\n      const url = mioclip.input.text.trim();\n      try {\n        const res = await fetch(`https://is.gd/create.php?format=simple&url=${encodeURIComponent(url)}`, {\n          timeout: 10000,\n        });\n        const body = (await res.text()).trim();\n        if (!res.ok || !body.startsWith(\"http\")) {\n          mioclip.showFailure(body || `HTTP ${res.status}`);\n          return;\n        }\n        return body;\n      } catch (err) {\n        mioclip.showFailure(\"生成短链失败: \" + (err?.message || err));\n      }\n    requirements:\n      - url\n    after: paste-result"
   },
   {
     id: "com.mioclip.extension.shuffle-lines",
-    version: "1.0.1",
+    version: "1.0.2",
     name: "Shuffle Lines",
     nameZh: "随机打乱多行",
     nameEn: "Shuffle Lines",
@@ -1554,7 +1541,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     descriptionZh: "将选中的多行文本随机打乱排列顺序。",
     hasOptions: false,
     type: "js",
-    configYaml: "name:\n  en: Shuffle Lines\n  zh-CN: 随机打乱多行\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.shuffle-lines\ndescription:\n  en: Randomize the order of selected lines using the Fisher-Yates algorithm.\n  zh-CN: 将选中的多行文本随机打乱排列顺序。\nicon: shuffle\nactions:\n  - title:\n      en: Shuffle Lines\n      zh-CN: 随机打乱顺序\n    identifier: shuffle\n    javascript: \"\n\n      \\            const lines = mioclip.input.text.split(/\\\\r\\\\n|\\\\r|\\\\n/);\n\n      \\            for (let i = lines.length - 1; i > 0; i--) {\n\n      \\              const j = Math.floor(Math.random() * (i + 1));\n\n      \\              [lines[i], lines[j]] = [lines[j], lines[i]];\n\n      \\            }\n\n      \\            return lines.join(\\\"\\\\n\\\");\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
+    configYaml: "name:\n  en: Shuffle Lines\n  zh-CN: 随机打乱多行\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.shuffle-lines\ndescription:\n  en: Randomize the order of selected lines using the Fisher-Yates algorithm.\n  zh-CN: 将选中的多行文本随机打乱排列顺序。\nicon: shuffle\nactions:\n  - title:\n      en: Shuffle Lines\n      zh-CN: 随机打乱顺序\n    identifier: shuffle\n    javascript: \"\n\n      \\            const lines = mioclip.input.text.split(/\\\\r\\\\n|\\\\r|\\\\n/);\n\n      \\            for (let i = lines.length - 1; i > 0; i--) {\n\n      \\              const j = Math.floor(Math.random() * (i + 1));\n\n      \\              [lines[i], lines[j]] = [lines[j], lines[i]];\n\n      \\            }\n\n      \\            return lines.join(\\\"\\\\n\\\");\n\n      \\          \"\n    regex: '(?s)^.*\\r?\\n.*$'\n    requirements:\n      - text\n    after: paste-result"
   },
   {
     id: "com.mioclip.extension.slugify",
@@ -1572,7 +1559,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.sort-lines",
-    version: "1.0.1",
+    version: "1.0.2",
     name: "Sort Lines",
     nameZh: "文本行排序与去重",
     nameEn: "Sort Lines",
@@ -1583,7 +1570,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "js",
-    configYaml: "name:\n  en: Sort Lines\n  zh-CN: 文本行排序与去重\ndescription:\n  en: Sort lines ascending, descending, or remove duplicate lines.\n  zh-CN: 多行文本升序、降序排序与行去重。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.sort-lines\nicon: 'text:AZ'\noptions:\n  - identifier: case_sensitive\n    label:\n      en: Case Sensitive Sort\n      zh: 区分大小写\n    type: boolean\n    default value: false\n\nactions:\n  - title: 升序排序 (A-Z)\n    identifier: sort_asc\n    javascript: |\n      const cs = mioclip.options.case_sensitive === \"1\" || mioclip.options.case_sensitive === true;\n      const lines = mioclip.input.text.split(/\\r\\n|\\r|\\n/);\n      lines.sort((a, b) => cs ? a.localeCompare(b, undefined, { sensitivity: 'case' }) : a.localeCompare(b));\n      return lines.join(\"\\n\");\n    requirements: [text]\n    after: paste-result\n\n  - title: 降序排序 (Z-A)\n    identifier: sort_desc\n    javascript: |\n      const cs = mioclip.options.case_sensitive === \"1\" || mioclip.options.case_sensitive === true;\n      const lines = mioclip.input.text.split(/\\r\\n|\\r|\\n/);\n      lines.sort((a, b) => cs ? b.localeCompare(a, undefined, { sensitivity: 'case' }) : b.localeCompare(a));\n      return lines.join(\"\\n\");\n    requirements: [text]\n    after: paste-result\n\n  - title: 行去重 (Unique)\n    identifier: unique\n    javascript: |\n      const cs = mioclip.options.case_sensitive === \"1\" || mioclip.options.case_sensitive === true;\n      const lines = mioclip.input.text.split(/\\r\\n|\\r|\\n/);\n      if (cs) {\n        return Array.from(new Set(lines)).join(\"\\n\");\n      } else {\n        const seen = new Set();\n        const result = [];\n        for (const line of lines) {\n          const lower = line.toLowerCase();\n          if (!seen.has(lower)) {\n            seen.add(lower);\n            result.push(line);\n          }\n        }\n        return result.join(\"\\n\");\n      }\n    requirements: [text]\n    after: paste-result"
+    configYaml: "name:\n  en: Sort Lines\n  zh-CN: 文本行排序与去重\ndescription:\n  en: Sort lines ascending, descending, or remove duplicate lines.\n  zh-CN: 多行文本升序、降序排序与行去重。\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.sort-lines\nicon: 'text:AZ'\noptions:\n  - identifier: case_sensitive\n    label:\n      en: Case Sensitive Sort\n      zh: 区分大小写\n    type: boolean\n    default value: false\n\nactions:\n  - title: 升序排序 (A-Z)\n    identifier: sort_asc\n    javascript: |\n      const cs = mioclip.options.case_sensitive === \"1\" || mioclip.options.case_sensitive === true;\n      const lines = mioclip.input.text.split(/\\r\\n|\\r|\\n/);\n      lines.sort((a, b) => cs ? a.localeCompare(b, undefined, { sensitivity: 'case' }) : a.localeCompare(b));\n      return lines.join(\"\\n\");\n    regex: '(?s)^.*\\r?\\n.*$'\n    requirements: [text]\n    after: paste-result\n\n  - title: 降序排序 (Z-A)\n    identifier: sort_desc\n    javascript: |\n      const cs = mioclip.options.case_sensitive === \"1\" || mioclip.options.case_sensitive === true;\n      const lines = mioclip.input.text.split(/\\r\\n|\\r|\\n/);\n      lines.sort((a, b) => cs ? b.localeCompare(a, undefined, { sensitivity: 'case' }) : b.localeCompare(a));\n      return lines.join(\"\\n\");\n    regex: '(?s)^.*\\r?\\n.*$'\n    requirements: [text]\n    after: paste-result\n\n  - title: 行去重 (Unique)\n    identifier: unique\n    javascript: |\n      const cs = mioclip.options.case_sensitive === \"1\" || mioclip.options.case_sensitive === true;\n      const lines = mioclip.input.text.split(/\\r\\n|\\r|\\n/);\n      if (cs) {\n        return Array.from(new Set(lines)).join(\"\\n\");\n      } else {\n        const seen = new Set();\n        const result = [];\n        for (const line of lines) {\n          const lower = line.toLowerCase();\n          if (!seen.has(lower)) {\n            seen.add(lower);\n            result.push(line);\n          }\n        }\n        return result.join(\"\\n\");\n      }\n    regex: '(?s)^.*\\r?\\n.*$'\n    requirements: [text]\n    after: paste-result"
   },
   {
     id: "com.mioclip.extension.spotify-search",
@@ -1686,7 +1673,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.text-statistics",
-    version: "1.0.1",
+    version: "1.0.2",
     name: "Text Statistics",
     nameZh: "字数与文本统计",
     nameEn: "Text Statistics",
@@ -1696,7 +1683,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     descriptionZh: "实时统计字符数、词数、行数与字节大小并展示于提示栏。",
     hasOptions: false,
     type: "js",
-    configYaml: "name:\n  en: Text Statistics\n  zh-CN: 字数与文本统计\ndescription:\n  en: Count characters, words, lines, and bytes in selected text.\n  zh-CN: 实时统计字符数、词数、行数与字节大小并展示于提示栏。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.text-statistics\nicon: 'text:123'\nactions:\n  - title: 字数统计\n    identifier: stats\n    javascript: |\n      const t = mioclip.input.text;\n      const chars = t.length;\n      const words = (t.match(/\\S+/g) || []).length;\n      const lines = t.split(/\\r\\n|\\r|\\n/).length;\n      const bytes = new TextEncoder().encode(t).length;\n      return `${chars} 字符 · ${words} 词 · ${lines} 行 · ${bytes} B`;\n    requirements: [text]\n    after: show-result"
+    configYaml: "name:\n  en: Text Statistics\n  zh-CN: 字数与文本统计\ndescription:\n  en: Count characters, words, lines, and bytes in selected text.\n  zh-CN: 实时统计字符数、词数、行数与字节大小并展示于提示栏。\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.text-statistics\nicon: 'text:123'\nactions:\n  - title: 字数统计\n    identifier: stats\n    javascript: |\n      const t = mioclip.input.text;\n      const chars = t.length;\n      const words = (t.match(/\\S+/g) || []).length;\n      const lines = t.split(/\\r\\n|\\r|\\n/).length;\n      const bytes = unescape(encodeURIComponent(t)).length;\n      return `${chars} 字符 · ${words} 词 · ${lines} 行 · ${bytes} B`;\n    requirements: [text]\n    after: show-result"
   },
   {
     id: "com.mioclip.extension.ticktick",
@@ -1842,7 +1829,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.v2ex-search",
-    version: "1.0.1",
+    version: "1.0.2",
     name: "V2EX Community",
     nameZh: "V2EX 程序员社区搜索",
     nameEn: "V2EX Community",
@@ -1852,11 +1839,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     descriptionZh: "在 V2EX 开发者创意社区检索主题与交流讨论。",
     hasOptions: false,
     type: "url",
-    configYaml: "name:\n  en: V2EX Community\n  zh-CN: V2EX 程序员社区搜索\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.v2ex-search\ndescription:\n  en: Search discussions and questions on V2EX developer community.\n  zh-CN: 在 V2EX 开发者创意社区检索主题与交流讨论。\nicon: 'text:V2'\nactions:\n  - title: V2EX\n    url: https://www.google.com/search?q=site:v2ex.com/t/***\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: V2EX Community\n  zh-CN: V2EX 程序员社区搜索\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.v2ex-search\ndescription:\n  en: Search discussions and questions on V2EX developer community.\n  zh-CN: 在 V2EX 开发者创意社区检索主题与交流讨论。\nicon: 'text:V2'\nactions:\n  - title: V2EX\n    url: https://www.google.com/search?q=site:v2ex.com/t/%20***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.mioclip.extension.wayback-machine",
-    version: "1.0.1",
+    version: "1.0.2",
     name: "Wayback Machine Archive",
     nameZh: "Wayback Machine 网页时光机",
     nameEn: "Wayback Machine Archive",
@@ -1866,7 +1853,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     descriptionZh: "在 Internet Archive 查看该网址的历史快照存档，或提交即时网页备份。",
     hasOptions: false,
     type: "url",
-    configYaml: "name:\n  en: Wayback Machine Archive\n  zh-CN: Wayback Machine 网页时光机\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.wayback-machine\ndescription:\n  en: View historical snapshots of the selected URL or submit a new capture to\n    Internet Archive.\n  zh-CN: 在 Internet Archive 查看该网址的历史快照存档，或提交即时网页备份。\nicon: clock\nactions:\n  - title:\n      en: View History Snapshots\n      zh-CN: 查看历史快照\n    url: https://web.archive.org/web/*/{mioclip text}\n    requirements:\n      - text\n  - title:\n      en: Save to Archive Now\n      zh-CN: 立即归档快照\n    url: https://web.archive.org/save/{mioclip text}\n    requirements:\n      - text"
+    configYaml: "name:\n  en: Wayback Machine Archive\n  zh-CN: Wayback Machine 网页时光机\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.wayback-machine\ndescription:\n  en: View historical snapshots of the selected URL or submit a new capture to\n    Internet Archive.\n  zh-CN: 在 Internet Archive 查看该网址的历史快照存档，或提交即时网页备份。\nicon: clock\nactions:\n  - title:\n      en: View History Snapshots\n      zh-CN: 查看历史快照\n    url: https://web.archive.org/web/*/{mioclip text}\n    requirements:\n      - url\n  - title:\n      en: Save to Archive Now\n      zh-CN: 立即归档快照\n    url: https://web.archive.org/save/{mioclip text}\n    requirements:\n      - url"
   },
   {
     id: "com.mioclip.extension.wikipedia",
