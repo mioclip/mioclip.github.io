@@ -19,7 +19,7 @@ export function getGuideNav(lang: Language): NavSection[] {
       {
         title: "Ecosystem & Resources",
         items: [
-          { title: "Extension Hub (95+)", href: "/extensions" },
+          { title: "Extension Hub (126+)", href: "/extensions" },
           { title: "Developer Reference", href: "/dev" },
           { title: "Download Center", href: "/download" },
         ],
@@ -43,7 +43,7 @@ export function getGuideNav(lang: Language): NavSection[] {
     {
       title: "产品与生态",
       items: [
-        { title: "扩展中心 (95+)", href: "/extensions" },
+        { title: "扩展中心 (126+)", href: "/extensions" },
         { title: "开发者参考 (Reference)", href: "/dev" },
         { title: "下载中心 (Download)", href: "/download" },
       ],
@@ -58,7 +58,7 @@ export function getDevNav(lang: Language): NavSection[] {
         title: "Developer Reference",
         items: [
           { title: "Overview & Workflow", href: "/dev" },
-          { title: "AI Skill for Assistants", href: "/dev/ai-skill", badge: "AI" },
+          { title: "AI Skills (Extensions & Rules)", href: "/dev/ai-skill", badge: "AI" },
           { title: "Rule Subscription Spec", href: "/dev/rules", badge: "New" },
           { title: "Live Extension Generator", href: "/dev/generator", badge: "Live" },
           { title: "Package Structure (.mioclipext)", href: "/dev/packages" },
@@ -85,7 +85,7 @@ export function getDevNav(lang: Language): NavSection[] {
       title: "开发者参考 (Developer Reference)",
       items: [
         { title: "概述与开发流程 (Overview)", href: "/dev" },
-        { title: "AI 扩展开发 Skill 指南", href: "/dev/ai-skill", badge: "AI" },
+        { title: "AI Skill 助手指南（扩展 / 规则库）", href: "/dev/ai-skill", badge: "AI" },
         { title: "订阅规则集开发规范", href: "/dev/rules", badge: "New" },
         { title: "在线扩展生成器", href: "/dev/generator", badge: "Live" },
         { title: "扩展包结构 (.mioclipext)", href: "/dev/packages" },

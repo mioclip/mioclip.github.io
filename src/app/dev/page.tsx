@@ -35,11 +35,11 @@ export default function DevOverviewPage() {
         <div className="p-5 rounded-2xl bg-gradient-to-br from-[var(--card-hover)] to-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
-              <span>New AI Skill Available</span>
+              <span>Official AI Skills Available</span>
             </div>
-            <h4 className="text-base font-bold text-[var(--foreground)]">Develop MioClip Extensions with AI Assistants</h4>
+            <h4 className="text-base font-bold text-[var(--foreground)]">Develop Extensions &amp; Rule Packs with AI Assistants</h4>
             <p className="text-xs text-[var(--secondary)]">
-              Load our official <code>SKILL.md</code> into Cursor, Claude, ChatGPT, Antigravity, or Cline to generate custom extensions from natural language prompts in seconds.
+              Load our official Extension Skill (<code>mioclip-extensions</code>) and Rules Skill (<code>mioclip-rules</code>) into Cursor, Claude, ChatGPT, Antigravity, or Cline to generate extensions and capture rule manifests in seconds.
             </p>
           </div>
           <Link
@@ -125,11 +125,11 @@ actions:
       <div className="p-5 rounded-2xl bg-gradient-to-br from-[var(--card-hover)] to-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
-            <span>全新 AI Skill 支持</span>
+            <span>官方 AI Skill 支持（扩展 + 规则库）</span>
           </div>
-          <h4 className="text-base font-bold text-[var(--foreground)]">让 AI 助手直接帮你定制开发扩展</h4>
+          <h4 className="text-base font-bold text-[var(--foreground)]">让 AI 助手直接帮你开发扩展与订阅规则库</h4>
           <p className="text-xs text-[var(--secondary)]">
-            将官方 <code>SKILL.md</code> 导入 Cursor、Claude、ChatGPT、Antigravity 或 Cline，输入一句话需求，AI 即可自动生成生产级扩展代码！
+            同时提供扩展开发 Skill（<code>mioclip-extensions</code>）与规则库开发 Skill（<code>mioclip-rules</code>），导入 Cursor、Claude、ChatGPT、Antigravity 或 Cline 即可用自然语言生成扩展与 <code>mioclip.rules/v1</code> 适配清单！
           </p>
         </div>
         <Link

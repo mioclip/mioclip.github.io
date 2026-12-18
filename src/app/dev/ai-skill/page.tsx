@@ -12,6 +12,8 @@ export default function DevAiSkillPage() {
 
   const rawSkillUrl = "https://raw.githubusercontent.com/mioclip/mioclip-extensions/main/SKILL.md";
   const rawRulesSkillUrl = "https://raw.githubusercontent.com/mioclip/mioclip-rules/main/SKILL.md";
+  const extSkillCmd = "npx skills add mioclip/mioclip-extensions";
+  const rulesSkillCmd = "npx skills add mioclip/mioclip-rules";
 
   const copyToClipboard = (text: string, type: string | number) => {
     navigator.clipboard.writeText(text);
@@ -64,10 +66,10 @@ export default function DevAiSkillPage() {
           <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">Developer Reference / AI Skill</div>
           <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3 flex items-center gap-3">
             <Bot className="text-[var(--accent)]" size={32} />
-            <span>AI Extension Developer Skill</span>
+            <span>AI Developer Skills (Extensions &amp; Rules)</span>
           </h1>
           <p className="text-[var(--secondary)]">
-            Supercharge your AI assistants (Cursor, Claude, ChatGPT, Antigravity, Cline, Copilot) with the official MioClip Extension Skill to design, build, and debug extensions in seconds.
+            Supercharge your AI assistants (Cursor, Claude, ChatGPT, Antigravity, Cline, Copilot) with two official MioClip skills: one for authoring <code>.mioclipext</code> extensions and one dedicated to building <code>mioclip.rules/v1</code> rule packs.
           </p>
         </div>
 
@@ -101,6 +103,19 @@ export default function DevAiSkillPage() {
             <div className="p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)] break-all select-all">
               {rawSkillUrl}
             </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] text-xs">
+              <div className="flex items-center gap-2 font-mono text-[var(--foreground)]">
+                <Terminal size={13} className="text-[var(--accent)] shrink-0" />
+                <span className="select-all">{extSkillCmd}</span>
+              </div>
+              <button
+                onClick={() => copyToClipboard(extSkillCmd, "ext-cmd")}
+                className="inline-flex items-center gap-1 text-xs text-[var(--secondary)] hover:text-[var(--foreground)]"
+              >
+                {copiedKey === "ext-cmd" ? <Check size={12} /> : <Copy size={12} />}
+                <span>{copiedKey === "ext-cmd" ? "Copied CLI" : "Copy CLI"}</span>
+              </button>
+            </div>
           </div>
 
           <div className="p-5 rounded-2xl bg-gradient-to-br from-[var(--card-hover)] to-[var(--card)] border border-[var(--border)] space-y-4">
@@ -130,6 +145,19 @@ export default function DevAiSkillPage() {
             </div>
             <div className="p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)] break-all select-all">
               {rawRulesSkillUrl}
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] text-xs">
+              <div className="flex items-center gap-2 font-mono text-[var(--foreground)]">
+                <Terminal size={13} className="text-[var(--accent)] shrink-0" />
+                <span className="select-all">{rulesSkillCmd}</span>
+              </div>
+              <button
+                onClick={() => copyToClipboard(rulesSkillCmd, "rules-cmd")}
+                className="inline-flex items-center gap-1 text-xs text-[var(--secondary)] hover:text-[var(--foreground)]"
+              >
+                {copiedKey === "rules-cmd" ? <Check size={12} /> : <Copy size={12} />}
+                <span>{copiedKey === "rules-cmd" ? "Copied CLI" : "Copy CLI"}</span>
+              </button>
             </div>
             <div className="text-xs">
               <Link href={getLocalizedHref("/dev/rules")} className="text-[var(--accent)] font-semibold hover:underline">
@@ -238,10 +266,10 @@ export default function DevAiSkillPage() {
         <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">开发者参考 / AI 辅助开发</div>
         <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3 flex items-center gap-3">
           <Bot className="text-[var(--accent)]" size={32} />
-          <span>AI 扩展开发 Skill 指南</span>
+          <span>AI Skill 助手指南（扩展 / 规则库）</span>
         </h1>
         <p className="text-[var(--secondary)]">
-          通过官方专为大模型定制的 <strong>MioClip Extension Developer Skill</strong>，将你的 AI 编码助手（Cursor、Claude、ChatGPT、Antigravity、Cline、Copilot 等）武装为 MioClip 扩展开发专家，一句话生成、调试与转换任意扩展！
+          官方同时提供<strong>扩展开发 Skill</strong>与<strong>规则库开发 Skill</strong>。将对应 <code>SKILL.md</code> 或通过 CLI 安装到 Cursor、Claude、ChatGPT、Antigravity、Cline 等工具后，即可一句话生成扩展或 <code>mioclip.rules/v1</code> 适配规则集！
         </p>
       </div>
 
@@ -275,6 +303,19 @@ export default function DevAiSkillPage() {
           <div className="p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)] break-all select-all">
             {rawSkillUrl}
           </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] text-xs">
+            <div className="flex items-center gap-2 font-mono text-[var(--foreground)]">
+              <Terminal size={13} className="text-[var(--accent)] shrink-0" />
+              <span className="select-all">{extSkillCmd}</span>
+            </div>
+            <button
+              onClick={() => copyToClipboard(extSkillCmd, "ext-cmd-zh")}
+              className="inline-flex items-center gap-1 text-xs text-[var(--secondary)] hover:text-[var(--foreground)]"
+            >
+              {copiedKey === "ext-cmd-zh" ? <Check size={12} /> : <Copy size={12} />}
+              <span>{copiedKey === "ext-cmd-zh" ? "已复制命令" : "复制安装命令"}</span>
+            </button>
+          </div>
         </div>
 
         <div className="p-5 rounded-2xl bg-gradient-to-br from-[var(--card-hover)] to-[var(--card)] border border-[var(--border)] space-y-4">
@@ -304,6 +345,19 @@ export default function DevAiSkillPage() {
           </div>
           <div className="p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)] break-all select-all">
             {rawRulesSkillUrl}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] text-xs">
+            <div className="flex items-center gap-2 font-mono text-[var(--foreground)]">
+              <Terminal size={13} className="text-[var(--accent)] shrink-0" />
+              <span className="select-all">{rulesSkillCmd}</span>
+            </div>
+            <button
+              onClick={() => copyToClipboard(rulesSkillCmd, "rules-cmd-zh")}
+              className="inline-flex items-center gap-1 text-xs text-[var(--secondary)] hover:text-[var(--foreground)]"
+            >
+              {copiedKey === "rules-cmd-zh" ? <Check size={12} /> : <Copy size={12} />}
+              <span>{copiedKey === "rules-cmd-zh" ? "已复制命令" : "复制安装命令"}</span>
+            </button>
           </div>
           <div className="text-xs">
             <Link href={getLocalizedHref("/dev/rules")} className="text-[var(--accent)] font-semibold hover:underline">
