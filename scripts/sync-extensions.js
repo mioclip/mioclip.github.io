@@ -41,6 +41,11 @@ const categoryMap = {
   'com.mioclip.extension.mdn-web-docs': 'translation',
   'com.mioclip.extension.urban-dictionary': 'translation',
   'com.mioclip.extension.traditional-simplified': 'translation',
+  'com.mioclip.extension.eudic': 'translation',
+  'com.mioclip.extension.bing-translator': 'translation',
+  'com.mioclip.extension.online-dictionary': 'translation',
+  'com.mioclip.extension.online-thesaurus': 'translation',
+  'com.mioclip.extension.reverso': 'translation',
 
   // Search & AI & Academic
   'com.mioclip.extension.google-search': 'search_ai',
@@ -69,6 +74,12 @@ const categoryMap = {
   'com.mioclip.extension.startpage-search': 'search_ai',
   'com.mioclip.extension.ecosia-search': 'search_ai',
   'com.mioclip.extension.yandex-search': 'search_ai',
+  'com.mioclip.extension.openai-chat': 'search_ai',
+  'com.mioclip.extension.ollama': 'search_ai',
+  'com.mioclip.extension.grok': 'search_ai',
+  'com.mioclip.extension.gemini': 'search_ai',
+  'com.mioclip.extension.perplexity': 'search_ai',
+  'com.mioclip.extension.google-images': 'search_ai',
 
   // Text Tools
   'com.mioclip.extension.cut': 'text_tools',
@@ -95,6 +106,17 @@ const categoryMap = {
   'com.mioclip.extension.poor-text': 'text_tools',
   'com.mioclip.extension.rot13': 'text_tools',
   'com.mioclip.extension.shorten-link': 'text_tools',
+  'com.mioclip.extension.paste-and-match': 'text_tools',
+  'com.mioclip.extension.paste-and-enter': 'text_tools',
+  'com.mioclip.extension.append-clipboard': 'text_tools',
+  'com.mioclip.extension.swap-clipboard': 'text_tools',
+  'com.mioclip.extension.select-all': 'text_tools',
+  'com.mioclip.extension.delete-selection': 'text_tools',
+  'com.mioclip.extension.brackets': 'text_tools',
+  'com.mioclip.extension.quotes': 'text_tools',
+  'com.mioclip.extension.pinyin': 'text_tools',
+  'com.mioclip.extension.unit-convert': 'text_tools',
+  'com.mioclip.extension.say': 'text_tools',
 
   // Developer
   'com.mioclip.extension.calculate': 'developer',
@@ -112,6 +134,8 @@ const categoryMap = {
   'com.mioclip.extension.cyberchef': 'developer',
   'com.mioclip.extension.regexr': 'developer',
   'com.mioclip.extension.doi-resolver': 'developer',
+  'com.mioclip.extension.unicode-lens': 'developer',
+  'com.mioclip.extension.color-converter': 'developer',
 
   // Shopping & Media & Notes & Location
   'com.mioclip.extension.jd-search': 'shopping',
@@ -134,6 +158,12 @@ const categoryMap = {
   'com.mioclip.extension.google-maps': 'shopping',
   'com.mioclip.extension.openstreetmap': 'shopping',
   'com.mioclip.extension.amap-search': 'shopping',
+  'com.mioclip.extension.ticktick': 'shopping',
+  'com.mioclip.extension.logseq': 'shopping',
+  'com.mioclip.extension.upnote': 'shopping',
+  'com.mioclip.extension.onenote': 'shopping',
+  'com.mioclip.extension.readwise': 'shopping',
+  'com.mioclip.extension.instapaper': 'shopping',
 };
 
 function determineType(parsed) {
