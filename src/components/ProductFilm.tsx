@@ -5,12 +5,16 @@ import Image from "next/image";
 import { Play } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageContext";
 
-const videoPath = "/videos/mioclip-promo.mp4";
-const posterPath = "/videos/mioclip-promo-poster.jpg";
+const chineseVideoPath = "/videos/mioclip-promo.mp4";
+const englishVideoPath = "/videos/mioclip-promo-en.mp4";
+const chinesePosterPath = "/videos/mioclip-promo-poster.jpg";
+const englishPosterPath = "/videos/mioclip-promo-en-poster.jpg";
 
 export default function ProductFilm() {
   const { lang } = useI18n();
   const zh = lang === "zh";
+  const videoPath = zh ? chineseVideoPath : englishVideoPath;
+  const posterPath = zh ? chinesePosterPath : englishPosterPath;
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -28,6 +32,7 @@ export default function ProductFilm() {
           </div>
         ) : playing ? (
           <video
+            key={videoPath}
             autoPlay
             controls
             playsInline
@@ -37,15 +42,6 @@ export default function ProductFilm() {
             className="block aspect-video w-full bg-black"
           >
             <source src={videoPath} type="video/mp4" />
-            {!zh && (
-              <track
-                kind="subtitles"
-                src="/videos/mioclip-promo-en.vtt"
-                srcLang="en"
-                label="English"
-                default
-              />
-            )}
           </video>
         ) : (
           <div className="relative aspect-video">
@@ -82,7 +78,7 @@ export default function ProductFilm() {
         <span>
           {zh
             ? "实机操作演示"
-            : "Real product demo · English subtitles"}
+            : "A native, English-language product demo"}
         </span>
         <a
           href={videoPath}
