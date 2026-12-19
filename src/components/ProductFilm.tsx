@@ -37,6 +37,15 @@ export default function ProductFilm() {
             className="block aspect-video w-full bg-black"
           >
             <source src={videoPath} type="video/mp4" />
+            {!zh && (
+              <track
+                kind="subtitles"
+                src="/videos/mioclip-promo-en.vtt"
+                srcLang="en"
+                label="English"
+                default
+              />
+            )}
           </video>
         ) : (
           <div className="relative aspect-video">
@@ -70,7 +79,11 @@ export default function ProductFilm() {
         )}
       </div>
       <div className="mt-3 flex items-center justify-between gap-4 px-1 text-[13px] text-[var(--ink-muted)]">
-        <span>{zh ? "实机操作演示" : "A real product demo"}</span>
+        <span>
+          {zh
+            ? "实机操作演示"
+            : "Real product demo · English subtitles"}
+        </span>
         <a
           href={videoPath}
           target="_blank"
