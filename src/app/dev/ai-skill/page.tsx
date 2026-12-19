@@ -56,6 +56,12 @@ export default function DevAiSkillPage() {
       prompt: lang === "en"
         ? "Create a Windows MioClip extension that invokes my local translator/tool CLI with selected text. Declare a type: path option with env/registry/candidate detect rules and launch it non-blockingly with mioclip.spawn."
         : "帮我写一个 Windows MioClip 扩展：选中文字后通过命令行调用本地翻译/工具软件。请使用 type: path 与 detect 自动检测安装路径（支持手动浏览），并用 mioclip.spawn 非阻塞拉起程序。"
+    },
+    {
+      title: lang === "en" ? "Dynamic List & Variable Picker (type: list + from option)" : "动态列表与变量插入菜单 (type: list + from option)",
+      prompt: lang === "en"
+        ? "Create a MioClip extension using type: list with fields including type: icon (fallback field: content) and multiline string with grouped tokens ({{date}}, {{time}}, {{clipboard:trim}}). Expand items into toolbar buttons using from option and render them on click via mioclip.item."
+        : "帮我写一个 MioClip 动态片段扩展：使用 type: list 定义子字段（含 type: icon 与 fallback field、多行 string 与分组 tokens 变量菜单），通过 from option 把每条启用项展开为工具条按钮，并在点击时通过 mioclip.item 实时替换变量后粘贴。"
     }
   ];
 

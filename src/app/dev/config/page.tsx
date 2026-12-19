@@ -138,6 +138,11 @@ export default function DevConfigPage() {
                   <td className="py-3 px-3">If <code>true</code> (default), preserves and restores original user clipboard contents.</td>
                 </tr>
                 <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--accent)]">from option</td>
+                  <td className="py-3 px-3">String</td>
+                  <td className="py-3 px-3">Expands a <code>type: list</code> option into dynamic toolbar buttons, injecting the clicked object as <code>mioclip.item</code> (supports <code>icon field</code> and <code>title field</code>).</td>
+                </tr>
+                <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">javascript / url / command</td>
                   <td className="py-3 px-3">String</td>
                   <td className="py-3 px-3">Action execution payload (JavaScript code, URL template, built-in command, or key combo).</td>
@@ -404,6 +409,11 @@ actions:
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">restore pasteboard</td>
                 <td className="py-3 px-3">Boolean</td>
                 <td className="py-3 px-3">执行后是否还原用户原有的剪贴板内容（默认 true）。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--accent)]">from option</td>
+                <td className="py-3 px-3">String</td>
+                <td className="py-3 px-3">将 <code>type: list</code> 列表配置中的每个条目展开为工具条上的独立按钮，并在点击时向脚本注入 <code>mioclip.item</code>（可配合 <code>icon field</code>、<code>title field</code>）。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">javascript / url / command</td>

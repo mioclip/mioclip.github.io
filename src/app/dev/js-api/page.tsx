@@ -58,7 +58,12 @@ export default function DevJsApiPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.options</td>
                   <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
-                  <td className="py-3 px-3">Key-value dictionary of user preferences configured for this extension.</td>
+                  <td className="py-3 px-3">Key-value dictionary of user preferences configured for this extension (<code>number</code>/<code>integer</code>/<code>range</code> passed as JS <code>number</code>; <code>list</code> stored as JSON string).</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.item</td>
+                  <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object | null</td>
+                  <td className="py-3 px-3">Clicked list item object with normalized native field types for actions expanded via <code>from option</code>.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.copy(text) / copyText(text)</td>
@@ -140,22 +145,24 @@ return text.toUpperCase();`}</pre>
           </div>
         </div>
 
-        {/* 3. mioclip.options */}
+        {/* 3. mioclip.options & mioclip.item */}
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
             <Cpu className="text-purple-400" size={20} />
-            <span>3. Extension Parameters (mioclip.options)</span>
+            <span>3. Extension Parameters &amp; Dynamic List Item (mioclip.options / mioclip.item)</span>
           </h2>
           <p className="text-xs sm:text-sm text-[var(--secondary)]">
-            When <code>options</code> are declared in <code>Config.yaml</code>, user configurations are automatically populated in <code>mioclip.options</code>:
+            User preferences declared in <code>options</code> are populated in <code>mioclip.options</code> (<code>boolean</code> as native booleans, <code>number</code>/<code>integer</code>/<code>range</code> as native JS numbers, <code>list</code> as a JSON array string). For actions using <code>from option</code>, the clicked item is also injected directly as <code>mioclip.item</code> with normalized native field types:
           </p>
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
             <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-purple-200">
-              <pre>{`// Read configured prefix and port
-const prefix = mioclip.options.prefix || ">>";
-const port = mioclip.options.port || "50020";
+              <pre>{`// Read configured options (number/boolean/string)
+const port = mioclip.options.port || 50020;
+const delay = mioclip.options.delay_ms ?? 300;
 
-return prefix + " " + mioclip.input.text;`}</pre>
+// In a \`from option\` action, read the clicked list item directly
+const tpl = String((mioclip.item && mioclip.item.content) || "");
+return tpl.replace("{{date}}", new Date().toISOString().slice(0, 10));`}</pre>
             </div>
           </div>
         </div>
@@ -213,7 +220,7 @@ return prefix + " " + mioclip.input.text;`}</pre>
 
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
             <div className="font-mono text-xs text-[var(--doc-highlight)]">
-              <strong>mioclip.run:</strong> <code>mioclip.run(command: string, args?: string[], options?: &#123; showWindow?: boolean, hideWindow?: boolean &#125;): &#123; stdout: string, stderr: string, code: number &#125;</code>
+              <strong>mioclip.run:</strong> <code>mioclip.run(command: string, args?: string[], options?: &#123; showWindow?: boolean, hideWindow?: boolean, stdin?: string &#125;): &#123; stdout: string, stderr: string, code: number &#125;</code>
             </div>
 
             <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
@@ -226,7 +233,7 @@ return res.stdout.trim() || "Working tree clean";`}</pre>
             </div>
 
             <div className="font-mono text-xs text-[var(--doc-highlight)] pt-2 border-t border-[var(--border)]">
-              <strong>mioclip.spawn:</strong> <code>mioclip.spawn(command: string, args?: string[], options?: &#123; showWindow?: boolean, hideWindow?: boolean &#125;): &#123; ok: boolean, pid: number, error: string &#125;</code>
+              <strong>mioclip.spawn:</strong> <code>mioclip.spawn(command: string, args?: string[], options?: &#123; showWindow?: boolean, hideWindow?: boolean, stdin?: string &#125;): &#123; ok: boolean, pid: number, error: string &#125;</code>
             </div>
 
             <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
@@ -393,7 +400,12 @@ if (res.ok) {
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.options</td>
                 <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
-                <td className="py-3 px-3">获取用户在设置页面配置的扩展参数键值对。</td>
+                <td className="py-3 px-3">获取用户在设置页面配置的扩展参数键值对（<code>number</code>/<code>integer</code>/<code>range</code> 为原生 JS <code>number</code>；<code>list</code> 为 JSON 数组字符串）。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.item</td>
+                <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object | null</td>
+                <td className="py-3 px-3">通过 <code>from option</code> 展开的动态按钮在点击时注入当前条目对象（字段已按 schema 归一化为原生类型）。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.copy(text) / copyText(text)</td>
@@ -475,22 +487,24 @@ return text.toUpperCase();`}</pre>
         </div>
       </div>
 
-      {/* 3. mioclip.options */}
+      {/* 3. mioclip.options & mioclip.item */}
       <div className="space-y-4">
         <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
           <Cpu className="text-purple-400" size={20} />
-          <span>3. 扩展设置参数 (mioclip.options)</span>
+          <span>3. 扩展设置参数与动态列表项 (mioclip.options / mioclip.item)</span>
         </h2>
         <p className="text-xs sm:text-sm text-[var(--secondary)]">
-          当扩展在 <code>Config.yaml</code> 中定义了 <code>options</code> 列表时，用户在 MioClip 偏好设置中配置的值会自动注入到 <code>mioclip.options</code> 对象中：
+          当扩展在 <code>Config.yaml</code> 中定义了 <code>options</code> 列表时，配置值会自动注入 <code>mioclip.options</code>（<code>boolean</code> 为原生布尔值，<code>number</code>/<code>integer</code>/<code>range</code> 为原生 JS <code>number</code>，<code>list</code> 为 JSON 数组字符串）。对于使用 <code>from option</code> 展开的动态动作，被点击的列表条目还会直接注入 <code>mioclip.item</code>：
         </p>
         <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
           <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-purple-200">
-            <pre>{`// 读取设置中的自定义前缀与端口号
-const prefix = mioclip.options.prefix || ">>";
-const port = mioclip.options.port || "50020";
+            <pre>{`// 读取设置中的数值与端口
+const port = mioclip.options.port || 50020;
+const delay = mioclip.options.delay_ms ?? 300;
 
-return prefix + " " + mioclip.input.text;`}</pre>
+// 在 \`from option\` 动作中直接读取被点击的列表项
+const tpl = String((mioclip.item && mioclip.item.content) || "");
+return tpl.replace("{{date}}", new Date().toISOString().slice(0, 10));`}</pre>
           </div>
         </div>
       </div>
@@ -553,7 +567,7 @@ mioclip.pressKey("ctrl c");`}</pre>
 
         <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
           <div className="font-mono text-xs text-[var(--doc-highlight)]">
-            <strong>mioclip.run 签名：</strong> <code>mioclip.run(command: string, args?: string[], options?: &#123; showWindow?: boolean, hideWindow?: boolean &#125;): &#123; stdout: string, stderr: string, code: number &#125;</code>
+            <strong>mioclip.run 签名：</strong> <code>mioclip.run(command: string, args?: string[], options?: &#123; showWindow?: boolean, hideWindow?: boolean, stdin?: string &#125;): &#123; stdout: string, stderr: string, code: number &#125;</code>
           </div>
 
           <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
@@ -566,7 +580,7 @@ return res.stdout.trim() || "工作区干净";`}</pre>
           </div>
 
           <div className="font-mono text-xs text-[var(--doc-highlight)] pt-2 border-t border-[var(--border)]">
-            <strong>mioclip.spawn 签名：</strong> <code>mioclip.spawn(command: string, args?: string[], options?: &#123; showWindow?: boolean, hideWindow?: boolean &#125;): &#123; ok: boolean, pid: number, error: string &#125;</code>
+            <strong>mioclip.spawn 签名：</strong> <code>mioclip.spawn(command: string, args?: string[], options?: &#123; showWindow?: boolean, hideWindow?: boolean, stdin?: string &#125;): &#123; ok: boolean, pid: number, error: string &#125;</code>
           </div>
 
           <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">

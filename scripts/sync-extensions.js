@@ -116,6 +116,7 @@ const categoryMap = {
   'com.mioclip.extension.brackets': 'text_tools',
   'com.mioclip.extension.quotes': 'text_tools',
   'com.mioclip.extension.pinyin': 'text_tools',
+  'com.mioclip.extension.snippets': 'text_tools',
   'com.mioclip.extension.unit-convert': 'text_tools',
   'com.mioclip.extension.say': 'text_tools',
 

@@ -140,6 +140,47 @@ actions:
               Tip: When triggering desktop GUI applications rather than capturing CLI output, use <code>mioclip.spawn(exe, args)</code> so QuickJS returns immediately and completes Windows foreground activation handoff.
             </p>
           </div>
+
+          {/* Example 4 */}
+          <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <h3 className="font-bold text-[var(--foreground)] text-base flex items-center gap-2">
+              <Cpu size={16} />
+              <span>Example 4: Dynamic List Actions (from option + tokens + mioclip.item)</span>
+            </h3>
+            <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
+              <pre>{`name: Quick Snippets
+identifier: com.mioclip.extension.quick-snippets
+options:
+  - identifier: snippets
+    label: Snippets
+    type: list
+    fields:
+      - identifier: icon
+        type: icon
+        fallback field: content
+      - identifier: content
+        type: string
+        multiline: true
+        required: true
+        tokens:
+          - token: "{{date}}"
+            label: Current Date
+            hint: "YYYY-MM-DD"
+            group: Date & Time
+    default value:
+      - icon: clock
+        content: "[{{date}}] "
+actions:
+  - from option: snippets
+    icon field: icon
+    title field: content
+    requirements: [paste]
+    after: paste-result
+    javascript: |
+      const tpl = String((mioclip.item && mioclip.item.content) || "");
+      return tpl.replace("{{date}}", new Date().toISOString().slice(0, 10));`}</pre>
+            </div>
+          </div>
         </div>
 
         <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">
@@ -287,6 +328,47 @@ actions:
           <p className="text-xs text-[var(--secondary)]">
             提示：如果是直接唤起外部桌面 GUI 应用而非等待命令行输出，请改用 <code>mioclip.spawn(exe, args)</code>，避免阻塞线程并自动完成 Windows 前台窗口权限交接。
           </p>
+        </div>
+
+        {/* Example 4 */}
+        <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <h3 className="font-bold text-[var(--foreground)] text-base flex items-center gap-2">
+            <Cpu size={16} />
+            <span>示例 4：动态列表动作（from option + tokens + mioclip.item）</span>
+          </h3>
+          <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
+            <pre>{`name: 常用片段
+identifier: com.mioclip.extension.quick-snippets
+options:
+  - identifier: snippets
+    label: 常用片段
+    type: list
+    fields:
+      - identifier: icon
+        type: icon
+        fallback field: content
+      - identifier: content
+        type: string
+        multiline: true
+        required: true
+        tokens:
+          - token: "{{date}}"
+            label: 当前日期
+            hint: "YYYY-MM-DD"
+            group: 日期与时间
+    default value:
+      - icon: clock
+        content: "[{{date}}] "
+actions:
+  - from option: snippets
+    icon field: icon
+    title field: content
+    requirements: [paste]
+    after: paste-result
+    javascript: |
+      const tpl = String((mioclip.item && mioclip.item.content) || "");
+      return tpl.replace("{{date}}", new Date().toISOString().slice(0, 10));`}</pre>
+          </div>
         </div>
       </div>
 
