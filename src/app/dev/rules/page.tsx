@@ -32,6 +32,7 @@ const MANIFEST_SKELETON = `{
         "en": "Uses Ctrl+Insert / Shift+Insert and ignores borderless top titlebar."
       },
       "kind": "adapter",
+      "platforms": ["windows"],
       "priority": 10,
       "match": {
         "process": ["mintty.exe", "xshell.exe", "putty.exe"],
@@ -49,6 +50,7 @@ const MANIFEST_SKELETON = `{
       "id": "design-tools",
       "name": { "zh": "画布工具禁用长按", "en": "Canvas Apps (Disable Hold)" },
       "kind": "adapter",
+      "platforms": ["windows"],
       "match": { "process": ["figma.exe", "xmind.exe"] },
       "adapter": {
         "disableTriggers": ["hold"],
@@ -59,6 +61,7 @@ const MANIFEST_SKELETON = `{
       "id": "remote-silent",
       "name": { "zh": "远程桌面完全静默", "en": "Remote Apps Disabled" },
       "kind": "app",
+      "platforms": ["windows"],
       "match": { "process": ["gameviewer.exe"] },
       "mode": "disabled"
     },
@@ -222,6 +225,7 @@ export default function DevRulesPage() {
                 <tr><td className="p-3 font-mono text-[var(--accent)]">version</td><td className="p-3 font-mono">string</td><td className="p-3">Yes</td><td className="p-3">Manifest version shown to users (e.g. <code>&quot;1.2.0&quot;</code>)</td></tr>
                 <tr><td className="p-3 font-mono text-[var(--accent)]">minAppVersion</td><td className="p-3 font-mono">string</td><td className="p-3">No</td><td className="p-3">Minimum MioClip version required for this manifest</td></tr>
                 <tr><td className="p-3 font-mono text-[var(--accent)]">ttlSec</td><td className="p-3 font-mono">integer</td><td className="p-3">No</td><td className="p-3">Cache interval in seconds (clamped <code>300..604800</code>, default <code>43200</code>)</td></tr>
+                <tr><td className="p-3 font-mono text-[var(--accent)]">platforms</td><td className="p-3 font-mono">(&quot;windows&quot; | &quot;macos&quot; | &quot;linux&quot;)[]</td><td className="p-3">No</td><td className="p-3">Default target OSes inherited by rules that omit item-level <code>platforms</code></td></tr>
                 <tr><td className="p-3 font-mono text-[var(--accent)]">rules</td><td className="p-3 font-mono">RuleItem[]</td><td className="p-3">Yes</td><td className="p-3">Ordered list of rule items</td></tr>
               </tbody>
             </table>
@@ -247,8 +251,9 @@ export default function DevRulesPage() {
               <p>Deep capture configuration via <code>match</code> + <code>adapter</code> controlling shortcuts, safe insets, trigger filters, cursors, UIA, and browser URLs.</p>
             </div>
           </div>
-          <div className="p-4 rounded-xl bg-[var(--card-hover)] border border-[var(--border)] text-xs">
-            <strong className="text-[var(--foreground)]">Precedence Order:</strong> User manual rules under <strong>Rules → Apps / Websites</strong> always override all subscriptions. Within subscriptions, active rules are sorted descending by <code>priority</code> (integer, default <code>0</code>).
+          <div className="p-4 rounded-xl bg-[var(--card-hover)] border border-[var(--border)] text-xs space-y-1">
+            <div><strong className="text-[var(--foreground)]">Precedence Order:</strong> User manual rules under <strong>Rules → Apps / Websites</strong> always override all subscriptions. Within subscriptions, active rules are sorted descending by <code>priority</code> (integer, default <code>0</code>).</div>
+            <div><strong className="text-[var(--foreground)]">Platform Isolation:</strong> Both manifests and individual rules accept optional <code>platforms</code> (<code>[&quot;windows&quot;, &quot;macos&quot;, &quot;linux&quot;]</code>). Precedence: item <code>platforms</code> → manifest <code>platforms</code> → default (all OSes for <code>website</code>; <code>[&quot;windows&quot;]</code> for <code>app</code>/<code>adapter</code>). Non-matching rules are skipped cleanly on other OSes.</div>
           </div>
         </div>
 
@@ -504,6 +509,7 @@ export default function DevRulesPage() {
               <tr><td className="p-3 font-mono text-[var(--accent)]">version</td><td className="p-3 font-mono">string</td><td className="p-3">是</td><td className="p-3">规则包版本号（如 <code>&quot;1.2.0&quot;</code>）</td></tr>
               <tr><td className="p-3 font-mono text-[var(--accent)]">minAppVersion</td><td className="p-3 font-mono">string</td><td className="p-3">否</td><td className="p-3">整份规则集所需的最低 MioClip 版本</td></tr>
               <tr><td className="p-3 font-mono text-[var(--accent)]">ttlSec</td><td className="p-3 font-mono">integer</td><td className="p-3">否</td><td className="p-3">自动检查更新间隔（秒），有效范围 <code>300..604800</code>，默认 <code>43200</code></td></tr>
+              <tr><td className="p-3 font-mono text-[var(--accent)]">platforms</td><td className="p-3 font-mono">(&quot;windows&quot; | &quot;macos&quot; | &quot;linux&quot;)[]</td><td className="p-3">否</td><td className="p-3">整包默认目标平台，可被单条规则的 <code>platforms</code> 覆盖</td></tr>
               <tr><td className="p-3 font-mono text-[var(--accent)]">rules</td><td className="p-3 font-mono">RuleItem[]</td><td className="p-3">是</td><td className="p-3">规则条目列表</td></tr>
             </tbody>
           </table>
@@ -529,8 +535,9 @@ export default function DevRulesPage() {
             <p>通过 <code>match</code> + <code>adapter</code> 精细控制快捷键、防误触内边距、手势过滤、光标可编辑性、弹窗位置等。</p>
           </div>
         </div>
-        <div className="p-4 rounded-xl bg-[var(--card-hover)] border border-[var(--border)] text-xs">
-          <strong className="text-[var(--foreground)]">优先级覆盖顺序：</strong>用户在本地「规则管理 → 应用规则 / 网址规则」手动添加的规则永远拥有最高优先级；订阅内的规则会按整数字段 <code>priority</code>（默认 <code>0</code>）从大到小生效，高优先级字段可精准覆写通用基础规则。
+        <div className="p-4 rounded-xl bg-[var(--card-hover)] border border-[var(--border)] text-xs space-y-1">
+          <div><strong className="text-[var(--foreground)]">优先级覆盖顺序：</strong>用户在本地「规则管理 → 应用规则 / 网址规则」手动添加的规则永远拥有最高优先级；订阅内的规则会按整数字段 <code>priority</code>（默认 <code>0</code>）从大到小生效，高优先级字段可精准覆写通用基础规则。</div>
+          <div><strong className="text-[var(--foreground)]">跨平台系统隔离：</strong>清单顶层与单条规则均支持可选 <code>platforms</code>（<code>[&quot;windows&quot;, &quot;macos&quot;, &quot;linux&quot;]</code>）。生效顺序：单条规则 → 清单顶层 → 默认值（<code>website</code> 默认全平台，<code>app</code>/<code>adapter</code> 默认 <code>[&quot;windows&quot;]</code>）。不匹配当前系统的规则会自动跳过且不干扰其他平台。</div>
         </div>
       </div>
 

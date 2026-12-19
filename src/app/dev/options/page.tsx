@@ -103,7 +103,7 @@ export default function DevOptionsPage() {
 
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">6. Secret Credentials (secret)</h3>
-              <p className="text-xs text-[var(--secondary)]">Masked password field for storing sensitive API keys such as OpenAI tokens.</p>
+              <p className="text-xs text-[var(--secondary)]">Masked password field for storing sensitive API keys such as OpenAI tokens. Persisted separately in <code>local\secrets.json</code> (never in <code>settings.json</code>) and included in backups/cloud sync only when the user enables <em>Include extension secrets</em>.</p>
               <div className="p-3 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--foreground)]">
                 <pre>{`- identifier: api_key
   label: OpenAI API Key
@@ -114,7 +114,7 @@ export default function DevOptionsPage() {
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">7. File &amp; Executable Path (path / file)</h3>
               <p className="text-xs text-[var(--secondary)]">
-                Renders a text field paired with a native file picker button. Supports <code>%ENV%</code> expansion (e.g. <code>%LOCALAPPDATA%</code>), optional <code>filters</code> (unrestricted by default; <code>All Files (*.*)</code> is always selectable), and declarative Windows <code>detect</code> auto-detection across environment variables, registry <code>App Paths</code> / <code>Uninstall</code> entries, and fallback candidates.
+                Renders a text field paired with a native file picker button. Stored in <code>local\locals.json</code> so machine-specific paths never sync or overwrite other devices during backup/cloud restore. Supports <code>%ENV%</code> expansion (e.g. <code>%LOCALAPPDATA%</code>), optional <code>filters</code> (unrestricted by default; <code>All Files (*.*)</code> is always selectable), and declarative Windows <code>detect</code> auto-detection across environment variables, registry <code>App Paths</code> / <code>Uninstall</code> entries, and fallback candidates.
               </p>
               <div className="p-3 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--foreground)]">
                 <pre>{`- identifier: exe_path
@@ -134,7 +134,7 @@ export default function DevOptionsPage() {
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">8. Schema-Driven Dynamic List (list)</h3>
               <p className="text-xs text-[var(--secondary)]">
-                Renders reorderable item cards with add/remove and per-item <strong>enable/disable</strong> toggles (<code>enabled: false</code> items are skipped at runtime). Supports <code>item label</code>, <code>add label</code>, and sub-fields of type <code>string</code> (with <code>multiline</code> &amp; <code>tokens</code>), <code>number</code>/<code>integer</code>, <code>range</code>/<code>slider</code>, <code>multiple</code>, <code>boolean</code>, <code>path</code>, <code>secret</code>, and <code>icon</code> (with <code>fallback field</code> auto-caption). Pair with action <code>from option</code> to expand each enabled item into its own toolbar button receiving <code>mioclip.item</code>.
+                Renders reorderable item cards with add/remove and per-item <strong>enable/disable</strong> toggles (<code>enabled: false</code> items are skipped at runtime). Supports <code>item label</code>, <code>add label</code>, and sub-fields of type <code>string</code> (with <code>multiline</code> &amp; <code>tokens</code>), <code>number</code>/<code>integer</code>, <code>range</code>/<code>slider</code>, <code>multiple</code>, <code>boolean</code>, <code>path</code>, and <code>icon</code> (with <code>fallback field</code> auto-caption). Pair with action <code>from option</code> to expand each enabled item into its own toolbar button receiving <code>mioclip.item</code>.
               </p>
               <div className="p-3 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--foreground)]">
                 <pre>{`- identifier: snippets
@@ -284,7 +284,7 @@ export default function DevOptionsPage() {
 
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">6. 密钥凭据 (secret)</h3>
-            <p className="text-xs text-[var(--secondary)]">安全输入框，用于存放 OpenAI API Key 等敏感 Token。</p>
+            <p className="text-xs text-[var(--secondary)]">安全输入框，用于存放 OpenAI API Key 等敏感 Token。独立保存于 <code>local\secrets.json</code>（绝不写入 <code>settings.json</code>），仅在用户勾选「包含扩展密钥」时随备份/云同步打包或恢复。</p>
             <div className="p-3 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--foreground)]">
               <pre>{`- identifier: api_key
   label: OpenAI API Key
@@ -295,7 +295,7 @@ export default function DevOptionsPage() {
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">7. 文件与程序路径 (path / file)</h3>
             <p className="text-xs text-[var(--secondary)]">
-              渲染为路径输入框与原生文件浏览按钮。支持 <code>%ENV%</code> 环境变量动态展开、可选 <code>filters</code>（默认不限制文件后缀，文件对话框始终可选 <code>All Files (*.*)</code>），以及通过 <code>detect</code> 声明式自动检测安装路径（依次读取环境变量、Windows 注册表 <code>App Paths</code> / <code>Uninstall</code> 记录与候选路径）。
+              渲染为路径输入框与原生文件浏览按钮。值仅保存于本机 <code>local\locals.json</code>，跨设备备份/恢复时不会互相覆盖。支持 <code>%ENV%</code> 环境变量动态展开、可选 <code>filters</code>（默认不限制文件后缀，文件对话框始终可选 <code>All Files (*.*)</code>），以及通过 <code>detect</code> 声明式自动检测安装路径（依次读取环境变量、Windows 注册表 <code>App Paths</code> / <code>Uninstall</code> 记录与候选路径）。
             </p>
             <div className="p-3 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--foreground)]">
               <pre>{`- identifier: exe_path
@@ -315,7 +315,7 @@ export default function DevOptionsPage() {
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">8. Schema 驱动动态列表 (list)</h3>
             <p className="text-xs text-[var(--secondary)]">
-              渲染可增删、排序、独立<strong>开启/禁用</strong>（<code>enabled: false</code> 条目不展开）的条目卡片。支持 <code>item label</code>、<code>add label</code> 及子字段类型：<code>string</code>（支持 <code>multiline</code> 与 <code>tokens</code>）、<code>number</code>/<code>integer</code>、<code>range</code>/<code>slider</code>、<code>multiple</code>、<code>boolean</code>、<code>path</code>、<code>secret</code> 与 <code>icon</code>（支持 <code>fallback field</code> 留空自动取文字摘要）。配合动作的 <code>from option</code> 可将每条启用项展开为工具条按钮并注入 <code>mioclip.item</code>。
+              渲染可增删、排序、独立<strong>开启/禁用</strong>（<code>enabled: false</code> 条目不展开）的条目卡片。支持 <code>item label</code>、<code>add label</code> 及子字段类型：<code>string</code>（支持 <code>multiline</code> 与 <code>tokens</code>）、<code>number</code>/<code>integer</code>、<code>range</code>/<code>slider</code>、<code>multiple</code>、<code>boolean</code>、<code>path</code> 与 <code>icon</code>（支持 <code>fallback field</code> 留空自动取文字摘要）。配合动作的 <code>from option</code> 可将每条启用项展开为工具条按钮并注入 <code>mioclip.item</code>。
             </p>
             <div className="p-3 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--foreground)]">
               <pre>{`- identifier: snippets

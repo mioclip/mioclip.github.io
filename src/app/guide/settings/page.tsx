@@ -54,6 +54,39 @@ export default function GuideSettingsPage() {
           </div>
         </div>
 
+        <div className="space-y-6">
+          <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">Settings Tabs: General, Backup &amp; Sync, and About</h2>
+
+          <div className="space-y-4">
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+              <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">Local Backup &amp; Cloud Sync (WebDAV / S3)</h3>
+              <p className="text-xs text-[var(--secondary)]">
+                Export or import manual <code>.zip</code> backups (with an <strong>Open Data Folder</strong> button that respects your default Windows file manager on a background thread). Cloud Sync stores a single rolling <code>mioclip-sync.zip</code> on WebDAV (Jianguoyun, Nextcloud, Alist, Synology) or S3-compatible storage (AWS S3, R2, MinIO, OSS, COS) using Windows DPAPI-encrypted credentials. Restore mirrors extensions, local rule packs, and settings cleanly—removing items deleted in the backup.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+              <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">Data Storage &amp; Sync Boundaries</h3>
+              <p className="text-xs text-[var(--secondary)]">
+                Data under <code>%LOCALAPPDATA%\com.unifan.mioclip\</code> is cleanly split into syncable root items and a machine-local <code>local\</code> folder:
+              </p>
+              <ul className="list-disc pl-5 text-xs text-[var(--secondary)] space-y-1">
+                <li><strong>Root (synced / backed up):</strong> <code>settings.json</code> (language, behavior, OS-bucketed <code>app rules</code>, cross-platform <code>excluded urls</code>, extension order/icons/sources, and non-path/non-secret options), <code>rule_subscriptions.json</code>, <code>rules\</code> (locally imported rule packs), and <code>extensions\</code>.</li>
+                <li><strong><code>local\locals.json</code> (device-only):</strong> theme, accent, window material, hotkey, startup/silent launch, update mirror preference, and <code>path</code> extension options.</li>
+                <li><strong><code>local\secrets.json</code> (opt-in):</strong> extension API keys (<code>secret</code> options). Included or cleared during backup/restore only when <em>Include extension secrets</em> is enabled.</li>
+                <li><strong>Other <code>local\</code> files (never backed up):</strong> <code>cloud_sync.json</code>, <code>stats.json</code>, <code>mioclip.log</code>, and <code>rules_cache\</code> (online subscription cache).</li>
+              </ul>
+            </div>
+
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">About &amp; Update Notifications</h3>
+              <p className="text-xs text-[var(--secondary)]">
+                Check for signed updates, switch between Mirror and Official routes, and install updates right inside <strong>Settings → About</strong>. When a new version is available, a red dot appears on both the sidebar <strong>Settings</strong> entry and the <strong>About</strong> tab.
+              </p>
+            </div>
+          </div>
+        </div>
+
         <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">
           <Link href="/guide/rules" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] font-semibold transition-colors">
             <ArrowLeft size={14} />
@@ -110,6 +143,39 @@ export default function GuideSettingsPage() {
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
             <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">静默启动 (Silent Startup)</h3>
             <p className="text-xs text-[var(--secondary)]">启动时不弹出主设置窗口，仅驻留后台托盘并显示一条轻量就绪提示横幅。</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-6">
+        <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">页签说明：常规 / 备份与同步 / 关于</h2>
+
+        <div className="space-y-4">
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+            <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">本地备份与云端同步（WebDAV / S3）</h3>
+            <p className="text-xs text-[var(--secondary)]">
+              支持手动导出/导入 <code>.zip</code> 备份包，并提供<strong>打开数据目录</strong>按钮（后台线程调用系统默认文件管理器，兼容 Directory Opus、Total Commander、Files 等且不卡界面）。云端同步使用单文件 <code>mioclip-sync.zip</code> 覆盖存储，支持坚果云/Nextcloud/Alist/群晖 WebDAV 及 AWS S3/R2/MinIO/OSS/COS；云端凭据通过 Windows DPAPI 加密保存于本机。恢复采用镜像替换，备份中已删除的扩展、本地规则或空密钥会同步清理。
+            </p>
+          </div>
+
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+            <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">数据目录分层与同步边界</h3>
+            <p className="text-xs text-[var(--secondary)]">
+              数据目录 <code>%LOCALAPPDATA%\com.unifan.mioclip\</code> 清晰分为可同步根目录与仅限本机的 <code>local\</code> 子目录：
+            </p>
+            <ul className="list-disc pl-5 text-xs text-[var(--secondary)] space-y-1">
+              <li><strong>根目录（随备份/同步）：</strong><code>settings.json</code>（语言、行为、按系统分桶的 <code>app rules</code>、跨平台 <code>excluded urls</code>、扩展排序/图标/来源及普通扩展参数）、<code>rule_subscriptions.json</code>、<code>rules\</code>（本地导入的规则包）和 <code>extensions\</code>。</li>
+              <li><strong><code>local\locals.json</code>（仅本机，永不进备份）：</strong>主题、强调色、窗口材质、全局热键、开机/静默启动、更新源及 <code>path</code> 类型扩展参数。</li>
+              <li><strong><code>local\secrets.json</code>（按需同步）：</strong>独立存放 <code>secret</code> 类型扩展密钥，仅在勾选“包含扩展密钥”时打包/恢复或清空。</li>
+              <li><strong>其余 <code>local\</code> 文件（永不进备份）：</strong><code>cloud_sync.json</code>、<code>stats.json</code>、<code>mioclip.log</code> 与 <code>rules_cache\</code>（在线订阅缓存）。</li>
+            </ul>
+          </div>
+
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+            <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">关于与更新提醒</h3>
+            <p className="text-xs text-[var(--secondary)]">
+              原独立「关于」页已收纳至<strong>常规设置 → 关于</strong>，可检查签名更新与切换镜像优先级；检测到新版本时，左侧导航栏<strong>常规设置</strong>与顶部<strong>关于</strong>页签会同步显示红点提示。
+            </p>
           </div>
         </div>
       </div>
