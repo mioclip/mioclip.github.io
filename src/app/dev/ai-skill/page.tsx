@@ -10,8 +10,8 @@ export default function DevAiSkillPage() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [copiedPrompt, setCopiedPrompt] = useState<number | null>(null);
 
-  const rawSkillUrl = "https://raw.githubusercontent.com/mioclip/mioclip-extensions/main/SKILL.md";
-  const rawRulesSkillUrl = "https://raw.githubusercontent.com/mioclip/mioclip-rules/main/SKILL.md";
+  const rawSkillUrl = "https://raw.githubusercontent.com/mioclip/mioclip-extensions/main/skills/mioclip-extension-developer/SKILL.md";
+  const rawRulesSkillUrl = "https://raw.githubusercontent.com/mioclip/mioclip-rules/main/skills/mioclip-rules-developer/SKILL.md";
   const extSkillCmd = "npx skills add mioclip/mioclip-extensions";
   const rulesSkillCmd = "npx skills add mioclip/mioclip-rules";
 
@@ -85,11 +85,11 @@ export default function DevAiSkillPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="text-xs font-semibold text-[var(--accent)] uppercase">Extension Developer Skill</div>
-                <div className="text-base font-bold text-[var(--foreground)]">mioclip-extensions/SKILL.md (Extensions &amp; Rule Summary)</div>
+                <div className="text-base font-bold text-[var(--foreground)]">skills/mioclip-extension-developer/SKILL.md (Progressive Disclosure + references/)</div>
               </div>
               <div className="flex items-center gap-2">
                 <a
-                  href="https://github.com/mioclip/mioclip-extensions/blob/main/SKILL.md"
+                  href="https://github.com/mioclip/mioclip-extensions/blob/main/skills/mioclip-extension-developer/SKILL.md"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] hover:bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
@@ -128,11 +128,11 @@ export default function DevAiSkillPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="text-xs font-semibold text-[var(--accent)] uppercase">Rule Subscription Skill (mioclip.rules/v1)</div>
-                <div className="text-base font-bold text-[var(--foreground)]">mioclip-rules/SKILL.md (App Adapters, Matchers &amp; Shortcuts)</div>
+                <div className="text-base font-bold text-[var(--foreground)]">skills/mioclip-rules-developer/SKILL.md (Progressive Disclosure + references/)</div>
               </div>
               <div className="flex items-center gap-2">
                 <a
-                  href="https://github.com/mioclip/mioclip-rules/blob/main/SKILL.md"
+                  href="https://github.com/mioclip/mioclip-rules/blob/main/skills/mioclip-rules-developer/SKILL.md"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] hover:bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
@@ -285,11 +285,11 @@ export default function DevAiSkillPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="text-xs font-semibold text-[var(--accent)] uppercase">官方扩展开发 Skill</div>
-              <div className="text-base font-bold text-[var(--foreground)]">mioclip-extensions/SKILL.md (扩展与规则集开发)</div>
+              <div className="text-base font-bold text-[var(--foreground)]">skills/mioclip-extension-developer/SKILL.md（渐进式披露 + references/）</div>
             </div>
             <div className="flex items-center gap-2">
               <a
-                href="https://github.com/mioclip/mioclip-extensions/blob/main/SKILL.md"
+                href="https://github.com/mioclip/mioclip-extensions/blob/main/skills/mioclip-extension-developer/SKILL.md"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] hover:bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
@@ -328,11 +328,11 @@ export default function DevAiSkillPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="text-xs font-semibold text-[var(--accent)] uppercase">订阅规则集专属 Skill (`mioclip.rules/v1`)</div>
-              <div className="text-base font-bold text-[var(--foreground)]">mioclip-rules/SKILL.md (应用适配 / 快捷键 / 手势 / 窗口匹配)</div>
+              <div className="text-base font-bold text-[var(--foreground)]">skills/mioclip-rules-developer/SKILL.md（渐进式披露 + references/）</div>
             </div>
             <div className="flex items-center gap-2">
               <a
-                href="https://github.com/mioclip/mioclip-rules/blob/main/SKILL.md"
+                href="https://github.com/mioclip/mioclip-rules/blob/main/skills/mioclip-rules-developer/SKILL.md"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] hover:bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"

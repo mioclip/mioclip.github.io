@@ -80,7 +80,7 @@ export default function DevRulesPage() {
   const officialRulesUrl =
     "https://raw.githubusercontent.com/mioclip/mioclip-rules/main/rules/official.json";
   const rulesSkillUrl =
-    "https://raw.githubusercontent.com/mioclip/mioclip-rules/main/SKILL.md";
+    "https://raw.githubusercontent.com/mioclip/mioclip-rules/main/skills/mioclip-rules-developer/SKILL.md";
   const rulesSkillCmd = "npx skills add mioclip/mioclip-rules";
   const deepLinkExample =
     "mioclip://subscribe-rules?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmioclip%2Fmioclip-rules%2Fmain%2Frules%2Fofficial.json";
@@ -131,7 +131,7 @@ export default function DevRulesPage() {
                 <span>Dedicated AI Skill for Rules Authoring</span>
               </div>
               <div className="text-sm font-bold text-[var(--foreground)]">
-                <code>mioclip-rules/SKILL.md</code> — Let AI build &amp; validate <code>mioclip.rules/v1</code> manifests
+                <code>skills/mioclip-rules-developer/SKILL.md</code> — Let AI build &amp; validate <code>mioclip.rules/v1</code> manifests
               </div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
@@ -413,7 +413,7 @@ export default function DevRulesPage() {
               <span>官方规则库专属 AI Skill</span>
             </div>
             <div className="text-sm font-bold text-[var(--foreground)]">
-              <code>mioclip-rules/SKILL.md</code> —— 让 AI 助手直接编写、排查与校验 <code>mioclip.rules/v1</code> 规则集
+              <code>skills/mioclip-rules-developer/SKILL.md</code> —— 让 AI 助手直接编写、排查与校验 <code>mioclip.rules/v1</code> 规则集
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
