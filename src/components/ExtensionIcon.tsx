@@ -354,7 +354,7 @@ function parseTagAttrs(raw: string): Record<string, string> {
 function renderSafeInlineSvg(raw: string, className: string): React.ReactNode | null {
   const trimmed = raw.trim();
   const lower = trimmed.toLowerCase();
-  if (!lower.startsWith("<svg") || !lower.includes("</svg>") || trimmed.length > 8192) {
+  if (!lower.startsWith("<svg") || !lower.includes("</svg>") || trimmed.length > 4096) {
     return null;
   }
   const cleaned = trimmed
