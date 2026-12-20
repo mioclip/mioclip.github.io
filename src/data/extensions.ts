@@ -19,6 +19,7 @@ export interface ExtensionItem {
 }
 
 const EXTENSION_PACKAGE_MAP: Record<string, string> = {
+  "com.mioclip.extension.ai-rewrite": "AIRewrite",
   "com.mioclip.extension.amap-search": "AmapSearch",
   "com.mioclip.extension.amazon": "Amazon",
   "com.mioclip.extension.append-clipboard": "Append",
@@ -42,6 +43,7 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.color-converter": "ColorConverter",
   "com.mioclip.extension.comma-list": "CommaList",
   "com.mioclip.extension.convert-currency": "ConvertCurrency",
+  "com.mioclip.extension.copy-as-markdown": "CopyAsMarkdown",
   "com.mioclip.extension.copy-urls": "CopyURLs",
   "com.mioclip.extension.crates-io": "CratesIO",
   "com.mioclip.extension.cut": "Cut",
@@ -61,6 +63,7 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.full-half-width": "FullHalfWidth",
   "com.mioclip.extension.gemini": "Gemini",
   "com.mioclip.extension.github-search": "GitHubSearch",
+  "com.mioclip.extension.glosbe": "Glosbe",
   "com.mioclip.extension.goodreads": "Goodreads",
   "com.mioclip.extension.google-images": "GoogleImages",
   "com.mioclip.extension.google-maps": "GoogleMaps",
@@ -79,7 +82,12 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.jd-search": "JD",
   "com.mioclip.extension.join-lines": "JoinLines",
   "com.mioclip.extension.json-formatter": "JSONFormatter",
+  "com.mioclip.extension.json-tailor": "JSONTailor",
+  "com.mioclip.extension.jwt-decoder": "JWTDecoder",
   "com.mioclip.extension.kagi-search": "KagiSearch",
+  "com.mioclip.extension.kagi-translate": "KagiTranslate",
+  "com.mioclip.extension.large-type": "LargeType",
+  "com.mioclip.extension.latex-to-mathml": "LatexToMathML",
   "com.mioclip.extension.link-cleaner": "LinkCleaner",
   "com.mioclip.extension.logseq": "Logseq",
   "com.mioclip.extension.manggo": "ManggoTranslate",
@@ -108,8 +116,10 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.pinyin": "Pinyin",
   "com.mioclip.extension.poor-text": "PoorText",
   "com.mioclip.extension.pot-desktop": "PotTranslate",
+  "com.mioclip.extension.preview-color": "PreviewColor",
   "com.mioclip.extension.pubmed": "PubMed",
   "com.mioclip.extension.pypi-search": "PyPI",
+  "com.mioclip.extension.qr-code": "QRCode",
   "com.mioclip.extension.quotes": "Quotes",
   "com.mioclip.extension.raindrop-bookmark": "RaindropBookmark",
   "com.mioclip.extension.readwise": "Readwise",
@@ -121,6 +131,7 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.reverso": "Reverso",
   "com.mioclip.extension.rot13": "ROT13",
   "com.mioclip.extension.rotten-tomatoes": "RottenTomatoes",
+  "com.mioclip.extension.run-command": "RunCommand",
   "com.mioclip.extension.say": "Say",
   "com.mioclip.extension.iconify-search": "SearchIcons",
   "com.mioclip.extension.select-all": "SelectAll",
@@ -166,6 +177,22 @@ export function getExtensionPackageName(id: string): string {
 }
 
 export const EXTENSIONS_DATA: ExtensionItem[] = [
+  {
+    id: "com.mioclip.extension.ai-rewrite",
+    version: "1.0.0",
+    minAppVersion: "0.2.0",
+    name: "AI Rewrite",
+    nameZh: "AI 改写助手",
+    nameEn: "AI Rewrite",
+    category: "search_ai",
+    icon: "wand-sparkles",
+    description: "Polish, fix grammar, summarize, shorten, or expand selected text via any OpenAI-compatible API (OpenAI, DeepSeek, Gemini, Ollama) with a collapsible submenu and preview bubble.",
+    descriptionZh: "通过任意 OpenAI 兼容接口（OpenAI / DeepSeek / Gemini / Ollama）对选中文本进行润色、纠错、总结、精简或扩写，支持可折叠子菜单与结果预览气泡。",
+    hasOptions: true,
+    optionsCount: 5,
+    type: "js",
+    configYaml: "name:\n  en: AI Rewrite\n  zh-CN: AI 改写助手\nidentifier: com.mioclip.extension.ai-rewrite\nversion: \"1.0.0\"\nmioclip version: \"0.2.0\"\nicon: wand-sparkles\ndescription:\n  en: Polish, fix grammar, summarize, shorten, or expand selected text via any OpenAI-compatible API (OpenAI, DeepSeek, Gemini, Ollama) with a collapsible submenu and preview bubble.\n  zh-CN: 通过任意 OpenAI 兼容接口（OpenAI / DeepSeek / Gemini / Ollama）对选中文本进行润色、纠错、总结、精简或扩写，支持可折叠子菜单与结果预览气泡。\n\noptions:\n  - identifier: collapse_menu\n    label:\n      en: Collapse into Submenu\n      zh-CN: 折叠为子菜单\n    type: boolean\n    default value: true\n  - identifier: baseUrl\n    label:\n      en: API Base URL\n      zh-CN: API Base URL\n    type: string\n    default value: https://api.openai.com/v1\n    description:\n      en: Supports OpenAI, DeepSeek (https://api.deepseek.com/v1), Gemini OpenAI-compat, or local Ollama (http://localhost:11434/v1).\n      zh-CN: 支持 OpenAI、DeepSeek (https://api.deepseek.com/v1)、Gemini 兼容接口或本地 Ollama (http://localhost:11434/v1)。\n  - identifier: apiKey\n    label:\n      en: API Key\n      zh-CN: API 密钥\n    type: secret\n    description:\n      en: Get a key from [OpenAI Platform](https://platform.openai.com/api-keys) or [DeepSeek Platform](https://platform.deepseek.com/api_keys). Leave blank for local Ollama.\n      zh-CN: 前往 [OpenAI 控制台](https://platform.openai.com/api-keys) 或 [DeepSeek 开放平台](https://platform.deepseek.com/api_keys) 获取密钥；本地 Ollama 可留空。\n  - identifier: model\n    label:\n      en: Model\n      zh-CN: 模型名称\n    type: string\n    default value: gpt-4o-mini\n  - identifier: outputMode\n    label:\n      en: Result Action\n      zh-CN: 结果处理方式\n    type: multiple\n    values:\n      - preview\n      - copy\n      - paste\n    value labels:\n      - 气泡预览 (可点击粘贴)\n      - 复制到剪贴板\n      - 直接粘贴替换\n    default value: preview\n\nactions:\n  - identifier: ai_rewrite_group\n    title:\n      en: AI Rewrite\n      zh-CN: AI 改写\n    icon: wand-sparkles\n    submenu option: collapse_menu\n    requirements: [text]\n    submenu:\n      - identifier: polish\n        title:\n          en: Polish\n          zh-CN: 润色\n        icon: sparkles\n        requirements: [text]\n        javascript: |\n          const text = (mioclip.input.text || \"\").trim();\n          if (!text) return;\n          const baseUrl = String(mioclip.options.baseUrl || \"https://api.openai.com/v1\").trim().replace(/\\/+$/, \"\");\n          const apiKey = String(mioclip.options.apiKey || \"\").trim();\n          const model = String(mioclip.options.model || \"gpt-4o-mini\").trim();\n          const headers = { \"Content-Type\": \"application/json\" };\n          if (apiKey) headers[\"Authorization\"] = `Bearer ${apiKey}`;\n          const resp = await mioclip.fetch(`${baseUrl}/chat/completions`, {\n            method: \"POST\",\n            headers,\n            body: JSON.stringify({\n              model,\n              messages: [\n                { role: \"system\", content: \"You are a professional editor. Polish the user's text to be clearer, more natural, and well-written while preserving the original meaning and language. Output only the revised text.\" },\n                { role: \"user\", content: text }\n              ]\n            }),\n            timeout: 30000\n          });\n          if (!resp.ok) {\n            const err = await resp.text();\n            mioclip.showFailure(`API 错误 (${resp.status}): ${err.slice(0, 120)}`);\n            return;\n          }\n          const data = await resp.json();\n          const out = data?.choices?.[0]?.message?.content?.trim();\n          if (!out) { mioclip.showFailure(\"未返回有效文本内容\"); return; }\n          const mode = String(mioclip.options.outputMode || \"preview\");\n          if (mode === \"paste\") mioclip.pasteText(out);\n          else if (mode === \"copy\") { mioclip.copyText(out); mioclip.showSuccess(); }\n          else mioclip.showText(out, { preview: true });\n\n      - identifier: grammar\n        title:\n          en: Fix Grammar\n          zh-CN: 语法纠错\n        icon: spell-check\n        requirements: [text]\n        javascript: |\n          const text = (mioclip.input.text || \"\").trim();\n          if (!text) return;\n          const baseUrl = String(mioclip.options.baseUrl || \"https://api.openai.com/v1\").trim().replace(/\\/+$/, \"\");\n          const apiKey = String(mioclip.options.apiKey || \"\").trim();\n          const model = String(mioclip.options.model || \"gpt-4o-mini\").trim();\n          const headers = { \"Content-Type\": \"application/json\" };\n          if (apiKey) headers[\"Authorization\"] = `Bearer ${apiKey}`;\n          const resp = await mioclip.fetch(`${baseUrl}/chat/completions`, {\n            method: \"POST\",\n            headers,\n            body: JSON.stringify({\n              model,\n              messages: [\n                { role: \"system\", content: \"Fix spelling, punctuation, and grammar errors in the user's text while keeping its original tone and language. Output only the corrected text.\" },\n                { role: \"user\", content: text }\n              ]\n            }),\n            timeout: 30000\n          });\n          if (!resp.ok) {\n            const err = await resp.text();\n            mioclip.showFailure(`API 错误 (${resp.status}): ${err.slice(0, 120)}`);\n            return;\n          }\n          const data = await resp.json();\n          const out = data?.choices?.[0]?.message?.content?.trim();\n          if (!out) { mioclip.showFailure(\"未返回有效文本内容\"); return; }\n          const mode = String(mioclip.options.outputMode || \"preview\");\n          if (mode === \"paste\") mioclip.pasteText(out);\n          else if (mode === \"copy\") { mioclip.copyText(out); mioclip.showSuccess(); }\n          else mioclip.showText(out, { preview: true });\n\n      - identifier: summarize\n        title:\n          en: Summarize\n          zh-CN: 总结要点\n        icon: list\n        requirements: [text]\n        javascript: |\n          const text = (mioclip.input.text || \"\").trim();\n          if (!text) return;\n          const baseUrl = String(mioclip.options.baseUrl || \"https://api.openai.com/v1\").trim().replace(/\\/+$/, \"\");\n          const apiKey = String(mioclip.options.apiKey || \"\").trim();\n          const model = String(mioclip.options.model || \"gpt-4o-mini\").trim();\n          const headers = { \"Content-Type\": \"application/json\" };\n          if (apiKey) headers[\"Authorization\"] = `Bearer ${apiKey}`;\n          const resp = await mioclip.fetch(`${baseUrl}/chat/completions`, {\n            method: \"POST\",\n            headers,\n            body: JSON.stringify({\n              model,\n              messages: [\n                { role: \"system\", content: \"Summarize the key points of the user's text as concise bullet points in the same language. Output only the summary.\" },\n                { role: \"user\", content: text }\n              ]\n            }),\n            timeout: 30000\n          });\n          if (!resp.ok) {\n            const err = await resp.text();\n            mioclip.showFailure(`API 错误 (${resp.status}): ${err.slice(0, 120)}`);\n            return;\n          }\n          const data = await resp.json();\n          const out = data?.choices?.[0]?.message?.content?.trim();\n          if (!out) { mioclip.showFailure(\"未返回有效文本内容\"); return; }\n          const mode = String(mioclip.options.outputMode || \"preview\");\n          if (mode === \"paste\") mioclip.pasteText(out);\n          else if (mode === \"copy\") { mioclip.copyText(out); mioclip.showSuccess(); }\n          else mioclip.showText(out, { preview: true });\n\n      - identifier: shorten\n        title:\n          en: Shorten\n          zh-CN: 精简\n        icon: minimize-2\n        requirements: [text]\n        javascript: |\n          const text = (mioclip.input.text || \"\").trim();\n          if (!text) return;\n          const baseUrl = String(mioclip.options.baseUrl || \"https://api.openai.com/v1\").trim().replace(/\\/+$/, \"\");\n          const apiKey = String(mioclip.options.apiKey || \"\").trim();\n          const model = String(mioclip.options.model || \"gpt-4o-mini\").trim();\n          const headers = { \"Content-Type\": \"application/json\" };\n          if (apiKey) headers[\"Authorization\"] = `Bearer ${apiKey}`;\n          const resp = await mioclip.fetch(`${baseUrl}/chat/completions`, {\n            method: \"POST\",\n            headers,\n            body: JSON.stringify({\n              model,\n              messages: [\n                { role: \"system\", content: \"Rewrite the user's text to be noticeably shorter and more concise without losing key information, in the same language. Output only the shortened text.\" },\n                { role: \"user\", content: text }\n              ]\n            }),\n            timeout: 30000\n          });\n          if (!resp.ok) {\n            const err = await resp.text();\n            mioclip.showFailure(`API 错误 (${resp.status}): ${err.slice(0, 120)}`);\n            return;\n          }\n          const data = await resp.json();\n          const out = data?.choices?.[0]?.message?.content?.trim();\n          if (!out) { mioclip.showFailure(\"未返回有效文本内容\"); return; }\n          const mode = String(mioclip.options.outputMode || \"preview\");\n          if (mode === \"paste\") mioclip.pasteText(out);\n          else if (mode === \"copy\") { mioclip.copyText(out); mioclip.showSuccess(); }\n          else mioclip.showText(out, { preview: true });\n\n      - identifier: expand\n        title:\n          en: Expand\n          zh-CN: 扩写\n        icon: maximize-2\n        requirements: [text]\n        javascript: |\n          const text = (mioclip.input.text || \"\").trim();\n          if (!text) return;\n          const baseUrl = String(mioclip.options.baseUrl || \"https://api.openai.com/v1\").trim().replace(/\\/+$/, \"\");\n          const apiKey = String(mioclip.options.apiKey || \"\").trim();\n          const model = String(mioclip.options.model || \"gpt-4o-mini\").trim();\n          const headers = { \"Content-Type\": \"application/json\" };\n          if (apiKey) headers[\"Authorization\"] = `Bearer ${apiKey}`;\n          const resp = await mioclip.fetch(`${baseUrl}/chat/completions`, {\n            method: \"POST\",\n            headers,\n            body: JSON.stringify({\n              model,\n              messages: [\n                { role: \"system\", content: \"Expand and elaborate on the user's text with clear details and smooth transitions while preserving the original intent and language. Output only the expanded text.\" },\n                { role: \"user\", content: text }\n              ]\n            }),\n            timeout: 30000\n          });\n          if (!resp.ok) {\n            const err = await resp.text();\n            mioclip.showFailure(`API 错误 (${resp.status}): ${err.slice(0, 120)}`);\n            return;\n          }\n          const data = await resp.json();\n          const out = data?.choices?.[0]?.message?.content?.trim();\n          if (!out) { mioclip.showFailure(\"未返回有效文本内容\"); return; }\n          const mode = String(mioclip.options.outputMode || \"preview\");\n          if (mode === \"paste\") mioclip.pasteText(out);\n          else if (mode === \"copy\") { mioclip.copyText(out); mioclip.showSuccess(); }\n          else mioclip.showText(out, { preview: true });"
+  },
   {
     id: "com.mioclip.extension.amap-search",
     version: "1.0.1",
@@ -296,7 +323,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "js",
-    configYaml: "name:\n  en: Base Converter\n  zh-CN: 进制转换\nidentifier: com.mioclip.extension.base-convert\nversion: \"1.0.0\"\nmioclip version: \"0.2.0\"\nicon: 'text:0x'\ndescription:\n  en: Convert selected integers between Hex, Dec, Bin, and Oct in an interactive submenu — click any item to copy or paste.\n  zh-CN: 在子菜单中一键互转十六 / 十 / 二 / 八进制整数，点击任意一项直接复制或粘贴。\n\noptions:\n  - identifier: mode\n    label:\n      en: Click Action\n      zh-CN: 点击结果时\n    type: multiple\n    values: [copy, paste]\n    value labels: [\"复制到剪贴板\", \"直接粘贴替换\"]\n    default value: copy\n\nactions:\n  - identifier: convert\n    title:\n      en: Base Converter\n      zh-CN: 进制转换\n    icon: 'text:0x'\n    requirements: [text]\n    regex: '^(?:0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|-?[0-9][0-9_]*)$'\n    javascript: |\n      const raw = (mioclip.input.text || \"\").trim().replace(/_/g, \"\");\n      let n;\n      try {\n        n = BigInt(raw);\n      } catch (e) {\n        mioclip.showFailure(\"无法解析整数\");\n        return;\n      }\n      const mode = String(mioclip.options.mode || \"copy\").trim() === \"paste\" ? \"paste\" : \"copy\";\n      const neg = n < 0n;\n      const abs = neg ? -n : n;\n      const sign = neg ? \"-\" : \"\";\n      const hex = `${sign}0x${abs.toString(16).toUpperCase()}`;\n      const dec = `${n.toString(10)}`;\n      const bin = `${sign}0b${abs.toString(2)}`;\n      const oct = `${sign}0o${abs.toString(8)}`;\n      mioclip.showMenu([\n        { title: `HEX ${hex}`, icon: `text:${hex}`, value: hex, action: mode },\n        { title: `DEC ${dec}`, icon: `text:${dec}`, value: dec, action: mode },\n        { title: `BIN ${bin}`, icon: `text:${bin}`, value: bin, action: mode },\n        { title: `OCT ${oct}`, icon: `text:${oct}`, value: oct, action: mode }\n      ]);"
+    configYaml: "name:\n  en: Base Converter\n  zh-CN: 进制转换\nidentifier: com.mioclip.extension.base-convert\nversion: \"1.0.0\"\nmioclip version: \"0.2.0\"\nicon: 'text:0x'\ndescription:\n  en: Convert selected integers between Hex, Dec, Bin, and Oct in an interactive submenu — click any item to copy or paste.\n  zh-CN: 在子菜单中一键互转十六 / 十 / 二 / 八进制整数，点击任意一项直接复制或粘贴。\n\noptions:\n  - identifier: mode\n    label:\n      en: Click Action\n      zh-CN: 点击结果时\n    type: multiple\n    values: [copy, paste]\n    value labels: [\"复制到剪贴板\", \"直接粘贴替换\"]\n    default value: copy\n\nactions:\n  - identifier: convert\n    title:\n      en: Base Converter\n      zh-CN: 进制转换\n    icon: 'text:0x'\n    requirements: [text]\n    regex: '^(?:0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|-?[0-9][0-9_]*)$'\n    module: main.js"
   },
   {
     id: "com.mioclip.extension.bilibili-search",
@@ -439,7 +466,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     descriptionZh: "将选中金额转为规范人民币大写（如 12345.67 → 壹万贰仟叁佰肆拾伍元陆角柒分），子菜单可一键复制或粘贴。",
     hasOptions: false,
     type: "js",
-    configYaml: "name:\n  en: Chinese RMB Amount\n  zh-CN: 人民币大写\nidentifier: com.mioclip.extension.chinese-amount\nversion: \"1.0.0\"\nmioclip version: \"0.2.0\"\nicon: 'text:壹'\ndescription:\n  en: Convert numeric amounts into formal Chinese uppercase RMB text with submenu options to copy or paste.\n  zh-CN: 将选中金额转为规范人民币大写（如 12345.67 → 壹万贰仟叁佰肆拾伍元陆角柒分），子菜单可一键复制或粘贴。\n\nactions:\n  - identifier: rmb_upper\n    title:\n      en: Chinese RMB Amount\n      zh-CN: 人民币大写\n    icon: 'text:壹'\n    requirements: [text]\n    regex: '[¥￥]?\\s*-?\\d[\\d,]*(?:\\.\\d{1,2})?'\n    javascript: |\n      const raw = (mioclip.input.text || \"\").trim().replace(/[¥￥,\\s]/g, \"\");\n      const num = Number(raw);\n      if (!Number.isFinite(num) || Math.abs(num) >= 1e12) {\n        mioclip.showFailure(\"金额超出支持范围\");\n        return;\n      }\n      const digits = [\"零\", \"壹\", \"贰\", \"叁\", \"肆\", \"伍\", \"陆\", \"柒\", \"捌\", \"玖\"];\n      const units = [\"\", \"拾\", \"佰\", \"仟\"];\n      const bigUnits = [\"\", \"万\", \"亿\"];\n      const neg = num < 0;\n      const centsTotal = Math.round(Math.abs(num) * 100);\n      const yuan = Math.floor(centsTotal / 100);\n      const jiao = Math.floor((centsTotal % 100) / 10);\n      const fen = centsTotal % 10;\n\n      function sectionToZh(sec) {\n        let out = \"\";\n        let zero = false;\n        for (let i = 3; i >= 0; i--) {\n          const div = Math.pow(10, i);\n          const d = Math.floor(sec / div) % 10;\n          if (d === 0) {\n            if (out) zero = true;\n          } else {\n            if (zero) { out += \"零\"; zero = false; }\n            out += digits[d] + units[i];\n          }\n        }\n        return out;\n      }\n\n      let res = \"\";\n      if (yuan === 0) {\n        res = \"零元\";\n      } else {\n        let n = yuan;\n        let idx = 0;\n        let needZero = false;\n        while (n > 0) {\n          const sec = n % 10000;\n          if (sec === 0) {\n            needZero = !!res;\n          } else {\n            let s = sectionToZh(sec);\n            if (needZero && res) s += \"零\";\n            if (sec < 1000 && Math.floor(n / 10000) > 0) s = \"零\" + s;\n            res = s + bigUnits[idx] + res;\n            needZero = false;\n          }\n          n = Math.floor(n / 10000);\n          idx++;\n        }\n        res = res.replace(/零+/g, \"零\").replace(/零$/, \"\") + \"元\";\n      }\n      if (jiao === 0 && fen === 0) {\n        res += \"整\";\n      } else {\n        if (jiao > 0) res += digits[jiao] + \"角\";\n        else if (yuan > 0) res += \"零\";\n        if (fen > 0) res += digits[fen] + \"分\";\n      }\n      const upper = (neg ? \"负\" : \"\") + res;\n      mioclip.showMenu([\n        { title: `复制：${upper}`, icon: \"copy\", value: upper, action: \"copy\" },\n        { title: `粘贴：${upper}`, icon: \"paste\", value: upper, action: \"paste\" }\n      ]);"
+    configYaml: "name:\n  en: Chinese RMB Amount\n  zh-CN: 人民币大写\nidentifier: com.mioclip.extension.chinese-amount\nversion: \"1.0.0\"\nmioclip version: \"0.2.0\"\nicon: 'text:壹'\ndescription:\n  en: Convert numeric amounts into formal Chinese uppercase RMB text with submenu options to copy or paste.\n  zh-CN: 将选中金额转为规范人民币大写（如 12345.67 → 壹万贰仟叁佰肆拾伍元陆角柒分），子菜单可一键复制或粘贴。\n\nactions:\n  - identifier: rmb_upper\n    title:\n      en: Chinese RMB Amount\n      zh-CN: 人民币大写\n    icon: 'text:壹'\n    requirements: [text]\n    regex: '[¥￥]?\\s*-?\\d[\\d,]*(?:\\.\\d{1,2})?'\n    module: main.js"
   },
   {
     id: "com.mioclip.extension.claude",
@@ -497,6 +524,21 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     optionsCount: 1,
     type: "url",
     configYaml: "name:\n  en: Convert Currency\n  zh-CN: 汇率查询与换算\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.convert-currency\ndescription:\n  en: Quickly query currency exchange rates and convert amounts on Google Finance\n    / XE.\n  zh-CN: 快速查询货币汇率，并在 Google 财经 / XE 打开换算结果。\nicon: dollarSign\noptions:\n  - identifier: targetCurrency\n    label:\n      en: Target Currency\n      zh-CN: 目标货币\n    type: multiple\n    values:\n      - CNY\n      - USD\n      - EUR\n      - JPY\n      - GBP\n      - HKD\n    value labels:\n      - CNY (人民币)\n      - USD (美元)\n      - EUR (欧元)\n      - JPY (日元)\n      - GBP (英镑)\n      - HKD (港币)\n    default value: CNY\nactions:\n  - title:\n      en: Exchange Rate\n      zh-CN: 汇率换算\n    url: https://www.google.com/finance/quote/{mioclip text}-{mioclip option\n      targetCurrency}\n    requirements:\n      - text"
+  },
+  {
+    id: "com.mioclip.extension.copy-as-markdown",
+    version: "1.0.0",
+    minAppVersion: "0.2.0",
+    name: "Copy as Markdown",
+    nameZh: "复制为 Markdown",
+    nameEn: "Copy as Markdown",
+    category: "text_tools",
+    icon: "markdown",
+    description: "Convert selected rich HTML text (headings, links, lists, tables) into clean Markdown and copy it to the clipboard.",
+    descriptionZh: "将选中的富文本（标题、链接、列表、表格等）自动转换为干净的 Markdown 格式并复制到剪贴板。",
+    hasOptions: false,
+    type: "js",
+    configYaml: "name:\n  en: Copy as Markdown\n  zh-CN: 复制为 Markdown\nidentifier: com.mioclip.extension.copy-as-markdown\nversion: \"1.0.0\"\nmioclip version: \"0.2.0\"\nicon: markdown\ndescription:\n  en: Convert selected rich HTML text (headings, links, lists, tables) into clean Markdown and copy it to the clipboard.\n  zh-CN: 将选中的富文本（标题、链接、列表、表格等）自动转换为干净的 Markdown 格式并复制到剪贴板。\n\nactions:\n  - identifier: copy_markdown\n    title:\n      en: Copy as Markdown\n      zh-CN: 复制为 Markdown\n    icon: markdown\n    requirements: [text]\n    capture html: true\n    javascript: |\n      const md = (mioclip.input.markdown || \"\").trim();\n      const text = mioclip.input.text || \"\";\n      const out = md || text;\n      if (!out) return;\n      mioclip.copyText(out);\n      mioclip.showSuccess();"
   },
   {
     id: "com.mioclip.extension.copy-urls",
@@ -771,6 +813,21 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     configYaml: "name:\n  en: GitHub Search\n  zh-CN: GitHub 搜索\ndescription:\n  en: Search repositories, code, and issues on GitHub.\n  zh-CN: 在 GitHub 搜索开源仓库、源码片段或 Issue 问题。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.github-search\nicon: github\noptions:\n  - identifier: search_type\n    label:\n      en: Search Type\n      zh: 搜索类型\n    type: multiple\n    values:\n      - repositories\n      - code\n      - issues\n      - commits\n      - users\n    value labels:\n      - Repositories (代码仓库)\n      - Code (代码)\n      - Issues (工单/问题)\n      - Commits (提交记录)\n      - Users (开发者)\n    default value: repositories\n\nactions:\n  - title: GitHub\n    url: https://github.com/search?q={mioclip text}&type={mioclip option search_type}\n    requirements: [text]"
   },
   {
+    id: "com.mioclip.extension.glosbe",
+    version: "1.0.0",
+    name: "Glosbe Dictionary",
+    nameZh: "Glosbe 词典",
+    nameEn: "Glosbe Dictionary",
+    category: "translation",
+    icon: "book-open",
+    description: "Look up words and example sentences in Glosbe multilingual dictionary.",
+    descriptionZh: "在 Glosbe 多语言词典中查询单词释义与双语例句。",
+    hasOptions: true,
+    optionsCount: 1,
+    type: "js",
+    configYaml: "name:\n  en: Glosbe Dictionary\n  zh-CN: Glosbe 词典\nidentifier: com.mioclip.extension.glosbe\nversion: \"1.0.0\"\nicon: book-open\ndescription:\n  en: Look up words and example sentences in Glosbe multilingual dictionary.\n  zh-CN: 在 Glosbe 多语言词典中查询单词释义与双语例句。\n\noptions:\n  - identifier: pair\n    label:\n      en: Language Pair\n      zh-CN: 语言方向\n    type: multiple\n    values: [\"en/zh\", \"zh/en\", \"en/ja\", \"en/de\", \"en/fr\"]\n    value labels: [\"英 → 中 (en/zh)\", \"中 → 英 (zh/en)\", \"英 → 日 (en/ja)\", \"英 → 德 (en/de)\", \"英 → 法 (en/fr)\"]\n    default value: \"en/zh\"\n\nactions:\n  - identifier: glosbe_lookup\n    title:\n      en: Glosbe\n      zh-CN: Glosbe 词典\n    icon: book-open\n    requirements: [text]\n    javascript: |\n      const text = (mioclip.input.text || \"\").trim();\n      if (!text) return;\n      const pair = String(mioclip.options.pair || \"en/zh\").trim();\n      const allowed = new Set([\"en/zh\", \"zh/en\", \"en/ja\", \"en/de\", \"en/fr\"]);\n      const seg = allowed.has(pair) ? pair : \"en/zh\";\n      mioclip.openUrl(`https://glosbe.com/${seg}/${encodeURIComponent(text)}`);"
+  },
+  {
     id: "com.mioclip.extension.goodreads",
     version: "1.0.1",
     name: "Goodreads Book Search",
@@ -1031,6 +1088,37 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     configYaml: "name:\n  en: JSON Formatter\n  zh-CN: JSON 格式化\ndescription:\n  en: Prettify or minify JSON text in place.\n  zh-CN: JSON 格式化美化排版或单行压缩。\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.json-formatter\nicon: braces\nactions:\n  - title: 格式化 JSON\n    identifier: format\n    javascript: |\n      try {\n        const obj = JSON.parse(mioclip.input.text);\n        return JSON.stringify(obj, null, 2);\n      } catch (e) {\n        mioclip.showFailure(\"JSON 解析失败：语法格式有误\");\n        return;\n      }\n    requirements: [text]\n    after: paste-result\n\n  - title: 压缩 JSON\n    identifier: minify\n    javascript: |\n      try {\n        const obj = JSON.parse(mioclip.input.text);\n        return JSON.stringify(obj);\n      } catch (e) {\n        mioclip.showFailure(\"JSON 解析失败：语法格式有误\");\n        return;\n      }\n    requirements: [text]\n    after: paste-result"
   },
   {
+    id: "com.mioclip.extension.json-tailor",
+    version: "1.0.0",
+    minAppVersion: "0.2.0",
+    name: "JSON Tailor",
+    nameZh: "JSON 交互查看器",
+    nameEn: "JSON Tailor",
+    category: "developer",
+    icon: "braces",
+    description: "Validate selected JSON and open an offline, zero-network collapsible and searchable tree viewer in your browser via openHtml.",
+    descriptionZh: "校验选中的 JSON 并在浏览器中打开完全离线、零联网的可折叠与可搜索树形查看器。",
+    hasOptions: false,
+    type: "js",
+    configYaml: "name:\n  en: JSON Tailor\n  zh-CN: JSON 交互查看器\nidentifier: com.mioclip.extension.json-tailor\nversion: \"1.0.0\"\nmioclip version: \"0.2.0\"\nicon: braces\ndescription:\n  en: Validate selected JSON and open an offline, zero-network collapsible and searchable tree viewer in your browser via openHtml.\n  zh-CN: 校验选中的 JSON 并在浏览器中打开完全离线、零联网的可折叠与可搜索树形查看器。\n\nactions:\n  - identifier: json_tailor\n    title:\n      en: JSON Viewer\n      zh-CN: JSON 视图\n    icon: braces\n    requirements: [text]\n    javascript file: main.js"
+  },
+  {
+    id: "com.mioclip.extension.jwt-decoder",
+    version: "1.0.0",
+    minAppVersion: "0.2.0",
+    name: "JWT Decoder",
+    nameZh: "JWT 解码查看",
+    nameEn: "JWT Decoder",
+    category: "developer",
+    icon: "key-round",
+    description: "Decode JSON Web Tokens (JWT) locally right inside a hover submenu, showing Header, Payload, expiration status, and claims without sending data online.",
+    descriptionZh: "本地离线解码 JWT（Header / Payload / 过期状态），悬停子菜单即可直接查看与复制各段内容，绝不联网泄露令牌。",
+    hasOptions: true,
+    optionsCount: 1,
+    type: "js",
+    configYaml: "name:\n  en: JWT Decoder\n  zh-CN: JWT 解码查看\nidentifier: com.mioclip.extension.jwt-decoder\nversion: \"1.0.0\"\nmioclip version: \"0.2.0\"\nicon: key-round\ndescription:\n  en: Decode JSON Web Tokens (JWT) locally right inside a hover submenu, showing Header, Payload, expiration status, and claims without sending data online.\n  zh-CN: 本地离线解码 JWT（Header / Payload / 过期状态），悬停子菜单即可直接查看与复制各段内容，绝不联网泄露令牌。\n\noptions:\n  - identifier: mode\n    label:\n      en: Click Action\n      zh-CN: 点击结果时\n    type: multiple\n    values: [copy, paste]\n    value labels: [\"复制到剪贴板\", \"直接粘贴替换\"]\n    default value: copy\n\nactions:\n  - identifier: jwt_decode\n    title:\n      en: Decode JWT\n      zh-CN: JWT 解码\n    icon: key-round\n    requirements: [text]\n    regex: '^[A-Za-z0-9_-]{4,}\\.[A-Za-z0-9_-]{4,}\\.[A-Za-z0-9_-]*$'\n    module: main.js"
+  },
+  {
     id: "com.mioclip.extension.kagi-search",
     version: "1.0.1",
     name: "Kagi Search",
@@ -1043,6 +1131,50 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: false,
     type: "url",
     configYaml: "name:\n  en: Kagi Search\n  zh-CN: Kagi 高级无广告搜索\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.kagi-search\ndescription:\n  en: Fast, private, and ad-free search powered by Kagi.\n  zh-CN: 使用干净、极速、无广告的高品质 Kagi 搜索引擎。\nicon: search\nactions:\n  - title: Kagi Search\n    url: https://kagi.com/search?q=***\n    clean query: true\n    requirements:\n      - text"
+  },
+  {
+    id: "com.mioclip.extension.kagi-translate",
+    version: "1.0.0",
+    name: "Kagi Translate",
+    nameZh: "Kagi 翻译",
+    nameEn: "Kagi Translate",
+    category: "translation",
+    icon: "translate",
+    description: "Open selected text in Kagi Translate for fast, privacy-friendly translation.",
+    descriptionZh: "使用 Kagi Translate 打开并翻译选中文本。",
+    hasOptions: false,
+    type: "url",
+    configYaml: "name:\n  en: Kagi Translate\n  zh-CN: Kagi 翻译\nidentifier: com.mioclip.extension.kagi-translate\nversion: \"1.0.0\"\nicon: translate\ndescription:\n  en: Open selected text in Kagi Translate for fast, privacy-friendly translation.\n  zh-CN: 使用 Kagi Translate 打开并翻译选中文本。\n\nactions:\n  - identifier: kagi_translate\n    title:\n      en: Kagi Translate\n      zh-CN: Kagi 翻译\n    icon: translate\n    requirements: [text]\n    url: https://translate.kagi.com/?text=***"
+  },
+  {
+    id: "com.mioclip.extension.large-type",
+    version: "1.0.0",
+    minAppVersion: "0.2.0",
+    name: "Large Type",
+    nameZh: "大字展示",
+    nameEn: "Large Type",
+    category: "text_tools",
+    icon: "type",
+    description: "Display selected text in a large centered floating card for easy reading or sharing across the room.",
+    descriptionZh: "在屏幕中央以超大字号卡片展示选中文本，方便远距离阅读、核对验证码或投屏分享。",
+    hasOptions: false,
+    type: "js",
+    configYaml: "name:\n  en: Large Type\n  zh-CN: 大字展示\nidentifier: com.mioclip.extension.large-type\nversion: \"1.0.0\"\nmioclip version: \"0.2.0\"\nicon: type\ndescription:\n  en: Display selected text in a large centered floating card for easy reading or sharing across the room.\n  zh-CN: 在屏幕中央以超大字号卡片展示选中文本，方便远距离阅读、核对验证码或投屏分享。\n\nactions:\n  - identifier: large_type\n    title:\n      en: Large Type\n      zh-CN: 大字展示\n    icon: type\n    requirements: [text]\n    javascript: |\n      const text = (mioclip.input.text || \"\").trim();\n      if (!text) return;\n      mioclip.showText(text, { style: \"large\" });"
+  },
+  {
+    id: "com.mioclip.extension.latex-to-mathml",
+    version: "1.0.0",
+    name: "LaTeX to MathML",
+    nameZh: "LaTeX 转 MathML",
+    nameEn: "LaTeX to MathML",
+    category: "text_tools",
+    icon: "sigma",
+    description: "Convert LaTeX math formulas into standard MathML markup that pastes directly into Microsoft Word, LibreOffice, or HTML documents.",
+    descriptionZh: "将选中的 LaTeX 数学公式转换为标准 MathML 代码，可直接粘贴进 Word、LibreOffice 或网页文档渲染。",
+    hasOptions: true,
+    optionsCount: 1,
+    type: "js",
+    configYaml: "name:\n  en: LaTeX to MathML\n  zh-CN: LaTeX 转 MathML\nidentifier: com.mioclip.extension.latex-to-mathml\nversion: \"1.0.0\"\nicon: sigma\ndescription:\n  en: Convert LaTeX math formulas into standard MathML markup that pastes directly into Microsoft Word, LibreOffice, or HTML documents.\n  zh-CN: 将选中的 LaTeX 数学公式转换为标准 MathML 代码，可直接粘贴进 Word、LibreOffice 或网页文档渲染。\n\noptions:\n  - identifier: mode\n    label:\n      en: Result Action\n      zh-CN: 结果处理方式\n    type: multiple\n    values: [copy, paste]\n    value labels: [\"复制到剪贴板\", \"直接粘贴替换\"]\n    default value: copy\n\nactions:\n  - identifier: latex_to_mathml\n    title:\n      en: LaTeX → MathML\n      zh-CN: 转 MathML\n    icon: sigma\n    requirements: [text]\n    javascript file: main.js"
   },
   {
     id: "com.mioclip.extension.link-cleaner",
@@ -1453,6 +1585,22 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     configYaml: "name:\n  en: Pot Translate\n  zh-CN: Pot 划词翻译\ndescription:\n  en: Send selected text to Pot Desktop via local HTTP API for instant translation/OCR.\n  zh-CN: 通过本地 HTTP 服务将选中文本发送至 Pot Desktop 进行划词翻译或 OCR。\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.pot-desktop\nicon: translate\noptions:\n  - identifier: port\n    label: Pot 本地服务端口\n    type: string\n    default value: \"60828\"\n  - identifier: action_type\n    label: 触发模式\n    type: multiple\n    values: [translate, ocr, recognize]\n    value labels: [翻译 (Translate), 截图 OCR, 文本识别]\n    default value: translate\n\nactions:\n  - title: Pot 翻译\n    javascript: |\n      const text = mioclip.input.text.trim();\n      const port = mioclip.options.port || \"60828\";\n      const action = mioclip.options.action_type || \"translate\";\n\n      // 官方标准 API：POST / 或 POST /translate (Body 为待翻译纯文本)\n      try {\n        if (action === \"ocr\") {\n          await mioclip.fetch(`http://127.0.0.1:${port}/ocr_recognize`);\n        } else if (action === \"recognize\") {\n          await mioclip.fetch(`http://127.0.0.1:${port}/ocr_translate`);\n        } else {\n          await mioclip.fetch(`http://127.0.0.1:${port}/`, {\n            method: \"POST\",\n            body: text\n          });\n        }\n      } catch (e) {\n        try {\n          await mioclip.fetch(`http://127.0.0.1:${port}/selection_translate`);\n        } catch (_) {\n          const opened = mioclip.openUrl(`pot:translate?text=${encodeURIComponent(text)}`);\n          if (!opened) {\n            mioclip.showFailure(`无法连接 Pot 翻译 (127.0.0.1:${port})，请确认 Pot 已运行`);\n          }\n        }\n      }\n    requirements: [text]"
   },
   {
+    id: "com.mioclip.extension.preview-color",
+    version: "1.0.0",
+    minAppVersion: "0.2.0",
+    name: "Preview Color",
+    nameZh: "颜色预览与转换",
+    nameEn: "Preview Color",
+    category: "developer",
+    icon: "palette",
+    description: "Show a live color swatch right on the toolbar for HEX, RGB, HSL, or OKLCH strings, with a hover submenu showing the closest CSS color name and copyable/pastable formats.",
+    descriptionZh: "选中 HEX / RGB / HSL / OKLCH 颜色值时在工具条直接显示实时色块图标，悬停子菜单查看最接近的 CSS 色名及多格式互转结果。",
+    hasOptions: true,
+    optionsCount: 1,
+    type: "js",
+    configYaml: "name:\n  en: Preview Color\n  zh-CN: 颜色预览与转换\nidentifier: com.mioclip.extension.preview-color\nversion: \"1.0.0\"\nmioclip version: \"0.2.0\"\nicon: palette\ndescription:\n  en: Show a live color swatch right on the toolbar for HEX, RGB, HSL, or OKLCH strings, with a hover submenu showing the closest CSS color name and copyable/pastable formats.\n  zh-CN: 选中 HEX / RGB / HSL / OKLCH 颜色值时在工具条直接显示实时色块图标，悬停子菜单查看最接近的 CSS 色名及多格式互转结果。\n\noptions:\n  - identifier: mode\n    label:\n      en: Click Action\n      zh-CN: 点击结果时\n    type: multiple\n    values: [copy, paste]\n    value labels: [\"复制到剪贴板\", \"直接粘贴替换\"]\n    default value: copy\n\nactions:\n  - identifier: preview_color\n    title:\n      en: Preview Color\n      zh-CN: 颜色预览\n    icon: palette\n    requirements: [text]\n    regex: '^(?:#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\([^)]+\\)|hsla?\\([^)]+\\)|oklch\\([^)]+\\))$'\n    module: main.js"
+  },
+  {
     id: "com.mioclip.extension.pubmed",
     version: "1.0.1",
     name: "PubMed",
@@ -1479,6 +1627,21 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: false,
     type: "url",
     configYaml: "name:\n  en: PyPI Python Packages\n  zh-CN: PyPI Python 包搜索\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.pypi-search\ndescription:\n  en: Search Python packages and modules on the Python Package Index (PyPI).\n  zh-CN: 在 PyPI 检索 Python 官方第三方开源包与库。\nicon: package\nactions:\n  - title: PyPI\n    url: https://pypi.org/search/?q=***\n    clean query: true\n    requirements:\n      - text"
+  },
+  {
+    id: "com.mioclip.extension.qr-code",
+    version: "1.0.0",
+    minAppVersion: "0.2.0",
+    name: "QR Code Generator",
+    nameZh: "二维码生成",
+    nameEn: "QR Code Generator",
+    category: "developer",
+    icon: "qr-code",
+    description: "Generate a crisp SVG QR code completely offline (zero network requests, supports UTF-8 text and URLs up to 213 bytes) and preview it in your browser.",
+    descriptionZh: "完全离线本地生成高清 SVG 二维码（零联网、支持 UTF-8 中文与链接），通过浏览器打开并可一键下载 SVG。",
+    hasOptions: false,
+    type: "js",
+    configYaml: "name:\n  en: QR Code Generator\n  zh-CN: 二维码生成\nidentifier: com.mioclip.extension.qr-code\nversion: \"1.0.0\"\nmioclip version: \"0.2.0\"\nicon: qr-code\ndescription:\n  en: Generate a crisp SVG QR code completely offline (zero network requests, supports UTF-8 text and URLs up to 213 bytes) and preview it in your browser.\n  zh-CN: 完全离线本地生成高清 SVG 二维码（零联网、支持 UTF-8 中文与链接），通过浏览器打开并可一键下载 SVG。\n\nactions:\n  - identifier: generate_qr\n    title:\n      en: QR Code\n      zh-CN: 生成二维码\n    icon: qr-code\n    requirements: [text]\n    javascript file: main.js"
   },
   {
     id: "com.mioclip.extension.quotes",
@@ -1636,6 +1799,21 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: false,
     type: "url",
     configYaml: "name:\n  en: Rotten Tomatoes\n  zh-CN: 烂番茄影视评分\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.rotten-tomatoes\ndescription:\n  en: Search movie and TV show ratings and tomatometer scores on Rotten Tomatoes.\n  zh-CN: 在烂番茄检索最新电影/美剧的新鲜度评分与专业影评。\nicon: film\nactions:\n  - title: Rotten Tomatoes\n    url: https://www.rottentomatoes.com/search?search=***\n    clean query: true\n    requirements:\n      - text"
+  },
+  {
+    id: "com.mioclip.extension.run-command",
+    version: "1.0.0",
+    name: "Run Command",
+    nameZh: "终端运行命令",
+    nameEn: "Run Command",
+    category: "developer",
+    icon: "terminal",
+    description: "Run the selected text as a shell command in Windows Terminal, PowerShell, or Command Prompt.",
+    descriptionZh: "在 Windows Terminal、PowerShell 或 CMD 中运行选中的命令文本。",
+    hasOptions: true,
+    optionsCount: 2,
+    type: "js",
+    configYaml: "name:\n  en: Run Command\n  zh-CN: 终端运行命令\nidentifier: com.mioclip.extension.run-command\nversion: \"1.0.0\"\nicon: terminal\nplatforms: [windows]\ndescription:\n  en: Run the selected text as a shell command in Windows Terminal, PowerShell, or Command Prompt.\n  zh-CN: 在 Windows Terminal、PowerShell 或 CMD 中运行选中的命令文本。\n\noptions:\n  - identifier: terminal\n    label:\n      en: Terminal\n      zh-CN: 终端程序\n    type: multiple\n    values: [wt, powershell, cmd]\n    value labels: [\"Windows Terminal (wt.exe)\", \"PowerShell\", \"命令提示符 (CMD)\"]\n    default value: wt\n  - identifier: keepOpen\n    label:\n      en: Keep Terminal Open After Exit\n      zh-CN: 执行完成后保持窗口打开\n    type: boolean\n    default value: true\n\nactions:\n  - identifier: run_cmd\n    title:\n      en: Run Command\n      zh-CN: 终端运行\n    icon: terminal\n    requirements: [text]\n    javascript: |\n      const cmdText = (mioclip.input.text || \"\").trim();\n      if (!cmdText) return;\n      const terminal = String(mioclip.options.terminal || \"wt\").trim();\n      const keep = mioclip.options.keepOpen === true || mioclip.options.keepOpen === \"1\";\n      let exe = \"wt.exe\";\n      let args = [];\n      if (terminal === \"powershell\") {\n        exe = \"powershell.exe\";\n        args = keep ? [\"-NoExit\", \"-Command\", cmdText] : [\"-Command\", cmdText];\n      } else if (terminal === \"cmd\") {\n        exe = \"cmd.exe\";\n        args = keep ? [\"/k\", cmdText] : [\"/c\", cmdText];\n      } else {\n        exe = \"wt.exe\";\n        args = keep\n          ? [\"powershell.exe\", \"-NoExit\", \"-Command\", cmdText]\n          : [\"powershell.exe\", \"-Command\", cmdText];\n      }\n      let res = mioclip.spawn(exe, args);\n      if ((!res || !res.ok) && terminal === \"wt\") {\n        res = mioclip.spawn(\"powershell.exe\", keep ? [\"-NoExit\", \"-Command\", cmdText] : [\"-Command\", cmdText]);\n      }\n      if (!res || !res.ok) {\n        mioclip.showFailure(`启动终端失败：${res && res.error ? res.error : \"未知错误\"}`);\n      }"
   },
   {
     id: "com.mioclip.extension.say",
@@ -2064,7 +2242,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: true,
     optionsCount: 1,
     type: "js",
-    configYaml: "name:\n  en: VAT Calculator\n  zh-CN: 含税/去税计算\nidentifier: com.mioclip.extension.vat-calculator\nversion: \"1.0.0\"\nmioclip version: \"0.2.0\"\nicon: calculator\ndescription:\n  en: Calculate price including and excluding VAT/sales tax for the selected amount, click any submenu result to copy.\n  zh-CN: 根据选中金额快速计算含税价、税额与不含税价，展开子菜单可单独点击复制任意结果。\n\noptions:\n  - identifier: rate\n    label:\n      en: Tax Rate\n      zh-CN: 税率\n    type: number\n    min: 0\n    max: 100\n    step: 0.5\n    unit: \"%\"\n    default value: 13\n\nactions:\n  - identifier: calc_vat\n    title:\n      en: VAT Calculator\n      zh-CN: 含税/去税计算\n    icon: calculator\n    requirements: [text]\n    regex: '[¥$€£]?\\s*-?\\d[\\d,]*(?:\\.\\d+)?'\n    javascript: |\n      const raw = (mioclip.input.text || \"\").trim();\n      const symMatch = raw.match(/^[¥$€£]/);\n      const sym = symMatch ? symMatch[0] : \"\";\n      const num = parseFloat(raw.replace(/[¥$€£,\\s]/g, \"\"));\n      if (!Number.isFinite(num)) {\n        mioclip.showFailure(\"无法解析数字金额\");\n        return;\n      }\n      const rateNum = Number(mioclip.options.rate);\n      const ratePct = Number.isFinite(rateNum) && rateNum >= 0 ? rateNum : 13;\n      const factor = 1 + ratePct / 100;\n      const withTax = (num * factor).toFixed(2);\n      const exclTax = (num / factor).toFixed(2);\n      const taxDiffAdd = (num * (factor - 1)).toFixed(2);\n      mioclip.showMenu([\n        { title: `含税 ${sym}${withTax}`, icon: `text:含税 ${sym}${withTax}`, value: withTax, action: \"copy\" },\n        { title: `税额 ${sym}${taxDiffAdd}`, icon: `text:税额 ${sym}${taxDiffAdd}`, value: taxDiffAdd, action: \"copy\" },\n        { title: `去税 ${sym}${exclTax}`, icon: `text:去税 ${sym}${exclTax}`, value: exclTax, action: \"copy\" }\n      ]);"
+    configYaml: "name:\n  en: VAT Calculator\n  zh-CN: 含税/去税计算\nidentifier: com.mioclip.extension.vat-calculator\nversion: \"1.0.0\"\nmioclip version: \"0.2.0\"\nicon: calculator\ndescription:\n  en: Calculate price including and excluding VAT/sales tax for the selected amount, click any submenu result to copy.\n  zh-CN: 根据选中金额快速计算含税价、税额与不含税价，展开子菜单可单独点击复制任意结果。\n\noptions:\n  - identifier: rate\n    label:\n      en: Tax Rate\n      zh-CN: 税率\n    type: number\n    min: 0\n    max: 100\n    step: 0.5\n    unit: \"%\"\n    default value: 13\n\nactions:\n  - identifier: calc_vat\n    title:\n      en: VAT Calculator\n      zh-CN: 含税/去税计算\n    icon: calculator\n    requirements: [text]\n    regex: '[¥$€£]?\\s*-?\\d[\\d,]*(?:\\.\\d+)?'\n    module: main.js"
   },
   {
     id: "com.mioclip.extension.wayback-machine",

@@ -48,6 +48,8 @@ const categoryMap = {
   'com.mioclip.extension.online-thesaurus': 'translation',
   'com.mioclip.extension.reverso': 'translation',
   'com.mioclip.extension.instant-translate': 'translation',
+  'com.mioclip.extension.kagi-translate': 'translation',
+  'com.mioclip.extension.glosbe': 'translation',
 
   // Search & AI & Academic
   'com.mioclip.extension.google-search': 'search_ai',
@@ -82,6 +84,7 @@ const categoryMap = {
   'com.mioclip.extension.gemini': 'search_ai',
   'com.mioclip.extension.perplexity': 'search_ai',
   'com.mioclip.extension.google-images': 'search_ai',
+  'com.mioclip.extension.ai-rewrite': 'search_ai',
 
   // Text Tools
   'com.mioclip.extension.cut': 'text_tools',
@@ -128,6 +131,9 @@ const categoryMap = {
   'com.mioclip.extension.formatting': 'text_tools',
   'com.mioclip.extension.outdent': 'text_tools',
   'com.mioclip.extension.chinese-amount': 'text_tools',
+  'com.mioclip.extension.copy-as-markdown': 'text_tools',
+  'com.mioclip.extension.large-type': 'text_tools',
+  'com.mioclip.extension.latex-to-mathml': 'text_tools',
 
   // Developer
   'com.mioclip.extension.calculate': 'developer',
@@ -150,6 +156,11 @@ const categoryMap = {
   'com.mioclip.extension.open-github-repo': 'developer',
   'com.mioclip.extension.vat-calculator': 'developer',
   'com.mioclip.extension.base-convert': 'developer',
+  'com.mioclip.extension.preview-color': 'developer',
+  'com.mioclip.extension.run-command': 'developer',
+  'com.mioclip.extension.jwt-decoder': 'developer',
+  'com.mioclip.extension.json-tailor': 'developer',
+  'com.mioclip.extension.qr-code': 'developer',
 
   // Shopping & Media & Notes & Location
   'com.mioclip.extension.jd-search': 'shopping',
@@ -179,10 +190,17 @@ const categoryMap = {
   'com.mioclip.extension.instapaper': 'shopping',
 };
 
+function actionUsesJs(act) {
+  if (!act || typeof act !== 'object') return false;
+  if (act.javascript || act['javascript file'] || act.module) return true;
+  if (Array.isArray(act.submenu)) return act.submenu.some(actionUsesJs);
+  return false;
+}
+
 function determineType(parsed) {
   const actions = Array.isArray(parsed.actions) ? parsed.actions : (parsed.action ? [parsed.action] : []);
   for (const act of actions) {
-    if (act.javascript || act['javascript file']) return 'js';
+    if (actionUsesJs(act)) return 'js';
     if (act['shell script'] || act['shell script file'] || act.powershell) return 'powershell';
     if (act['key combo'] || act['key combos']) return 'keys';
     if (act.url) return 'url';
