@@ -46,7 +46,6 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.copy-as-markdown": "CopyAsMarkdown",
   "com.mioclip.extension.copy-urls": "CopyURLs",
   "com.mioclip.extension.crates-io": "CratesIO",
-  "com.mioclip.extension.cut": "Cut",
   "com.mioclip.extension.cyberchef": "CyberChef",
   "com.mioclip.extension.deepl-translate": "DeepLTranslate",
   "com.mioclip.extension.deepseek": "DeepSeek",
@@ -569,20 +568,6 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: false,
     type: "url",
     configYaml: "name:\n  en: Crates.io Rust Crates\n  zh-CN: Crates.io Rust 包搜索\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.crates-io\ndescription:\n  en: Search Rust packages and libraries on Crates.io.\n  zh-CN: 在 Crates.io 检索 Rust 官方开源 Crates 库。\nicon: box\nactions:\n  - title: Crates.io\n    url: https://crates.io/search?q=***\n    clean query: true\n    requirements:\n      - text"
-  },
-  {
-    id: "com.mioclip.extension.cut",
-    version: "1.0.0",
-    name: "Cut",
-    nameZh: "剪切",
-    nameEn: "Cut",
-    category: "text_tools",
-    icon: "scissors",
-    description: "Cut selected text to clipboard.",
-    descriptionZh: "剪切所选文本到剪贴板。",
-    hasOptions: false,
-    type: "url",
-    configYaml: "name:\n  en: Cut\n  zh-CN: 剪切\ndescription:\n  en: Cut selected text to clipboard.\n  zh-CN: 剪切所选文本到剪贴板。\nversion: \"1.0.0\"\nidentifier: com.mioclip.extension.cut\nicon: scissors\nactions:\n  - title:\n      en: Cut\n      zh-CN: 剪切\n    icon: scissors\n    command: cut\n    requirements: [cut]"
   },
   {
     id: "com.mioclip.extension.cyberchef",
