@@ -28,8 +28,13 @@ export default function GuideSettingsPage() {
             </div>
 
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
-              <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">Vertical Offset</h3>
-              <p className="text-xs text-[var(--secondary)]">Fine-tune the pixel distance between the action bar and the selection boundary (default: 6px).</p>
+              <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">Vertical &amp; Horizontal Offset</h3>
+              <p className="text-xs text-[var(--secondary)]">Fine-tune the toolbar&apos;s DIP distance from the selection edge (with automatic HiDPI work-area flipping). Keyboard input and moving more than 150 DIP away for 500ms auto-dismiss the bar.</p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">Toolbar Size &amp; Tooltip Speed</h3>
+              <p className="text-xs text-[var(--secondary)]">Choose synced <strong>Toolbar Size</strong> presets (Compact / Standard 40px default / Large, 32px minimum text button width) and <strong>Tooltip Speed</strong> (Off / Fast / Normal / Slow default).</p>
             </div>
 
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
@@ -55,7 +60,7 @@ export default function GuideSettingsPage() {
         </div>
 
         <div className="space-y-6">
-          <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">Settings Tabs: General, Backup &amp; Sync, and About</h2>
+          <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">Settings Tabs: General, Trigger &amp; Position, Backup &amp; Sync, and About</h2>
 
           <div className="space-y-4">
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
@@ -121,8 +126,13 @@ export default function GuideSettingsPage() {
           </div>
 
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
-            <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">动作栏垂直间距偏移 (Vertical Offset)</h3>
-            <p className="text-xs text-[var(--secondary)]">支持微调浮动动作栏相对于选中文本顶部的像素距离（默认 6px），避免遮挡光标或上下行文字。</p>
+            <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">垂直与水平偏移 (Offset)</h3>
+            <p className="text-xs text-[var(--secondary)]">支持按 DIP 微调工具条相对选区的位置（配合 HiDPI 屏幕边界自动翻转）；输入键盘按键或鼠标离开动态区域 150 DIP 超过 500ms 时自动收起。</p>
+          </div>
+
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+            <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">工具条大小与按钮提示速度</h3>
+            <p className="text-xs text-[var(--secondary)]">支持跨设备同步的三档<strong>工具条大小</strong>（紧凑 / 标准默认 40px / 舒适，最小文字宽度统一 32px）与四档<strong>按钮提示速度</strong>（关闭 / 快速 / 普通 / 慢速默认）。</p>
           </div>
 
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
@@ -148,7 +158,7 @@ export default function GuideSettingsPage() {
       </div>
 
       <div className="space-y-6">
-        <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">页签说明：常规 / 备份与同步 / 关于</h2>
+        <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">页签说明：常规 / 触发与位置 / 备份与同步 / 关于</h2>
 
         <div className="space-y-4">
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">

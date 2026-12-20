@@ -69,9 +69,19 @@ export default function DevConfigPage() {
                   <td className="py-3 px-3">Defines one or multiple selection actions. See Action Fields Reference below.</td>
                 </tr>
                 <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--accent)]">mioclip version</td>
+                  <td className="py-3 px-3">String</td>
+                  <td className="py-3 px-3">Minimum required MioClip SemVer (e.g. <code>&quot;0.2.0&quot;</code>). Incompatible installs show an upgrade prompt dialog. (<code>popclip version</code> is ignored.)</td>
+                </tr>
+                <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">submenu</td>
                   <td className="py-3 px-3">Array</td>
-                  <td className="py-3 px-3">Declares a top-level static submenu inheriting extension <code>name</code>/<code>icon</code> (up to 4 levels deep; supports <code>&#123; separator: true &#125;</code>).</td>
+                  <td className="py-3 px-3">Declares a top-level static submenu (cascading horizontal hover dropdowns up to 4 levels deep; supports <code>&#123; separator: true &#125;</code>).</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--accent)]">submenu option / auto unwrap</td>
+                  <td className="py-3 px-3">String / Bool</td>
+                  <td className="py-3 px-3"><code>submenu option</code> binds a boolean option to toggle collapsed vs flat toolbar layout; <code>auto unwrap</code> (default <code>true</code>) unwraps single-match submenus.</td>
                 </tr>
               </tbody>
             </table>
@@ -100,7 +110,7 @@ export default function DevConfigPage() {
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">icon</td>
                   <td className="py-3 px-3">String</td>
                   <td className="py-3 px-3">
-                    Icon identifier: inline <code>&lt;svg&gt;</code> (≤ 4 KB), built-in Lucide icons (<code>copy</code>, <code>paste</code>, <code>search</code>, <code>translate</code>, <code>sparkles</code>, <code>code</code>, etc.), <code>text</code> / <code>text:AI</code>, or offline-mapped <code>iconify:...</code>.
+                    Icon identifier: inline <code>&lt;svg&gt;</code> (≤ 4 KB), <code>preserve-color svg:...</code>, local <code>file:&lt;rel&gt;.svg</code>, geometric <code>square [filled]</code> / <code>circle [filled]</code> / <code>monospaced</code>, built-in Lucide icons, or <code>text:AI</code>. Option descriptions also render clickable Markdown/bare URLs.
                   </td>
                 </tr>
                 <tr>
@@ -148,9 +158,14 @@ export default function DevConfigPage() {
                   <td className="py-3 px-3">Expands a <code>type: list</code> option into dynamic toolbar buttons, injecting the clicked object as <code>mioclip.item</code> (supports <code>icon field</code> and <code>title field</code>).</td>
                 </tr>
                 <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--accent)]">module / capture html</td>
+                  <td className="py-3 px-3">String / Bool</td>
+                  <td className="py-3 px-3"><code>module: main.js</code> runs PopClip-standard JS Modules with dynamic submenus; <code>capture html: true</code> injects <code>mioclip.input.html</code> and GFM-table Markdown.</td>
+                </tr>
+                <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">submenu</td>
                   <td className="py-3 px-3">Array</td>
-                  <td className="py-3 px-3">Expands into an in-bar nested submenu with an automatic Back button (max depth 4; empty submenus auto-hide; supports <code>&#123; separator: true &#125;</code>).</td>
+                  <td className="py-3 px-3">Opens cascading horizontal hover dropdowns (max depth 4; empty submenus auto-hide; supports <code>&#123; separator: true &#125;</code>).</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">javascript / url / command</td>
@@ -352,9 +367,19 @@ actions:
                 <td className="py-3 px-3">定义一个或多个具体的划词动作。详见下方动作字段参考表。</td>
               </tr>
               <tr>
+                <td className="py-3 px-3 font-mono text-[var(--accent)]">mioclip version</td>
+                <td className="py-3 px-3">String</td>
+                <td className="py-3 px-3">最低 MioClip 版本要求（如 <code>&quot;0.2.0&quot;</code>），低于要求时弹出升级提示框（自动忽略 <code>popclip version</code>）。</td>
+              </tr>
+              <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">submenu</td>
                 <td className="py-3 px-3">Array</td>
-                <td className="py-3 px-3">声明顶层静态子菜单，继承扩展的 <code>name</code>/<code>icon</code>（最多支持 4 层嵌套，支持 <code>&#123; separator: true &#125;</code> 分隔线）。</td>
+                <td className="py-3 px-3">声明顶层静态子菜单（横向悬停逐层展开，最多支持 4 层嵌套，支持 <code>&#123; separator: true &#125;</code> 分隔线）。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--accent)]">submenu option / auto unwrap</td>
+                <td className="py-3 px-3">String / Bool</td>
+                <td className="py-3 px-3"><code>submenu option</code> 绑定布尔选项切换折叠/平铺；<code>auto unwrap</code>（默认 <code>true</code>）在仅匹配 1 项时自动直出为普通按钮。</td>
               </tr>
             </tbody>
           </table>
@@ -383,7 +408,7 @@ actions:
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">icon</td>
                 <td className="py-3 px-3">String</td>
                 <td className="py-3 px-3">
-                  动作图标：内联 <code>&lt;svg&gt;</code>（≤ 4 KB）、内置图标名（<code>copy</code>、<code>paste</code>、<code>search</code>、<code>translate</code>、<code>sparkles</code>、<code>code</code> 等）、<code>text</code> / <code>text:译</code>，或离线映射的 <code>iconify:...</code>。
+                  动作图标：内联 <code>&lt;svg&gt;</code>（≤ 4 KB）、<code>preserve-color svg:...</code>、本地 <code>file:&lt;rel&gt;.svg</code>、<code>square [filled]</code> / <code>circle [filled]</code> / <code>monospaced</code> 几何文字图标、内置 Lucide 图标名或 <code>text:译</code>。选项描述支持渲染可点击 Markdown/裸链接。
                 </td>
               </tr>
               <tr>
@@ -431,9 +456,14 @@ actions:
                 <td className="py-3 px-3">将 <code>type: list</code> 列表配置中的每个条目展开为工具条上的独立按钮，并在点击时向脚本注入 <code>mioclip.item</code>（可配合 <code>icon field</code>、<code>title field</code>）。</td>
               </tr>
               <tr>
+                <td className="py-3 px-3 font-mono text-[var(--accent)]">module / capture html</td>
+                <td className="py-3 px-3">String / Bool</td>
+                <td className="py-3 px-3"><code>module: main.js</code> 支持 PopClip 标准 JS Module 动态子菜单；<code>capture html: true</code> 注入富文本 HTML 与支持 GFM 表格的 Markdown。</td>
+              </tr>
+              <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">submenu</td>
                 <td className="py-3 px-3">Array</td>
-                <td className="py-3 px-3">在工具条内展开为嵌套子菜单，自动提供返回按钮（最多 4 层，空子菜单自动隐藏，支持 <code>&#123; separator: true &#125;</code> 分隔线）。</td>
+                <td className="py-3 px-3">横向悬停逐层展开子菜单（最多 4 层，空子菜单自动隐藏，移到空白处保持展开，支持 <code>&#123; separator: true &#125;</code>）。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">javascript / url / command</td>

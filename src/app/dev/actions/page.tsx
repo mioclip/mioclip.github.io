@@ -186,12 +186,19 @@ actions:
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
             <h3 className="font-bold text-[var(--foreground)] text-base flex items-center gap-2">
               <Code size={16} />
-              <span>Example 5: Static &amp; Dynamic Submenus (submenu / mioclip.showMenu)</span>
+              <span>Example 5: Static &amp; Dynamic Submenus (submenu / module: main.js)</span>
             </h3>
             <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
-              <pre>{`# Static YAML submenu (auto Back button, up to 4 levels deep)
+              <pre>{`# Static YAML submenu (cascading horizontal hover dropdowns, max depth 4)
 name: Formatting
 icon: text:Fmt
+mioclip version: "0.2.0"
+options:
+  - identifier: collapse_menu
+    label: Collapse into Submenu
+    type: boolean
+    default value: true
+submenu option: collapse_menu
 submenu:
   - title: Bold
     javascript: return \`**\${mioclip.input.text}**\`;
@@ -201,13 +208,20 @@ submenu:
     javascript: return \`\\\`\${mioclip.input.text}\\\`\`;
     after: paste-result
 
-# Dynamic JS submenu (up to 24 items, click to copy/paste/url/show)
-const n = parseInt(mioclip.input.text.trim(), 10);
-mioclip.showMenu([
-  { title: \`DEC \${n}\`, icon: \`text:\${n}\`, value: String(n), action: "copy" },
-  { title: \`HEX 0x\${n.toString(16).toUpperCase()}\`, icon: \`text:0x\${n.toString(16).toUpperCase()}\`, value: \`0x\${n.toString(16).toUpperCase()}\`, action: "copy" },
-  { separator: true, title: "BIN", icon: "text:BIN", value: n.toString(2), action: "copy" }
-]);`}</pre>
+# Dynamic JS Module submenu (main.js — PopClip standard, 50ms populate cap)
+exports.actions = function (input) {
+  const n = parseInt(String(input.text || "").trim(), 10);
+  if (!Number.isFinite(n)) return [];
+  return [{
+    title: "Base Convert",
+    icon: "text:0x",
+    submenu: [
+      { title: \`DEC \${n}\`, icon: \`text:\${n}\`, code: () => mioclip.copyText(String(n)) },
+      { title: \`HEX 0x\${n.toString(16).toUpperCase()}\`, icon: "text:0x", code: () => mioclip.copyText(\`0x\${n.toString(16).toUpperCase()}\`) },
+      { title: \`BIN \${n.toString(2)}\`, icon: "text:BIN", code: () => mioclip.copyText(n.toString(2)) }
+    ]
+  }];
+};`}</pre>
             </div>
           </div>
         </div>
@@ -404,12 +418,19 @@ actions:
         <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
           <h3 className="font-bold text-[var(--foreground)] text-base flex items-center gap-2">
             <Code size={16} />
-            <span>示例 5：静态与动态子菜单（submenu / mioclip.showMenu）</span>
+            <span>示例 5：静态与动态子菜单（submenu / module: main.js）</span>
           </h3>
           <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
-            <pre>{`# 静态 YAML 子菜单（自动带返回按钮，最多支持 4 层）
+            <pre>{`# 静态 YAML 子菜单（横向悬停逐层展开，最多支持 4 层）
 name: Formatting
 icon: text:Fmt
+mioclip version: "0.2.0"
+options:
+  - identifier: collapse_menu
+    label: 折叠为子菜单
+    type: boolean
+    default value: true
+submenu option: collapse_menu
 submenu:
   - title: 加粗
     javascript: return \`**\${mioclip.input.text}**\`;
@@ -419,13 +440,20 @@ submenu:
     javascript: return \`\\\`\${mioclip.input.text}\\\`\`;
     after: paste-result
 
-# 动态 JS 子菜单（最多 24 项，点击可执行 copy/paste/url/show）
-const n = parseInt(mioclip.input.text.trim(), 10);
-mioclip.showMenu([
-  { title: \`DEC \${n}\`, icon: \`text:\${n}\`, value: String(n), action: "copy" },
-  { title: \`HEX 0x\${n.toString(16).toUpperCase()}\`, icon: \`text:0x\${n.toString(16).toUpperCase()}\`, value: \`0x\${n.toString(16).toUpperCase()}\`, action: "copy" },
-  { separator: true, title: "BIN", icon: "text:BIN", value: n.toString(2), action: "copy" }
-]);`}</pre>
+# 动态 JS Module 子菜单（main.js — 对齐 PopClip 标准，50ms 填充超时）
+exports.actions = function (input) {
+  const n = parseInt(String(input.text || "").trim(), 10);
+  if (!Number.isFinite(n)) return [];
+  return [{
+    title: "进制转换",
+    icon: "text:0x",
+    submenu: [
+      { title: \`DEC \${n}\`, icon: \`text:\${n}\`, code: () => mioclip.copyText(String(n)) },
+      { title: \`HEX 0x\${n.toString(16).toUpperCase()}\`, icon: "text:0x", code: () => mioclip.copyText(\`0x\${n.toString(16).toUpperCase()}\`) },
+      { title: \`BIN \${n.toString(2)}\`, icon: "text:BIN", code: () => mioclip.copyText(n.toString(2)) }
+    ]
+  }];
+};`}</pre>
           </div>
         </div>
       </div>

@@ -80,6 +80,14 @@ export default function GuideExtensionsPage() {
               <h3 className="font-bold text-[var(--foreground)] text-sm">Standalone Icon Customizer</h3>
               <p className="text-xs text-[var(--secondary)]">Click any extension icon tile or palette button to customize its toolbar appearance (90+ built-in icons, short custom text, or inline &lt;svg&gt; up to 4 KB) with a live capsule preview and one-click reset.</p>
             </div>
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)] text-sm">Nested Folders, Drag-and-Drop &amp; Shortcuts</h3>
+              <p className="text-xs text-[var(--secondary)]">Drag any row directly to reorder or nest into folders (up to 4 levels); press <code>Ctrl+Z</code> / <code>Ctrl+Shift+Z</code> / <code>Ctrl+Y</code> to undo/redo layout changes. New folders and dividers insert right after your selected item and scroll into view automatically. Empty folders hide disclosure chevrons.</p>
+            </div>
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)] text-sm">Source Viewer, Duplicate &amp; Built-in Cut</h3>
+              <p className="text-xs text-[var(--secondary)]">Inspect extension source files (with one-click <em>Copy as Snippet</em>), duplicate extensions to tweak locally, and use the built-in <strong>Cut</strong> action in editable fields. Incompatible <code>mioclip version</code> packages show an upgrade prompt dialog.</p>
+            </div>
           </div>
         </div>
 
@@ -196,6 +204,14 @@ export default function GuideExtensionsPage() {
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
             <h3 className="font-bold text-[var(--foreground)] text-sm">独立图标外观定制</h3>
             <p className="text-xs text-[var(--secondary)]">点击扩展图标或调色板按钮可打开独立的外观弹窗，支持从 90+ 内置图标库、自定义短文字（如 <code>译</code> / <code>AI</code>）或 ≤ 4 KB 内联 SVG 中切换并实时预览，随时恢复默认。</p>
+          </div>
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+            <h3 className="font-bold text-[var(--foreground)] text-sm">多层文件夹、直接拖拽与撤销快捷键</h3>
+            <p className="text-xs text-[var(--secondary)]">直接拖拽行即可调整顺序或放入文件夹（最多 4 层）；使用 <code>Ctrl+Z</code> / <code>Ctrl+Shift+Z</code> / <code>Ctrl+Y</code> 撤销/重做排序。新建文件夹与分隔符默认插在当前选中项之后并自动滚入视野；空文件夹自动隐藏展开箭头。</p>
+          </div>
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+            <h3 className="font-bold text-[var(--foreground)] text-sm">查看源码、创建副本与内置剪切</h3>
+            <p className="text-xs text-[var(--secondary)]">扩展详情支持查看源码（含一键「复制为 Snippet」）、创建本地副本、点击选项描述中的超链接，并内置可编辑区<strong>剪切（Cut）</strong>动作；若安装包的 <code>mioclip version</code> 高于当前应用将弹出升级提示框。</p>
           </div>
         </div>
       </div>

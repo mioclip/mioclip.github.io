@@ -11,7 +11,7 @@ export default function Home() {
   const zh = lang === "zh";
   const destinations = [
     { href: "/guide", icon: BookOpen, title: zh ? "从一次划词开始" : "Start with a selection", detail: zh ? "设置触发方式，决定哪些应用和网站可以弹出工具条。" : "Choose your trigger and where the toolbar appears." },
-    { href: "/extensions", icon: Layers, title: zh ? "挑选常用动作" : "Choose your actions", detail: zh ? "内置 95+ 扩展并兼容 PopClip 扩展语法，覆盖翻译、搜索与文本处理。" : "Pick from 95+ built-in & PopClip-compatible extensions for translation, search, and text tools." },
+    { href: "/extensions", icon: Layers, title: zh ? "挑选常用动作" : "Choose your actions", detail: zh ? "内置 150+ 扩展并深度兼容 PopClip 扩展、子菜单与 JS Module，覆盖翻译、AI 与开发工具。" : "Pick from 150+ built-in & PopClip-compatible extensions with submenus and JS modules for translation, AI, and dev tools." },
     { href: "/dev", icon: Braces, title: zh ? "写一个自己的扩展" : "Build an extension", detail: zh ? "把选中的文字交给脚本，让自己的工作流程也能一键启动。" : "Pass selected text to a script and run your own workflow." },
   ];
   return (

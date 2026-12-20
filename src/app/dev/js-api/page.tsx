@@ -86,14 +86,29 @@ export default function DevJsApiPage() {
                   <td className="py-3 px-3">Opens the specified URL in the default system browser.</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showText(text)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showText(text, opts?)</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                  <td className="py-3 px-3">Displays a notification toast / result banner on the floating palette.</td>
+                  <td className="py-3 px-3">Displays a floating bubble, centered large card (<code>&#123; style: &quot;large&quot; &#125;</code>), or clickable-paste preview (<code>&#123; preview: true &#125;</code>).</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showMenu(items)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showSettings()</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                  <td className="py-3 px-3">Opens an in-bar dynamic submenu (up to 24 items; alias: <code>popclip.showMenu</code>). Each item supports <code>&#123; title, icon?, value?, action?: &quot;copy&quot;|&quot;paste&quot;|&quot;url&quot;|&quot;show&quot;, separator? &#125;</code>.</td>
+                  <td className="py-3 px-3">Opens this extension&apos;s settings dialog inside MioClip.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.openHtml(html)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                  <td className="py-3 px-3">Writes a self-contained HTML preview (≤ 512 KB, auto-pruned temp folder) and opens it in the default browser.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.input.html / markdown</td>
+                  <td className="py-3 px-3 font-mono text-[var(--secondary)]">string</td>
+                  <td className="py-3 px-3">Rich <code>CF_HTML</code> capture and Markdown conversion (incl. GFM tables) when <code>capture html: true</code>.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">XMLHttpRequest</td>
+                  <td className="py-3 px-3 font-mono text-[var(--secondary)]">Class</td>
+                  <td className="py-3 px-3">Global XHR compatibility shim backed by <code>mioclip.fetch</code>; clicking the toolbar spinner cancels running scripts cooperatively.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.pressKey(combo)</td>
@@ -433,14 +448,29 @@ if (res.ok) {
                 <td className="py-3 px-3">使用系统默认浏览器打开指定 URL。</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showText(text)</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showText(text, opts?)</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                <td className="py-3 px-3">在 MioClip 悬浮栏上展示提示结果字符串。</td>
+                <td className="py-3 px-3">在工具条旁展示结果气泡、屏幕中央大字卡片（<code>&#123; style: &quot;large&quot; &#125;</code>）或可点击粘贴预览（<code>&#123; preview: true &#125;</code>）。</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showMenu(items)</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showSettings()</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                <td className="py-3 px-3">在工具条内打开动态子菜单（最多 24 项，别名 <code>popclip.showMenu</code>）。每项支持 <code>&#123; title, icon?, value?, action?: &quot;copy&quot;|&quot;paste&quot;|&quot;url&quot;|&quot;show&quot;, separator? &#125;</code>。</td>
+                <td className="py-3 px-3">直接打开当前扩展的设置弹窗。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.openHtml(html)</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                <td className="py-3 px-3">将离线自包含 HTML（≤ 512 KB，临时目录自动清理）写入本地并在默认浏览器中打开预览。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.input.html / markdown</td>
+                <td className="py-3 px-3 font-mono text-[var(--secondary)]">string</td>
+                <td className="py-3 px-3">开启 <code>capture html: true</code> 时注入富文本 HTML 与转换后的 Markdown（支持 GFM 表格）。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">XMLHttpRequest</td>
+                <td className="py-3 px-3 font-mono text-[var(--secondary)]">Class</td>
+                <td className="py-3 px-3">基于 <code>mioclip.fetch</code> 的全局兼容垫片；点击工具条加载图标可协作式取消运行中的脚本。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.pressKey(combo)</td>
