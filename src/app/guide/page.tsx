@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageContext";
 
 export default function GuideInstallationPage() {
-  const { lang } = useI18n();
+  const { lang, getLocalizedHref } = useI18n();
 
   if (lang === "en") {
     return (
@@ -30,7 +30,7 @@ export default function GuideInstallationPage() {
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <h3 className="font-bold text-[var(--foreground)] text-sm">Option 1: Windows Setup (.msi)</h3>
               <p className="text-xs text-[var(--secondary)]">Standard installer with auto-start, Start Menu entry, and file associations.</p>
-              <Link href="/download" className="inline-flex items-center gap-1 text-xs text-[var(--accent)] hover:text-[var(--accent)] font-semibold pt-1">
+              <Link href={getLocalizedHref("/download")} className="inline-flex items-center gap-1 text-xs text-[var(--accent)] hover:text-[var(--accent)] font-semibold pt-1">
                 Download .msi <ArrowRight size={12} />
               </Link>
             </div>
@@ -38,7 +38,7 @@ export default function GuideInstallationPage() {
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <h3 className="font-bold text-[var(--foreground)] text-sm">Option 2: Portable Zip (.zip)</h3>
               <p className="text-xs text-[var(--secondary)]">Zero installation required. Keep all data in the local folder — ideal for USB drives.</p>
-              <Link href="/download" className="inline-flex items-center gap-1 text-xs text-[var(--accent)] hover:text-[var(--accent)] font-semibold pt-1">
+              <Link href={getLocalizedHref("/download")} className="inline-flex items-center gap-1 text-xs text-[var(--accent)] hover:text-[var(--accent)] font-semibold pt-1">
                 Download .zip <ArrowRight size={12} />
               </Link>
             </div>
@@ -56,7 +56,7 @@ export default function GuideInstallationPage() {
 
         <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">
           <span />
-          <Link href="/guide/basics" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
+          <Link href={getLocalizedHref("/guide/basics")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
             <span>Next: Basics & Triggers</span>
             <ArrowRight size={14} />
           </Link>
@@ -87,7 +87,7 @@ export default function GuideInstallationPage() {
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <h3 className="font-bold text-[var(--foreground)] text-sm">方式一：Windows 安装包 (.msi)</h3>
             <p className="text-xs text-[var(--secondary)]">标准安装程序，自动注册开机自启、开始菜单与 <code>.mioclipext</code> 文件扩展名关联。</p>
-            <Link href="/download" className="inline-flex items-center gap-1 text-xs text-[var(--accent)] hover:text-[var(--accent)] font-semibold pt-1">
+            <Link href={getLocalizedHref("/download")} className="inline-flex items-center gap-1 text-xs text-[var(--accent)] hover:text-[var(--accent)] font-semibold pt-1">
               前往下载 .msi <ArrowRight size={12} />
             </Link>
           </div>
@@ -95,7 +95,7 @@ export default function GuideInstallationPage() {
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <h3 className="font-bold text-[var(--foreground)] text-sm">方式二：便携免安装版 (.zip)</h3>
             <p className="text-xs text-[var(--secondary)]">解压至任意目录双击即可运行，不写入注册表，适合随身携带。</p>
-            <Link href="/download" className="inline-flex items-center gap-1 text-xs text-[var(--accent)] hover:text-[var(--accent)] font-semibold pt-1">
+            <Link href={getLocalizedHref("/download")} className="inline-flex items-center gap-1 text-xs text-[var(--accent)] hover:text-[var(--accent)] font-semibold pt-1">
               前往下载 .zip <ArrowRight size={12} />
             </Link>
           </div>
@@ -113,7 +113,7 @@ export default function GuideInstallationPage() {
 
       <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">
         <span />
-        <Link href="/guide/basics" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
+        <Link href={getLocalizedHref("/guide/basics")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
           <span>下一步：基础与触发机制</span>
           <ArrowRight size={14} />
         </Link>

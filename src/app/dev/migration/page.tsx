@@ -6,7 +6,7 @@ import PopClipConverter from "@/components/PopClipConverter";
 import { useI18n } from "@/i18n/LanguageContext";
 
 export default function DevMigrationPage() {
-  const { lang } = useI18n();
+  const { lang, getLocalizedHref } = useI18n();
 
   if (lang === "en") {
     return (
@@ -143,11 +143,11 @@ export default function DevMigrationPage() {
 
         {/* Navigation Footer */}
         <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">
-          <Link href="/dev/variables" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] font-semibold transition-colors">
+          <Link href={getLocalizedHref("/dev/variables")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] font-semibold transition-colors">
             <ArrowLeft size={14} />
             <span>Prev: Variables</span>
           </Link>
-          <Link href="/extensions" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
+          <Link href={getLocalizedHref("/extensions")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
             <span>Browse 95+ Extensions</span>
             <ArrowRight size={14} />
           </Link>
@@ -290,11 +290,11 @@ export default function DevMigrationPage() {
 
       {/* Navigation Footer */}
       <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">
-        <Link href="/dev/variables" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] font-semibold transition-colors">
+        <Link href={getLocalizedHref("/dev/variables")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] font-semibold transition-colors">
           <ArrowLeft size={14} />
           <span>上一页：占位符与环境变量</span>
         </Link>
-        <Link href="/extensions" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
+        <Link href={getLocalizedHref("/extensions")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
           <span>浏览 95+ 官方扩展生态</span>
           <ArrowRight size={14} />
         </Link>

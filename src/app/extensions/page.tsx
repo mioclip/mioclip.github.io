@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useCallback } from "react";
 import { EXTENSIONS_DATA, ExtensionItem } from "@/data/extensions";
 import DirectoryEntry from "@/components/DirectoryEntry";
 import ExtensionModal from "@/components/ExtensionModal";
@@ -25,6 +25,16 @@ const CATEGORIES_CONFIG: CategoryMeta[] = [
   { id: "shopping", slug: "shopping-notes", titleEn: "Notes, Media & Utilities", titleZh: "云笔记、影音与生活", icon: Package },
 ];
 
+function findExtByHash(hash: string): ExtensionItem | null {
+  if (!hash || !hash.startsWith("#ext=")) return null;
+  try {
+    const id = decodeURIComponent(hash.slice(5));
+    return EXTENSIONS_DATA.find((e) => e.id === id) || null;
+  } catch (_) {
+    return null;
+  }
+}
+
 export default function ExtensionsPage() {
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -33,10 +43,49 @@ export default function ExtensionsPage() {
   const [autoInstall, setAutoInstall] = useState(false);
   const { lang } = useI18n();
 
-  const handleOpenModal = (ext: ExtensionItem, autoTrigger = false) => {
+  useEffect(() => {
+    const syncFromHash = () => {
+      const found = findExtByHash(window.location.hash);
+      if (found) {
+        setSelectedExt(found);
+      } else {
+        setSelectedExt(null);
+        setAutoInstall(false);
+      }
+    };
+    syncFromHash();
+    window.addEventListener("popstate", syncFromHash);
+    window.addEventListener("hashchange", syncFromHash);
+    return () => {
+      window.removeEventListener("popstate", syncFromHash);
+      window.removeEventListener("hashchange", syncFromHash);
+    };
+  }, []);
+
+  const handleOpenModal = useCallback((ext: ExtensionItem, autoTrigger = false) => {
     setSelectedExt(ext);
     setAutoInstall(autoTrigger);
-  };
+    const nextHash = `#ext=${encodeURIComponent(ext.id)}`;
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(
+        { mioclipExtModal: ext.id },
+        "",
+        `${window.location.pathname}${window.location.search}${nextHash}`
+      );
+    }
+  }, []);
+
+  const handleCloseModal = useCallback(() => {
+    if (window.location.hash.startsWith("#ext=")) {
+      if (window.history.state && (window.history.state as { mioclipExtModal?: string }).mioclipExtModal) {
+        window.history.back();
+        return;
+      }
+      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+    }
+    setSelectedExt(null);
+    setAutoInstall(false);
+  }, []);
 
   // Category counts for badges
   const categoryCounts = useMemo(() => {
@@ -310,7 +359,7 @@ export default function ExtensionsPage() {
       {selectedExt && (
         <ExtensionModal
           extension={selectedExt}
-          onClose={() => setSelectedExt(null)}
+          onClose={handleCloseModal}
           autoTriggerInstall={autoInstall}
         />
       )}

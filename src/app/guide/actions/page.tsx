@@ -5,7 +5,7 @@ import { ArrowRight, ArrowLeft } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageContext";
 
 export default function GuideActionsPage() {
-  const { lang } = useI18n();
+  const { lang, getLocalizedHref } = useI18n();
 
   const actions = lang === "en"
     ? [
@@ -56,11 +56,11 @@ export default function GuideActionsPage() {
       </div>
 
       <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">
-        <Link href="/guide/basics" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] font-semibold transition-colors">
+        <Link href={getLocalizedHref("/guide/basics")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] font-semibold transition-colors">
           <ArrowLeft size={14} />
           <span>{lang === "en" ? "Prev: Basics" : "上一页：触发机制"}</span>
         </Link>
-        <Link href="/guide/extensions" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
+        <Link href={getLocalizedHref("/guide/extensions")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
           <span>{lang === "en" ? "Next: Extensions" : "下一步：扩展管理"}</span>
           <ArrowRight size={14} />
         </Link>

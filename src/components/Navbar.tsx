@@ -15,9 +15,49 @@ export default function Navbar() {
   const { lang, switchLanguage, getLocalizedHref, t } = useI18n();
 
   useEffect(() => {
-    const saved = localStorage.getItem("mioclip_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    setTheme(saved);
-    document.documentElement.setAttribute("data-theme", saved);
+    const readSavedTheme = (): "dark" | "light" | null => {
+      try {
+        const v = localStorage.getItem("mioclip_theme");
+        return v === "dark" || v === "light" ? v : null;
+      } catch (_) {
+        return null;
+      }
+    };
+
+    const applyTheme = (next: "dark" | "light") => {
+      setTheme(next);
+      document.documentElement.setAttribute("data-theme", next);
+      document.documentElement.style.colorScheme = next;
+    };
+
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const syncTheme = () => {
+      const saved = readSavedTheme();
+      applyTheme(saved ?? (media.matches ? "dark" : "light"));
+    };
+
+    syncTheme();
+
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === "mioclip_theme") syncTheme();
+    };
+    const handleMediaChange = (e: MediaQueryListEvent) => {
+      if (!readSavedTheme()) applyTheme(e.matches ? "dark" : "light");
+    };
+
+    window.addEventListener("pageshow", syncTheme);
+    window.addEventListener("storage", handleStorage);
+    if (media.addEventListener) {
+      media.addEventListener("change", handleMediaChange);
+    }
+
+    return () => {
+      window.removeEventListener("pageshow", syncTheme);
+      window.removeEventListener("storage", handleStorage);
+      if (media.removeEventListener) {
+        media.removeEventListener("change", handleMediaChange);
+      }
+    };
   }, []);
 
   // Close dropdown on click outside
@@ -34,8 +74,11 @@ export default function Navbar() {
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
     setTheme(next);
-    localStorage.setItem("mioclip_theme", next);
+    try {
+      localStorage.setItem("mioclip_theme", next);
+    } catch (_) {}
     document.documentElement.setAttribute("data-theme", next);
+    document.documentElement.style.colorScheme = next;
   };
 
   const navLinks = [

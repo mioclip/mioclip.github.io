@@ -89,7 +89,7 @@ actions:
 
         <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">
           <span />
-          <Link href="/dev/generator" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
+          <Link href={getLocalizedHref("/dev/generator")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
             <span>Next: Live Extension Generator</span>
             <ArrowRight size={14} />
           </Link>
@@ -179,7 +179,7 @@ actions:
 
       <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">
         <span />
-        <Link href="/dev/generator" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
+        <Link href={getLocalizedHref("/dev/generator")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
           <span>下一步：在线扩展生成器</span>
           <ArrowRight size={14} />
         </Link>

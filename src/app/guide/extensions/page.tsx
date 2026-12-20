@@ -5,7 +5,7 @@ import { Download, Sparkles, FolderDown, ArrowRight, ArrowLeft, Zap } from "luci
 import { useI18n } from "@/i18n/LanguageContext";
 
 export default function GuideExtensionsPage() {
-  const { lang } = useI18n();
+  const { lang, getLocalizedHref } = useI18n();
 
   if (lang === "en") {
     return (
@@ -120,11 +120,11 @@ export default function GuideExtensionsPage() {
         </div>
 
         <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">
-          <Link href="/guide/actions" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] font-semibold transition-colors">
+          <Link href={getLocalizedHref("/guide/actions")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] font-semibold transition-colors">
             <ArrowLeft size={14} />
             <span>Prev: Actions</span>
           </Link>
-          <Link href="/guide/rules" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
+          <Link href={getLocalizedHref("/guide/rules")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
             <span>Next: Exclusion Rules</span>
             <ArrowRight size={14} />
           </Link>
@@ -245,11 +245,11 @@ export default function GuideExtensionsPage() {
       </div>
 
       <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">
-        <Link href="/guide/actions" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] font-semibold transition-colors">
+        <Link href={getLocalizedHref("/guide/actions")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] font-semibold transition-colors">
           <ArrowLeft size={14} />
           <span>上一页：内置动作</span>
         </Link>
-        <Link href="/guide/rules" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
+        <Link href={getLocalizedHref("/guide/rules")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
           <span>下一步：排除规则</span>
           <ArrowRight size={14} />
         </Link>

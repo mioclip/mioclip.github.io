@@ -40,6 +40,23 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   }, [lang]);
 
+  useEffect(() => {
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem("mioclip_lang");
+    } catch (_) {
+      return;
+    }
+    const suffix = window.location.search + window.location.hash;
+    if (saved === "zh" && !isZhPath) {
+      const targetPath = pathname === "/" ? "/zh" : `/zh${pathname}`;
+      router.replace(`${targetPath}${suffix}`);
+    } else if (saved === "en" && isZhPath) {
+      const targetPath = pathname === "/zh" ? "/" : pathname.replace(/^\/zh/, "") || "/";
+      router.replace(`${targetPath}${suffix}`);
+    }
+  }, [pathname, isZhPath, router]);
+
   const getLocalizedHref = useCallback(
     (href: string): string => {
       // External links or hash links
@@ -62,7 +79,9 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   const switchLanguage = useCallback(
     (targetLang: Language) => {
-      localStorage.setItem("mioclip_lang", targetLang);
+      try {
+        localStorage.setItem("mioclip_lang", targetLang);
+      } catch (_) {}
       document.documentElement.lang = targetLang === "zh" ? "zh-CN" : "en";
 
       let targetPath = pathname;
@@ -81,7 +100,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       }
 
       if (targetPath !== pathname) {
-        router.push(targetPath);
+        const suffix = typeof window !== "undefined" ? window.location.search + window.location.hash : "";
+        router.replace(`${targetPath}${suffix}`);
       }
     },
     [pathname, router]
