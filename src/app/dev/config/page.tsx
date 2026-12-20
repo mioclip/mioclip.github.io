@@ -68,6 +68,11 @@ export default function DevConfigPage() {
                   <td className="py-3 px-3">Array / Object</td>
                   <td className="py-3 px-3">Defines one or multiple selection actions. See Action Fields Reference below.</td>
                 </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--accent)]">submenu</td>
+                  <td className="py-3 px-3">Array</td>
+                  <td className="py-3 px-3">Declares a top-level static submenu inheriting extension <code>name</code>/<code>icon</code> (up to 4 levels deep; supports <code>&#123; separator: true &#125;</code>).</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -141,6 +146,11 @@ export default function DevConfigPage() {
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">from option</td>
                   <td className="py-3 px-3">String</td>
                   <td className="py-3 px-3">Expands a <code>type: list</code> option into dynamic toolbar buttons, injecting the clicked object as <code>mioclip.item</code> (supports <code>icon field</code> and <code>title field</code>).</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--accent)]">submenu</td>
+                  <td className="py-3 px-3">Array</td>
+                  <td className="py-3 px-3">Expands into an in-bar nested submenu with an automatic Back button (max depth 4; empty submenus auto-hide; supports <code>&#123; separator: true &#125;</code>).</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">javascript / url / command</td>
@@ -341,6 +351,11 @@ actions:
                 <td className="py-3 px-3">Array / Object</td>
                 <td className="py-3 px-3">定义一个或多个具体的划词动作。详见下方动作字段参考表。</td>
               </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--accent)]">submenu</td>
+                <td className="py-3 px-3">Array</td>
+                <td className="py-3 px-3">声明顶层静态子菜单，继承扩展的 <code>name</code>/<code>icon</code>（最多支持 4 层嵌套，支持 <code>&#123; separator: true &#125;</code> 分隔线）。</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -414,6 +429,11 @@ actions:
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">from option</td>
                 <td className="py-3 px-3">String</td>
                 <td className="py-3 px-3">将 <code>type: list</code> 列表配置中的每个条目展开为工具条上的独立按钮，并在点击时向脚本注入 <code>mioclip.item</code>（可配合 <code>icon field</code>、<code>title field</code>）。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--accent)]">submenu</td>
+                <td className="py-3 px-3">Array</td>
+                <td className="py-3 px-3">在工具条内展开为嵌套子菜单，自动提供返回按钮（最多 4 层，空子菜单自动隐藏，支持 <code>&#123; separator: true &#125;</code> 分隔线）。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">javascript / url / command</td>

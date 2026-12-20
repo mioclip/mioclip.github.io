@@ -47,6 +47,7 @@ const categoryMap = {
   'com.mioclip.extension.online-dictionary': 'translation',
   'com.mioclip.extension.online-thesaurus': 'translation',
   'com.mioclip.extension.reverso': 'translation',
+  'com.mioclip.extension.instant-translate': 'translation',
 
   // Search & AI & Academic
   'com.mioclip.extension.google-search': 'search_ai',
@@ -119,6 +120,14 @@ const categoryMap = {
   'com.mioclip.extension.snippets': 'text_tools',
   'com.mioclip.extension.unit-convert': 'text_tools',
   'com.mioclip.extension.say': 'text_tools',
+  'com.mioclip.extension.mosaic-text': 'text_tools',
+  'com.mioclip.extension.number-formatter': 'text_tools',
+  'com.mioclip.extension.increment-templated': 'text_tools',
+  'com.mioclip.extension.open-in-browser': 'text_tools',
+  'com.mioclip.extension.md-list': 'text_tools',
+  'com.mioclip.extension.formatting': 'text_tools',
+  'com.mioclip.extension.outdent': 'text_tools',
+  'com.mioclip.extension.chinese-amount': 'text_tools',
 
   // Developer
   'com.mioclip.extension.calculate': 'developer',
@@ -138,6 +147,9 @@ const categoryMap = {
   'com.mioclip.extension.doi-resolver': 'developer',
   'com.mioclip.extension.unicode-lens': 'developer',
   'com.mioclip.extension.color-converter': 'developer',
+  'com.mioclip.extension.open-github-repo': 'developer',
+  'com.mioclip.extension.vat-calculator': 'developer',
+  'com.mioclip.extension.base-convert': 'developer',
 
   // Shopping & Media & Notes & Location
   'com.mioclip.extension.jd-search': 'shopping',

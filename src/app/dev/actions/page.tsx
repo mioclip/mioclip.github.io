@@ -181,6 +181,35 @@ actions:
       return tpl.replace("{{date}}", new Date().toISOString().slice(0, 10));`}</pre>
             </div>
           </div>
+
+          {/* Example 5 */}
+          <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <h3 className="font-bold text-[var(--foreground)] text-base flex items-center gap-2">
+              <Code size={16} />
+              <span>Example 5: Static &amp; Dynamic Submenus (submenu / mioclip.showMenu)</span>
+            </h3>
+            <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
+              <pre>{`# Static YAML submenu (auto Back button, up to 4 levels deep)
+name: Formatting
+icon: text:Fmt
+submenu:
+  - title: Bold
+    javascript: return \`**\${mioclip.input.text}**\`;
+    after: paste-result
+  - separator: true
+  - title: Inline Code
+    javascript: return \`\\\`\${mioclip.input.text}\\\`\`;
+    after: paste-result
+
+# Dynamic JS submenu (up to 24 items, click to copy/paste/url/show)
+const n = parseInt(mioclip.input.text.trim(), 10);
+mioclip.showMenu([
+  { title: \`DEC \${n}\`, icon: \`text:\${n}\`, value: String(n), action: "copy" },
+  { title: \`HEX 0x\${n.toString(16).toUpperCase()}\`, icon: \`text:0x\${n.toString(16).toUpperCase()}\`, value: \`0x\${n.toString(16).toUpperCase()}\`, action: "copy" },
+  { separator: true, title: "BIN", icon: "text:BIN", value: n.toString(2), action: "copy" }
+]);`}</pre>
+            </div>
+          </div>
         </div>
 
         <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">
@@ -368,6 +397,35 @@ actions:
     javascript: |
       const tpl = String((mioclip.item && mioclip.item.content) || "");
       return tpl.replace("{{date}}", new Date().toISOString().slice(0, 10));`}</pre>
+          </div>
+        </div>
+
+        {/* Example 5 */}
+        <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <h3 className="font-bold text-[var(--foreground)] text-base flex items-center gap-2">
+            <Code size={16} />
+            <span>示例 5：静态与动态子菜单（submenu / mioclip.showMenu）</span>
+          </h3>
+          <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
+            <pre>{`# 静态 YAML 子菜单（自动带返回按钮，最多支持 4 层）
+name: Formatting
+icon: text:Fmt
+submenu:
+  - title: 加粗
+    javascript: return \`**\${mioclip.input.text}**\`;
+    after: paste-result
+  - separator: true
+  - title: 行内代码
+    javascript: return \`\\\`\${mioclip.input.text}\\\`\`;
+    after: paste-result
+
+# 动态 JS 子菜单（最多 24 项，点击可执行 copy/paste/url/show）
+const n = parseInt(mioclip.input.text.trim(), 10);
+mioclip.showMenu([
+  { title: \`DEC \${n}\`, icon: \`text:\${n}\`, value: String(n), action: "copy" },
+  { title: \`HEX 0x\${n.toString(16).toUpperCase()}\`, icon: \`text:0x\${n.toString(16).toUpperCase()}\`, value: \`0x\${n.toString(16).toUpperCase()}\`, action: "copy" },
+  { separator: true, title: "BIN", icon: "text:BIN", value: n.toString(2), action: "copy" }
+]);`}</pre>
           </div>
         </div>
       </div>

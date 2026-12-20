@@ -91,6 +91,11 @@ export default function DevJsApiPage() {
                   <td className="py-3 px-3">Displays a notification toast / result banner on the floating palette.</td>
                 </tr>
                 <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showMenu(items)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                  <td className="py-3 px-3">Opens an in-bar dynamic submenu (up to 24 items; alias: <code>popclip.showMenu</code>). Each item supports <code>&#123; title, icon?, value?, action?: &quot;copy&quot;|&quot;paste&quot;|&quot;url&quot;|&quot;show&quot;, separator? &#125;</code>.</td>
+                </tr>
+                <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.pressKey(combo)</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                   <td className="py-3 px-3">Simulates hardware keyboard shortcuts (e.g. <code>&quot;ctrl c&quot;</code>).</td>
@@ -431,6 +436,11 @@ if (res.ok) {
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showText(text)</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                 <td className="py-3 px-3">在 MioClip 悬浮栏上展示提示结果字符串。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showMenu(items)</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                <td className="py-3 px-3">在工具条内打开动态子菜单（最多 24 项，别名 <code>popclip.showMenu</code>）。每项支持 <code>&#123; title, icon?, value?, action?: &quot;copy&quot;|&quot;paste&quot;|&quot;url&quot;|&quot;show&quot;, separator? &#125;</code>。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.pressKey(combo)</td>
