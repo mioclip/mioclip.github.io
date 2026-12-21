@@ -43,7 +43,7 @@ export default function DevConfigPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">icon</td>
                   <td className="py-3 px-3">String</td>
-                  <td className="py-3 px-3">Icon declaration. Supports inline <code>&lt;svg&gt;</code> (≤ 4 KB, ≤ 128 primitives, <code>currentColor</code> recommended), 90+ built-in offline Lucide icon names (with offline <code>iconify:</code> fallback), or <code>text</code> / <code>text:&lt;label&gt;</code>.</td>
+                  <td className="py-3 px-3">Icon declaration. Recommended: <code>iconify:&lt;prefix&gt;:&lt;name&gt;</code> (e.g. <code>iconify:lucide:sparkles</code>, <code>iconify:simple-icons:deepl</code>; fetched directly from Iconify with local disk caching in v0.2.1+), 90+ built-in offline Lucide icon names, inline <code>&lt;svg&gt;</code> (≤ 4 KB, ≤ 128 primitives, <code>currentColor</code> recommended), or <code>text</code> / <code>text:&lt;label&gt;</code>.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">description</td>
@@ -341,7 +341,7 @@ actions:
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">icon</td>
                 <td className="py-3 px-3">String</td>
-                <td className="py-3 px-3">图标声明。支持内联 <code>&lt;svg&gt;</code>（≤ 4 KB、≤ 128 图元，建议 <code>currentColor</code> 自适应明暗主题）、90+ 内置离线 Lucide 图标名（支持 <code>iconify:</code> 离线回退），以及 <code>text</code> / <code>text:&lt;短文本&gt;</code>。</td>
+                <td className="py-3 px-3">图标声明。推荐优先使用 <code>iconify:&lt;图标集&gt;:&lt;名称&gt;</code>（如 <code>iconify:lucide:sparkles</code>、<code>iconify:simple-icons:deepl</code>，v0.2.1+ 自动直连拉取并本地磁盘缓存，大幅精简配置体积），也支持 90+ 内置离线 Lucide 图标名、内联 <code>&lt;svg&gt;</code>（≤ 4 KB、≤ 128 图元，建议 <code>currentColor</code> 自适应明暗主题），以及 <code>text</code> / <code>text:&lt;短文本&gt;</code>。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">description</td>

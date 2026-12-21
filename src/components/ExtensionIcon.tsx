@@ -324,6 +324,204 @@ interface SvgStyle {
   strokeWidth?: number;
   strokeLinecap?: "butt" | "round" | "square";
   strokeLinejoin?: "miter" | "round" | "bevel";
+  transform?: string;
+}
+
+function sanitizeTransform(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  const val = raw.trim();
+  if (!val || val.length > 200) return undefined;
+  return /^[a-zA-Z0-9\s.,()+-]+$/.test(val) ? val : undefined;
+}
+
+const ICONIFY_MIRRORS = [
+  "https://api.iconify.design",
+  "https://api.simplesvg.com",
+];
+const ICONIFY_MEM_CACHE = new Map<string, string>();
+const ICONIFY_IN_FLIGHT = new Map<string, Promise<string | null>>();
+
+function fmtSvgNum(v: number): string {
+  if (Number.isInteger(v)) return String(v);
+  return v.toFixed(4).replace(/\.?0+$/, "");
+}
+
+interface IconifyJsonIcon {
+  body?: string;
+  left?: number;
+  top?: number;
+  width?: number;
+  height?: number;
+  hFlip?: boolean;
+  vFlip?: boolean;
+  rotate?: number;
+}
+
+interface IconifyJsonAlias extends IconifyJsonIcon {
+  parent: string;
+}
+
+interface IconifyJsonSet {
+  width?: number;
+  height?: number;
+  icons?: Record<string, IconifyJsonIcon>;
+  aliases?: Record<string, IconifyJsonAlias>;
+}
+
+function buildIconifySvg(set: IconifyJsonSet, name: string): string | null {
+  let cur = name;
+  let hFlip = false;
+  let vFlip = false;
+  let rotate = 0;
+  let leftOv: number | undefined;
+  let topOv: number | undefined;
+  let widthOv: number | undefined;
+  let heightOv: number | undefined;
+  let data: IconifyJsonIcon | undefined;
+
+  for (let hop = 0; hop <= 4; hop++) {
+    if (set.icons && Object.prototype.hasOwnProperty.call(set.icons, cur)) {
+      data = set.icons[cur];
+      break;
+    }
+    const alias = set.aliases && Object.prototype.hasOwnProperty.call(set.aliases, cur)
+      ? set.aliases[cur]
+      : undefined;
+    if (!alias) return null;
+    hFlip = hFlip !== Boolean(alias.hFlip);
+    vFlip = vFlip !== Boolean(alias.vFlip);
+    rotate = (((rotate + (alias.rotate ?? 0)) % 4) + 4) % 4;
+    if (leftOv === undefined && alias.left !== undefined) leftOv = alias.left;
+    if (topOv === undefined && alias.top !== undefined) topOv = alias.top;
+    if (widthOv === undefined && alias.width !== undefined) widthOv = alias.width;
+    if (heightOv === undefined && alias.height !== undefined) heightOv = alias.height;
+    cur = alias.parent;
+  }
+
+  if (!data || !data.body) return null;
+  hFlip = hFlip !== Boolean(data.hFlip);
+  vFlip = vFlip !== Boolean(data.vFlip);
+  rotate = (((rotate + (data.rotate ?? 0)) % 4) + 4) % 4;
+
+  const left = leftOv ?? data.left ?? 0;
+  const top = topOv ?? data.top ?? 0;
+  const w = widthOv ?? data.width ?? set.width ?? 24;
+  const h = heightOv ?? data.height ?? set.height ?? 24;
+  if (!Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0) return null;
+
+  const transforms: string[] = [];
+  if (rotate !== 0) {
+    transforms.push(`rotate(${rotate * 90} ${fmtSvgNum(left + w / 2)} ${fmtSvgNum(top + h / 2)})`);
+  }
+  if (hFlip || vFlip) {
+    const tx = hFlip ? left * 2 + w : 0;
+    const ty = vFlip ? top * 2 + h : 0;
+    transforms.push(`translate(${fmtSvgNum(tx)} ${fmtSvgNum(ty)}) scale(${hFlip ? -1 : 1} ${vFlip ? -1 : 1})`);
+  }
+
+  const trimmedBody = data.body.trim();
+  const inner = transforms.length > 0
+    ? `<g transform="${transforms.join(" ")}">${trimmedBody}</g>`
+    : trimmedBody;
+  const bodyLow = inner.toLowerCase();
+  const hasPaint = bodyLow.includes("fill=") || bodyLow.includes("stroke=");
+  const fillAttr = hasPaint ? "" : ' fill="currentColor"';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${fmtSvgNum(left)} ${fmtSvgNum(top)} ${fmtSvgNum(w)} ${fmtSvgNum(h)}"${fillAttr}>${inner}</svg>`;
+}
+
+function readSessionIconCache(key: string): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.sessionStorage.getItem(`mioclip:iconify:${key}`);
+  } catch {
+    return null;
+  }
+}
+
+function writeSessionIconCache(key: string, svg: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(`mioclip:iconify:${key}`, svg);
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function fetchIconifySvg(prefix: string, name: string): Promise<string | null> {
+  const key = `${prefix}:${name}`;
+  const mem = ICONIFY_MEM_CACHE.get(key);
+  if (mem) return Promise.resolve(mem);
+  const existing = ICONIFY_IN_FLIGHT.get(key);
+  if (existing) return existing;
+
+  const task = (async () => {
+    for (const host of ICONIFY_MIRRORS) {
+      try {
+        const resp = await fetch(`${host}/${encodeURIComponent(prefix)}.json?icons=${encodeURIComponent(name)}`);
+        if (!resp.ok) continue;
+        const data = (await resp.json()) as IconifyJsonSet;
+        const svg = buildIconifySvg(data, name);
+        if (svg) {
+          ICONIFY_MEM_CACHE.set(key, svg);
+          writeSessionIconCache(key, svg);
+          return svg;
+        }
+      } catch {
+        // Try next direct mirror
+      }
+    }
+    return null;
+  })().finally(() => {
+    ICONIFY_IN_FLIGHT.delete(key);
+  });
+
+  ICONIFY_IN_FLIGHT.set(key, task);
+  return task;
+}
+
+function IconifyOnlineIcon({
+  prefix,
+  name,
+  className,
+  fallback,
+}: {
+  prefix: string;
+  name: string;
+  className: string;
+  fallback: React.ReactNode;
+}) {
+  const key = `${prefix}:${name}`;
+  const [svg, setSvg] = React.useState<string | null>(() => ICONIFY_MEM_CACHE.get(key) ?? null);
+
+  React.useEffect(() => {
+    const cached = ICONIFY_MEM_CACHE.get(key) ?? readSessionIconCache(key);
+    if (cached) {
+      ICONIFY_MEM_CACHE.set(key, cached);
+      setSvg(cached);
+      return;
+    }
+    let alive = true;
+    void fetchIconifySvg(prefix, name).then((fetched) => {
+      if (alive && fetched) {
+        setSvg(fetched);
+      }
+    });
+    return () => {
+      alive = false;
+    };
+  }, [key, prefix, name]);
+
+  if (svg) {
+    const rendered = renderSafeInlineSvg(svg, "w-full h-full");
+    if (rendered) {
+      return (
+        <div className={`${className} text-[var(--accent)] flex items-center justify-center flex-shrink-0`}>
+          {rendered}
+        </div>
+      );
+    }
+  }
+  return <>{fallback}</>;
 }
 
 function sanitizeColor(raw?: string): string | undefined {
@@ -389,12 +587,15 @@ function renderSafeInlineSvg(raw: string, className: string): React.ReactNode | 
     if (tag === "svg") continue;
 
     const parent = stack[stack.length - 1];
+    const localTransform = sanitizeTransform(attrs.transform);
+    const mergedTransform = [parent.transform, localTransform].filter(Boolean).join(" ") || undefined;
     const style: SvgStyle = {
       fill: sanitizeColor(attrs.fill) ?? parent.fill,
       stroke: sanitizeColor(attrs.stroke) ?? parent.stroke,
       strokeWidth: attrs["stroke-width"] ? Number.parseFloat(attrs["stroke-width"]) : parent.strokeWidth,
       strokeLinecap: (attrs["stroke-linecap"] as SvgStyle["strokeLinecap"]) ?? parent.strokeLinecap,
       strokeLinejoin: (attrs["stroke-linejoin"] as SvgStyle["strokeLinejoin"]) ?? parent.strokeLinejoin,
+      transform: mergedTransform,
     };
 
     if (tag === "g") {
@@ -413,6 +614,7 @@ function renderSafeInlineSvg(raw: string, className: string): React.ReactNode | 
       strokeWidth: style.strokeWidth,
       strokeLinecap: style.strokeLinecap,
       strokeLinejoin: style.strokeLinejoin,
+      transform: style.transform,
     };
 
     if (tag === "path" && attrs.d) {
@@ -499,17 +701,35 @@ export default function ExtensionIcon({ icon, name, className = "w-5 h-5", size 
     return <BuiltinGlyph size={size} className={className} aria-hidden="true" />;
   }
 
-  // 4. Legacy iconify fallback
+  // 4. Online Iconify (`iconify:<prefix>:<name>`) with legacy fallback while loading
   if (lower.startsWith("iconify:")) {
+    const match = /^iconify:([a-z0-9_-]+):([a-z0-9_-]+)$/.exec(lower);
     const normalizedKey = lower.replace(/^iconify:[^:]+:/, "");
-    const legacy = LEGACY_SVG_ICONS[normalizedKey];
-    if (legacy) {
+    const legacy = Object.prototype.hasOwnProperty.call(LEGACY_SVG_ICONS, normalizedKey)
+      ? LEGACY_SVG_ICONS[normalizedKey]
+      : undefined;
+    const fallbackNode = legacy ? (
+      <div className={`${className} text-[var(--accent)] flex items-center justify-center flex-shrink-0`}>
+        {legacy()}
+      </div>
+    ) : (
+      (() => {
+        const cleanKey = normalizedKey.replace(/-/g, "");
+        const Glyph = BUILTIN_LUCIDE_MAP[normalizedKey] ?? BUILTIN_LUCIDE_MAP[cleanKey] ?? Puzzle;
+        return <Glyph size={size} className={className} aria-hidden="true" />;
+      })()
+    );
+    if (match) {
       return (
-        <div className={`${className} text-[var(--accent)] flex items-center justify-center flex-shrink-0`}>
-          {legacy()}
-        </div>
+        <IconifyOnlineIcon
+          prefix={match[1]}
+          name={match[2]}
+          className={className}
+          fallback={fallbackNode}
+        />
       );
     }
+    if (legacy) return fallbackNode;
   }
 
   // 5. Fallback glyph / short text
