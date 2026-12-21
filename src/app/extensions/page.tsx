@@ -25,6 +25,10 @@ const CATEGORIES_CONFIG: CategoryMeta[] = [
   { id: "shopping", slug: "shopping-notes", titleEn: "Notes, Media & Utilities", titleZh: "云笔记、影音与生活", icon: Package },
 ];
 
+const PINNED_BY_CATEGORY: Record<string, string[]> = {
+  translation: ["com.mioclip.extension.instant-translate"],
+};
+
 function findExtByHash(hash: string): ExtensionItem | null {
   if (!hash || !hash.startsWith("#ext=")) return null;
   try {
@@ -120,7 +124,18 @@ export default function ExtensionsPage() {
     const groups: { meta: CategoryMeta; items: ExtensionItem[] }[] = [];
     CATEGORIES_CONFIG.forEach((cat) => {
       if (selectedCategory !== "all" && selectedCategory !== cat.id) return;
+      const pinned = PINNED_BY_CATEGORY[cat.id];
       const items = filtered.filter((ext) => ext.category === cat.id);
+      if (pinned && pinned.length > 0 && items.length > 1) {
+        items.sort((a, b) => {
+          const ia = pinned.indexOf(a.id);
+          const ib = pinned.indexOf(b.id);
+          if (ia !== -1 && ib !== -1) return ia - ib;
+          if (ia !== -1) return -1;
+          if (ib !== -1) return 1;
+          return 0;
+        });
+      }
       if (items.length > 0) {
         groups.push({ meta: cat, items });
       }
