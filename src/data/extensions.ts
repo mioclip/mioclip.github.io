@@ -211,18 +211,19 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.amazon",
-    version: "1.0.1",
+    version: "1.0.2",
+    minAppVersion: "0.3.0",
     name: "Amazon",
     nameZh: "亚马逊商城",
     nameEn: "Amazon",
     category: "shopping",
-    icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M13.62 14.514c-.67.54-1.637.834-2.883.834-1.782 0-3.32-.612-4.49-1.783l-.707.72c1.39 1.378 3.194 2.094 5.247 2.094 1.487 0 2.748-.41 3.737-1.199l-.904-.666zM22.002 18.06c-.328.43-1.603 1.258-3.47 1.258-2.35 0-4.46-1.34-5.49-3.48l1.04-.49c.81 1.68 2.47 2.73 4.34 2.73 1.41 0 2.44-.6 2.73-.97l.85.952zM15.82 5.002c-3.83 0-6.94 2.87-6.94 6.4 0 1.99 1 3.8 2.59 4.96l.82-1.04c-1.23-.9-1.99-2.28-1.99-3.81 0-2.73 2.45-4.96 5.52-4.96 3.06 0 5.52 2.23 5.52 4.96 0 1.58-.82 3.01-2.12 3.93l.8 1.05c1.69-1.19 2.74-3.04 2.74-5.09 0-3.53-3.11-6.39-6.94-6.39z\"/></svg>",
+    icon: "iconify:simple-icons:amazon",
     description: "Search Amazon worldwide with site selection.",
     descriptionZh: "在全球 Amazon 亚马逊商城（美/中/日/英/德）搜索商品。",
     hasOptions: true,
     optionsCount: 1,
     type: "url",
-    configYaml: "name:\n  en: Amazon\n  zh-CN: 亚马逊商城\ndescription:\n  en: Search Amazon worldwide with site selection.\n  zh-CN: 在全球 Amazon 亚马逊商城（美/中/日/英/德）搜索商品。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.amazon\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M13.62 14.514c-.67.54-1.637.834-2.883.834-1.782 0-3.32-.612-4.49-1.783l-.707.72c1.39 1.378 3.194 2.094 5.247 2.094 1.487 0 2.748-.41 3.737-1.199l-.904-.666zM22.002 18.06c-.328.43-1.603 1.258-3.47 1.258-2.35 0-4.46-1.34-5.49-3.48l1.04-.49c.81 1.68 2.47 2.73 4.34 2.73 1.41 0 2.44-.6 2.73-.97l.85.952zM15.82 5.002c-3.83 0-6.94 2.87-6.94 6.4 0 1.99 1 3.8 2.59 4.96l.82-1.04c-1.23-.9-1.99-2.28-1.99-3.81 0-2.73 2.45-4.96 5.52-4.96 3.06 0 5.52 2.23 5.52 4.96 0 1.58-.82 3.01-2.12 3.93l.8 1.05c1.69-1.19 2.74-3.04 2.74-5.09 0-3.53-3.11-6.39-6.94-6.39z\"/></svg>'\noptions:\n  - identifier: site\n    label:\n      en: Amazon Store\n      zh: 亚马逊商城站点\n    type: multiple\n    values:\n      - amazon.com\n      - amazon.cn\n      - amazon.co.jp\n      - amazon.co.uk\n      - amazon.de\n    value labels:\n      - US (amazon.com)\n      - 中国 (amazon.cn)\n      - 日本 (amazon.co.jp)\n      - 英国 (amazon.co.uk)\n      - 德国 (amazon.de)\n    default value: amazon.com\n\nactions:\n  - title: Amazon\n    url: https://www.{mioclip option site}/s?k=***\n    spaces as plus: true\n    requirements: [text]"
+    configYaml: "name:\n  en: Amazon\n  zh-CN: 亚马逊商城\ndescription:\n  en: Search Amazon worldwide with site selection.\n  zh-CN: 在全球 Amazon 亚马逊商城（美/中/日/英/德）搜索商品。\nversion: \"1.0.2\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.amazon\nicon: \"iconify:simple-icons:amazon\"\noptions:\n  - identifier: site\n    label:\n      en: Amazon Store\n      zh: 亚马逊商城站点\n    type: multiple\n    values:\n      - amazon.com\n      - amazon.cn\n      - amazon.co.jp\n      - amazon.co.uk\n      - amazon.de\n    value labels:\n      - US (amazon.com)\n      - 中国 (amazon.cn)\n      - 日本 (amazon.co.jp)\n      - 英国 (amazon.co.uk)\n      - 德国 (amazon.de)\n    default value: amazon.com\n\nactions:\n  - title: Amazon\n    url: https://www.{mioclip option site}/s?k=***\n    spaces as plus: true\n    requirements: [text]"
   },
   {
     id: "com.mioclip.extension.append-clipboard",
@@ -269,17 +270,18 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.baidu-search",
-    version: "1.0.1",
+    version: "1.0.2",
+    minAppVersion: "0.3.0",
     name: "Baidu Search",
     nameZh: "百度搜索",
     nameEn: "Baidu Search",
     category: "search_ai",
-    icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7.74 3.77c.72 1.46.22 3.12-1.12 3.72-1.34.6-3.01-.1-3.73-1.57-.72-1.46-.22-3.12 1.12-3.72 1.34-.6 3.01.11 3.73 1.57zm12.37 5.38c.67 1.48.11 3.13-1.25 3.68-1.36.55-3.01-.2-3.68-1.68-.67-1.48-.11-3.13 1.25-3.68 1.36-.55 3.01.2 3.68 1.68zm-16.22 3.7c.67 1.48.11 3.13-1.25 3.68-1.36.55-3.01-.2-3.68-1.68-.67-1.48-.11-3.13 1.25-3.68 1.36-.55 3.01.2 3.68 1.68zm12.35-9.08c.72 1.46.22 3.12-1.12 3.72-1.34.6-3.01-.1-3.73-1.57-.72-1.46-.22-3.12 1.12-3.72 1.34-.6 3.01.11 3.73 1.57zM12 9.25c-3.12 0-5.65 2.53-5.65 5.65 0 2.21 1.28 4.12 3.14 5.04-.15.42-.39 1.12-.39 1.56 0 1.38 1.34 2.5 3 2.5s3-1.12 3-2.5c0-.44-.24-1.14-.39-1.56 1.86-.92 3.14-2.83 3.14-5.04 0-3.12-2.53-5.65-5.65-5.65z\"/></svg>",
+    icon: "iconify:simple-icons:baidu",
     description: "Search with Baidu Search Engine.",
     descriptionZh: "使用百度搜索选中的关键词。",
     hasOptions: false,
     type: "url",
-    configYaml: "name:\n  en: Baidu Search\n  zh-CN: 百度搜索\ndescription:\n  en: Search with Baidu Search Engine.\n  zh-CN: 使用百度搜索选中的关键词。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.baidu-search\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7.74 3.77c.72 1.46.22 3.12-1.12 3.72-1.34.6-3.01-.1-3.73-1.57-.72-1.46-.22-3.12 1.12-3.72 1.34-.6 3.01.11 3.73 1.57zm12.37 5.38c.67 1.48.11 3.13-1.25 3.68-1.36.55-3.01-.2-3.68-1.68-.67-1.48-.11-3.13 1.25-3.68 1.36-.55 3.01.2 3.68 1.68zm-16.22 3.7c.67 1.48.11 3.13-1.25 3.68-1.36.55-3.01-.2-3.68-1.68-.67-1.48-.11-3.13 1.25-3.68 1.36-.55 3.01.2 3.68 1.68zm12.35-9.08c.72 1.46.22 3.12-1.12 3.72-1.34.6-3.01-.1-3.73-1.57-.72-1.46-.22-3.12 1.12-3.72 1.34-.6 3.01.11 3.73 1.57zM12 9.25c-3.12 0-5.65 2.53-5.65 5.65 0 2.21 1.28 4.12 3.14 5.04-.15.42-.39 1.12-.39 1.56 0 1.38 1.34 2.5 3 2.5s3-1.12 3-2.5c0-.44-.24-1.14-.39-1.56 1.86-.92 3.14-2.83 3.14-5.04 0-3.12-2.53-5.65-5.65-5.65z\"/></svg>'\nactions:\n  - title: 百度\n    url: https://www.baidu.com/s?wd=***\n    requirements: [text]"
+    configYaml: "name:\n  en: Baidu Search\n  zh-CN: 百度搜索\ndescription:\n  en: Search with Baidu Search Engine.\n  zh-CN: 使用百度搜索选中的关键词。\nversion: \"1.0.2\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.baidu-search\nicon: \"iconify:simple-icons:baidu\"\nactions:\n  - title: 百度\n    url: https://www.baidu.com/s?wd=***\n    requirements: [text]"
   },
   {
     id: "com.mioclip.extension.baidu-translate",
@@ -329,31 +331,33 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.bilibili-search",
-    version: "1.0.1",
+    version: "1.0.2",
+    minAppVersion: "0.3.0",
     name: "Bilibili Search",
     nameZh: "哔哩哔哩",
     nameEn: "Bilibili Search",
     category: "search_ai",
-    icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M17.813 4.653h.854c1.51 0 2.733 1.224 2.733 2.733v9.88c0 1.51-1.224 2.734-2.733 2.734H5.333c-1.51 0-2.733-1.224-2.733-2.734V7.386c0-1.51 1.224-2.733 2.733-2.733h.793l-1.92-1.92 1.414-1.414 3.334 3.334h6.092l3.334-3.334 1.414 1.414-1.981 1.92zm-12.48 2c-.405 0-.733.328-.733.733v9.88c0 .405.328.734.733.734h13.334c.405 0 .733-.329.733-.734V7.386c0-.405-.328-.733-.733-.733H5.333zm2.667 4.667c.736 0 1.333.597 1.333 1.333s-.597 1.334-1.333 1.334-1.333-.598-1.333-1.334.597-1.333 1.333-1.333zm8 0c.736 0 1.333.597 1.333 1.333s-.597 1.334-1.333 1.334-1.333-.598-1.333-1.334.597-1.333 1.333-1.333z\"/></svg>",
+    icon: "iconify:simple-icons:bilibili",
     description: "Search anime, tutorials, and creators on Bilibili.",
     descriptionZh: "在哔哩哔哩搜索精选视频、教程与UP主。",
     hasOptions: false,
     type: "url",
-    configYaml: "name:\n  en: Bilibili Search\n  zh-CN: 哔哩哔哩\ndescription:\n  en: Search anime, tutorials, and creators on Bilibili.\n  zh-CN: 在哔哩哔哩搜索精选视频、教程与UP主。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.bilibili-search\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M17.813 4.653h.854c1.51 0 2.733 1.224 2.733 2.733v9.88c0 1.51-1.224 2.734-2.733 2.734H5.333c-1.51 0-2.733-1.224-2.733-2.734V7.386c0-1.51 1.224-2.733 2.733-2.733h.793l-1.92-1.92 1.414-1.414 3.334 3.334h6.092l3.334-3.334 1.414 1.414-1.981 1.92zm-12.48 2c-.405 0-.733.328-.733.733v9.88c0 .405.328.734.733.734h13.334c.405 0 .733-.329.733-.734V7.386c0-.405-.328-.733-.733-.733H5.333zm2.667 4.667c.736 0 1.333.597 1.333 1.333s-.597 1.334-1.333 1.334-1.333-.598-1.333-1.334.597-1.333 1.333-1.333zm8 0c.736 0 1.333.597 1.333 1.333s-.597 1.334-1.333 1.334-1.333-.598-1.333-1.334.597-1.333 1.333-1.333z\"/></svg>'\nactions:\n  - title: 哔哩哔哩\n    url: https://search.bilibili.com/all?keyword=***\n    requirements: [text]"
+    configYaml: "name:\n  en: Bilibili Search\n  zh-CN: 哔哩哔哩\ndescription:\n  en: Search anime, tutorials, and creators on Bilibili.\n  zh-CN: 在哔哩哔哩搜索精选视频、教程与UP主。\nversion: \"1.0.2\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.bilibili-search\nicon: \"iconify:simple-icons:bilibili\"\nactions:\n  - title: 哔哩哔哩\n    url: https://search.bilibili.com/all?keyword=***\n    requirements: [text]"
   },
   {
     id: "com.mioclip.extension.bing-search",
-    version: "1.0.1",
+    version: "1.0.2",
+    minAppVersion: "0.3.0",
     name: "Bing Search",
     nameZh: "必应搜索",
     nameEn: "Bing Search",
     category: "search_ai",
-    icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M4 2.5l5.5 1.9v12.3l6.2-3.6-3.1-4.7 4.9-1.8 2.5 3.6-5.8 9.8-10.2 4.1z\"/></svg>",
+    icon: "iconify:simple-icons:microsoftbing",
     description: "Search with Microsoft Bing.",
     descriptionZh: "使用微软必应 Bing 搜索选中文本。",
     hasOptions: false,
     type: "url",
-    configYaml: "name:\n  en: Bing Search\n  zh-CN: 必应搜索\ndescription:\n  en: Search with Microsoft Bing.\n  zh-CN: 使用微软必应 Bing 搜索选中文本。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.bing-search\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M4 2.5l5.5 1.9v12.3l6.2-3.6-3.1-4.7 4.9-1.8 2.5 3.6-5.8 9.8-10.2 4.1z\"/></svg>'\nactions:\n  - title: Bing\n    url: https://www.bing.com/search?q=***\n    requirements: [text]"
+    configYaml: "name:\n  en: Bing Search\n  zh-CN: 必应搜索\ndescription:\n  en: Search with Microsoft Bing.\n  zh-CN: 使用微软必应 Bing 搜索选中文本。\nversion: \"1.0.2\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.bing-search\nicon: \"iconify:simple-icons:microsoftbing\"\nactions:\n  - title: Bing\n    url: https://www.bing.com/search?q=***\n    requirements: [text]"
   },
   {
     id: "com.mioclip.extension.bing-translator",
@@ -445,17 +449,18 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.chatgpt",
-    version: "1.0.1",
+    version: "1.0.2",
+    minAppVersion: "0.3.0",
     name: "ChatGPT",
     nameZh: "ChatGPT",
     nameEn: "ChatGPT",
     category: "search_ai",
-    icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.13a4.183 4.183 0 0 1-2.946-1.228l.142-.08 4.88-2.818a.93.93 0 0 0 .47-.806v-6.884l2.06 1.19a.07.07 0 0 1 .038.052v5.71a4.2 4.2 0 0 1-4.644 4.864zm-8.67-4.383a4.168 4.168 0 0 1-.58-3.14l.144.085 4.88 2.818a.933.933 0 0 0 .937 0l5.961-3.443v2.38a.07.07 0 0 1-.03.058l-4.945 2.855a4.2 4.2 0 0 1-6.367-1.613zm-1.696-9.75a4.17 4.17 0 0 1 2.366-1.912v5.787a.93.93 0 0 0 .468.805l5.962 3.443-2.06 1.19a.07.07 0 0 1-.068 0L4.62 14.846a4.2 4.2 0 0 1-1.726-6.848zm14.773 3.633-5.962-3.443 2.06-1.19a.07.07 0 0 1 .068 0l4.942 2.855a4.2 4.2 0 0 1 1.727 6.848 4.17 4.17 0 0 1-2.367 1.913V12.43a.93.93 0 0 0-.468-.8zm2.277-3.923l-.143-.085-4.88-2.818a.933.933 0 0 0-.937 0L8.013 8.307V5.927a.07.07 0 0 1 .03-.058l4.945-2.855a4.2 4.2 0 0 1 6.367 1.613 4.17 4.17 0 0 1 .579 3.141zM10.74 1.87a4.183 4.183 0 0 1 2.946 1.228l-.142.08-4.88 2.818a.93.93 0 0 0-.47.806v6.884l-2.06-1.19a.07.07 0 0 1-.038-.052V6.734a4.2 4.2 0 0 1 4.644-4.864zm.937 7.228 3.037 1.753v3.507l-3.037 1.753-3.037-1.753V10.85l3.037-1.753z\"/></svg>",
+    icon: "iconify:simple-icons:openai",
     description: "Ask ChatGPT or analyze text with OpenAI.",
     descriptionZh: "快速将选中文本发送给 ChatGPT 进行提问或智能分析。",
     hasOptions: false,
     type: "url",
-    configYaml: "name:\n  en: ChatGPT\n  zh-CN: ChatGPT\ndescription:\n  en: Ask ChatGPT or analyze text with OpenAI.\n  zh-CN: 快速将选中文本发送给 ChatGPT 进行提问或智能分析。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.chatgpt\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.13a4.183 4.183 0 0 1-2.946-1.228l.142-.08 4.88-2.818a.93.93 0 0 0 .47-.806v-6.884l2.06 1.19a.07.07 0 0 1 .038.052v5.71a4.2 4.2 0 0 1-4.644 4.864zm-8.67-4.383a4.168 4.168 0 0 1-.58-3.14l.144.085 4.88 2.818a.933.933 0 0 0 .937 0l5.961-3.443v2.38a.07.07 0 0 1-.03.058l-4.945 2.855a4.2 4.2 0 0 1-6.367-1.613zm-1.696-9.75a4.17 4.17 0 0 1 2.366-1.912v5.787a.93.93 0 0 0 .468.805l5.962 3.443-2.06 1.19a.07.07 0 0 1-.068 0L4.62 14.846a4.2 4.2 0 0 1-1.726-6.848zm14.773 3.633-5.962-3.443 2.06-1.19a.07.07 0 0 1 .068 0l4.942 2.855a4.2 4.2 0 0 1 1.727 6.848 4.17 4.17 0 0 1-2.367 1.913V12.43a.93.93 0 0 0-.468-.8zm2.277-3.923l-.143-.085-4.88-2.818a.933.933 0 0 0-.937 0L8.013 8.307V5.927a.07.07 0 0 1 .03-.058l4.945-2.855a4.2 4.2 0 0 1 6.367 1.613 4.17 4.17 0 0 1 .579 3.141zM10.74 1.87a4.183 4.183 0 0 1 2.946 1.228l-.142.08-4.88 2.818a.93.93 0 0 0-.47.806v6.884l-2.06-1.19a.07.07 0 0 1-.038-.052V6.734a4.2 4.2 0 0 1 4.644-4.864zm.937 7.228 3.037 1.753v3.507l-3.037 1.753-3.037-1.753V10.85l3.037-1.753z\"/></svg>'\nactions:\n  - title: ChatGPT\n    url: https://chatgpt.com/?q=***\n    requirements: [text]"
+    configYaml: "name:\n  en: ChatGPT\n  zh-CN: ChatGPT\ndescription:\n  en: Ask ChatGPT or analyze text with OpenAI.\n  zh-CN: 快速将选中文本发送给 ChatGPT 进行提问或智能分析。\nversion: \"1.0.2\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.chatgpt\nicon: \"iconify:simple-icons:openai\"\nactions:\n  - title: ChatGPT\n    url: https://chatgpt.com/?q=***\n    requirements: [text]"
   },
   {
     id: "com.mioclip.extension.chinese-amount",
@@ -474,17 +479,18 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.claude",
-    version: "1.0.1",
+    version: "1.0.2",
+    minAppVersion: "0.3.0",
     name: "Claude",
     nameZh: "Claude",
     nameEn: "Claude",
     category: "search_ai",
-    icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M17.472 3h-3.993l6.47 18h3.993L17.472 3zM6.528 3H2.535L9.006 21h3.993L6.528 3zm4.72 8.67l-2.016 5.613h4.032l-2.016-5.613z\"/></svg>",
+    icon: "iconify:simple-icons:claude",
     description: "Send selected text to Anthropic Claude AI.",
     descriptionZh: "发送选中文本给 Anthropic Claude 对话交互。",
     hasOptions: false,
     type: "url",
-    configYaml: "name:\n  en: Claude\n  zh-CN: Claude\ndescription:\n  en: Send selected text to Anthropic Claude AI.\n  zh-CN: 发送选中文本给 Anthropic Claude 对话交互。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.claude\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M17.472 3h-3.993l6.47 18h3.993L17.472 3zM6.528 3H2.535L9.006 21h3.993L6.528 3zm4.72 8.67l-2.016 5.613h4.032l-2.016-5.613z\"/></svg>'\nactions:\n  - title: Claude\n    url: https://claude.ai/new?q=***\n    requirements: [text]"
+    configYaml: "name:\n  en: Claude\n  zh-CN: Claude\ndescription:\n  en: Send selected text to Anthropic Claude AI.\n  zh-CN: 发送选中文本给 Anthropic Claude 对话交互。\nversion: \"1.0.2\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.claude\nicon: \"iconify:simple-icons:claude\"\nactions:\n  - title: Claude\n    url: https://claude.ai/new?q=***\n    requirements: [text]"
   },
   {
     id: "com.mioclip.extension.color-converter",
@@ -588,34 +594,35 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.deepl-api",
-    version: "1.0.1",
-    minAppVersion: "0.2.0",
+    version: "1.0.2",
+    minAppVersion: "0.3.0",
     name: "DeepL / DeepLX Translate",
     nameZh: "DeepL / DeepLX 气泡翻译",
     nameEn: "DeepL / DeepLX Translate",
     category: "translation",
-    icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M20.907 4.93953 12.68543.18573a1.3577 1.3577 0 0 0-1.3709 0L3.09298 4.9565a1.3766 1.3766 0 0 0-.68639 1.18233v9.52646a1.3766 1.3766 0 0 0 .68639 1.19363l8.22157 4.75946.06223.03583 4.04856 2.3458-.01131-2.06106.0075-1.1446.0038.01885v-.38467c0-.23006.1188-.43371.29605-.56005l.264-.15086.12633-.06977h-.0075l4.80283-2.7795a1.3803 1.3803 0 0 0 .68639-1.19551V6.13505a1.3803 1.3803 0 0 0-.68642-1.19552m-9.85269 9.68863a1.4275 1.4275 0 0 1-.39976 1.3841 1.4086 1.4086 0 0 1-1.97054 0 1.4199 1.4199 0 0 1 0-2.06294 1.4086 1.4086 0 0 1 2.0422.07543l3.32822-1.91585.6864.38656zm5.77019-2.41367a1.4086 1.4086 0 0 1-1.97054 0 1.4256 1.4256 0 0 1-.3696-1.47837l-.0132.0075-3.7525-2.1723-.05657.05656a1.4086 1.4086 0 0 1-1.97053 0 1.4199 1.4199 0 0 1 0-2.06293 1.4086 1.4086 0 0 1 1.97242 0c.3941.37713.52422.91832.39033 1.40672l3.7808 2.20059.01886-.01886a1.4086 1.4086 0 0 1 1.97242 0 1.42746 1.42746 0 0 1 0 2.06105z\"/></svg>",
+    icon: "iconify:simple-icons:deepl",
     description: "Translate selected text inside a floating bubble via DeepL Official API (Free/Pro) or DeepLX — no browser redirect, with local secret token storage.",
     descriptionZh: "通过 DeepL 官方 API（Free / Pro）或自建 DeepLX 接口划词气泡翻译，无需跳转浏览器；密钥通过 secret 选项保存在本地。",
     hasOptions: true,
     optionsCount: 4,
     type: "js",
-    configYaml: "name:\n  en: DeepL / DeepLX Translate\n  zh-CN: DeepL / DeepLX 气泡翻译\nidentifier: com.mioclip.extension.deepl-api\nversion: \"1.0.1\"\nmioclip version: \"0.2.0\"\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M20.907 4.93953 12.68543.18573a1.3577 1.3577 0 0 0-1.3709 0L3.09298 4.9565a1.3766 1.3766 0 0 0-.68639 1.18233v9.52646a1.3766 1.3766 0 0 0 .68639 1.19363l8.22157 4.75946.06223.03583 4.04856 2.3458-.01131-2.06106.0075-1.1446.0038.01885v-.38467c0-.23006.1188-.43371.29605-.56005l.264-.15086.12633-.06977h-.0075l4.80283-2.7795a1.3803 1.3803 0 0 0 .68639-1.19551V6.13505a1.3803 1.3803 0 0 0-.68642-1.19552m-9.85269 9.68863a1.4275 1.4275 0 0 1-.39976 1.3841 1.4086 1.4086 0 0 1-1.97054 0 1.4199 1.4199 0 0 1 0-2.06294 1.4086 1.4086 0 0 1 2.0422.07543l3.32822-1.91585.6864.38656zm5.77019-2.41367a1.4086 1.4086 0 0 1-1.97054 0 1.4256 1.4256 0 0 1-.3696-1.47837l-.0132.0075-3.7525-2.1723-.05657.05656a1.4086 1.4086 0 0 1-1.97053 0 1.4199 1.4199 0 0 1 0-2.06293 1.4086 1.4086 0 0 1 1.97242 0c.3941.37713.52422.91832.39033 1.40672l3.7808 2.20059.01886-.01886a1.4086 1.4086 0 0 1 1.97242 0 1.42746 1.42746 0 0 1 0 2.06105z\"/></svg>'\ndescription:\n  en: Translate selected text inside a floating bubble via DeepL Official API (Free/Pro) or DeepLX — no browser redirect, with local secret token storage.\n  zh-CN: 通过 DeepL 官方 API（Free / Pro）或自建 DeepLX 接口划词气泡翻译，无需跳转浏览器；密钥通过 secret 选项保存在本地。\n\noptions:\n  - identifier: mode\n    label:\n      en: Service Mode\n      zh-CN: 服务模式\n    type: multiple\n    values:\n      - deepl\n      - deeplx\n    value labels:\n      - \"DeepL 官方 API (Free / Pro)\"\n      - \"DeepLX 兼容接口\"\n    default value: deepl\n\n  - identifier: apiUrl\n    label:\n      en: API URL\n      zh-CN: 接口地址 (URL)\n    type: string\n    description:\n      en: Optional in DeepL mode — leave blank to use official Free (:fx) or Pro endpoint automatically. Required in DeepLX mode (e.g. http://127.0.0.1:1188/translate).\n      zh-CN: DeepL 模式可留空（自动识别 Free :fx 或 Pro 官方地址）；DeepLX 模式必填（例如 http://127.0.0.1:1188/translate）。\n\n  - identifier: token\n    label:\n      en: API Key / Token\n      zh-CN: API 密钥 / Token\n    type: secret\n    description:\n      en: Auth Key from [DeepL API](https://www.deepl.com/your-account/keys) for DeepL mode, or optional Bearer token for DeepLX mode. Stored locally in secrets.json.\n      zh-CN: DeepL 模式填写 [DeepL API](https://www.deepl.com/your-account/keys) 密钥；DeepLX 模式按需填写 Bearer Token（无鉴权可留空）。密钥仅保存在本地 secrets.json。\n\n  - identifier: targetLang\n    label:\n      en: Target Language\n      zh-CN: 目标语言\n    type: multiple\n    values:\n      - auto\n      - ZH-HANS\n      - EN-US\n      - JA\n      - KO\n      - DE\n      - FR\n      - ES\n      - RU\n    value labels:\n      - \"智能中英互译 (Auto)\"\n      - \"简体中文 (ZH-HANS)\"\n      - \"English (EN-US)\"\n      - \"日本語 (JA)\"\n      - \"한국어 (KO)\"\n      - \"Deutsch (DE)\"\n      - \"Français (FR)\"\n      - \"Español (ES)\"\n      - \"Русский (RU)\"\n    default value: auto\n\nactions:\n  - identifier: translate\n    title:\n      en: DeepL / DeepLX Translate\n      zh-CN: DeepL 翻译\n    icon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M20.907 4.93953 12.68543.18573a1.3577 1.3577 0 0 0-1.3709 0L3.09298 4.9565a1.3766 1.3766 0 0 0-.68639 1.18233v9.52646a1.3766 1.3766 0 0 0 .68639 1.19363l8.22157 4.75946.06223.03583 4.04856 2.3458-.01131-2.06106.0075-1.1446.0038.01885v-.38467c0-.23006.1188-.43371.29605-.56005l.264-.15086.12633-.06977h-.0075l4.80283-2.7795a1.3803 1.3803 0 0 0 .68639-1.19551V6.13505a1.3803 1.3803 0 0 0-.68642-1.19552m-9.85269 9.68863a1.4275 1.4275 0 0 1-.39976 1.3841 1.4086 1.4086 0 0 1-1.97054 0 1.4199 1.4199 0 0 1 0-2.06294 1.4086 1.4086 0 0 1 2.0422.07543l3.32822-1.91585.6864.38656zm5.77019-2.41367a1.4086 1.4086 0 0 1-1.97054 0 1.4256 1.4256 0 0 1-.3696-1.47837l-.0132.0075-3.7525-2.1723-.05657.05656a1.4086 1.4086 0 0 1-1.97053 0 1.4199 1.4199 0 0 1 0-2.06293 1.4086 1.4086 0 0 1 1.97242 0c.3941.37713.52422.91832.39033 1.40672l3.7808 2.20059.01886-.01886a1.4086 1.4086 0 0 1 1.97242 0 1.42746 1.42746 0 0 1 0 2.06105z\"/></svg>'\n    requirements: [text]\n    javascript: |\n      const text = (mioclip.input.text || \"\").trim();\n      if (!text) return;\n\n      const mode = String(mioclip.options.mode || \"deepl\").trim() || \"deepl\";\n      const rawUrl = String(mioclip.options.apiUrl || \"\").trim();\n      const token = String(mioclip.options.token || \"\").trim();\n      const pref = String(mioclip.options.targetLang || \"auto\").trim() || \"auto\";\n      const target = pref === \"auto\"\n        ? (/[\\u4e00-\\u9fff]/.test(text) ? \"EN-US\" : \"ZH-HANS\")\n        : pref;\n\n      const engineName = mode === \"deeplx\" ? \"DeepLX\" : \"DeepL\";\n\n      function resolveDeepLUrl(inputUrl, authKey) {\n        if (!inputUrl) {\n          return authKey.endsWith(\":fx\")\n            ? \"https://api-free.deepl.com/v2/translate\"\n            : \"https://api.deepl.com/v2/translate\";\n        }\n        const trimmed = inputUrl.replace(/\\/+$/, \"\");\n        if (/\\/v2$/i.test(trimmed)) return `${trimmed}/translate`;\n        if (!/\\/translate$/i.test(trimmed) && !trimmed.includes(\"?\")) {\n          return `${trimmed}/v2/translate`;\n        }\n        return trimmed;\n      }\n\n      function resolveDeepLXUrl(inputUrl) {\n        const trimmed = inputUrl.replace(/\\/+$/, \"\");\n        if (/^https?:\\/\\/[^/]+$/i.test(trimmed)) {\n          return `${trimmed}/translate`;\n        }\n        return trimmed;\n      }\n\n      try {\n        let url = \"\";\n        let headers = { \"Content-Type\": \"application/json\" };\n        let payload = null;\n\n        if (mode === \"deeplx\") {\n          if (!rawUrl) {\n            mioclip.showFailure(\"DeepLX 模式请先在扩展设置中填写接口地址 (URL)\");\n            return;\n          }\n          url = resolveDeepLXUrl(rawUrl);\n          if (token) {\n            headers[\"Authorization\"] = `Bearer ${token}`;\n          }\n          const deeplxTarget = target === \"ZH-HANS\" ? \"ZH\" : (target === \"EN-US\" ? \"EN\" : target);\n          payload = {\n            text,\n            source_lang: \"auto\",\n            target_lang: deeplxTarget\n          };\n        } else {\n          if (!rawUrl && !token) {\n            mioclip.showFailure(\"请先在扩展设置中填写 DeepL API Key\");\n            return;\n          }\n          url = resolveDeepLUrl(rawUrl, token);\n          if (token) {\n            headers[\"Authorization\"] = `DeepL-Auth-Key ${token}`;\n          }\n          payload = {\n            text: [text],\n            target_lang: target\n          };\n        }\n\n        async function requestOnce() {\n          const res = await fetch(url, {\n            method: \"POST\",\n            headers,\n            body: JSON.stringify(payload),\n            timeout: 15000\n          });\n\n          if (!res.ok) {\n            let detail = \"\";\n            try {\n              const errText = await res.text();\n              if (errText) detail = `: ${errText.slice(0, 120)}`;\n            } catch (_) {}\n            const retryable = res.status === 502 || res.status === 503 || res.status === 504;\n            return { ok: false, retryable, message: `${engineName} 请求失败 (${res.status})${detail}` };\n          }\n\n          const data = await res.json();\n          let out = \"\";\n\n          if (mode === \"deeplx\") {\n            if (data && typeof data.code === \"number\" && data.code !== 200) {\n              const msg = data.message || data.data || `code ${data.code}`;\n              return { ok: false, retryable: false, message: `DeepLX 返回错误：${String(msg).slice(0, 120)}` };\n            }\n            if (data && typeof data.data === \"string\") {\n              out = data.data.trim();\n            } else if (data && Array.isArray(data.translations) && data.translations[0] && data.translations[0].text) {\n              out = String(data.translations[0].text).trim();\n            }\n            if (!out) {\n              return { ok: false, retryable: true, message: `${engineName} 未获取到有效译文` };\n            }\n          } else {\n            if (data && Array.isArray(data.translations) && data.translations[0] && data.translations[0].text) {\n              out = String(data.translations[0].text).trim();\n            }\n            if (!out) {\n              return { ok: false, retryable: false, message: `${engineName} 未获取到有效译文` };\n            }\n          }\n          return { ok: true, retryable: false, text: out };\n        }\n\n        let result;\n        try {\n          result = await requestOnce();\n        } catch (err) {\n          result = { ok: false, retryable: true, message: `${engineName} 失败：${err && err.message ? err.message : String(err)}` };\n        }\n        if (!result.ok && result.retryable) {\n          mioclip.sleep(1000);\n          result = await requestOnce();\n        }\n        if (!result.ok) {\n          mioclip.showFailure(result.message);\n          return;\n        }\n        mioclip.showText(result.text);\n      } catch (err) {\n        mioclip.showFailure(`${engineName} 失败：${err && err.message ? err.message : String(err)}`);\n      }"
+    configYaml: "name:\n  en: DeepL / DeepLX Translate\n  zh-CN: DeepL / DeepLX 气泡翻译\nidentifier: com.mioclip.extension.deepl-api\nversion: \"1.0.2\"\nmioclip version: \"0.3.0\"\nicon: \"iconify:simple-icons:deepl\"\ndescription:\n  en: Translate selected text inside a floating bubble via DeepL Official API (Free/Pro) or DeepLX — no browser redirect, with local secret token storage.\n  zh-CN: 通过 DeepL 官方 API（Free / Pro）或自建 DeepLX 接口划词气泡翻译，无需跳转浏览器；密钥通过 secret 选项保存在本地。\n\noptions:\n  - identifier: mode\n    label:\n      en: Service Mode\n      zh-CN: 服务模式\n    type: multiple\n    values:\n      - deepl\n      - deeplx\n    value labels:\n      - \"DeepL 官方 API (Free / Pro)\"\n      - \"DeepLX 兼容接口\"\n    default value: deepl\n\n  - identifier: apiUrl\n    label:\n      en: API URL\n      zh-CN: 接口地址 (URL)\n    type: string\n    description:\n      en: Optional in DeepL mode — leave blank to use official Free (:fx) or Pro endpoint automatically. Required in DeepLX mode (e.g. http://127.0.0.1:1188/translate).\n      zh-CN: DeepL 模式可留空（自动识别 Free :fx 或 Pro 官方地址）；DeepLX 模式必填（例如 http://127.0.0.1:1188/translate）。\n\n  - identifier: token\n    label:\n      en: API Key / Token\n      zh-CN: API 密钥 / Token\n    type: secret\n    description:\n      en: Auth Key from [DeepL API](https://www.deepl.com/your-account/keys) for DeepL mode, or optional Bearer token for DeepLX mode. Stored locally in secrets.json.\n      zh-CN: DeepL 模式填写 [DeepL API](https://www.deepl.com/your-account/keys) 密钥；DeepLX 模式按需填写 Bearer Token（无鉴权可留空）。密钥仅保存在本地 secrets.json。\n\n  - identifier: targetLang\n    label:\n      en: Target Language\n      zh-CN: 目标语言\n    type: multiple\n    values:\n      - auto\n      - ZH-HANS\n      - EN-US\n      - JA\n      - KO\n      - DE\n      - FR\n      - ES\n      - RU\n    value labels:\n      - \"智能中英互译 (Auto)\"\n      - \"简体中文 (ZH-HANS)\"\n      - \"English (EN-US)\"\n      - \"日本語 (JA)\"\n      - \"한국어 (KO)\"\n      - \"Deutsch (DE)\"\n      - \"Français (FR)\"\n      - \"Español (ES)\"\n      - \"Русский (RU)\"\n    default value: auto\n\nactions:\n  - identifier: translate\n    title:\n      en: DeepL / DeepLX Translate\n      zh-CN: DeepL 翻译\n    icon: \"iconify:simple-icons:deepl\"\n    requirements: [text]\n    javascript: |\n      const text = (mioclip.input.text || \"\").trim();\n      if (!text) return;\n\n      const mode = String(mioclip.options.mode || \"deepl\").trim() || \"deepl\";\n      const rawUrl = String(mioclip.options.apiUrl || \"\").trim();\n      const token = String(mioclip.options.token || \"\").trim();\n      const pref = String(mioclip.options.targetLang || \"auto\").trim() || \"auto\";\n      const target = pref === \"auto\"\n        ? (/[\\u4e00-\\u9fff]/.test(text) ? \"EN-US\" : \"ZH-HANS\")\n        : pref;\n\n      const engineName = mode === \"deeplx\" ? \"DeepLX\" : \"DeepL\";\n\n      function resolveDeepLUrl(inputUrl, authKey) {\n        if (!inputUrl) {\n          return authKey.endsWith(\":fx\")\n            ? \"https://api-free.deepl.com/v2/translate\"\n            : \"https://api.deepl.com/v2/translate\";\n        }\n        const trimmed = inputUrl.replace(/\\/+$/, \"\");\n        if (/\\/v2$/i.test(trimmed)) return `${trimmed}/translate`;\n        if (!/\\/translate$/i.test(trimmed) && !trimmed.includes(\"?\")) {\n          return `${trimmed}/v2/translate`;\n        }\n        return trimmed;\n      }\n\n      function resolveDeepLXUrl(inputUrl) {\n        const trimmed = inputUrl.replace(/\\/+$/, \"\");\n        if (/^https?:\\/\\/[^/]+$/i.test(trimmed)) {\n          return `${trimmed}/translate`;\n        }\n        return trimmed;\n      }\n\n      try {\n        let url = \"\";\n        let headers = { \"Content-Type\": \"application/json\" };\n        let payload = null;\n\n        if (mode === \"deeplx\") {\n          if (!rawUrl) {\n            mioclip.showFailure(\"DeepLX 模式请先在扩展设置中填写接口地址 (URL)\");\n            return;\n          }\n          url = resolveDeepLXUrl(rawUrl);\n          if (token) {\n            headers[\"Authorization\"] = `Bearer ${token}`;\n          }\n          const deeplxTarget = target === \"ZH-HANS\" ? \"ZH\" : (target === \"EN-US\" ? \"EN\" : target);\n          payload = {\n            text,\n            source_lang: \"auto\",\n            target_lang: deeplxTarget\n          };\n        } else {\n          if (!rawUrl && !token) {\n            mioclip.showFailure(\"请先在扩展设置中填写 DeepL API Key\");\n            return;\n          }\n          url = resolveDeepLUrl(rawUrl, token);\n          if (token) {\n            headers[\"Authorization\"] = `DeepL-Auth-Key ${token}`;\n          }\n          payload = {\n            text: [text],\n            target_lang: target\n          };\n        }\n\n        async function requestOnce() {\n          const res = await fetch(url, {\n            method: \"POST\",\n            headers,\n            body: JSON.stringify(payload),\n            timeout: 15000\n          });\n\n          if (!res.ok) {\n            let detail = \"\";\n            try {\n              const errText = await res.text();\n              if (errText) detail = `: ${errText.slice(0, 120)}`;\n            } catch (_) {}\n            const retryable = res.status === 502 || res.status === 503 || res.status === 504;\n            return { ok: false, retryable, message: `${engineName} 请求失败 (${res.status})${detail}` };\n          }\n\n          const data = await res.json();\n          let out = \"\";\n\n          if (mode === \"deeplx\") {\n            if (data && typeof data.code === \"number\" && data.code !== 200) {\n              const msg = data.message || data.data || `code ${data.code}`;\n              return { ok: false, retryable: false, message: `DeepLX 返回错误：${String(msg).slice(0, 120)}` };\n            }\n            if (data && typeof data.data === \"string\") {\n              out = data.data.trim();\n            } else if (data && Array.isArray(data.translations) && data.translations[0] && data.translations[0].text) {\n              out = String(data.translations[0].text).trim();\n            }\n            if (!out) {\n              return { ok: false, retryable: true, message: `${engineName} 未获取到有效译文` };\n            }\n          } else {\n            if (data && Array.isArray(data.translations) && data.translations[0] && data.translations[0].text) {\n              out = String(data.translations[0].text).trim();\n            }\n            if (!out) {\n              return { ok: false, retryable: false, message: `${engineName} 未获取到有效译文` };\n            }\n          }\n          return { ok: true, retryable: false, text: out };\n        }\n\n        let result;\n        try {\n          result = await requestOnce();\n        } catch (err) {\n          result = { ok: false, retryable: true, message: `${engineName} 失败：${err && err.message ? err.message : String(err)}` };\n        }\n        if (!result.ok && result.retryable) {\n          mioclip.sleep(1000);\n          result = await requestOnce();\n        }\n        if (!result.ok) {\n          mioclip.showFailure(result.message);\n          return;\n        }\n        mioclip.showText(result.text);\n      } catch (err) {\n        mioclip.showFailure(`${engineName} 失败：${err && err.message ? err.message : String(err)}`);\n      }"
   },
   {
     id: "com.mioclip.extension.deepl-translate",
-    version: "1.0.2",
+    version: "1.0.3",
+    minAppVersion: "0.3.0",
     name: "DeepL Translate",
     nameZh: "DeepL 翻译",
     nameEn: "DeepL Translate",
     category: "translation",
-    icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M20.907 4.93953 12.68543.18573a1.3577 1.3577 0 0 0-1.3709 0L3.09298 4.9565a1.3766 1.3766 0 0 0-.68639 1.18233v9.52646a1.3766 1.3766 0 0 0 .68639 1.19363l8.22157 4.75946.06223.03583 4.04856 2.3458-.01131-2.06106.0075-1.1446.0038.01885v-.38467c0-.23006.1188-.43371.29605-.56005l.264-.15086.12633-.06977h-.0075l4.80283-2.7795a1.3803 1.3803 0 0 0 .68639-1.19551V6.13505a1.3803 1.3803 0 0 0-.68642-1.19552m-9.85269 9.68863a1.4275 1.4275 0 0 1-.39976 1.3841 1.4086 1.4086 0 0 1-1.97054 0 1.4199 1.4199 0 0 1 0-2.06294 1.4086 1.4086 0 0 1 2.0422.07543l3.32822-1.91585.6864.38656zm5.77019-2.41367a1.4086 1.4086 0 0 1-1.97054 0 1.4256 1.4256 0 0 1-.3696-1.47837l-.0132.0075-3.7525-2.1723-.05657.05656a1.4086 1.4086 0 0 1-1.97053 0 1.4199 1.4199 0 0 1 0-2.06293 1.4086 1.4086 0 0 1 1.97242 0c.3941.37713.52422.91832.39033 1.40672l3.7808 2.20059.01886-.01886a1.4086 1.4086 0 0 1 1.97242 0 1.42746 1.42746 0 0 1 0 2.06105z\"/></svg>",
+    icon: "iconify:simple-icons:deepl",
     description: "High-accuracy neural machine translation with DeepL.",
     descriptionZh: "使用 DeepL 神经网络高质量翻译选中文本。",
     hasOptions: true,
     optionsCount: 1,
     type: "url",
-    configYaml: "name:\n  en: DeepL Translate\n  zh-CN: DeepL 翻译\ndescription:\n  en: High-accuracy neural machine translation with DeepL.\n  zh-CN: 使用 DeepL 神经网络高质量翻译选中文本。\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.deepl-translate\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M20.907 4.93953 12.68543.18573a1.3577 1.3577 0 0 0-1.3709 0L3.09298 4.9565a1.3766 1.3766 0 0 0-.68639 1.18233v9.52646a1.3766 1.3766 0 0 0 .68639 1.19363l8.22157 4.75946.06223.03583 4.04856 2.3458-.01131-2.06106.0075-1.1446.0038.01885v-.38467c0-.23006.1188-.43371.29605-.56005l.264-.15086.12633-.06977h-.0075l4.80283-2.7795a1.3803 1.3803 0 0 0 .68639-1.19551V6.13505a1.3803 1.3803 0 0 0-.68642-1.19552m-9.85269 9.68863a1.4275 1.4275 0 0 1-.39976 1.3841 1.4086 1.4086 0 0 1-1.97054 0 1.4199 1.4199 0 0 1 0-2.06294 1.4086 1.4086 0 0 1 2.0422.07543l3.32822-1.91585.6864.38656zm5.77019-2.41367a1.4086 1.4086 0 0 1-1.97054 0 1.4256 1.4256 0 0 1-.3696-1.47837l-.0132.0075-3.7525-2.1723-.05657.05656a1.4086 1.4086 0 0 1-1.97053 0 1.4199 1.4199 0 0 1 0-2.06293 1.4086 1.4086 0 0 1 1.97242 0c.3941.37713.52422.91832.39033 1.40672l3.7808 2.20059.01886-.01886a1.4086 1.4086 0 0 1 1.97242 0 1.42746 1.42746 0 0 1 0 2.06105z\"/></svg>'\noptions:\n  - identifier: target_lang\n    label:\n      en: Target Language\n      zh: 目标语言\n    type: multiple\n    values:\n      - zh\n      - en\n      - ja\n      - de\n      - fr\n      - es\n      - ru\n      - ko\n    value labels:\n      - 中文 (zh)\n      - English (en)\n      - 日本語 (ja)\n      - Deutsch (de)\n      - Français (fr)\n      - Español (es)\n      - Русский (ru)\n      - 한국어 (ko)\n    default value: zh\n\nactions:\n  - title: DeepL\n    url: https://www.deepl.com/translator#auto/{mioclip option target_lang}/{mioclip text}\n    requirements: [text]"
+    configYaml: "name:\n  en: DeepL Translate\n  zh-CN: DeepL 翻译\ndescription:\n  en: High-accuracy neural machine translation with DeepL.\n  zh-CN: 使用 DeepL 神经网络高质量翻译选中文本。\nversion: \"1.0.3\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.deepl-translate\nicon: \"iconify:simple-icons:deepl\"\noptions:\n  - identifier: target_lang\n    label:\n      en: Target Language\n      zh: 目标语言\n    type: multiple\n    values:\n      - zh\n      - en\n      - ja\n      - de\n      - fr\n      - es\n      - ru\n      - ko\n    value labels:\n      - 中文 (zh)\n      - English (en)\n      - 日本語 (ja)\n      - Deutsch (de)\n      - Français (fr)\n      - Español (es)\n      - Русский (ru)\n      - 한국어 (ko)\n    default value: zh\n\nactions:\n  - title: DeepL\n    url: https://www.deepl.com/translator#auto/{mioclip option target_lang}/{mioclip text}\n    requirements: [text]"
   },
   {
     id: "com.mioclip.extension.deepseek",
@@ -689,32 +696,34 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.douban-search",
-    version: "1.0.1",
+    version: "1.0.2",
+    minAppVersion: "0.3.0",
     name: "Douban Search",
     nameZh: "豆瓣搜索",
     nameEn: "Douban Search",
     category: "shopping",
-    icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M2.25 4.5h19.5v2.25H2.25V4.5zm2.25 4.5h15v7.5h-15V9zm2.25 2.25v3h10.5v-3H6.75zM1.5 19.5h21V22H1.5v-2.5z\"/></svg>",
+    icon: "iconify:simple-icons:douban",
     description: "Search movies, books, and music on Douban.",
     descriptionZh: "在豆瓣搜索高分电影、热门图书与音乐条目。",
     hasOptions: true,
     optionsCount: 1,
     type: "url",
-    configYaml: "name:\n  en: Douban Search\n  zh-CN: 豆瓣搜索\ndescription:\n  en: Search movies, books, and music on Douban.\n  zh-CN: 在豆瓣搜索高分电影、热门图书与音乐条目。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.douban-search\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M2.25 4.5h19.5v2.25H2.25V4.5zm2.25 4.5h15v7.5h-15V9zm2.25 2.25v3h10.5v-3H6.75zM1.5 19.5h21V22H1.5v-2.5z\"/></svg>'\noptions:\n  - identifier: cat\n    label:\n      en: Category\n      zh: 搜索分类\n    type: multiple\n    values:\n      - \"1001\"\n      - \"1002\"\n      - \"1003\"\n    value labels:\n      - 电影 (Movie)\n      - 图书 (Book)\n      - 音乐 (Music)\n    default value: \"1001\"\n\nactions:\n  - title: 豆瓣\n    url: https://www.douban.com/search?cat={mioclip option cat}&q=***\n    requirements: [text]"
+    configYaml: "name:\n  en: Douban Search\n  zh-CN: 豆瓣搜索\ndescription:\n  en: Search movies, books, and music on Douban.\n  zh-CN: 在豆瓣搜索高分电影、热门图书与音乐条目。\nversion: \"1.0.2\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.douban-search\nicon: \"iconify:simple-icons:douban\"\noptions:\n  - identifier: cat\n    label:\n      en: Category\n      zh: 搜索分类\n    type: multiple\n    values:\n      - \"1001\"\n      - \"1002\"\n      - \"1003\"\n    value labels:\n      - 电影 (Movie)\n      - 图书 (Book)\n      - 音乐 (Music)\n    default value: \"1001\"\n\nactions:\n  - title: 豆瓣\n    url: https://www.douban.com/search?cat={mioclip option cat}&q=***\n    requirements: [text]"
   },
   {
     id: "com.mioclip.extension.duckduckgo",
-    version: "1.0.1",
+    version: "1.0.2",
+    minAppVersion: "0.3.0",
     name: "DuckDuckGo",
     nameZh: "DuckDuckGo",
     nameEn: "DuckDuckGo",
     category: "search_ai",
-    icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16.5c-3.03 0-5.5-1.57-5.5-3.5 0-1.12.83-2.12 2.15-2.73-.2-.53-.33-1.13-.33-1.77 0-2.48 2.02-4.5 4.5-4.5.6 0 1.16.12 1.68.33.6-.82 1.57-1.33 2.65-1.33 1.84 0 3.33 1.49 3.33 3.33 0 .7-.22 1.34-.59 1.88.5 1.05.81 2.25.81 3.54 0 2.62-3.88 4.75-8.7 4.75z\"/></svg>",
+    icon: "iconify:simple-icons:duckduckgo",
     description: "Privacy search with DuckDuckGo.",
     descriptionZh: "使用 DuckDuckGo 隐私无追踪搜索引擎。",
     hasOptions: false,
     type: "url",
-    configYaml: "name:\n  en: DuckDuckGo\n  zh-CN: DuckDuckGo\ndescription:\n  en: Privacy search with DuckDuckGo.\n  zh-CN: 使用 DuckDuckGo 隐私无追踪搜索引擎。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.duckduckgo\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16.5c-3.03 0-5.5-1.57-5.5-3.5 0-1.12.83-2.12 2.15-2.73-.2-.53-.33-1.13-.33-1.77 0-2.48 2.02-4.5 4.5-4.5.6 0 1.16.12 1.68.33.6-.82 1.57-1.33 2.65-1.33 1.84 0 3.33 1.49 3.33 3.33 0 .7-.22 1.34-.59 1.88.5 1.05.81 2.25.81 3.54 0 2.62-3.88 4.75-8.7 4.75z\"/></svg>'\nactions:\n  - title: DDG\n    url: https://duckduckgo.com/?q=***\n    requirements: [text]"
+    configYaml: "name:\n  en: DuckDuckGo\n  zh-CN: DuckDuckGo\ndescription:\n  en: Privacy search with DuckDuckGo.\n  zh-CN: 使用 DuckDuckGo 隐私无追踪搜索引擎。\nversion: \"1.0.2\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.duckduckgo\nicon: \"iconify:simple-icons:duckduckgo\"\nactions:\n  - title: DDG\n    url: https://duckduckgo.com/?q=***\n    requirements: [text]"
   },
   {
     id: "com.mioclip.extension.ebay-search",
@@ -907,33 +916,35 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.google-search",
-    version: "1.0.1",
+    version: "1.0.2",
+    minAppVersion: "0.3.0",
     name: "Google Search",
     nameZh: "Google 搜索",
     nameEn: "Google Search",
     category: "search_ai",
-    icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z\"/></svg>",
+    icon: "iconify:simple-icons:google",
     description: "Search the web with Google Search.",
     descriptionZh: "使用 Google 搜索选中的关键词。",
     hasOptions: true,
     optionsCount: 1,
     type: "url",
-    configYaml: "name:\n  en: Google Search\n  zh-CN: Google 搜索\ndescription:\n  en: Search the web with Google Search.\n  zh-CN: 使用 Google 搜索选中的关键词。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.google-search\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z\"/></svg>'\noptions:\n  - identifier: site\n    label:\n      en: Google Domain\n      zh: Google 搜索域名\n    type: multiple\n    values:\n      - google.com\n      - google.com.hk\n      - google.co.jp\n      - google.co.uk\n    value labels:\n      - google.com (Global)\n      - google.com.hk (Hong Kong)\n      - google.co.jp (Japan)\n      - google.co.uk (UK)\n    default value: google.com\n\nactions:\n  - title: Google\n    url: https://www.{mioclip option site}/search?q=***\n    requirements: [text]"
+    configYaml: "name:\n  en: Google Search\n  zh-CN: Google 搜索\ndescription:\n  en: Search the web with Google Search.\n  zh-CN: 使用 Google 搜索选中的关键词。\nversion: \"1.0.2\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.google-search\nicon: \"iconify:simple-icons:google\"\noptions:\n  - identifier: site\n    label:\n      en: Google Domain\n      zh: Google 搜索域名\n    type: multiple\n    values:\n      - google.com\n      - google.com.hk\n      - google.co.jp\n      - google.co.uk\n    value labels:\n      - google.com (Global)\n      - google.com.hk (Hong Kong)\n      - google.co.jp (Japan)\n      - google.co.uk (UK)\n    default value: google.com\n\nactions:\n  - title: Google\n    url: https://www.{mioclip option site}/search?q=***\n    requirements: [text]"
   },
   {
     id: "com.mioclip.extension.google-translate",
-    version: "1.0.1",
+    version: "1.0.2",
+    minAppVersion: "0.3.0",
     name: "Google Translate",
     nameZh: "Google 翻译",
     nameEn: "Google Translate",
     category: "translation",
-    icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z\"/></svg>",
+    icon: "iconify:simple-icons:googletranslate",
     description: "Translate selected text with Google Translate worldwide.",
     descriptionZh: "使用 Google 翻译选中文本，支持多站点切换与目标语言设定。",
     hasOptions: true,
     optionsCount: 2,
     type: "url",
-    configYaml: "name:\n  en: Google Translate\n  zh-CN: Google 翻译\ndescription:\n  en: Translate selected text with Google Translate worldwide.\n  zh-CN: 使用 Google 翻译选中文本，支持多站点切换与目标语言设定。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.google-translate\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z\"/></svg>'\noptions:\n  - identifier: site\n    label:\n      en: Google Translate Site\n      zh: 翻译站点\n    type: multiple\n    values:\n      - translate.google.com\n      - translate.google.cn\n      - translate.google.com.hk\n      - translate.google.co.jp\n      - translate.google.co.uk\n    value labels:\n      - Global (translate.google.com)\n      - China (translate.google.cn)\n      - Hong Kong (translate.google.com.hk)\n      - Japan (translate.google.co.jp)\n      - UK (translate.google.co.uk)\n    default value: translate.google.com\n\n  - identifier: target_lang\n    label:\n      en: Target Language\n      zh: 目标语言\n    type: multiple\n    values:\n      - zh-CN\n      - en\n      - ja\n      - ko\n      - fr\n      - de\n      - es\n      - ru\n    value labels:\n      - 简体中文 (zh-CN)\n      - English (en)\n      - 日本語 (ja)\n      - 한국어 (ko)\n      - Français (fr)\n      - Deutsch (de)\n      - Español (es)\n      - Русский (ru)\n    default value: zh-CN\n\nactions:\n  - title: Google Translate\n    url: https://{mioclip option site}/?sl=auto&tl={mioclip option target_lang}&text={mioclip text}&op=translate\n    requirements: [text]"
+    configYaml: "name:\n  en: Google Translate\n  zh-CN: Google 翻译\ndescription:\n  en: Translate selected text with Google Translate worldwide.\n  zh-CN: 使用 Google 翻译选中文本，支持多站点切换与目标语言设定。\nversion: \"1.0.2\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.google-translate\nicon: \"iconify:simple-icons:googletranslate\"\noptions:\n  - identifier: site\n    label:\n      en: Google Translate Site\n      zh: 翻译站点\n    type: multiple\n    values:\n      - translate.google.com\n      - translate.google.cn\n      - translate.google.com.hk\n      - translate.google.co.jp\n      - translate.google.co.uk\n    value labels:\n      - Global (translate.google.com)\n      - China (translate.google.cn)\n      - Hong Kong (translate.google.com.hk)\n      - Japan (translate.google.co.jp)\n      - UK (translate.google.co.uk)\n    default value: translate.google.com\n\n  - identifier: target_lang\n    label:\n      en: Target Language\n      zh: 目标语言\n    type: multiple\n    values:\n      - zh-CN\n      - en\n      - ja\n      - ko\n      - fr\n      - de\n      - es\n      - ru\n    value labels:\n      - 简体中文 (zh-CN)\n      - English (en)\n      - 日本語 (ja)\n      - 한국어 (ko)\n      - Français (fr)\n      - Deutsch (de)\n      - Español (es)\n      - Русский (ru)\n    default value: zh-CN\n\nactions:\n  - title: Google Translate\n    url: https://{mioclip option site}/?sl=auto&tl={mioclip option target_lang}&text={mioclip text}&op=translate\n    requirements: [text]"
   },
   {
     id: "com.mioclip.extension.grok",
@@ -995,17 +1006,18 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.imdb",
-    version: "1.0.1",
+    version: "1.0.2",
+    minAppVersion: "0.3.0",
     name: "IMDb",
     nameZh: "IMDb 影视资料",
     nameEn: "IMDb",
     category: "shopping",
-    icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M2.5 4h19c.83 0 1.5.67 1.5 1.5v13c0 .83-.67 1.5-1.5 1.5h-19C1.67 20 1 19.33 1 18.5v-13C1 4.67 1.67 4 2.5 4zm2 3.5v9h2.2v-9H4.5zm3.6 0v9h2.1l1.5-4.8 1.5 4.8h2.1v-9h-2v5.8l-1.3-4.5h-.7l-1.3 4.5V7.5h-1.9zm8.5 0v9h3.2c1.7 0 2.8-1 2.8-2.6v-3.8c0-1.6-1.1-2.6-2.8-2.6h-3.2zm2 2h1.1c.5 0 .8.3.8.8v4.4c0 .5-.3.8-.8.8h-1.1V9.5z\"/></svg>",
+    icon: "iconify:simple-icons:imdb",
     description: "Search movies, TV shows, and cast on IMDb.",
     descriptionZh: "在 IMDb 数据库搜索电影、剧集与演员资料。",
     hasOptions: false,
     type: "url",
-    configYaml: "name:\n  en: IMDb\n  zh-CN: IMDb 影视资料\ndescription:\n  en: Search movies, TV shows, and cast on IMDb.\n  zh-CN: 在 IMDb 数据库搜索电影、剧集与演员资料。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.imdb\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M2.5 4h19c.83 0 1.5.67 1.5 1.5v13c0 .83-.67 1.5-1.5 1.5h-19C1.67 20 1 19.33 1 18.5v-13C1 4.67 1.67 4 2.5 4zm2 3.5v9h2.2v-9H4.5zm3.6 0v9h2.1l1.5-4.8 1.5 4.8h2.1v-9h-2v5.8l-1.3-4.5h-.7l-1.3 4.5V7.5h-1.9zm8.5 0v9h3.2c1.7 0 2.8-1 2.8-2.6v-3.8c0-1.6-1.1-2.6-2.8-2.6h-3.2zm2 2h1.1c.5 0 .8.3.8.8v4.4c0 .5-.3.8-.8.8h-1.1V9.5z\"/></svg>'\nactions:\n  - title: IMDb\n    url: https://www.imdb.com/find?q=***\n    requirements: [text]"
+    configYaml: "name:\n  en: IMDb\n  zh-CN: IMDb 影视资料\ndescription:\n  en: Search movies, TV shows, and cast on IMDb.\n  zh-CN: 在 IMDb 数据库搜索电影、剧集与演员资料。\nversion: \"1.0.2\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.imdb\nicon: \"iconify:simple-icons:imdb\"\nactions:\n  - title: IMDb\n    url: https://www.imdb.com/find?q=***\n    requirements: [text]"
   },
   {
     id: "com.mioclip.extension.increment-templated",
@@ -1466,18 +1478,19 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.open-github-repo",
-    version: "1.0.0",
+    version: "1.0.1",
+    minAppVersion: "0.3.0",
     name: "Open GitHub Repo",
     nameZh: "打开 GitHub 仓库",
     nameEn: "Open GitHub Repo",
     category: "developer",
-    icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1-.02-1.96-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z\"/></svg>",
+    icon: "iconify:simple-icons:github",
     description: "Open a GitHub repository from selected GitHub URLs, SSH URLs, owner/repo shorthand, or scoped npm packages.",
     descriptionZh: "从选中的 GitHub 链接、SSH 地址、owner/repo 短写或 @scope/pkg npm 包直接打开对应仓库页面。",
     hasOptions: true,
     optionsCount: 2,
     type: "js",
-    configYaml: "name:\n  en: Open GitHub Repo\n  zh-CN: 打开 GitHub 仓库\nidentifier: com.mioclip.extension.open-github-repo\nversion: \"1.0.0\"\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1-.02-1.96-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z\"/></svg>'\ndescription:\n  en: Open a GitHub repository from selected GitHub URLs, SSH URLs, owner/repo shorthand, or scoped npm packages.\n  zh-CN: 从选中的 GitHub 链接、SSH 地址、owner/repo 短写或 @scope/pkg npm 包直接打开对应仓库页面。\n\noptions:\n  - identifier: username\n    label:\n      en: GitHub Username\n      zh-CN: 我的 GitHub 用户名\n    placeholder: \"octocat\"\n    type: string\n  - identifier: showMyRepo\n    label:\n      en: Show \"Open My Repo\" button\n      zh-CN: 显示「打开我的同名仓库」按钮\n    type: boolean\n    default value: false\n\nactions:\n  - identifier: open_repo\n    title:\n      en: Open GitHub Repo\n      zh-CN: 打开 GitHub 仓库\n    icon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1-.02-1.96-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z\"/></svg>'\n    requirements: [text]\n    regex: '(?:https?://(?:www\\.)?github\\.com/|git@github\\.com:)?[A-Za-z0-9_.-]+\\s*/\\s*[A-Za-z0-9_.-]+(?:\\.git)?'\n    javascript: |\n      const raw = (mioclip.input.text || \"\").trim();\n      const urlMatch = raw.match(/(?:https?:\\/\\/(?:www\\.)?github\\.com\\/|git@github\\.com:)([A-Za-z0-9_.-]+)\\/([A-Za-z0-9_.-]+)/i);\n      const shortMatch = urlMatch ? null : raw.match(/^([A-Za-z0-9_.-]+)\\s*\\/\\s*([A-Za-z0-9_.-]+)$/);\n      const m = urlMatch || shortMatch;\n      if (!m) {\n        mioclip.showFailure(\"未识别到有效的 GitHub 仓库\");\n        return;\n      }\n      const user = m[1].trim();\n      const repo = m[2].trim().replace(/\\.git$/i, \"\");\n      if (!/[A-Za-z]/.test(user) && !/[A-Za-z]/.test(repo)) {\n        mioclip.showFailure(\"看起来是纯数字/日期，并非 GitHub 仓库\");\n        return;\n      }\n      mioclip.openUrl(`https://github.com/${encodeURIComponent(user)}/${encodeURIComponent(repo)}`);\n\n  - identifier: open_my_repo\n    title:\n      en: Open My Repo\n      zh-CN: 打开我的同名仓库\n    icon: gitBranch\n    requirements: [text, option-showMyRepo=1]\n    regex: '(?:https?://(?:www\\.)?github\\.com/|git@github\\.com:)?[A-Za-z0-9_.-]+\\s*/\\s*[A-Za-z0-9_.-]+(?:\\.git)?'\n    javascript: |\n      const myUser = String(mioclip.options.username || \"\").trim();\n      if (!myUser) {\n        mioclip.showFailure(\"请先在扩展设置中填写 GitHub 用户名\");\n        return;\n      }\n      const raw = (mioclip.input.text || \"\").trim();\n      const m = raw.match(/(?:https?:\\/\\/(?:www\\.)?github\\.com\\/|git@github\\.com:)?([A-Za-z0-9_.-]+)\\s*\\/\\s*([A-Za-z0-9_.-]+)/i);\n      if (!m) {\n        mioclip.showFailure(\"未识别到有效的仓库名称\");\n        return;\n      }\n      const repo = m[2].trim().replace(/\\.git$/i, \"\");\n      mioclip.openUrl(`https://github.com/${encodeURIComponent(myUser)}/${encodeURIComponent(repo)}`);\n\n  - identifier: open_npm\n    title:\n      en: Open npm Package\n      zh-CN: 打开 npm 包页面\n    icon: package\n    requirements: [text]\n    regex: '@[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*(?:(?:\\s+|@)v?\\d+\\.\\d+\\.\\d+(?:-[0-9a-z.-]+)?)?'\n    javascript: |\n      const raw = (mioclip.input.text || \"\").trim();\n      const m = raw.match(/(@[a-z0-9][a-z0-9._-]*\\/[a-z0-9][a-z0-9._-]*)(?:(?:\\s+|@)v?(\\d+\\.\\d+\\.\\d+(?:-[0-9a-z.-]+)?))?/i);\n      if (!m) {\n        mioclip.showFailure(\"未识别到有效的 scoped npm 包\");\n        return;\n      }\n      const pkg = m[1];\n      const ver = m[2] ? `/v/${encodeURIComponent(m[2])}` : \"\";\n      mioclip.openUrl(`https://www.npmjs.com/package/${encodeURIComponent(pkg)}${ver}`);"
+    configYaml: "name:\n  en: Open GitHub Repo\n  zh-CN: 打开 GitHub 仓库\nidentifier: com.mioclip.extension.open-github-repo\nversion: \"1.0.1\"\nmioclip version: \"0.3.0\"\nicon: \"iconify:simple-icons:github\"\ndescription:\n  en: Open a GitHub repository from selected GitHub URLs, SSH URLs, owner/repo shorthand, or scoped npm packages.\n  zh-CN: 从选中的 GitHub 链接、SSH 地址、owner/repo 短写或 @scope/pkg npm 包直接打开对应仓库页面。\n\noptions:\n  - identifier: username\n    label:\n      en: GitHub Username\n      zh-CN: 我的 GitHub 用户名\n    placeholder: \"octocat\"\n    type: string\n  - identifier: showMyRepo\n    label:\n      en: Show \"Open My Repo\" button\n      zh-CN: 显示「打开我的同名仓库」按钮\n    type: boolean\n    default value: false\n\nactions:\n  - identifier: open_repo\n    title:\n      en: Open GitHub Repo\n      zh-CN: 打开 GitHub 仓库\n    icon: \"iconify:simple-icons:github\"\n    requirements: [text]\n    regex: '(?:https?://(?:www\\.)?github\\.com/|git@github\\.com:)?[A-Za-z0-9_.-]+\\s*/\\s*[A-Za-z0-9_.-]+(?:\\.git)?'\n    javascript: |\n      const raw = (mioclip.input.text || \"\").trim();\n      const urlMatch = raw.match(/(?:https?:\\/\\/(?:www\\.)?github\\.com\\/|git@github\\.com:)([A-Za-z0-9_.-]+)\\/([A-Za-z0-9_.-]+)/i);\n      const shortMatch = urlMatch ? null : raw.match(/^([A-Za-z0-9_.-]+)\\s*\\/\\s*([A-Za-z0-9_.-]+)$/);\n      const m = urlMatch || shortMatch;\n      if (!m) {\n        mioclip.showFailure(\"未识别到有效的 GitHub 仓库\");\n        return;\n      }\n      const user = m[1].trim();\n      const repo = m[2].trim().replace(/\\.git$/i, \"\");\n      if (!/[A-Za-z]/.test(user) && !/[A-Za-z]/.test(repo)) {\n        mioclip.showFailure(\"看起来是纯数字/日期，并非 GitHub 仓库\");\n        return;\n      }\n      mioclip.openUrl(`https://github.com/${encodeURIComponent(user)}/${encodeURIComponent(repo)}`);\n\n  - identifier: open_my_repo\n    title:\n      en: Open My Repo\n      zh-CN: 打开我的同名仓库\n    icon: gitBranch\n    requirements: [text, option-showMyRepo=1]\n    regex: '(?:https?://(?:www\\.)?github\\.com/|git@github\\.com:)?[A-Za-z0-9_.-]+\\s*/\\s*[A-Za-z0-9_.-]+(?:\\.git)?'\n    javascript: |\n      const myUser = String(mioclip.options.username || \"\").trim();\n      if (!myUser) {\n        mioclip.showFailure(\"请先在扩展设置中填写 GitHub 用户名\");\n        return;\n      }\n      const raw = (mioclip.input.text || \"\").trim();\n      const m = raw.match(/(?:https?:\\/\\/(?:www\\.)?github\\.com\\/|git@github\\.com:)?([A-Za-z0-9_.-]+)\\s*\\/\\s*([A-Za-z0-9_.-]+)/i);\n      if (!m) {\n        mioclip.showFailure(\"未识别到有效的仓库名称\");\n        return;\n      }\n      const repo = m[2].trim().replace(/\\.git$/i, \"\");\n      mioclip.openUrl(`https://github.com/${encodeURIComponent(myUser)}/${encodeURIComponent(repo)}`);\n\n  - identifier: open_npm\n    title:\n      en: Open npm Package\n      zh-CN: 打开 npm 包页面\n    icon: package\n    requirements: [text]\n    regex: '@[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*(?:(?:\\s+|@)v?\\d+\\.\\d+\\.\\d+(?:-[0-9a-z.-]+)?)?'\n    javascript: |\n      const raw = (mioclip.input.text || \"\").trim();\n      const m = raw.match(/(@[a-z0-9][a-z0-9._-]*\\/[a-z0-9][a-z0-9._-]*)(?:(?:\\s+|@)v?(\\d+\\.\\d+\\.\\d+(?:-[0-9a-z.-]+)?))?/i);\n      if (!m) {\n        mioclip.showFailure(\"未识别到有效的 scoped npm 包\");\n        return;\n      }\n      const pkg = m[1];\n      const ver = m[2] ? `/v/${encodeURIComponent(m[2])}` : \"\";\n      mioclip.openUrl(`https://www.npmjs.com/package/${encodeURIComponent(pkg)}${ver}`);"
   },
   {
     id: "com.mioclip.extension.open-in-browser",
@@ -2172,17 +2185,18 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.twitter-search",
-    version: "1.0.1",
+    version: "1.0.2",
+    minAppVersion: "0.3.0",
     name: "X (Twitter) Search",
     nameZh: "X (Twitter) 动态搜索",
     nameEn: "X (Twitter) Search",
     category: "search_ai",
-    icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z\"/></svg>",
+    icon: "iconify:simple-icons:x",
     description: "Search real-time tweets, users, and hashtags on X (Twitter).",
     descriptionZh: "在 X (Twitter) 检索实时动态、推文、热门话题与用户。",
     hasOptions: false,
     type: "url",
-    configYaml: "name:\n  en: X (Twitter) Search\n  zh-CN: X (Twitter) 动态搜索\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.twitter-search\ndescription:\n  en: Search real-time tweets, users, and hashtags on X (Twitter).\n  zh-CN: 在 X (Twitter) 检索实时动态、推文、热门话题与用户。\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z\"/></svg>'\nactions:\n  - title: X (Twitter)\n    url: https://x.com/search?q=***&f=live\n    clean query: true\n    requirements:\n      - text"
+    configYaml: "name:\n  en: X (Twitter) Search\n  zh-CN: X (Twitter) 动态搜索\nversion: \"1.0.2\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.twitter-search\ndescription:\n  en: Search real-time tweets, users, and hashtags on X (Twitter).\n  zh-CN: 在 X (Twitter) 检索实时动态、推文、热门话题与用户。\nicon: \"iconify:simple-icons:x\"\nactions:\n  - title: X (Twitter)\n    url: https://x.com/search?q=***&f=live\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.mioclip.extension.unicode-lens",
@@ -2301,18 +2315,19 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.wikipedia",
-    version: "1.0.1",
+    version: "1.0.2",
+    minAppVersion: "0.3.0",
     name: "Wikipedia",
     nameZh: "维基百科",
     nameEn: "Wikipedia",
     category: "translation",
-    icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12.09 13.124L8.176 4H5.5L1.5 15.035h2.518l.942-2.614h4.168l.935 2.614h2.027zm-5.18-2.614l1.378-3.924 1.385 3.924H6.91zm15.59 4.525L18.586 4h-2.676l-3.914 11.035h2.518l.942-2.614h4.168l.935 2.614h2.027zm-5.18-2.614l1.378-3.924 1.385 3.924h-2.763z\"/></svg>",
+    icon: "iconify:simple-icons:wikipedia",
     description: "Search Wikipedia encyclopedia in multiple languages.",
     descriptionZh: "在维基百科中搜索选中文本词条。",
     hasOptions: true,
     optionsCount: 1,
     type: "url",
-    configYaml: "name:\n  en: Wikipedia\n  zh-CN: 维基百科\ndescription:\n  en: Search Wikipedia encyclopedia in multiple languages.\n  zh-CN: 在维基百科中搜索选中文本词条。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.wikipedia\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12.09 13.124L8.176 4H5.5L1.5 15.035h2.518l.942-2.614h4.168l.935 2.614h2.027zm-5.18-2.614l1.378-3.924 1.385 3.924H6.91zm15.59 4.525L18.586 4h-2.676l-3.914 11.035h2.518l.942-2.614h4.168l.935 2.614h2.027zm-5.18-2.614l1.378-3.924 1.385 3.924h-2.763z\"/></svg>'\noptions:\n  - identifier: lang\n    label:\n      en: Language Edition\n      zh: 语言版本\n    type: multiple\n    values:\n      - zh\n      - en\n      - ja\n      - de\n      - fr\n      - es\n      - ru\n    value labels:\n      - 中文 (zh)\n      - English (en)\n      - 日本語 (ja)\n      - Deutsch (de)\n      - Français (fr)\n      - Español (es)\n      - Русский (ru)\n    default value: zh\n\nactions:\n  - title: Wikipedia\n    url: https://{mioclip option lang}.wikipedia.org/wiki/{mioclip text}\n    requirements: [text]"
+    configYaml: "name:\n  en: Wikipedia\n  zh-CN: 维基百科\ndescription:\n  en: Search Wikipedia encyclopedia in multiple languages.\n  zh-CN: 在维基百科中搜索选中文本词条。\nversion: \"1.0.2\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.wikipedia\nicon: \"iconify:simple-icons:wikipedia\"\noptions:\n  - identifier: lang\n    label:\n      en: Language Edition\n      zh: 语言版本\n    type: multiple\n    values:\n      - zh\n      - en\n      - ja\n      - de\n      - fr\n      - es\n      - ru\n    value labels:\n      - 中文 (zh)\n      - English (en)\n      - 日本語 (ja)\n      - Deutsch (de)\n      - Français (fr)\n      - Español (es)\n      - Русский (ru)\n    default value: zh\n\nactions:\n  - title: Wikipedia\n    url: https://{mioclip option lang}.wikipedia.org/wiki/{mioclip text}\n    requirements: [text]"
   },
   {
     id: "com.mioclip.extension.wolfram-alpha",
@@ -2372,30 +2387,32 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.youtube-search",
-    version: "1.0.1",
+    version: "1.0.2",
+    minAppVersion: "0.3.0",
     name: "YouTube Search",
     nameZh: "YouTube",
     nameEn: "YouTube Search",
     category: "search_ai",
-    icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z\"/></svg>",
+    icon: "iconify:simple-icons:youtube",
     description: "Search videos on YouTube.",
     descriptionZh: "在 YouTube 上搜索全球精彩视频。",
     hasOptions: false,
     type: "url",
-    configYaml: "name:\n  en: YouTube Search\n  zh-CN: YouTube\ndescription:\n  en: Search videos on YouTube.\n  zh-CN: 在 YouTube 上搜索全球精彩视频。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.youtube-search\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z\"/></svg>'\nactions:\n  - title: YouTube\n    url: https://www.youtube.com/results?search_query=***\n    requirements: [text]"
+    configYaml: "name:\n  en: YouTube Search\n  zh-CN: YouTube\ndescription:\n  en: Search videos on YouTube.\n  zh-CN: 在 YouTube 上搜索全球精彩视频。\nversion: \"1.0.2\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.youtube-search\nicon: \"iconify:simple-icons:youtube\"\nactions:\n  - title: YouTube\n    url: https://www.youtube.com/results?search_query=***\n    requirements: [text]"
   },
   {
     id: "com.mioclip.extension.zhihu-search",
-    version: "1.0.1",
+    version: "1.0.2",
+    minAppVersion: "0.3.0",
     name: "Zhihu Search",
     nameZh: "知乎搜索",
     nameEn: "Zhihu Search",
     category: "search_ai",
-    icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M5.72 4.02C5.6 4.67 5.4 5.92 5.17 7.74H8.4V9.6H5.06c-.4 2.57-1.12 5.09-2.15 7.55l1.6 1.05c.87-2.17 1.5-4.43 1.89-6.75h2V20h2V4.02H5.72zm8.68 1.48c-.6 0-1.1.49-1.1 1.1v10.8c0 .61.5 1.1 1.1 1.1h1.34l.88 2.2 2.42-2.2h2.26c.6 0 1.1-.49 1.1-1.1V6.6c0-.61-.5-1.1-1.1-1.1h-8zm.9 2h6.2v8.8h-1.8l-1.3 1.17-.47-1.17H15.3V7.5z\"/></svg>",
+    icon: "iconify:simple-icons:zhihu",
     description: "Search questions and discussions on Zhihu.",
     descriptionZh: "在知乎搜索相关问题、高赞回答与专栏文章。",
     hasOptions: false,
     type: "url",
-    configYaml: "name:\n  en: Zhihu Search\n  zh-CN: 知乎搜索\ndescription:\n  en: Search questions and discussions on Zhihu.\n  zh-CN: 在知乎搜索相关问题、高赞回答与专栏文章。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.zhihu-search\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M5.72 4.02C5.6 4.67 5.4 5.92 5.17 7.74H8.4V9.6H5.06c-.4 2.57-1.12 5.09-2.15 7.55l1.6 1.05c.87-2.17 1.5-4.43 1.89-6.75h2V20h2V4.02H5.72zm8.68 1.48c-.6 0-1.1.49-1.1 1.1v10.8c0 .61.5 1.1 1.1 1.1h1.34l.88 2.2 2.42-2.2h2.26c.6 0 1.1-.49 1.1-1.1V6.6c0-.61-.5-1.1-1.1-1.1h-8zm.9 2h6.2v8.8h-1.8l-1.3 1.17-.47-1.17H15.3V7.5z\"/></svg>'\nactions:\n  - title: 知乎\n    url: https://www.zhihu.com/search?type=content&q=***\n    requirements: [text]"
+    configYaml: "name:\n  en: Zhihu Search\n  zh-CN: 知乎搜索\ndescription:\n  en: Search questions and discussions on Zhihu.\n  zh-CN: 在知乎搜索相关问题、高赞回答与专栏文章。\nversion: \"1.0.2\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.zhihu-search\nicon: \"iconify:simple-icons:zhihu\"\nactions:\n  - title: 知乎\n    url: https://www.zhihu.com/search?type=content&q=***\n    requirements: [text]"
   },
 ];
