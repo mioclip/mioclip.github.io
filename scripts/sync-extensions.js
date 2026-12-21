@@ -36,6 +36,7 @@ const categoryMap = {
   'com.mioclip.extension.stranslate': 'translation',
   'com.mioclip.extension.google-translate': 'translation',
   'com.mioclip.extension.deepl-translate': 'translation',
+  'com.mioclip.extension.deepl-api': 'translation',
   'com.mioclip.extension.baidu-translate': 'translation',
   'com.mioclip.extension.youdao-dict': 'translation',
   'com.mioclip.extension.wikipedia': 'translation',
@@ -87,7 +88,6 @@ const categoryMap = {
   'com.mioclip.extension.ai-rewrite': 'search_ai',
 
   // Text Tools
-  'com.mioclip.extension.cut': 'text_tools',
   'com.mioclip.extension.case-converter': 'text_tools',
   'com.mioclip.extension.base64': 'text_tools',
   'com.mioclip.extension.url-encode': 'text_tools',
