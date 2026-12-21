@@ -86,6 +86,8 @@ const categoryMap = {
   'com.mioclip.extension.perplexity': 'search_ai',
   'com.mioclip.extension.google-images': 'search_ai',
   'com.mioclip.extension.ai-rewrite': 'search_ai',
+  'com.mioclip.extension.everything-search': 'search_ai',
+  'com.mioclip.extension.listary-search': 'search_ai',
 
   // Text Tools
   'com.mioclip.extension.case-converter': 'text_tools',

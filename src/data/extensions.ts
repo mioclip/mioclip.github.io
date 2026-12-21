@@ -59,6 +59,7 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.ebay-search": "EbaySearch",
   "com.mioclip.extension.ecosia-search": "EcosiaSearch",
   "com.mioclip.extension.eudic": "Eudic",
+  "com.mioclip.extension.everything-search": "EverythingSearch",
   "com.mioclip.extension.formatting": "Formatting",
   "com.mioclip.extension.full-half-width": "FullHalfWidth",
   "com.mioclip.extension.gemini": "Gemini",
@@ -89,6 +90,7 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.large-type": "LargeType",
   "com.mioclip.extension.latex-to-mathml": "LatexToMathML",
   "com.mioclip.extension.link-cleaner": "LinkCleaner",
+  "com.mioclip.extension.listary-search": "ListarySearch",
   "com.mioclip.extension.logseq": "Logseq",
   "com.mioclip.extension.manggo": "ManggoTranslate",
   "com.mioclip.extension.markdown-tools": "MarkdownTools",
@@ -758,6 +760,22 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     configYaml: "name:\n  en: Eudic Dictionary\n  zh-CN: 欧路词典\ndescription:\n  en: Look up selected words in Eudic (web or local Windows desktop URL scheme).\n  zh-CN: 在欧路词典网页版或本地客户端中快速查询选中英文单词或短语。\nversion: \"1.0.0\"\nidentifier: com.mioclip.extension.eudic\nicon: 'text:欧路'\noptions:\n  - identifier: mode\n    label:\n      en: Open Mode\n      zh-CN: 打开方式\n    type: multiple\n    values:\n      - web\n      - app\n    value labels:\n      - 欧路网页词典 (Web)\n      - 本地客户端协议 (eudic://)\n    default value: web\nactions:\n  - title:\n      en: Eudic\n      zh-CN: 欧路查词\n    identifier: eudic\n    javascript: |\n      const q = encodeURIComponent(mioclip.input.text.trim());\n      if (mioclip.options.mode === \"app\") {\n        mioclip.openUrl(`eudic://dict/${q}`);\n      } else {\n        mioclip.openUrl(`https://dict.eudic.net/dicts/en/${q}`);\n      }\n    requirements: [text]"
   },
   {
+    id: "com.mioclip.extension.everything-search",
+    version: "1.0.0",
+    minAppVersion: "0.3.0",
+    name: "Everything Search",
+    nameZh: "Everything 搜索",
+    nameEn: "Everything Search",
+    category: "search_ai",
+    icon: "search",
+    description: "Search selected text locally with Everything (Windows, supports 1.4 & 1.5).",
+    descriptionZh: "使用 Everything 本地搜索选中文本（仅 Windows，兼容 1.4 与 1.5）。",
+    hasOptions: true,
+    optionsCount: 2,
+    type: "js",
+    configYaml: "name:\n  en: Everything Search\n  zh-CN: Everything 搜索\ndescription:\n  en: Search selected text locally with Everything (Windows, supports 1.4 & 1.5).\n  zh-CN: 使用 Everything 本地搜索选中文本（仅 Windows，兼容 1.4 与 1.5）。\nversion: \"1.0.0\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.everything-search\nicon: search\nplatforms: [windows]\n\noptions:\n  - identifier: exe_path\n    label:\n      en: Everything Executable\n      zh-CN: Everything 可执行文件路径\n    description:\n      en: Auto-detected from EVERYTHING_EXE, Windows installation records, or standard install paths. Customize or browse for portable builds.\n      zh-CN: 自动检测 EVERYTHING_EXE 环境变量、系统安装记录或常见安装目录，也可手动浏览选择便携版。\n    type: path\n    filters: [exe]\n    default value: \"\"\n    detect:\n      env: [EVERYTHING_EXE]\n      app names: [Everything, Everything 1.5a]\n      executable: Everything.exe\n      candidates:\n        - \"%ProgramFiles%\\\\Everything 1.5a\\\\Everything64.exe\"\n        - \"%ProgramFiles%\\\\Everything 1.5a\\\\Everything.exe\"\n        - \"%ProgramFiles%\\\\Everything\\\\Everything.exe\"\n        - \"%ProgramFiles(x86)%\\\\Everything\\\\Everything.exe\"\n        - \"%LOCALAPPDATA%\\\\Programs\\\\Everything\\\\Everything.exe\"\n  - identifier: open_mode\n    label:\n      en: Open Mode\n      zh-CN: 打开方式\n    description:\n      en: New Tab requires Everything 1.5+. New Window works on both 1.4 and 1.5.\n      zh-CN: 新标签页仅支持 Everything 1.5+；新窗口同时兼容 1.4 与 1.5。\n    type: multiple\n    values: [\"new-window\", \"new-tab\", \"reuse\"]\n    value labels: [\"新窗口 / New Window\", \"新标签页 (1.5+) / New Tab\", \"复用窗口 / Reuse\"]\n    default value: \"new-window\"\n\nactions:\n  - title:\n      en: Everything Search\n      zh-CN: Everything 搜索\n    javascript: |\n      const text = (mioclip.input.text || \"\").replace(/\\r?\\n/g, \" \").trim();\n      if (!text) return;\n\n      const exe = (mioclip.options.exe_path || \"\").trim();\n      if (!exe) {\n        mioclip.showFailure(\"请先在扩展设置中配置 Everything.exe 路径\");\n        return;\n      }\n\n      const mode = mioclip.options.open_mode || \"new-window\";\n      const args = [];\n      if (mode === \"new-window\") {\n        args.push(\"-newwindow\");\n      } else if (mode === \"new-tab\") {\n        args.push(\"-new-tab\");\n      }\n      args.push(\"-search\", text);\n\n      const proc = mioclip.spawn(exe, args);\n      if (!proc || !proc.ok) {\n        mioclip.showFailure(`启动 Everything 失败：${(proc && proc.error) || \"未知错误\"}`);\n      }\n    requirements: [text]"
+  },
+  {
     id: "com.mioclip.extension.formatting",
     version: "1.0.0",
     minAppVersion: "0.2.0",
@@ -1193,6 +1211,22 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: false,
     type: "js",
     configYaml: "name:\n  en: Link Cleaner\n  zh-CN: 链接参数清洗\nversion: \"1.0.3\"\nidentifier: com.mioclip.extension.link-cleaner\ndescription:\n  en: Remove tracking query parameters (utm_*, spm, ref, fbclid, etc.) from selected URLs.\n  zh-CN: 自动剔除选中文本/链接中冗余的追踪参数（如 utm_*, spm, ref, fbclid 等）。\nicon: unlink\nactions:\n  - title:\n      en: Clean URL\n      zh-CN: 清洗链接\n    identifier: clean_url\n    javascript: |\n      const input = mioclip.input.text.trim();\n      const trackingKeys = new Set([\n        \"utm_source\", \"utm_medium\", \"utm_campaign\", \"utm_term\", \"utm_content\",\n        \"spm\", \"spm_id_from\", \"from_source\", \"from\", \"ref\", \"source\",\n        \"fbclid\", \"gclid\", \"gclsrc\", \"dclid\", \"msclkid\", \"twclid\",\n        \"_hsenc\", \"_hsmi\", \"mc_cid\", \"mc_eid\", \"yclid\", \"igshid\",\n        \"si\", \"feature\", \"share_source\", \"share_medium\", \"vd_source\",\n      ]);\n\n      function cleanSingleUrl(raw) {\n        const hashIdx = raw.indexOf(\"#\");\n        const baseAndQuery = hashIdx >= 0 ? raw.slice(0, hashIdx) : raw;\n        const hash = hashIdx >= 0 ? raw.slice(hashIdx) : \"\";\n        const qIdx = baseAndQuery.indexOf(\"?\");\n        if (qIdx < 0) return raw;\n        const base = baseAndQuery.slice(0, qIdx);\n        const query = baseAndQuery.slice(qIdx + 1);\n        const kept = query.split(\"&\").filter((part) => {\n          if (!part) return false;\n          const eq = part.indexOf(\"=\");\n          const rawKey = eq >= 0 ? part.slice(0, eq) : part;\n          let key = rawKey.toLowerCase();\n          try {\n            key = decodeURIComponent(rawKey).toLowerCase();\n          } catch (_) {}\n          return !trackingKeys.has(key) && !key.startsWith(\"utm_\");\n        });\n        return base + (kept.length > 0 ? \"?\" + kept.join(\"&\") : \"\") + hash;\n      }\n\n      const urlRegex = /(?:https?:\\/\\/[^\\s'\"<>()]+|\\bwww\\.[^\\s'\"<>()]+|\\b(?:[a-z0-9-]+\\.)+[a-z]{2,}(?::\\d{1,5})?(?:\\/[^\\s'\"<>()]*)?\\?[^\\s'\"<>()]+)/gi;\n      return input.replace(urlRegex, (match) => cleanSingleUrl(match));\n    requirements:\n      - urls\n    after: paste-result"
+  },
+  {
+    id: "com.mioclip.extension.listary-search",
+    version: "1.0.0",
+    minAppVersion: "0.3.0",
+    name: "Listary Search",
+    nameZh: "Listary 搜索",
+    nameEn: "Listary Search",
+    category: "search_ai",
+    icon: "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/><path d=\"M9.5 8v5.5h4\"/></svg>",
+    description: "Summon Listary (6.3+ / 7) via listary:// URL scheme and search selected text.",
+    descriptionZh: "通过 listary:// 协议唤起 Listary（6.3+ / 7）并自动填入选中文本进行搜索。",
+    hasOptions: true,
+    optionsCount: 3,
+    type: "js",
+    configYaml: "name:\n  en: Listary Search\n  zh-CN: Listary 搜索\ndescription:\n  en: Summon Listary (6.3+ / 7) via listary:// URL scheme and search selected text.\n  zh-CN: 通过 listary:// 协议唤起 Listary（6.3+ / 7）并自动填入选中文本进行搜索。\nversion: \"1.0.0\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.listary-search\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/><path d=\"M9.5 8v5.5h4\"/></svg>'\nplatforms: [windows]\n\noptions:\n  - identifier: window_mode\n    label:\n      en: Window Mode\n      zh-CN: 唤起窗口\n    description:\n      en: Choose between the floating Launcher bar or the full File Search window.\n      zh-CN: 选择唤起悬浮快速启动栏，或完整文件搜索窗口。\n    type: multiple\n    values: [\"launcher\", \"file-search\"]\n    value labels: [\"快速启动栏 / Launcher\", \"文件搜索窗口 / File Search\"]\n    default value: \"launcher\"\n  - identifier: delay_ms\n    label:\n      en: Paste Delay\n      zh-CN: 粘贴延迟\n    description:\n      en: Wait time after opening Listary before pasting the query. Increase if your PC opens Listary slowly.\n      zh-CN: 唤起 Listary 后等待输入框就绪的时间；若偶尔未贴入，可适当调大。\n    type: range\n    min: 80\n    max: 1000\n    step: 20\n    integer: true\n    unit: ms\n    default value: 260\n  - identifier: restore_clipboard\n    label:\n      en: Restore Clipboard\n      zh-CN: 恢复原剪贴板\n    description:\n      en: Restore previous plain-text clipboard content after pasting into Listary.\n      zh-CN: 粘贴进 Listary 后恢复原先的纯文本剪贴板内容。\n    type: boolean\n    default value: true\n\nactions:\n  - title:\n      en: Listary Search\n      zh-CN: Listary 搜索\n    javascript: |\n      const text = (mioclip.input.text || \"\").replace(/\\r?\\n/g, \" \").trim();\n      if (!text) return;\n\n      const restore =\n        mioclip.options.restore_clipboard !== false &&\n        mioclip.options.restore_clipboard !== \"0\";\n      const prevClip = restore ? mioclip.readClipboard() : \"\";\n\n      const url =\n        mioclip.options.window_mode === \"file-search\"\n          ? \"listary://show-file-search-window\"\n          : \"listary://show-launcher\";\n\n      mioclip.copyText(text);\n      const ok = mioclip.openUrl(url);\n      if (!ok) {\n        if (restore && prevClip && mioclip.readClipboard() === text) {\n          mioclip.copyText(prevClip);\n        }\n        mioclip.showFailure(\"无法唤起 Listary，请确认已安装 Listary 6.3+ / 7\");\n        return;\n      }\n\n      const delay = Math.round(Math.max(80, Number(mioclip.options.delay_ms) || 260));\n      mioclip.sleep(delay);\n      mioclip.pressKey(\"ctrl a\");\n      mioclip.sleep(40);\n      mioclip.pressKey(\"ctrl v\");\n\n      if (restore && prevClip) {\n        mioclip.sleep(200);\n        if (mioclip.readClipboard() === text) {\n          mioclip.copyText(prevClip);\n        }\n      }\n    requirements: [text]"
   },
   {
     id: "com.mioclip.extension.logseq",
