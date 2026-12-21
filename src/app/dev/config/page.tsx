@@ -71,7 +71,7 @@ export default function DevConfigPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">mioclip version</td>
                   <td className="py-3 px-3">String</td>
-                  <td className="py-3 px-3">Minimum required MioClip SemVer (e.g. <code>&quot;0.2.0&quot;</code>). Incompatible installs show an upgrade prompt dialog. (<code>popclip version</code> is ignored.)</td>
+                  <td className="py-3 px-3">Minimum required MioClip SemVer (<code>&quot;0.2.0&quot;</code> for submenus / JS modules / <code>openHtml</code> / <code>capture html</code>; <code>&quot;0.3.0&quot;</code> for <code>iconify:</code> online icons or fixed relative <code>mioclip.sleep()</code>). Incompatible installs show an upgrade prompt dialog. (<code>popclip version</code> is ignored.)</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">submenu</td>
@@ -110,7 +110,7 @@ export default function DevConfigPage() {
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">icon</td>
                   <td className="py-3 px-3">String</td>
                   <td className="py-3 px-3">
-                    Icon identifier: inline <code>&lt;svg&gt;</code> (≤ 4 KB), <code>preserve-color svg:...</code>, local <code>file:&lt;rel&gt;.svg</code>, geometric <code>square [filled]</code> / <code>circle [filled]</code> / <code>monospaced</code>, built-in Lucide icons, or <code>text:AI</code>. Option descriptions also render clickable Markdown/bare URLs.
+                    Icon identifier: <code>iconify:&lt;prefix&gt;:&lt;name&gt;</code> (v0.3.0+, cached locally), inline <code>&lt;svg&gt;</code> (≤ 4 KB), <code>preserve-color svg:...</code>, local <code>file:&lt;rel&gt;.svg</code>, geometric <code>square [filled]</code> / <code>circle [filled]</code> / <code>monospaced</code>, built-in Lucide icons, or <code>text:AI</code>. Option descriptions also render clickable Markdown/bare URLs.
                   </td>
                 </tr>
                 <tr>
@@ -369,7 +369,7 @@ actions:
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">mioclip version</td>
                 <td className="py-3 px-3">String</td>
-                <td className="py-3 px-3">最低 MioClip 版本要求（如 <code>&quot;0.2.0&quot;</code>），低于要求时弹出升级提示框（自动忽略 <code>popclip version</code>）。</td>
+                <td className="py-3 px-3">最低 MioClip 版本要求（<code>&quot;0.2.0&quot;</code> 用于子菜单 / JS Module / <code>openHtml</code> / <code>capture html</code>；<code>&quot;0.3.0&quot;</code> 用于 <code>iconify:</code> 在线图标或修复后的相对延时 <code>mioclip.sleep()</code>），低于要求时弹出升级提示框（自动忽略 <code>popclip version</code>）。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">submenu</td>
@@ -408,7 +408,7 @@ actions:
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">icon</td>
                 <td className="py-3 px-3">String</td>
                 <td className="py-3 px-3">
-                  动作图标：内联 <code>&lt;svg&gt;</code>（≤ 4 KB）、<code>preserve-color svg:...</code>、本地 <code>file:&lt;rel&gt;.svg</code>、<code>square [filled]</code> / <code>circle [filled]</code> / <code>monospaced</code> 几何文字图标、内置 Lucide 图标名或 <code>text:译</code>。选项描述支持渲染可点击 Markdown/裸链接。
+                  动作图标：<code>iconify:&lt;图标集&gt;:&lt;名称&gt;</code>（v0.3.0+ 本地缓存）、内联 <code>&lt;svg&gt;</code>（≤ 4 KB）、<code>preserve-color svg:...</code>、本地 <code>file:&lt;rel&gt;.svg</code>、<code>square [filled]</code> / <code>circle [filled]</code> / <code>monospaced</code> 几何文字图标、内置 Lucide 图标名或 <code>text:译</code>。选项描述支持渲染可点击 Markdown/裸链接。
                 </td>
               </tr>
               <tr>

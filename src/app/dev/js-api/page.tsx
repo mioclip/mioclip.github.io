@@ -91,6 +91,16 @@ export default function DevJsApiPage() {
                   <td className="py-3 px-3">Displays a floating bubble, centered large card (<code>&#123; style: &quot;large&quot; &#125;</code>), or clickable-paste preview (<code>&#123; preview: true &#125;</code>).</td>
                 </tr>
                 <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showSuccess(msg?)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                  <td className="py-3 px-3">Displays a confirmation capsule (with an optional custom message).</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showFailure(msg?)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                  <td className="py-3 px-3">Bare call shows a red &quot;Failed&quot; pill; passing a message displays a red error bubble without touching the clipboard.</td>
+                </tr>
+                <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showSettings()</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                   <td className="py-3 px-3">Opens this extension&apos;s settings dialog inside MioClip.</td>
@@ -347,9 +357,9 @@ if (res.ok) {
 
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
               <div className="font-bold text-[var(--foreground)] flex items-center gap-1.5">
-                <span className="text-amber-400">●</span> Async Sleep & Console
+                <span className="text-amber-400">●</span> Sleep &amp; Console
               </div>
-              <code className="text-[var(--secondary)] font-mono block">await sleep(ms) / wait(ms)</code>
+              <code className="text-[var(--secondary)] font-mono block">mioclip.sleep(ms) / await sleep(ms)</code>
               <code className="text-[var(--secondary)] font-mono block">console.log(val)</code>
             </div>
           </div>
@@ -451,6 +461,16 @@ if (res.ok) {
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showText(text, opts?)</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                 <td className="py-3 px-3">在工具条旁展示结果气泡、屏幕中央大字卡片（<code>&#123; style: &quot;large&quot; &#125;</code>）或可点击粘贴预览（<code>&#123; preview: true &#125;</code>）。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showSuccess(msg?)</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                <td className="py-3 px-3">展示确认胶囊提示（可传入自定义文本）。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showFailure(msg?)</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                <td className="py-3 px-3">无参调用显示红色「操作失败」胶囊；传入消息时显示错误气泡且不覆盖剪贴板。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showSettings()</td>
@@ -704,7 +724,7 @@ if (res.ok) {
         </p>
         <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
           <div className="font-mono text-xs text-amber-300">
-            <strong>函数签名：</strong> <code>await sleep(ms: number): Promise&lt;void&gt;</code>
+            <strong>函数签名：</strong> <code>await sleep(ms: number): Promise&lt;void&gt;</code>（同步别名：<code>mioclip.sleep(ms)</code> / <code>mioclip.wait(ms)</code>，支持协作式取消；v0.3.0+ 已修复连续调用相对当前时刻计时）
           </div>
           <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-amber-200">
             <pre>{`// 示例：先按下复制，等待 50 毫秒后再触发粘贴

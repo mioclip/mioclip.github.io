@@ -62,6 +62,12 @@ export default function DevAiSkillPage() {
       prompt: lang === "en"
         ? "Create a MioClip extension using type: list with fields including type: icon (fallback field: content) and multiline string with grouped tokens ({{date}}, {{time}}, {{clipboard:trim}}). Expand items into toolbar buttons using from option and render them on click via mioclip.item."
         : "帮我写一个 MioClip 动态片段扩展：使用 type: list 定义子字段（含 type: icon 与 fallback field、多行 string 与分组 tokens 变量菜单），通过 from option 把每条启用项展开为工具条按钮，并在点击时通过 mioclip.item 实时替换变量后粘贴。"
+    },
+    {
+      title: lang === "en" ? "Toggleable Submenu with Iconify Icons (v0.3.0+)" : "可折叠子菜单与 Iconify 在线图标 (v0.3.0+)",
+      prompt: lang === "en"
+        ? "Create a MioClip extension (mioclip version: 0.3.0) with iconify:<prefix>:<name> icons, a boolean collapse_menu option bound via submenu option, auto unwrap: true, a separator, and 3 text-wrapping actions (Bold, Inline Code, Quote)."
+        : "帮我写一个 MioClip 扩展（mioclip version: 0.3.0）：使用 iconify:<prefix>:<name> 在线图标、添加 collapse_menu 布尔选项并通过 submenu option 切换折叠/平铺、启用 auto unwrap: true，并在子菜单中放入分隔线和加粗/行内代码/引用 3 个文本包裹动作。"
     }
   ];
 

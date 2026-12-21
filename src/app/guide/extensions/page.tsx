@@ -78,7 +78,7 @@ export default function GuideExtensionsPage() {
             </div>
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
               <h3 className="font-bold text-[var(--foreground)] text-sm">Standalone Icon Customizer</h3>
-              <p className="text-xs text-[var(--secondary)]">Click any extension icon tile or palette button to customize its toolbar appearance (90+ built-in icons, short custom text, or inline &lt;svg&gt; up to 4 KB) with a live capsule preview and one-click reset.</p>
+              <p className="text-xs text-[var(--secondary)]">Click any extension icon tile or palette button to customize its toolbar appearance (Iconify online search <code>iconify:&lt;prefix&gt;:&lt;name&gt;</code> with local disk cache &amp; mirror fallback in v0.3.0+, 90+ built-in icons, short custom text, or inline &lt;svg&gt; up to 4 KB) with a live capsule preview and one-click reset.</p>
             </div>
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
               <h3 className="font-bold text-[var(--foreground)] text-sm">Nested Folders, Drag-and-Drop &amp; Shortcuts</h3>
@@ -203,7 +203,7 @@ export default function GuideExtensionsPage() {
           </div>
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
             <h3 className="font-bold text-[var(--foreground)] text-sm">独立图标外观定制</h3>
-            <p className="text-xs text-[var(--secondary)]">点击扩展图标或调色板按钮可打开独立的外观弹窗，支持从 90+ 内置图标库、自定义短文字（如 <code>译</code> / <code>AI</code>）或 ≤ 4 KB 内联 SVG 中切换并实时预览，随时恢复默认。</p>
+            <p className="text-xs text-[var(--secondary)]">点击扩展图标或调色板按钮可打开独立的外观弹窗，支持 Iconify 在线图标搜索（<code>iconify:&lt;prefix&gt;:&lt;name&gt;</code>，v0.3.0+ 本地磁盘缓存与多镜像回退）、90+ 内置图标库、自定义短文字（如 <code>译</code> / <code>AI</code>）或 ≤ 4 KB 内联 SVG 实时预览，随时恢复默认。</p>
           </div>
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
             <h3 className="font-bold text-[var(--foreground)] text-sm">多层文件夹、直接拖拽与撤销快捷键</h3>
