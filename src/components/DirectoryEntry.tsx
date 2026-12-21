@@ -2,7 +2,8 @@
 import CopyInstallLink from './CopyInstallLink';
 
 import { ExtensionItem, getExtensionPackageName } from "@/data/extensions";
-import { Settings, PackagePlus } from "lucide-react";
+import { FEATURED_EXTENSION_ID_SET } from "@/data/featuredExtensions";
+import { Settings, PackagePlus, Star } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageContext";
 import ExtensionIcon from "@/components/ExtensionIcon";
 
@@ -28,6 +29,7 @@ export default function DirectoryEntry({ extension, onOpenModal }: Props) {
 
   const displayName = lang === "en" ? (extension.nameEn || extension.name) : (extension.nameZh || extension.name);
   const displayDesc = lang === "en" ? (extension.description || extension.descriptionZh) : (extension.descriptionZh || extension.description);
+  const isFeatured = FEATURED_EXTENSION_ID_SET.has(extension.id);
 
   const getTypeBadge = (type: string) => {
     switch (type) {
@@ -65,6 +67,12 @@ export default function DirectoryEntry({ extension, onOpenModal }: Props) {
           >
             {displayName}
           </button>
+          {isFeatured && (
+            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500/12 text-amber-700 dark:text-amber-400 border border-amber-500/30 inline-flex items-center gap-0.5">
+              <Star size={10} className="fill-current" aria-hidden="true" />
+              <span>{lang === "zh" ? "作者精选" : "Editor's Pick"}</span>
+            </span>
+          )}
           <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border ${typeBadge.bg}`}>
             {typeBadge.label}
           </span>

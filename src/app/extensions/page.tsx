@@ -2,9 +2,10 @@
 
 import { useState, useMemo, useEffect, useCallback } from "react";
 import { EXTENSIONS_DATA, ExtensionItem } from "@/data/extensions";
+import { FEATURED_EXTENSION_IDS } from "@/data/featuredExtensions";
 import DirectoryEntry from "@/components/DirectoryEntry";
 import ExtensionModal from "@/components/ExtensionModal";
-import { Search, Sparkles, X, Filter, Globe, PenLine, Zap, Package, type LucideIcon } from "lucide-react";
+import { Search, Sparkles, Star, X, Filter, Globe, PenLine, Zap, Package, type LucideIcon } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageContext";
 
 type ArrangeMode = "categories" | "alpha" | "newest";
@@ -91,20 +92,36 @@ export default function ExtensionsPage() {
     setAutoInstall(false);
   }, []);
 
+  // Curated editor's picks (ordered as declared in FEATURED_EXTENSION_IDS)
+  const featuredItems = useMemo(() => {
+    const byId = new Map(EXTENSIONS_DATA.map((e) => [e.id, e]));
+    return FEATURED_EXTENSION_IDS.flatMap((id) => {
+      const extension = byId.get(id);
+      return extension ? [extension] : [];
+    });
+  }, []);
+
   // Category counts for badges
   const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = { all: EXTENSIONS_DATA.length };
+    const counts: Record<string, number> = {
+      all: EXTENSIONS_DATA.length,
+      featured: featuredItems.length,
+    };
     CATEGORIES_CONFIG.forEach((cat) => {
       counts[cat.id] = EXTENSIONS_DATA.filter((e) => e.category === cat.id).length;
     });
     return counts;
-  }, []);
+  }, [featuredItems.length]);
 
   // Filtered extensions
   const filtered = useMemo(() => {
     const q = search.toLowerCase().trim();
-    return EXTENSIONS_DATA.filter((ext) => {
-      const matchCat = selectedCategory === "all" || ext.category === selectedCategory;
+    const base = selectedCategory === "featured" ? featuredItems : EXTENSIONS_DATA;
+    return base.filter((ext) => {
+      const matchCat =
+        selectedCategory === "all" ||
+        selectedCategory === "featured" ||
+        ext.category === selectedCategory;
       if (!matchCat) return false;
       if (!q) return true;
       const nameMatch =
@@ -117,7 +134,7 @@ export default function ExtensionsPage() {
         (ext.descriptionZh && ext.descriptionZh.toLowerCase().includes(q));
       return nameMatch || idMatch || descMatch;
     });
-  }, [search, selectedCategory]);
+  }, [search, selectedCategory, featuredItems]);
 
   // Grouped by category
   const categorizedGroups = useMemo(() => {
@@ -223,6 +240,24 @@ export default function ExtensionsPage() {
               <span className="ml-1 opacity-70 text-[10px]">({categoryCounts.all})</span>
             </button>
 
+            {/* Editor's Picks chip */}
+            <button
+              onClick={() => setSelectedCategory("featured")}
+              className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all flex items-center gap-1 cursor-pointer ${
+                selectedCategory === "featured"
+                  ? "bg-[var(--action)] text-[var(--action-text)] font-semibold shadow-sm"
+                  : "bg-[var(--card)] text-[var(--secondary)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] border border-[var(--border)]"
+              }`}
+            >
+              <Star
+                size={14}
+                aria-hidden="true"
+                className={selectedCategory === "featured" ? "" : "text-amber-500"}
+              />
+              <span>{lang === "zh" ? "作者精选" : "Editor's Picks"}</span>
+              <span className="opacity-70 text-[10px]">({categoryCounts.featured})</span>
+            </button>
+
             {/* Individual Category Chips */}
             {CATEGORIES_CONFIG.map((cat) => (
               <button
@@ -285,9 +320,13 @@ export default function ExtensionsPage() {
       {/* Info Counter */}
       <div className="flex items-center justify-between text-xs text-[var(--secondary)] mb-5 px-1">
         <span>
-          {lang === "zh"
-            ? `显示 ${filtered.length} 个扩展（总计 ${EXTENSIONS_DATA.length} 款）`
-            : `Showing ${filtered.length} of ${EXTENSIONS_DATA.length} extensions`}
+          {selectedCategory === "featured"
+            ? lang === "zh"
+              ? `显示 ${filtered.length} 个作者精选扩展（总计 ${EXTENSIONS_DATA.length} 款）`
+              : `Showing ${filtered.length} editor's picks (${EXTENSIONS_DATA.length} total)`
+            : lang === "zh"
+              ? `显示 ${filtered.length} 个扩展（总计 ${EXTENSIONS_DATA.length} 款）`
+              : `Showing ${filtered.length} of ${EXTENSIONS_DATA.length} extensions`}
         </span>
         {(search || selectedCategory !== "all") && (
           <button
@@ -305,8 +344,28 @@ export default function ExtensionsPage() {
       {/* Single Column 1-Per-Row Directory List */}
       {filtered.length > 0 ? (
         <div className="space-y-8">
-          {/* Mode 1: Categories Mode */}
+          {/* Mode 1: Categories Mode (or dedicated Featured list) */}
+          {arrange === "categories" && selectedCategory === "featured" && (
+            <section className="space-y-2">
+              <div className="flex items-center gap-2 pb-1.5 border-b border-[var(--border)]">
+                <Star size={18} aria-hidden="true" className="text-amber-500 fill-amber-500/20" />
+                <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] tracking-tight">
+                  {lang === "zh" ? "作者精选" : "Editor's Picks"}
+                </h2>
+                <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--well)] border border-[var(--border)] text-[var(--secondary)] font-mono">
+                  {filtered.length}
+                </span>
+              </div>
+              <div className="flex flex-col space-y-1 divide-y divide-[var(--border)]/30">
+                {filtered.map((ext) => (
+                  <DirectoryEntry key={ext.id} extension={ext} onOpenModal={handleOpenModal} />
+                ))}
+              </div>
+            </section>
+          )}
+
           {arrange === "categories" &&
+            selectedCategory !== "featured" &&
             categorizedGroups.map((group) => (
               <section key={group.meta.id} className="space-y-2">
                 <div className="flex items-center gap-2 pb-1.5 border-b border-[var(--border)]">
