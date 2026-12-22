@@ -3,7 +3,7 @@ import CopyInstallLink from './CopyInstallLink';
 
 import { ExtensionItem, getExtensionPackageName } from "@/data/extensions";
 import { FEATURED_EXTENSION_ID_SET } from "@/data/featuredExtensions";
-import { Settings, PackagePlus, Star } from "lucide-react";
+import { Settings, PackagePlus, Star, User, ArrowUpRight } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageContext";
 import ExtensionIcon from "@/components/ExtensionIcon";
 
@@ -81,6 +81,27 @@ export default function DirectoryEntry({ extension, onOpenModal }: Props) {
               <Settings size={10} />
               <span>{lang === "zh" ? "选项" : "Options"}</span>
             </span>
+          )}
+          {extension.author && (
+            extension.authorUrl ? (
+              <a
+                href={extension.authorUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                title={lang === "zh" ? `查看作者 ${extension.author} 的主页` : `Visit ${extension.author}'s profile`}
+                className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/25 hover:bg-sky-500/20 hover:border-sky-500/45 transition-colors inline-flex items-center gap-0.5"
+              >
+                <User size={10} aria-hidden="true" />
+                <span>by {extension.author}</span>
+                <ArrowUpRight size={10} aria-hidden="true" />
+              </a>
+            ) : (
+              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/25 inline-flex items-center gap-0.5">
+                <User size={10} aria-hidden="true" />
+                <span>by {extension.author}</span>
+              </span>
+            )
           )}
         </div>
         <p className="text-xs sm:text-sm text-[var(--secondary)] line-clamp-1 mt-0.5 leading-relaxed">

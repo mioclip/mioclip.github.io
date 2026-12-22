@@ -211,6 +211,56 @@ function determineType(parsed) {
   return 'url';
 }
 
+function sanitizeHttpUrl(raw) {
+  if (typeof raw !== 'string') return undefined;
+  const trimmed = raw.trim();
+  if (!trimmed) return undefined;
+  try {
+    const u = new URL(trimmed);
+    if (u.protocol === 'https:' || u.protocol === 'http:') return trimmed;
+  } catch (_) {}
+  return undefined;
+}
+
+function extractAuthorNameFromUrl(urlStr) {
+  try {
+    const u = new URL(urlStr);
+    const host = u.hostname.replace(/^www\./i, '');
+    if (host.toLowerCase() === 'github.com') {
+      const seg = u.pathname.split('/').filter(Boolean)[0];
+      if (seg) return seg;
+    }
+    return host || undefined;
+  } catch (_) {
+    return undefined;
+  }
+}
+
+function parseAuthor(parsed) {
+  const raw = parsed.author;
+  const flatUrl = sanitizeHttpUrl(parsed['author url'] ?? parsed.authorUrl ?? parsed.author_url);
+
+  if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+    const githubHandle = typeof raw.github === 'string' ? raw.github.trim().replace(/^@/, '') : '';
+    const objUrl = sanitizeHttpUrl(raw.url) || (githubHandle ? `https://github.com/${encodeURIComponent(githubHandle)}` : undefined) || flatUrl;
+    const rawName = typeof raw.name === 'string' ? raw.name.trim() : '';
+    const name = rawName || githubHandle || (objUrl ? extractAuthorNameFromUrl(objUrl) : undefined);
+    return { author: name || undefined, authorUrl: objUrl };
+  }
+
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim();
+    if (!trimmed) return { author: undefined, authorUrl: undefined };
+    const asUrl = sanitizeHttpUrl(trimmed);
+    if (asUrl) {
+      return { author: extractAuthorNameFromUrl(asUrl), authorUrl: asUrl };
+    }
+    return { author: trimmed, authorUrl: flatUrl };
+  }
+
+  return { author: undefined, authorUrl: undefined };
+}
+
 const items = [];
 
 for (const folder of folders) {
@@ -271,11 +321,15 @@ for (const folder of folders) {
       ? undefined
       : String(rawMinAppVersion).trim();
 
+  const { author, authorUrl } = parseAuthor(parsed);
+
   items.push({
     folderName: folder.replace(/\.mioclipext$/, ''),
     id,
     version: parsed.version == null ? undefined : String(parsed.version),
     minAppVersion,
+    author,
+    authorUrl,
     name: defaultName,
     nameZh,
     nameEn,
@@ -298,6 +352,8 @@ export interface ExtensionItem {
   id: string;
   version?: string;
   minAppVersion?: string;
+  author?: string;
+  authorUrl?: string;
   name: string;
   nameZh?: string;
   nameEn?: string;
@@ -325,7 +381,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
 for (const item of items) {
   tsContent += `  {
     id: ${JSON.stringify(item.id)},
-    version: ${JSON.stringify(item.version)},${item.minAppVersion ? `\n    minAppVersion: ${JSON.stringify(item.minAppVersion)},` : ''}
+    version: ${JSON.stringify(item.version)},${item.minAppVersion ? `\n    minAppVersion: ${JSON.stringify(item.minAppVersion)},` : ''}${item.author ? `\n    author: ${JSON.stringify(item.author)},` : ''}${item.authorUrl ? `\n    authorUrl: ${JSON.stringify(item.authorUrl)},` : ''}
     name: ${JSON.stringify(item.name)},
     nameZh: ${JSON.stringify(item.nameZh)},
     nameEn: ${JSON.stringify(item.nameEn)},

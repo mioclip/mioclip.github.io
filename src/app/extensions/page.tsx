@@ -132,7 +132,8 @@ export default function ExtensionsPage() {
       const descMatch =
         (ext.description && ext.description.toLowerCase().includes(q)) ||
         (ext.descriptionZh && ext.descriptionZh.toLowerCase().includes(q));
-      return nameMatch || idMatch || descMatch;
+      const authorMatch = ext.author && ext.author.toLowerCase().includes(q);
+      return nameMatch || idMatch || descMatch || authorMatch;
     });
   }, [search, selectedCategory, featuredItems]);
 

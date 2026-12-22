@@ -2,7 +2,7 @@
 import CopyInstallLink from './CopyInstallLink';
 
 import { ExtensionItem, getExtensionPackageName } from "@/data/extensions";
-import { X, Copy, Check, Download, PackagePlus, ArrowRight, ExternalLink } from "lucide-react";
+import { X, Copy, Check, Download, PackagePlus, ArrowRight, ExternalLink, User } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useI18n } from "@/i18n/LanguageContext";
@@ -108,6 +108,28 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
                 {extension.version && <span className="ml-2 text-xs font-normal text-[var(--secondary)]">v{extension.version}</span>}
               </h3>
               <p className="break-all text-xs text-[var(--secondary)] font-mono">{extension.id}</p>
+              {extension.author && (
+                <div className="mt-1 flex items-center gap-1.5 text-xs text-[var(--secondary)]">
+                  <span>{lang === "zh" ? "社区贡献：" : "Contributed by "}</span>
+                  {extension.authorUrl ? (
+                    <a
+                      href={extension.authorUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-sky-700 dark:text-sky-400 hover:underline"
+                    >
+                      <User size={12} aria-hidden="true" />
+                      <span>{extension.author}</span>
+                      <ExternalLink size={11} aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 font-medium text-[var(--foreground)]">
+                      <User size={12} aria-hidden="true" />
+                      <span>{extension.author}</span>
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
           </div>
           <button
