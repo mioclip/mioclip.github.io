@@ -105,6 +105,7 @@ const categoryMap = {
   'com.mioclip.extension.markdown-tools': 'text_tools',
   'com.mioclip.extension.link-cleaner': 'text_tools',
   'com.mioclip.extension.open-urls': 'text_tools',
+  'com.mioclip.extension.open-path': 'text_tools',
   'com.mioclip.extension.copy-urls': 'text_tools',
   'com.mioclip.extension.sum-numbers': 'text_tools',
   'com.mioclip.extension.slugify': 'text_tools',
