@@ -25,7 +25,7 @@ export default function GuideBasicsPage() {
             <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <h3 className="font-bold text-[var(--foreground)] text-base text-[var(--accent)]">1. Auto Selection Trigger</h3>
               <p className="text-xs sm:text-sm text-[var(--secondary)]">
-                Select text anywhere with your left mouse button. Upon releasing the mouse, the MioClip action palette floats right above the selection.
+                Drag, double-click, or triple-click to select text anywhere with your left mouse button. Upon releasing, the MioClip action palette floats right above the selection.
               </p>
               <p className="text-xs text-[var(--secondary)]">
                 Smart Filtering: If an excluded app or fullscreen game is active, MioClip automatically stays silent.
@@ -44,6 +44,20 @@ export default function GuideBasicsPage() {
               <p className="text-xs sm:text-sm text-[var(--secondary)]">
                 If you prefer manual control, disable auto-trigger in Preferences and wake up the palette on-demand using a global shortcut (default: <code>Ctrl+Alt+Q</code>).
               </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">Toolbar Interactions</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)]">Cascading Submenus &amp; Right-Click</h3>
+              <p className="text-[var(--secondary)]">Hover folders or submenu extensions to expand up to 4 levels horizontally. Actions that support both a primary command and submenu run the primary action on left-click and open the submenu on right-click.</p>
+            </div>
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)]">Live Preview Bubbles &amp; Cancel</h3>
+              <p className="text-[var(--secondary)]">Click a spinning action button to cancel a running script or AI stream immediately. Text preview bubbles support click-to-paste, and image/SVG preview bubbles support one-click copy (preserving GIF animation).</p>
             </div>
           </div>
         </div>
@@ -79,7 +93,7 @@ export default function GuideBasicsPage() {
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <h3 className="font-bold text-[var(--foreground)] text-base text-[var(--accent)]">1. 鼠标划选自动触发 (Auto Trigger)</h3>
             <p className="text-xs sm:text-sm text-[var(--secondary)]">
-              在任意应用程序中使用鼠标左键拖拽选中文本，松开鼠标时，MioClip 动作栏会自动在选中文本的正上方弹出。
+              在任意应用程序中使用鼠标左键拖拽、双击选词或三击选行，松开鼠标时，MioClip 动作栏会自动在选中文本的正上方弹出。
             </p>
             <p className="text-xs text-[var(--secondary)]">
               智能过滤：如果当前程序处于全屏游戏模式或特定排除名单中，MioClip 会自动静默不弹出。
@@ -98,6 +112,20 @@ export default function GuideBasicsPage() {
             <p className="text-xs sm:text-sm text-[var(--secondary)]">
               如果您不希望每次选中文本都自动弹窗，可在设置中关闭「划选自动触发」，转为纯被动模式：划选文字后按下快捷键（默认 <code>Ctrl+Alt+Q</code>）即刻唤醒动作栏。
             </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">工具条进阶交互</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+            <h3 className="font-bold text-[var(--foreground)]">多级子菜单与右键展开</h3>
+            <p className="text-[var(--secondary)]">悬停文件夹或子菜单扩展可横向逐层展开（最多 4 层）。同时带有主动作和子菜单的按钮，左键直接执行主动作、右键打开子菜单。</p>
+          </div>
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+            <h3 className="font-bold text-[var(--foreground)]">预览气泡与随时取消</h3>
+            <p className="text-[var(--secondary)]">脚本或 AI 流式输出运行中，再次点击正在旋转的按钮可立即取消。文本预览气泡支持点击粘贴，图片 / SVG 气泡支持一键复制（保留 GIF 动图）。</p>
           </div>
         </div>
       </div>

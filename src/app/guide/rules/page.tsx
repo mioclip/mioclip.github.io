@@ -30,10 +30,10 @@ export default function GuideRulesPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 border-b border-[var(--border)] pb-2">
             <Sparkles className="text-[var(--accent)]" size={20} />
-            <h2 className="text-xl font-bold text-[var(--foreground)]">1. Rule Subscriptions (`规则订阅`)</h2>
+            <h2 className="text-xl font-bold text-[var(--foreground)]">1. Rule Subscriptions</h2>
           </div>
           <p className="text-xs sm:text-sm text-[var(--secondary)]">
-            MioClip comes pre-subscribed to the official ruleset (<code>mioclip/mioclip-rules</code>) and checks for updates automatically on startup via ETag caching.
+            MioClip comes pre-subscribed to the official ruleset (<code>mioclip/mioclip-rules</code>) and checks for updates automatically on startup via ETag caching — including remote-desktop silencing, Office/WPS tweaks, and safe <strong>Windows Terminal / TUI</strong> capture (<code>Ctrl+Shift+C</code> so running commands aren&apos;t interrupted).
           </p>
           <div className="grid sm:grid-cols-2 gap-3 text-xs">
             <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
@@ -47,7 +47,7 @@ export default function GuideRulesPage() {
           </div>
           <div className="text-xs">
             <Link href={getLocalizedHref("/dev/rules")} className="text-[var(--accent)] font-semibold hover:underline">
-              Learn how to create and publish your own rule subscription (`mioclip.rules/v1`) →
+              Learn how to create and publish your own rule subscription (<code>mioclip.rules/v1</code>) →
             </Link>
           </div>
         </div>
@@ -64,15 +64,15 @@ export default function GuideRulesPage() {
 
           <div className="grid sm:grid-cols-3 gap-3 text-xs">
             <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
-              <h3 className="font-bold text-[var(--foreground)]">Disabled (`完全静默`)</h3>
+              <h3 className="font-bold text-[var(--foreground)]">Disabled (Silent)</h3>
               <p className="text-[var(--secondary)]">Completely disables automatic selection, hold, and double-click triggers (ideal for remote desktop or full-screen games).</p>
             </div>
             <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
-              <h3 className="font-bold text-[var(--foreground)]">Non-invasive (`无感取词`)</h3>
+              <h3 className="font-bold text-[var(--foreground)]">Non-invasive (UIA Only)</h3>
               <p className="text-[var(--secondary)]">Reads selections purely via UI Automation without ever injecting automatic Ctrl+C keystrokes on mouse release.</p>
             </div>
             <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
-              <h3 className="font-bold text-[var(--foreground)]">Clipboard (`剪贴板增强`)</h3>
+              <h3 className="font-bold text-[var(--foreground)]">Clipboard Fallback</h3>
               <p className="text-[var(--secondary)]">Forces clipboard copy fallback when UI Automation yields nothing, even with non-standard cursors.</p>
             </div>
           </div>
@@ -210,7 +210,7 @@ export default function GuideRulesPage() {
             <h2 className="text-xl font-bold text-[var(--foreground)]">1. 规则订阅源 (Subscriptions)</h2>
           </div>
           <p className="text-xs sm:text-sm text-[var(--secondary)]">
-            MioClip 默认内置并开启官方规则订阅（<code>mioclip/mioclip-rules</code>），每次启动自动通过 ETag 条件请求静默同步最新适配（例如远程控制静默、Office / WPS 深度适配、SSH 终端快捷方式等）。
+            MioClip 默认内置并开启官方规则订阅（<code>mioclip/mioclip-rules</code>），每次启动自动通过 ETag 条件请求静默同步最新适配（例如远程控制静默、Office / WPS 深度适配、Windows Terminal / SSH / TUI 终端改用 <code>Ctrl+Shift+C</code> 防中断等）。
           </p>
           <div className="grid sm:grid-cols-2 gap-3 text-xs">
             <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
@@ -224,7 +224,7 @@ export default function GuideRulesPage() {
           </div>
           <div className="text-xs">
             <Link href={getLocalizedHref("/dev/rules")} className="text-[var(--accent)] font-semibold hover:underline">
-              开发者手册：查看如何编写、测试并发布你自己的订阅规则集 (`mioclip.rules/v1`) →
+              开发者手册：查看如何编写、测试并发布你自己的订阅规则集（<code>mioclip.rules/v1</code>）→
             </Link>
           </div>
         </div>

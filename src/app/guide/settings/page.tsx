@@ -83,7 +83,7 @@ export default function GuideSettingsPage() {
               <ul className="list-disc pl-5 text-xs text-[var(--secondary)] space-y-1">
                 <li><strong>Root (synced / backed up):</strong> <code>settings.json</code> (language, behavior, OS-bucketed <code>app rules</code>, cross-platform <code>excluded urls</code>, extension order/icons/sources, and non-path/non-secret options), <code>rule_subscriptions.json</code>, <code>rules\</code> (locally imported rule packs), and <code>extensions\</code>.</li>
                 <li><strong><code>local\locals.json</code> (device-only):</strong> theme, accent, window material, <code>ui scale</code>, <code>bar size</code>, <code>bar offset</code>, <code>bar offset x</code> (auto-migrated from pre-0.3.0 <code>settings.json</code>), hotkey, startup/silent launch, update mirror preference, cloud sync provider tab, and <code>path</code> extension options.</li>
-                <li><strong><code>local\secrets.json</code> (opt-in):</strong> extension API keys (<code>secret</code> options). Included or cleared during backup/restore only when <em>Include extension secrets</em> is enabled.</li>
+                <li><strong><code>local\secrets.json</code> (opt-in):</strong> extension API keys (<code>secret</code> options), encrypted at rest with <strong>Windows DPAPI (v0.4.0+)</strong> on Windows (auto-migrated from plaintext). Included or cleared during backup/restore only when <em>Include extension secrets</em> is enabled.</li>
                 <li><strong>Other <code>local\</code> files (never backed up):</strong> <code>cloud_sync.json</code>, <code>stats.json</code>, <code>mioclip.log</code>, <code>icon-cache\</code> (Iconify online icon cache), and <code>rules_cache\</code> (online subscription cache).</li>
               </ul>
             </div>
@@ -186,7 +186,7 @@ export default function GuideSettingsPage() {
             <ul className="list-disc pl-5 text-xs text-[var(--secondary)] space-y-1">
               <li><strong>根目录（随备份/同步）：</strong><code>settings.json</code>（语言、行为、按系统分桶的 <code>app rules</code>、跨平台 <code>excluded urls</code>、扩展排序/图标/来源及普通扩展参数）、<code>rule_subscriptions.json</code>、<code>rules\</code>（本地导入的规则包）和 <code>extensions\</code>。</li>
               <li><strong><code>local\locals.json</code>（仅本机，永不进备份）：</strong>主题、强调色、窗口材质、<code>ui scale</code>、<code>bar size</code>、<code>bar offset</code>、<code>bar offset x</code>（自动从 v0.2.0 及更早版本的 <code>settings.json</code> 一次性迁移）、全局热键、开机/静默启动、更新源、云同步页签及 <code>path</code> 类型扩展参数。</li>
-              <li><strong><code>local\secrets.json</code>（按需同步）：</strong>独立存放 <code>secret</code> 类型扩展密钥，仅在勾选“包含扩展密钥”时打包/恢复或清空。</li>
+              <li><strong><code>local\secrets.json</code>（按需同步）：</strong>独立存放 <code>secret</code> 类型扩展密钥，Windows 下自 <strong>v0.4.0+</strong> 起使用 <strong>Windows DPAPI</strong> 加密存储（旧明文自动无感迁移），仅在勾选“包含扩展密钥”时打包/恢复或清空。</li>
               <li><strong>其余 <code>local\</code> 文件（永不进备份）：</strong><code>cloud_sync.json</code>、<code>stats.json</code>、<code>mioclip.log</code>、<code>icon-cache\</code>（Iconify 在线图标磁盘缓存）与 <code>rules_cache\</code>（在线订阅缓存）。</li>
             </ul>
           </div>

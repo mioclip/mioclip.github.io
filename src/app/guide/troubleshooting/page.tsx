@@ -22,14 +22,28 @@ export default function GuideTroubleshootingPage() {
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <h3 className="font-bold text-[var(--foreground)] text-base">Q: Why does the action bar not popup in some specific applications?</h3>
             <p className="text-xs sm:text-sm text-[var(--secondary)] leading-relaxed">
-              A: For elevated/admin programs (e.g. Task Manager, Registry Editor), standard user processes cannot query UI elements due to Windows UIPI security rules. Run MioClip as Administrator if you need support in elevated windows.
+              A: First check <strong>Rules → Subscriptions / Apps / Websites</strong> in case a silent rule matched that app or URL (you can still press the global hotkey, default <code>Ctrl+Alt+Q</code>, to trigger on demand). Also, for elevated/admin programs (e.g. Task Manager, Registry Editor), Windows UIPI prevents non-admin processes from reading their UI — run MioClip as Administrator if you need support there.
             </p>
           </div>
 
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <h3 className="font-bold text-[var(--foreground)] text-base">Q: How do I completely uninstall an extension?</h3>
             <p className="text-xs sm:text-sm text-[var(--secondary)] leading-relaxed">
-              A: Open MioClip Settings, click &quot;Open Extensions Folder&quot;, and delete the corresponding <code>.mioclipext</code> folder to remove it completely.
+              A: Open MioClip <strong>Extensions</strong>, select the extension, and click the <strong>Delete (trash) button</strong> to uninstall it and clean up its saved options/update source automatically. You can also delete its <code>.mioclipext</code> folder manually via &quot;Open Extensions Folder&quot;.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+            <h3 className="font-bold text-[var(--foreground)] text-base">Q: Does selecting text in Windows Terminal / SSH interrupt running commands?</h3>
+            <p className="text-xs sm:text-sm text-[var(--secondary)] leading-relaxed">
+              A: No. The official ruleset adapts Windows Terminal and common SSH/TUI tools to use <code>Ctrl+Shift+C</code> (or terminal-native shortcuts) instead of <code>Ctrl+C</code>. Click <strong>Sync Rules</strong> under <strong>Rules → Subscriptions</strong> to make sure you have the latest definitions.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+            <h3 className="font-bold text-[var(--foreground)] text-base">Q: An extension says it requires a newer MioClip version, or online updates are slow?</h3>
+            <p className="text-xs sm:text-sm text-[var(--secondary)] leading-relaxed">
+              A: Open <strong>Settings → About</strong> to update MioClip to the latest release (v0.4.0+ is required for <code>showImage</code>, <code>openPath</code>, <code>file</code>/<code>folder</code> requirements, and streaming AI). If GitHub downloads are slow, switch the update route between <strong>Mirror</strong> and <strong>Official</strong>.
             </p>
           </div>
 
@@ -68,14 +82,28 @@ export default function GuideTroubleshootingPage() {
         <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
           <h3 className="font-bold text-[var(--foreground)] text-base">Q: 在某些特定程序中划词没有弹出动作栏？</h3>
           <p className="text-xs sm:text-sm text-[var(--secondary)] leading-relaxed">
-            A: 针对部分以管理员权限运行的程序（如任务管理器、注册表编辑器），普通权限进程无法读取其 UI 元素。如果需要在此类窗口中使用，请以管理员身份运行 MioClip。
+            A: 请先检查 <strong>规则 → 订阅 / 应用 / 网址</strong> 中是否命中了静默规则（此时仍可用全局快捷键默认 <code>Ctrl+Alt+Q</code> 手动唤醒）。另外针对以管理员权限运行的程序（如任务管理器、注册表编辑器），普通权限进程无法读取其 UI 元素，如需支持请以管理员身份运行 MioClip。
           </p>
         </div>
 
         <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
           <h3 className="font-bold text-[var(--foreground)] text-base">Q: 如何完全卸载某个不需要的扩展？</h3>
           <p className="text-xs sm:text-sm text-[var(--secondary)] leading-relaxed">
-            A: 打开 MioClip 设置窗口，点击「打开扩展文件夹」，直接删除对应的 <code>.mioclipext</code> 文件夹即可完全移除。
+            A: 在 MioClip <strong>扩展</strong> 列表中直接点击该扩展的<strong>删除（垃圾桶）按钮</strong>即可安全卸载并自动清理关联配置与更新源；也可以点击「打开扩展文件夹」手动删除对应的 <code>.mioclipext</code> 文件夹。
+          </p>
+        </div>
+
+        <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+          <h3 className="font-bold text-[var(--foreground)] text-base">Q: 在 Windows Terminal 或 SSH 终端里划词会误发 Ctrl+C 打断命令吗？</h3>
+          <p className="text-xs sm:text-sm text-[var(--secondary)] leading-relaxed">
+            A: 不会。官方规则订阅已为 Windows Terminal 及常见 SSH / TUI 工具适配了 <code>Ctrl+Shift+C</code> 等安全快捷键。在 <strong>规则 → 订阅</strong> 中点一下「同步规则」即可获取最新适配。
+          </p>
+        </div>
+
+        <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+          <h3 className="font-bold text-[var(--foreground)] text-base">Q: 提示扩展需要更高版本 MioClip，或检查更新较慢怎么办？</h3>
+          <p className="text-xs sm:text-sm text-[var(--secondary)] leading-relaxed">
+            A: 请前往 <strong>常规设置 → 关于</strong> 升级客户端（原生图片气泡、本地路径识别、流式 AI 扩展需要 v0.4.0 及以上）。若直连 GitHub 较慢，可切换镜像加速源后再试。
           </p>
         </div>
 

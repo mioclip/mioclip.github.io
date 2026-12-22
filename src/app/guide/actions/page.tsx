@@ -9,20 +9,22 @@ export default function GuideActionsPage() {
 
   const actions = lang === "en"
     ? [
-        { title: "Copy", desc: "Copy selected text to Windows clipboard." },
-        { title: "Cut", desc: "Cut selected text to clipboard and remove from input (requires editable area)." },
-        { title: "Paste", desc: "Paste current clipboard content to replace selection." },
         { title: "Open Link", desc: "Automatically lights up when selection is a valid URL, opening in default browser." },
-        { title: "Trim Whitespace", desc: "Removes extra leading and trailing whitespace/newlines from selection." },
-        { title: "Select All", desc: "Provides a quick select-all shortcut in the hold-to-paste menu." },
+        { title: "Search", desc: "Search selected text with your chosen engine (Bing, Google, Baidu, or DuckDuckGo)." },
+        { title: "Cut", desc: "Cut selected text to clipboard and remove from input (requires editable area)." },
+        { title: "Copy", desc: "Copy selected text to Windows clipboard." },
+        { title: "Paste", desc: "Paste current clipboard content to replace selection (or at caret on hold)." },
+        { title: "Uppercase", desc: "Convert selected text to UPPERCASE and paste back in place." },
+        { title: "Lowercase", desc: "Convert selected text to lowercase and paste back in place." },
       ]
     : [
-        { title: "复制 (Copy)", desc: "将选中的纯文本复制到 Windows 系统剪贴板。" },
+        { title: "打开链接 (Open Link)", desc: "当选区为合法 HTTP/HTTPS 链接时自动亮起，使用系统默认浏览器打开。" },
+        { title: "搜索 (Search)", desc: "使用自选搜索引擎（Bing / Google / 百度 / DuckDuckGo）搜索选中文本。" },
         { title: "剪切 (Cut)", desc: "剪切选中文本到剪贴板并从源文本区域移除（需目标输入框可编辑）。" },
-        { title: "粘贴 (Paste)", desc: "将剪贴板当前内容直接粘贴替换选区。" },
-        { title: "打开网址 (Open Link)", desc: "当选区为合法 HTTP/HTTPS 链接时智能亮起，使用系统默认浏览器秒级打开。" },
-        { title: "去除首尾空格 (Trim)", desc: "消除选中文本两端多余的空格与换行符并替换粘贴。" },
-        { title: "全选 (Select All)", desc: "在长按空白区域呼出的粘贴菜单中提供全选当前文档快捷操作。" },
+        { title: "复制 (Copy)", desc: "将选中的文本复制到系统剪贴板。" },
+        { title: "粘贴 (Paste)", desc: "将剪贴板当前内容直接粘贴替换选区（长按空白输入框亦可呼出）。" },
+        { title: "大写 (Uppercase)", desc: "将选中文本转换为全大写并原地替换粘贴。" },
+        { title: "小写 (Lowercase)", desc: "将选中文本转换为全小写并原地替换粘贴。" },
       ];
 
   return (

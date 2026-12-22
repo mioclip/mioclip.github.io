@@ -134,6 +134,12 @@ const categoryMap = {
   'com.mioclip.extension.copy-as-markdown': 'text_tools',
   'com.mioclip.extension.large-type': 'text_tools',
   'com.mioclip.extension.latex-to-mathml': 'text_tools',
+  'com.mioclip.extension.preview-image': 'text_tools',
+  'com.mioclip.extension.pangu-spacing': 'text_tools',
+  'com.mioclip.extension.make-link': 'text_tools',
+  'com.mioclip.extension.quick-generators': 'text_tools',
+  'com.mioclip.extension.table-to-markdown': 'text_tools',
+  'com.mioclip.extension.timezone-convert': 'text_tools',
 
   // Developer
   'com.mioclip.extension.calculate': 'developer',
@@ -160,6 +166,10 @@ const categoryMap = {
   'com.mioclip.extension.json-tailor': 'developer',
   'com.mioclip.extension.qr-code': 'developer',
   'com.amadeus.extension.py-dict-to-json': 'developer',
+  'com.mioclip.extension.barcode': 'developer',
+  'com.mioclip.extension.cron-explain': 'developer',
+  'com.mioclip.extension.subnet-calc': 'developer',
+  'com.mioclip.extension.json-convert': 'developer',
 
   // Shopping & Media & Notes & Location
   'com.mioclip.extension.jd-search': 'shopping',
@@ -182,6 +192,7 @@ const categoryMap = {
   'com.mioclip.extension.upnote': 'shopping',
   'com.mioclip.extension.readwise': 'shopping',
   'com.mioclip.extension.instapaper': 'shopping',
+  'com.mioclip.extension.currency-convert': 'shopping',
 };
 
 function actionUsesJs(act) {

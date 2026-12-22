@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Download, Sparkles, FolderDown, ArrowRight, ArrowLeft, Zap } from "lucide-react";
+import { Download, Sparkles, FolderDown, ArrowRight, ArrowLeft, Zap, Link2 } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageContext";
 
 export default function GuideExtensionsPage() {
@@ -19,28 +19,28 @@ export default function GuideExtensionsPage() {
         </div>
 
         <div className="space-y-6">
-          <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">Four Installation Methods</h2>
+          <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">Five Installation Methods (Recommended Order)</h2>
 
           <div className="space-y-4">
             {/* Method 1 */}
             <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <div className="flex items-center gap-2 text-[var(--foreground)] font-bold text-base">
                 <Zap size={18} className="text-amber-400" />
-                <span>Method 1: One-Click Web Install (URL Scheme: <code>mioclip://</code>) — Recommended</span>
+                <span>Method 1: One-Click Web Install (<code>mioclip://</code>) — Most Recommended</span>
               </div>
               <p className="text-xs sm:text-sm text-[var(--secondary)]">
-                Click <strong>&quot;One-Click Install&quot;</strong> in the Extension Hub. Your browser launches MioClip, which downloads and installs the extension while <strong>automatically binding the URL as its update source</strong> for seamless background updates.
+                Click <strong>&quot;One-Click Install&quot;</strong> in the Extension Hub. Your browser launches MioClip, downloads and installs the extension, and <strong>automatically binds the URL as its update source</strong> so future releases can be checked and updated in one click.
               </p>
             </div>
 
             {/* Method 2 */}
             <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <div className="flex items-center gap-2 text-[var(--foreground)] font-bold text-base">
-                <Download size={18} className="text-[var(--accent)]" />
-                <span>Method 2: Offline Package (.mioclipextz)</span>
+                <Link2 size={18} className="text-[var(--accent)]" />
+                <span>Method 2: Install from Online URL (In-App) — Recommended</span>
               </div>
               <p className="text-xs sm:text-sm text-[var(--secondary)]">
-                Download the <code>.mioclipextz</code> archive file. Double-click it (associated with MioClip) or drag it into MioClip to complete installation.
+                Prefer pasting an HTTPS link (<code>.mioclipextz</code> or <code>Config.yaml</code>) directly inside <strong>Extensions → Install from URL</strong> over downloading an offline archive. It also binds the update source automatically for seamless upgrades without cluttering your Downloads folder.
               </p>
             </div>
 
@@ -58,8 +58,19 @@ export default function GuideExtensionsPage() {
             {/* Method 4 */}
             <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <div className="flex items-center gap-2 text-[var(--foreground)] font-bold text-base">
+                <Download size={18} className="text-[var(--secondary)]" />
+                <span>Method 4: Offline Package (.mioclipextz)</span>
+              </div>
+              <p className="text-xs sm:text-sm text-[var(--secondary)]">
+                Best for offline or air-gapped environments. Download the <code>.mioclipextz</code> archive and double-click it (or drag it into MioClip). Note: offline installs do not bind a cloud update URL.
+              </p>
+            </div>
+
+            {/* Method 5 */}
+            <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+              <div className="flex items-center gap-2 text-[var(--foreground)] font-bold text-base">
                 <FolderDown size={18} className="text-[var(--secondary)]" />
-                <span>Method 4: Developer Folder Mode (.mioclipext)</span>
+                <span>Method 5: Developer Folder Mode (.mioclipext)</span>
               </div>
               <p className="text-xs sm:text-sm text-[var(--secondary)]">
                 Create a <code>MyTool.mioclipext</code> directory under <code>%LOCALAPPDATA%\com.unifan.mioclip\extensions\</code> with a <code>Config.yaml</code> for live local debugging.
@@ -87,6 +98,10 @@ export default function GuideExtensionsPage() {
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
               <h3 className="font-bold text-[var(--foreground)] text-sm">Source Viewer, Duplicate &amp; Built-in Cut</h3>
               <p className="text-xs text-[var(--secondary)]">Inspect extension source files (with one-click <em>Copy as Snippet</em>), duplicate extensions to tweak locally, and use the built-in <strong>Cut</strong> action in editable fields. Incompatible <code>mioclip version</code> packages show an upgrade prompt dialog.</p>
+            </div>
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1 sm:col-span-2">
+              <h3 className="font-bold text-[var(--foreground)] text-sm">New in v0.4.0: Native Image Bubbles, Path Detection &amp; Streaming AI</h3>
+              <p className="text-xs text-[var(--secondary)]">Extensions can now render inline <code>&lt;svg&gt;</code>, <code>data:image/...</code>, and local image files (≤ 4096×4096) in native preview bubbles with one-click copy (preserving GIF animation), recognize local files/folders separately (<code>file</code> / <code>folder</code> requirements + <code>openPath</code>), and stream AI responses live. Community extensions also display clickable author attribution badges on the store.</p>
             </div>
           </div>
         </div>
@@ -144,28 +159,28 @@ export default function GuideExtensionsPage() {
       </div>
 
       <div className="space-y-6">
-        <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">四种安装方式</h2>
+        <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">五种安装方式（按推荐顺序）</h2>
 
         <div className="space-y-4">
           {/* Method 1: URL Scheme */}
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <div className="flex items-center gap-2 text-[var(--foreground)] font-bold text-base">
               <Zap size={18} className="text-amber-400" />
-              <span>方式一：网页一键安装 (URL Scheme: <code>mioclip://</code>) —— 最推荐</span>
+              <span>方式一：网页一键安装 (<code>mioclip://</code>) —— 最推荐</span>
             </div>
             <p className="text-xs sm:text-sm text-[var(--secondary)]">
-              在官网扩展中心点击 <strong>「一键安装」</strong> 按钮，浏览器会自动唤起本地 MioClip 客户端，自动从远程 URL 下载并安装扩展，同时<strong>自动将该 URL 绑定为更新源</strong>，后续有新版时支持一键检测与无感静默更新！
+              在官网扩展中心点击 <strong>「一键安装」</strong> 按钮，浏览器会自动唤起本地 MioClip 客户端，从远程 URL 下载并安装扩展，同时<strong>自动将该 URL 绑定为更新源</strong>，后续有新版时支持一键检测与升级。
             </p>
           </div>
 
-          {/* Method 2: Package Download */}
+          {/* Method 2: Online URL inside app */}
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <div className="flex items-center gap-2 text-[var(--foreground)] font-bold text-base">
-              <Download size={18} className="text-[var(--accent)]" />
-              <span>方式二：下载离线扩展包 (.mioclipextz)</span>
+              <Link2 size={18} className="text-[var(--accent)]" />
+              <span>方式二：客户端内在线链接安装 —— 推荐（优于下载离线包）</span>
             </div>
             <p className="text-xs sm:text-sm text-[var(--secondary)]">
-              在扩展中心下载 <code>.mioclipextz</code> 归档文件。双击该文件（已与 MioClip 自动关联）或直接拖入 MioClip 窗口即可完成安装。
+              拿到第三方扩展的 HTTPS 直链（<code>.mioclipextz</code> 或 <code>Config.yaml</code>）后，建议直接在客户端 <strong>「扩展 → 通过链接安装」</strong> 中粘贴安装。相比手动下载离线包，在线链接会<strong>自动绑定更新源</strong>，无需占用下载目录，后续更新更省心。
             </p>
           </div>
 
@@ -180,11 +195,22 @@ export default function GuideExtensionsPage() {
             </p>
           </div>
 
-          {/* Method 4: Manual Folder */}
+          {/* Method 4: Package Download */}
+          <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+            <div className="flex items-center gap-2 text-[var(--foreground)] font-bold text-base">
+              <Download size={18} className="text-[var(--secondary)]" />
+              <span>方式四：下载离线扩展包 (.mioclipextz)</span>
+            </div>
+            <p className="text-xs sm:text-sm text-[var(--secondary)]">
+              仅适合离线或无外网环境。下载 <code>.mioclipextz</code> 归档文件后双击（已与 MioClip 自动关联）或拖入 MioClip 窗口即可安装。注意：离线安装不会绑定在线更新源。
+            </p>
+          </div>
+
+          {/* Method 5: Manual Folder */}
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <div className="flex items-center gap-2 text-[var(--foreground)] font-bold text-base">
               <FolderDown size={18} className="text-[var(--secondary)]" />
-              <span>方式四：开发者手动目录模式 (.mioclipext)</span>
+              <span>方式五：开发者手动目录模式 (.mioclipext)</span>
             </div>
             <p className="text-xs sm:text-sm text-[var(--secondary)]">
               在系统扩展目录 <code>%LOCALAPPDATA%\com.unifan.mioclip\extensions\</code> 下新建 <code>MyTool.mioclipext</code> 文件夹并放置 <code>Config.yaml</code> 即可进行实时本地调试。
@@ -212,6 +238,10 @@ export default function GuideExtensionsPage() {
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
             <h3 className="font-bold text-[var(--foreground)] text-sm">查看源码、创建副本与内置剪切</h3>
             <p className="text-xs text-[var(--secondary)]">扩展详情支持查看源码（含一键「复制为 Snippet」）、创建本地副本、点击选项描述中的超链接，并内置可编辑区<strong>剪切（Cut）</strong>动作；若安装包的 <code>mioclip version</code> 高于当前应用将弹出升级提示框。</p>
+          </div>
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1 sm:col-span-2">
+            <h3 className="font-bold text-[var(--foreground)] text-sm">v0.4.0 新能力：原生图片气泡、本地路径识别与 AI 流式输出</h3>
+            <p className="text-xs text-[var(--secondary)]">扩展现已支持在原生气泡中预览内联 <code>&lt;svg&gt;</code>、<code>data:image/...</code> 及本地图片（≤ 4096×4096）并一键复制（保留 GIF 动图）；支持单独识别本地文件与目录（<code>file</code> / <code>folder</code> 门禁 + <code>openPath</code>）；支持 AI 实时流式刷新气泡。官网扩展中心亦已上线「作者精选」与社区作者署名标签。</p>
           </div>
         </div>
       </div>
