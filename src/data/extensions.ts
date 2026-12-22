@@ -91,6 +91,7 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.kagi-translate": "KagiTranslate",
   "com.mioclip.extension.large-type": "LargeType",
   "com.mioclip.extension.latex-to-mathml": "LatexToMathML",
+  "com.mioclip.extension.lertaro-search": "LertaroSearch",
   "com.mioclip.extension.link-cleaner": "LinkCleaner",
   "com.mioclip.extension.listary-search": "ListarySearch",
   "com.mioclip.extension.logseq": "Logseq",
@@ -1214,6 +1215,22 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     optionsCount: 1,
     type: "js",
     configYaml: "name:\n  en: LaTeX to MathML\n  zh-CN: LaTeX 转 MathML\nidentifier: com.mioclip.extension.latex-to-mathml\nversion: \"1.0.0\"\nicon: sigma\ndescription:\n  en: Convert LaTeX math formulas into standard MathML markup that pastes directly into Microsoft Word, LibreOffice, or HTML documents.\n  zh-CN: 将选中的 LaTeX 数学公式转换为标准 MathML 代码，可直接粘贴进 Word、LibreOffice 或网页文档渲染。\n\noptions:\n  - identifier: mode\n    label:\n      en: Result Action\n      zh-CN: 结果处理方式\n    type: multiple\n    values: [copy, paste]\n    value labels: [\"复制到剪贴板\", \"直接粘贴替换\"]\n    default value: copy\n\nactions:\n  - identifier: latex_to_mathml\n    title:\n      en: LaTeX → MathML\n      zh-CN: 转 MathML\n    icon: sigma\n    requirements: [text]\n    javascript file: main.js"
+  },
+  {
+    id: "com.mioclip.extension.lertaro-search",
+    version: "1.0.0",
+    minAppVersion: "0.3.0",
+    name: "Lertaro Search",
+    nameZh: "Lertaro 搜索",
+    nameEn: "Lertaro Search",
+    category: "search_ai",
+    icon: "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9.5\" cy=\"9.5\" r=\"5.5\"/><path d=\"M13.2 13.8 18 20.5\"/><path d=\"M14 4h7\"/><path d=\"M16.5 8h4\"/><path d=\"M16 12h3\"/></svg>",
+    description: "Search selected text locally with Lertaro via lertaro:// URL scheme (Windows).",
+    descriptionZh: "通过 lertaro:// 协议唤起 Lertaro 并直接填入选中文本进行本地搜索（仅 Windows）。",
+    hasOptions: true,
+    optionsCount: 1,
+    type: "js",
+    configYaml: "name:\n  en: Lertaro Search\n  zh-CN: Lertaro 搜索\ndescription:\n  en: Search selected text locally with Lertaro via lertaro:// URL scheme (Windows).\n  zh-CN: 通过 lertaro:// 协议唤起 Lertaro 并直接填入选中文本进行本地搜索（仅 Windows）。\nversion: \"1.0.0\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.lertaro-search\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9.5\" cy=\"9.5\" r=\"5.5\"/><path d=\"M13.2 13.8 18 20.5\"/><path d=\"M14 4h7\"/><path d=\"M16.5 8h4\"/><path d=\"M16 12h3\"/></svg>'\nplatforms: [windows]\n\noptions:\n  - identifier: window_mode\n    label:\n      en: Window Mode\n      zh-CN: 唤起窗口\n    description:\n      en: Open Lertaro's floating Quick Search bar or the full search window.\n      zh-CN: 选择唤起 Lertaro 快速搜索窗口，或大尺寸完整搜索主窗口。\n    type: multiple\n    values: [\"search\", \"fullsearch\"]\n    value labels: [\"快速搜索窗口 / Quick Search\", \"完整搜索窗口 / Full Search\"]\n    default value: \"search\"\n\nactions:\n  - title:\n      en: Lertaro Search\n      zh-CN: Lertaro 搜索\n    javascript: |\n      const text = (mioclip.input.text || \"\").replace(/\\r?\\n/g, \" \").trim();\n      if (!text) return;\n\n      const mode = mioclip.options.window_mode === \"fullsearch\" ? \"fullsearch\" : \"search\";\n      const url = `lertaro://${mode}/${encodeURIComponent(text)}`;\n      if (url.length > 32767) {\n        mioclip.showFailure(\"选中的搜索内容过长，超出 lertaro:// 协议长度限制\");\n        return;\n      }\n\n      const ok = mioclip.openUrl(url);\n      if (!ok) {\n        mioclip.showFailure(\"无法唤起 Lertaro，请确认已安装并至少运行过一次 Lertaro\");\n      }\n    requirements: [text]"
   },
   {
     id: "com.mioclip.extension.link-cleaner",
