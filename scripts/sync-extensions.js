@@ -163,6 +163,7 @@ const categoryMap = {
   'com.mioclip.extension.jwt-decoder': 'developer',
   'com.mioclip.extension.json-tailor': 'developer',
   'com.mioclip.extension.qr-code': 'developer',
+  'com.amadeus.extension.py-dict-to-json': 'developer',
 
   // Shopping & Media & Notes & Location
   'com.mioclip.extension.jd-search': 'shopping',
