@@ -36,8 +36,8 @@ export default function DevAiSkillPage() {
     {
       title: lang === "en" ? "GitHub Commit Quick Opener" : "GitHub Commit 跳转与提取",
       prompt: lang === "en"
-        ? "Create a MioClip URL extension that triggers only when a 7+ character git commit hash (hexadecimal) is selected, opening https://github.com/my-org/my-repo/commit/{text} in the browser."
-        : "帮我写一个 MioClip 扩展：通过正则仅匹配 7 位以上的 Git Commit Hash（十六进制字符），点击后在默认浏览器中打开对应 GitHub 仓库的提交记录页面。"
+        ? "Create a MioClip URL extension using an anchored regex (^\\s*([0-9a-fA-F]{7,40})\\s*$) that triggers only when the entire selection is a 7-40 character git commit hash, opening https://github.com/my-org/my-repo/commit/{text} in the browser."
+        : "帮我写一个 MioClip 扩展：使用带 ^...$ 锚定的正则（^\\s*([0-9a-fA-F]{7,40})\\s*$）仅在整段选区为 7-40 位 Git Commit Hash 时显示（避免长文本误触发），点击后在默认浏览器打开对应 GitHub 提交页面。"
     },
     {
       title: lang === "en" ? "Snake Case & Camel Case Converter" : "代码命名风格转换器 (snake_case)",
@@ -68,6 +68,18 @@ export default function DevAiSkillPage() {
       prompt: lang === "en"
         ? "Create a MioClip extension (mioclip version: 0.3.0) with iconify:<prefix>:<name> icons, a boolean collapse_menu option bound via submenu option, auto unwrap: true, a separator, and 3 text-wrapping actions (Bold, Inline Code, Quote)."
         : "帮我写一个 MioClip 扩展（mioclip version: 0.3.0）：使用 iconify:<prefix>:<name> 在线图标、添加 collapse_menu 布尔选项并通过 submenu option 切换折叠/平铺、启用 auto unwrap: true，并在子菜单中放入分隔线和加粗/行内代码/引用 3 个文本包裹动作。"
+    },
+    {
+      title: lang === "en" ? "Local Path Opener & Native Image Bubble (v0.4.0+)" : "本地路径打开与原生图片气泡 (v0.4.0+)",
+      prompt: lang === "en"
+        ? "Create a MioClip extension (mioclip version: 0.4.0) with three actions: open directories (requirements: [folder], mioclip.openPath(p, { reveal: true })), reveal files (requirements: [file], openPath with reveal: true), and preview selected image paths (requirements: [file], regex matching png/jpg/webp/gif/svg, mioclip.showImage)."
+        : "帮我写一个 MioClip 扩展（mioclip version: 0.4.0）：包含 3 个动作——识别本地目录并打开（requirements: [folder] + mioclip.openPath(..., { reveal: true })）、识别本地文件并定位（requirements: [file]）、以及选中图片文件路径时用 mioclip.showImage 在原生气泡预览。"
+    },
+    {
+      title: lang === "en" ? "Streaming AI Assistant with SSE onChunk (v0.4.0+)" : "AI 实时流式输出扩展 (onChunk, v0.4.0+)",
+      prompt: lang === "en"
+        ? "Create a MioClip extension (mioclip version: 0.4.0) that sends selected text to an OpenAI-compatible API with stream: true, parses SSE lines inside mioclip.fetch(..., { onChunk }), and updates the floating bubble live via mioclip.showText(acc, { preview: true })."
+        : "帮我写一个 MioClip 扩展（mioclip version: 0.4.0）：调用 OpenAI 兼容接口（stream: true），通过 mioclip.fetch 的 onChunk 回调逐行解析 SSE 响应，并用 mioclip.showText(acc, { preview: true }) 实时流式刷新气泡内容。"
     }
   ];
 

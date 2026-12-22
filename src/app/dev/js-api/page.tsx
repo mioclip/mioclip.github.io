@@ -86,6 +86,16 @@ export default function DevJsApiPage() {
                   <td className="py-3 px-3">Opens the specified URL in the default system browser.</td>
                 </tr>
                 <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.openPath(path, opts?)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                  <td className="py-3 px-3"><strong>v0.4.0+</strong> — Opens a local file with its default app; pass <code>&#123; reveal: true &#125;</code> to open a folder or highlight a file in Explorer/Finder.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showImage(src, opts?)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                  <td className="py-3 px-3"><strong>v0.4.0+</strong> — Displays an inline <code>&lt;svg&gt;</code>, <code>data:image/...</code> (PNG/JPEG/WebP/GIF), or local image file (≤ 4096×4096) in a native preview bubble with 1-click copy (preserves GIF animation). <code>opts</code>: <code>&#123; caption?, width?, height? &#125;</code>.</td>
+                </tr>
+                <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showText(text, opts?)</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                   <td className="py-3 px-3">Displays a floating bubble, centered large card (<code>&#123; style: &quot;large&quot; &#125;</code>), or clickable-paste preview (<code>&#123; preview: true &#125;</code>).</td>
@@ -138,7 +148,7 @@ export default function DevJsApiPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.fetch(url, opts)</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                  <td className="py-3 px-3">Performs async HTTP/HTTPS requests with custom timeout and body options.</td>
+                  <td className="py-3 px-3">Performs async HTTP/HTTPS requests with custom timeout, body, and <strong>v0.4.0+</strong> streaming <code>onChunk</code> callback support.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.process</td>
@@ -294,7 +304,8 @@ if (!proc.ok) {
   method?: "GET" | "POST" | "PUT" | "DELETE" | "HEAD",
   headers?: Record<string, string>,
   body?: string,
-  timeout?: number    // Milliseconds (default: 10000)
+  timeout?: number,   // Milliseconds (default: 10000)
+  onChunk?: (chunk: string) => boolean | void  // v0.4.0+ SSE streaming; return false to abort
 }): {
   status: number,
   statusText: string,
@@ -307,7 +318,7 @@ if (!proc.ok) {
 
             <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--accent)] space-y-3">
               <div>
-                <span className="text-[var(--secondary)]">// Example: Call Pot Desktop Local API</span>
+                <span className="text-[var(--secondary)]">// Example A: Call Pot Desktop Local API</span>
                 <pre>{`const text = mioclip.input.text.trim();
 const port = mioclip.options.port || "60828";
 const res = await mioclip.fetch(\`http://127.0.0.1:\${port}/api/translate\`, {
@@ -319,6 +330,33 @@ const res = await mioclip.fetch(\`http://127.0.0.1:\${port}/api/translate\`, {
 if (res.ok) {
   return res.json().result || "No translation";
 }`}</pre>
+              </div>
+              <div>
+                <span className="text-[var(--secondary)]">// Example B: v0.4.0+ Streaming AI (onChunk + preview bubble)</span>
+                <pre>{`let buf = "", acc = "";
+await mioclip.fetch(\`\${baseUrl}/chat/completions\`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json", Authorization: \`Bearer \${apiKey}\` },
+  body: JSON.stringify({ model, stream: true, messages }),
+  timeout: 60000,
+  onChunk: (chunk) => {
+    buf += chunk;
+    const lines = buf.split(/\\r?\\n/);
+    buf = lines.pop() || "";
+    for (const line of lines) {
+      if (!line.startsWith("data:")) continue;
+      const p = line.slice(5).trim();
+      if (!p || p === "[DONE]") continue;
+      const d = JSON.parse(p)?.choices?.[0]?.delta?.content;
+      if (d) { acc += d; mioclip.showText(acc, { preview: true }); }
+    }
+  }
+});`}</pre>
+              </div>
+              <div>
+                <span className="text-[var(--secondary)]">// Example C: v0.4.0+ Native image preview &amp; local path opener</span>
+                <pre>{`mioclip.showImage("<svg viewBox='0 0 100 100'>...</svg>", { caption: "QR", width: 260 });
+mioclip.openPath(mioclip.input.text, { reveal: true });`}</pre>
               </div>
             </div>
           </div>
@@ -458,6 +496,16 @@ if (res.ok) {
                 <td className="py-3 px-3">使用系统默认浏览器打开指定 URL。</td>
               </tr>
               <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.openPath(path, opts?)</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                <td className="py-3 px-3"><strong>v0.4.0+</strong> — 用默认应用打开本地文件；传入 <code>&#123; reveal: true &#125;</code> 时打开目录或在资源管理器/访达中定位文件。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showImage(src, opts?)</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                <td className="py-3 px-3"><strong>v0.4.0+</strong> — 在原生气泡中预览内联 <code>&lt;svg&gt;</code>、<code>data:image/...</code>（PNG/JPEG/WebP/GIF）或本地图片路径（≤ 4096×4096），支持一键复制（保留 GIF 动图）。<code>opts</code>: <code>&#123; caption?, width?, height? &#125;</code>。</td>
+              </tr>
+              <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showText(text, opts?)</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                 <td className="py-3 px-3">在工具条旁展示结果气泡、屏幕中央大字卡片（<code>&#123; style: &quot;large&quot; &#125;</code>）或可点击粘贴预览（<code>&#123; preview: true &#125;</code>）。</td>
@@ -510,7 +558,7 @@ if (res.ok) {
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.fetch(url, opts)</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                <td className="py-3 px-3">HTTP/HTTPS 网络与本地接口请求（支持 <code>await</code> 与自定义超时）。</td>
+                <td className="py-3 px-3">HTTP/HTTPS 网络与本地接口请求（支持 <code>await</code>、超时与 <strong>v0.4.0+</strong> 流式 <code>onChunk</code> 回调）。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.process</td>
@@ -671,7 +719,8 @@ if (!proc.ok) {
   method?: "GET" | "POST" | "PUT" | "DELETE" | "HEAD",
   headers?: Record<string, string>,
   body?: string,
-  timeout?: number    // 请求超时毫秒数 (默认 10000 即 10 秒)
+  timeout?: number,   // 请求超时毫秒数 (默认 10000 即 10 秒)
+  onChunk?: (chunk: string) => boolean | void  // v0.4.0+ 流式回调；返回 false 可中断流
 }): {
   status: number,     // HTTP 状态码 (200, 404, 500 等)
   statusText: string, // 状态文本 (如 "OK")
@@ -708,6 +757,35 @@ if (res.ok) {
   const data = res.json();
   return data.result || "无翻译结果";
 }`}</pre>
+            </div>
+
+            <div>
+              <span className="text-[var(--secondary)]">// 示例 C: v0.4.0+ AI 流式输出 (onChunk + 实时刷新气泡)</span>
+              <pre>{`let buf = "", acc = "";
+await mioclip.fetch(\`\${baseUrl}/chat/completions\`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json", Authorization: \`Bearer \${apiKey}\` },
+  body: JSON.stringify({ model, stream: true, messages }),
+  timeout: 60000,
+  onChunk: (chunk) => {
+    buf += chunk;
+    const lines = buf.split(/\\r?\\n/);
+    buf = lines.pop() || "";
+    for (const line of lines) {
+      if (!line.startsWith("data:")) continue;
+      const p = line.slice(5).trim();
+      if (!p || p === "[DONE]") continue;
+      const d = JSON.parse(p)?.choices?.[0]?.delta?.content;
+      if (d) { acc += d; mioclip.showText(acc, { preview: true }); }
+    }
+  }
+});`}</pre>
+            </div>
+
+            <div>
+              <span className="text-[var(--secondary)]">// 示例 D: v0.4.0+ 原生图片气泡与本地路径打开</span>
+              <pre>{`mioclip.showImage("<svg viewBox='0 0 100 100'>...</svg>", { caption: "QR", width: 260 });
+mioclip.openPath(mioclip.input.text, { reveal: true });`}</pre>
             </div>
           </div>
         </div>

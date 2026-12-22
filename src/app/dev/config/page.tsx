@@ -69,9 +69,14 @@ export default function DevConfigPage() {
                   <td className="py-3 px-3">Defines one or multiple selection actions. See Action Fields Reference below.</td>
                 </tr>
                 <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--accent)]">author</td>
+                  <td className="py-3 px-3">String / Object</td>
+                  <td className="py-3 px-3">Community contributor attribution shown on the official Extensions Store, e.g. <code>&#123; name: &quot;YourName&quot;, url: &quot;https://github.com/YourName&quot; &#125;</code>.</td>
+                </tr>
+                <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">mioclip version</td>
                   <td className="py-3 px-3">String</td>
-                  <td className="py-3 px-3">Minimum required MioClip SemVer (<code>&quot;0.2.0&quot;</code> for submenus / JS modules / <code>openHtml</code> / <code>capture html</code>; <code>&quot;0.3.0&quot;</code> for <code>iconify:</code> online icons or fixed relative <code>mioclip.sleep()</code>). Incompatible installs show an upgrade prompt dialog. (<code>popclip version</code> is ignored.)</td>
+                  <td className="py-3 px-3">Minimum required MioClip SemVer (<code>&quot;0.2.0&quot;</code> for submenus / JS modules / <code>openHtml</code> / <code>capture html</code>; <code>&quot;0.3.0&quot;</code> for <code>iconify:</code> online icons or fixed relative <code>mioclip.sleep()</code>; <code>&quot;0.4.0&quot;</code> for <code>file</code> / <code>folder</code> requirements, <code>mioclip.openPath</code>, <code>mioclip.showImage</code>, or streaming <code>fetch</code> <code>onChunk</code>). Incompatible installs show an upgrade prompt dialog. (<code>popclip version</code> is ignored.)</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">submenu</td>
@@ -123,7 +128,7 @@ export default function DevConfigPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">regex</td>
                   <td className="py-3 px-3">String</td>
-                  <td className="py-3 px-3">Regular expression filter. Action appears only if narrowed text matches.</td>
+                  <td className="py-3 px-3">Regular expression filter (<strong>substring match by default</strong>). Action appears only if narrowed text matches, and narrows <code>mioclip.input.text</code> to group 1 or the full match. Anchor with <code>^...$</code> (e.g. <code>^\s*...\s*$</code>) for whole-selection triggers.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">required apps</td>
@@ -224,8 +229,18 @@ export default function DevConfigPage() {
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">path</td>
-                  <td className="py-3 px-3">Selected text matches an existing local file or directory path.</td>
-                  <td className="py-3 px-3"><strong>Narrowed</strong>: Resolved absolute path.</td>
+                  <td className="py-3 px-3">Selected text matches an existing local file or directory path (supports <code>~</code> home expansion).</td>
+                  <td className="py-3 px-3"><strong>Narrowed</strong>: Resolved expanded path.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--accent)]">file</td>
+                  <td className="py-3 px-3"><strong>v0.4.0+</strong> — Matches an existing local regular file only (excludes directories).</td>
+                  <td className="py-3 px-3"><strong>Narrowed</strong>: Resolved expanded file path.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--accent)]">folder</td>
+                  <td className="py-3 px-3"><strong>v0.4.0+</strong> — Matches an existing local directory only (excludes files).</td>
+                  <td className="py-3 px-3"><strong>Narrowed</strong>: Resolved expanded folder path.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">option-&lt;id&gt;=&lt;val&gt;</td>
@@ -239,6 +254,9 @@ export default function DevConfigPage() {
                 </tr>
               </tbody>
             </table>
+          </div>
+          <div className="p-3.5 rounded-xl bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)]">
+            <strong className="text-[var(--foreground)]">Regex anchoring tip:</strong> <code>regex</code> matches substrings by default. If you want an action to appear <em>only</em> when the entire selection matches (for example, a standalone commit hash or repo slug rather than a long paragraph or file list), anchor your pattern with <code>^...$</code> (e.g. <code>^\s*([0-9a-fA-F]&#123;7,40&#125;)\s*$</code>).
           </div>
         </div>
 
@@ -367,9 +385,14 @@ actions:
                 <td className="py-3 px-3">定义一个或多个具体的划词动作。详见下方动作字段参考表。</td>
               </tr>
               <tr>
+                <td className="py-3 px-3 font-mono text-[var(--accent)]">author</td>
+                <td className="py-3 px-3">String / Object</td>
+                <td className="py-3 px-3">社区作者署名，在官网扩展中心显示可点击标签，如 <code>&#123; name: &quot;YourName&quot;, url: &quot;https://github.com/YourName&quot; &#125;</code>。</td>
+              </tr>
+              <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">mioclip version</td>
                 <td className="py-3 px-3">String</td>
-                <td className="py-3 px-3">最低 MioClip 版本要求（<code>&quot;0.2.0&quot;</code> 用于子菜单 / JS Module / <code>openHtml</code> / <code>capture html</code>；<code>&quot;0.3.0&quot;</code> 用于 <code>iconify:</code> 在线图标或修复后的相对延时 <code>mioclip.sleep()</code>），低于要求时弹出升级提示框（自动忽略 <code>popclip version</code>）。</td>
+                <td className="py-3 px-3">最低 MioClip 版本要求（<code>&quot;0.2.0&quot;</code> 用于子菜单 / JS Module / <code>openHtml</code> / <code>capture html</code>；<code>&quot;0.3.0&quot;</code> 用于 <code>iconify:</code> 在线图标或修复后的相对延时 <code>mioclip.sleep()</code>；<code>&quot;0.4.0&quot;</code> 用于 <code>file</code> / <code>folder</code> 门禁、<code>mioclip.openPath</code>、<code>mioclip.showImage</code> 与流式 <code>fetch</code> <code>onChunk</code>），低于要求时弹出升级提示框（自动忽略 <code>popclip version</code>）。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">submenu</td>
@@ -421,7 +444,7 @@ actions:
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">regex</td>
                 <td className="py-3 px-3">String</td>
-                <td className="py-3 px-3">正则表达式匹配过滤。仅当收窄后的文本命中正则时才显示动作。</td>
+                <td className="py-3 px-3">正则表达式匹配过滤（<strong>默认按子串匹配</strong>）。命中时才显示动作，并将 <code>mioclip.input.text</code> 收窄为第 1 个捕获组或完整匹配；若需仅在整段选区完全匹配时触发，请加 <code>^...$</code> 锚定。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">required apps</td>
@@ -522,8 +545,18 @@ actions:
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">path</td>
-                <td className="py-3 px-3">选中文本必须是本机实际存在的文件或文件夹路径。</td>
-                <td className="py-3 px-3"><strong>自动收窄</strong>：解析为规范化的绝对路径。</td>
+                <td className="py-3 px-3">选中文本必须是本机实际存在的文件或文件夹路径（支持 <code>~</code> 主目录展开）。</td>
+                <td className="py-3 px-3"><strong>自动收窄</strong>：解析为展开后的本地路径。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--accent)]">file</td>
+                <td className="py-3 px-3"><strong>v0.4.0+</strong> — 仅匹配本机实际存在的普通文件（不包含目录）。</td>
+                <td className="py-3 px-3"><strong>自动收窄</strong>：解析为展开后的文件路径。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--accent)]">folder</td>
+                <td className="py-3 px-3"><strong>v0.4.0+</strong> — 仅匹配本机实际存在的目录（不包含文件）。</td>
+                <td className="py-3 px-3"><strong>自动收窄</strong>：解析为展开后的目录路径。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">option-&lt;id&gt;=&lt;val&gt;</td>
@@ -537,6 +570,9 @@ actions:
               </tr>
             </tbody>
           </table>
+        </div>
+        <div className="p-3.5 rounded-xl bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)]">
+          <strong className="text-[var(--foreground)]">正则锚定提示：</strong><code>regex</code> 默认做子串匹配。若希望仅在整段选中文本都符合规则时才显示按钮（避免选中一大段正文或文件列表时误触发），请务必加上 <code>^...$</code> 锚定（例如 <code>^\s*([0-9a-fA-F]&#123;7,40&#125;)\s*$</code>）。
         </div>
       </div>
 
