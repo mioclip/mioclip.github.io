@@ -37,7 +37,7 @@ export default function GuideInstallationPage() {
 
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <h3 className="font-bold text-[var(--foreground)] text-sm">Option 2: Portable Zip (.zip)</h3>
-              <p className="text-xs text-[var(--secondary)]">Zero installation required. Keep all data in the local folder — ideal for USB drives.</p>
+              <p className="text-xs text-[var(--secondary)]">Zero installation required and no registry changes — ideal for USB drives. Note: does not register <code>mioclip://</code> web one-click install (use in-app Online URL Install for extensions).</p>
               <Link href={getLocalizedHref("/download")} className="inline-flex items-center gap-1 text-xs text-[var(--accent)] hover:text-[var(--accent)] font-semibold pt-1">
                 Download .zip <ArrowRight size={12} />
               </Link>
@@ -94,7 +94,7 @@ export default function GuideInstallationPage() {
 
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <h3 className="font-bold text-[var(--foreground)] text-sm">方式二：便携免安装版 (.zip)</h3>
-            <p className="text-xs text-[var(--secondary)]">解压至任意目录双击即可运行，不写入注册表，适合随身携带。</p>
+            <p className="text-xs text-[var(--secondary)]">解压至任意目录双击即可运行，不写入注册表，适合随身携带。注意：不注册 <code>mioclip://</code> 协议，不支持网页一键安装（请在客户端内使用「通过链接安装」）。</p>
             <Link href={getLocalizedHref("/download")} className="inline-flex items-center gap-1 text-xs text-[var(--accent)] hover:text-[var(--accent)] font-semibold pt-1">
               前往下载 .zip <ArrowRight size={12} />
             </Link>

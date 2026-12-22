@@ -75,7 +75,6 @@ const categoryMap = {
   'com.mioclip.extension.wolfram-alpha': 'search_ai',
   'com.mioclip.extension.brave-search': 'search_ai',
   'com.mioclip.extension.kagi-search': 'search_ai',
-  'com.mioclip.extension.startpage-search': 'search_ai',
   'com.mioclip.extension.yandex-search': 'search_ai',
   'com.mioclip.extension.openai-chat': 'search_ai',
   'com.mioclip.extension.ollama': 'search_ai',
@@ -178,7 +177,6 @@ const categoryMap = {
   'com.mioclip.extension.imdb': 'shopping',
   'com.mioclip.extension.amazon': 'shopping',
   'com.mioclip.extension.ebay-search': 'shopping',
-  'com.mioclip.extension.goodreads': 'shopping',
   'com.mioclip.extension.spotify-search': 'shopping',
   'com.mioclip.extension.obsidian-capture': 'shopping',
   'com.mioclip.extension.raindrop-bookmark': 'shopping',
@@ -191,7 +189,6 @@ const categoryMap = {
   'com.mioclip.extension.logseq': 'shopping',
   'com.mioclip.extension.upnote': 'shopping',
   'com.mioclip.extension.readwise': 'shopping',
-  'com.mioclip.extension.instapaper': 'shopping',
   'com.mioclip.extension.currency-convert': 'shopping',
 };
 

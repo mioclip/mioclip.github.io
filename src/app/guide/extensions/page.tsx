@@ -31,6 +31,9 @@ export default function GuideExtensionsPage() {
               <p className="text-xs sm:text-sm text-[var(--secondary)]">
                 Click <strong>&quot;One-Click Install&quot;</strong> in the Extension Hub. Your browser launches MioClip, downloads and installs the extension, and <strong>automatically binds the URL as its update source</strong> so future releases can be checked and updated in one click.
               </p>
+              <p className="text-xs text-[var(--secondary)]">
+                <strong>Note:</strong> Requires the <strong>Windows Installer (<code>setup.exe</code>)</strong> edition (which registers the <code>mioclip://</code> protocol). If you use the <strong>Portable (<code>.zip</code>)</strong> edition, use <strong>Method 2 (In-App Online URL Install)</strong> instead.
+              </p>
             </div>
 
             {/* Method 2 */}
@@ -170,6 +173,9 @@ export default function GuideExtensionsPage() {
             </div>
             <p className="text-xs sm:text-sm text-[var(--secondary)]">
               在官网扩展中心点击 <strong>「一键安装」</strong> 按钮，浏览器会自动唤起本地 MioClip 客户端，从远程 URL 下载并安装扩展，同时<strong>自动将该 URL 绑定为更新源</strong>，后续有新版时支持一键检测与升级。
+            </p>
+            <p className="text-xs text-[var(--secondary)]">
+              <strong>注意：</strong>需要安装版（<code>setup.exe</code>）才支持（安装程序会自动注册 <code>mioclip://</code> 协议）。如果使用的是便携版（<code>.zip</code>），请改用下方<strong>方式二：客户端内在线链接安装</strong>。
             </p>
           </div>
 
