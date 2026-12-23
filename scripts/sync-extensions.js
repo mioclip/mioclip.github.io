@@ -5,7 +5,23 @@ const JSZip = require('jszip');
 
 const extRepoDir = path.resolve(__dirname, '../../mioclip-extensions/extensions');
 const outputFile = path.resolve(__dirname, '../src/data/extensions.ts');
+const featuredFile = path.resolve(__dirname, '../src/data/featuredExtensions.ts');
 const downloadsDir = path.resolve(__dirname, '../public/downloads/extensions');
+const storeIndexFile = path.join(downloadsDir, 'index.json');
+const STORE_BASE_URL = 'https://mioclip.github.io/downloads/extensions';
+
+function loadFeaturedIds() {
+  const src = fs.readFileSync(featuredFile, 'utf8');
+  const match = src.match(/FEATURED_EXTENSION_IDS[^=]*=\s*\[([\s\S]*?)\]/);
+  if (!match) {
+    throw new Error(`Could not parse FEATURED_EXTENSION_IDS from ${featuredFile}`);
+  }
+  const ids = [...match[1].matchAll(/["']([^"']+)["']/g)].map(m => m[1]);
+  if (ids.length === 0) {
+    throw new Error(`FEATURED_EXTENSION_IDS is empty in ${featuredFile}`);
+  }
+  return ids;
+}
 
 function addDirToZip(zip, dirPath, prefix = '') {
   const entries = fs.readdirSync(dirPath, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
@@ -425,8 +441,45 @@ async function main() {
     }
   }
 
+  const featuredIds = loadFeaturedIds();
+  const featuredOrderMap = new Map(featuredIds.map((id, idx) => [id, idx]));
+  const storeExtensions = [...items]
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .map(item => {
+      const featuredOrder = featuredOrderMap.get(item.id);
+      const entry = {
+        id: item.id,
+        folderName: item.folderName,
+        name: item.name,
+        nameZh: item.nameZh,
+        nameEn: item.nameEn,
+        description: item.description,
+        descriptionZh: item.descriptionZh,
+        category: item.category,
+        icon: item.icon,
+      };
+      if (item.version) entry.version = item.version;
+      if (item.minAppVersion) entry.minAppVersion = item.minAppVersion;
+      if (item.author) entry.author = item.author;
+      if (item.authorUrl) entry.authorUrl = item.authorUrl;
+      entry.featured = featuredOrder !== undefined;
+      if (featuredOrder !== undefined) entry.featuredOrder = featuredOrder;
+      entry.type = item.type;
+      entry.hasOptions = item.hasOptions;
+      entry.downloadUrl = `${STORE_BASE_URL}/${item.folderName}.mioclipextz`;
+      return entry;
+    });
+
+  const storeIndex = {
+    schemaVersion: 1,
+    baseUrl: STORE_BASE_URL,
+    extensions: storeExtensions,
+  };
+  fs.writeFileSync(storeIndexFile, JSON.stringify(storeIndex), 'utf8');
+
+  const featuredCount = storeExtensions.filter(e => e.featured).length;
   console.log(
-    `[SUCCESS] Synced ${items.length} extensions and packed ${expectedArchives.size} .mioclipextz archives`
+    `[SUCCESS] Synced ${items.length} extensions, packed ${expectedArchives.size} .mioclipextz archives, emitted index.json (${featuredCount} featured)`
   );
 }
 
