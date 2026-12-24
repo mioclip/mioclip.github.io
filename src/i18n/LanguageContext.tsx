@@ -7,6 +7,24 @@ import { en } from "./locales/en";
 
 export type Language = "zh" | "en";
 
+const CHINESE_LOCALE_RE = /^(zh|cmn|yue|wuu|hak|nan)(?:[-_]|$)/i;
+
+export function isChineseLocale(locale: string): boolean {
+  return CHINESE_LOCALE_RE.test(locale.trim());
+}
+
+export function detectBrowserLanguage(): Language {
+  if (typeof navigator === "undefined") return "en";
+  const langs =
+    Array.isArray(navigator.languages) && navigator.languages.length > 0
+      ? navigator.languages
+      : navigator.language
+        ? [navigator.language]
+        : [];
+  const primary = String(langs[0] || "").trim();
+  return isChineseLocale(primary) ? "zh" : "en";
+}
+
 interface LanguageContextType {
   lang: Language;
   setLang: (lang: Language) => void;
@@ -45,14 +63,17 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     try {
       saved = localStorage.getItem("mioclip_lang");
     } catch (_) {
-      return;
+      saved = null;
     }
     const suffix = window.location.search + window.location.hash;
     if (saved === "zh" && !isZhPath) {
-      const targetPath = pathname === "/" ? "/zh" : `/zh${pathname}`;
+      const targetPath = pathname === "/" ? "/zh/" : `/zh${pathname}`;
       router.replace(`${targetPath}${suffix}`);
     } else if (saved === "en" && isZhPath) {
-      const targetPath = pathname === "/zh" ? "/" : pathname.replace(/^\/zh/, "") || "/";
+      const targetPath = pathname === "/zh" ? "/" : pathname.replace(/^\/zh(?=\/|$)/, "") || "/";
+      router.replace(`${targetPath}${suffix}`);
+    } else if (saved !== "zh" && saved !== "en" && !isZhPath && detectBrowserLanguage() === "zh") {
+      const targetPath = pathname === "/" ? "/zh/" : `/zh${pathname}`;
       router.replace(`${targetPath}${suffix}`);
     }
   }, [pathname, isZhPath, router]);
