@@ -93,12 +93,27 @@ export default function DevJsApiPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showImage(src, opts?)</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                  <td className="py-3 px-3"><strong>v0.4.0+</strong> — Displays an inline <code>&lt;svg&gt;</code>, <code>data:image/...</code> (PNG/JPEG/WebP/GIF), or local image file (≤ 4096×4096) in a native preview bubble with 1-click copy (preserves GIF animation). <code>opts</code>: <code>&#123; caption?, width?, height? &#125;</code>.</td>
+                  <td className="py-3 px-3"><strong>v0.4.0+ / v0.5.0</strong> — Displays an inline <code>&lt;svg&gt;</code>, <code>data:image/...</code> (PNG/JPEG/WebP/GIF), or local image file (≤ 4096×4096) in a native preview bubble with 1-click copy (preserves GIF animation). <code>opts</code>: <code>&#123; caption?, width?, height?, detach?, alwaysOnTop?, pinned?, showCopy?, showPin? &#125;</code>.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showText(text, opts?)</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                  <td className="py-3 px-3">Displays a floating bubble, centered large card (<code>&#123; style: &quot;large&quot; &#125;</code>), or clickable-paste preview (<code>&#123; preview: true &#125;</code>).</td>
+                  <td className="py-3 px-3"><strong>v0.5.0+</strong> — Renders lightweight Markdown with scrolling for long output in a floating bubble, centered large card (<code>&#123; style: &quot;large&quot; &#125;</code>), or clickable-paste preview (<code>&#123; preview: true &#125;</code>). Window controls: <code>detach</code>, <code>alwaysOnTop</code>, <code>pinned</code> (implies detach+top), <code>showCopy</code> (default <code>true</code>), <code>showPin</code> (default <code>false</code> on transient bubbles, <code>true</code> when detached).</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.context</td>
+                  <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
+                  <td className="py-3 px-3"><code>&#123; appName, appIdentifier, process, platform, language, appVersion, extensionDir, dataDir, canPaste, canCut, hasFormatting &#125;</code>. Reading <code>dataDir</code> lazily creates <code>local/data/&lt;ext_id&gt;/</code>.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.fs</td>
+                  <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
+                  <td className="py-3 px-3"><strong>v0.4.0+</strong> — Cross-platform UTF-8 text file helpers (≤ 2 MiB, atomic writes, <code>~</code>/env expansion): <code>exists</code>, <code>readText</code>, <code>writeText</code>, <code>appendText</code>.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.storage</td>
+                  <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
+                  <td className="py-3 px-3"><strong>v0.4.0+</strong> — Per-extension machine-local KV cache under <code>local/storage/</code> (≤ 256 keys / 256 KiB): <code>get</code>, <code>set(k, v, &#123; ttl? &#125;)</code>, <code>remove</code>, <code>clear</code>.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showSuccess(msg?)</td>
@@ -304,7 +319,8 @@ if (!proc.ok) {
   method?: "GET" | "POST" | "PUT" | "DELETE" | "HEAD",
   headers?: Record<string, string>,
   body?: string,
-  timeout?: number,   // Milliseconds (default: 10000)
+  timeout?: number,     // Connect + headers timeout in ms (default: 15000, max: 60000)
+  idleTimeout?: number, // v0.5.0+ per-chunk silence timeout for streams (default: 10000, max: 45000)
   onChunk?: (chunk: string) => boolean | void  // v0.4.0+ SSE streaming; return false to abort
 }): {
   status: number,
@@ -503,12 +519,27 @@ mioclip.openPath(mioclip.input.text, { reveal: true });`}</pre>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showImage(src, opts?)</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                <td className="py-3 px-3"><strong>v0.4.0+</strong> — 在原生气泡中预览内联 <code>&lt;svg&gt;</code>、<code>data:image/...</code>（PNG/JPEG/WebP/GIF）或本地图片路径（≤ 4096×4096），支持一键复制（保留 GIF 动图）。<code>opts</code>: <code>&#123; caption?, width?, height? &#125;</code>。</td>
+                <td className="py-3 px-3"><strong>v0.4.0+ / v0.5.0</strong> — 在原生气泡中预览内联 <code>&lt;svg&gt;</code>、<code>data:image/...</code>（PNG/JPEG/WebP/GIF）或本地图片路径（≤ 4096×4096），支持一键复制（保留 GIF 动图）。<code>opts</code>: <code>&#123; caption?, width?, height?, detach?, alwaysOnTop?, pinned?, showCopy?, showPin? &#125;</code>。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showText(text, opts?)</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                <td className="py-3 px-3">在工具条旁展示结果气泡、屏幕中央大字卡片（<code>&#123; style: &quot;large&quot; &#125;</code>）或可点击粘贴预览（<code>&#123; preview: true &#125;</code>）。</td>
+                <td className="py-3 px-3"><strong>v0.5.0+</strong> — 在工具条旁展示结果气泡（自动支持轻量 Markdown 与长内容滚动）、大字卡片（<code>&#123; style: &quot;large&quot; &#125;</code>）或可点击粘贴预览（<code>&#123; preview: true &#125;</code>）。窗口参数：<code>detach</code>、<code>alwaysOnTop</code>、<code>pinned</code>（隐含分离+置顶）、<code>showCopy</code>（默认 <code>true</code>）、<code>showPin</code>（瞬态默认 <code>false</code>，分离默认 <code>true</code>）。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.context</td>
+                <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
+                <td className="py-3 px-3"><code>&#123; appName, appIdentifier, process, platform, language, appVersion, extensionDir, dataDir, canPaste, canCut, hasFormatting &#125;</code>；首次读取 <code>dataDir</code> 时按需创建 <code>local/data/&lt;ext_id&gt;/</code>。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.fs</td>
+                <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
+                <td className="py-3 px-3"><strong>v0.4.0+</strong> — 跨平台 UTF-8 文本文件 API（≤ 2 MiB、原子写入、支持 <code>~</code> 与环境变量展开）：<code>exists</code>、<code>readText</code>、<code>writeText</code>、<code>appendText</code>。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.storage</td>
+                <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
+                <td className="py-3 px-3"><strong>v0.4.0+</strong> — 按扩展隔离的本机 KV 缓存（<code>local/storage/</code>，≤ 256 键 / 256 KiB）：<code>get</code>、<code>set(k, v, &#123; ttl? &#125;)</code>、<code>remove</code>、<code>clear</code>。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showSuccess(msg?)</td>
@@ -719,7 +750,8 @@ if (!proc.ok) {
   method?: "GET" | "POST" | "PUT" | "DELETE" | "HEAD",
   headers?: Record<string, string>,
   body?: string,
-  timeout?: number,   // 请求超时毫秒数 (默认 10000 即 10 秒)
+  timeout?: number,     // 建连与响应头超时毫秒数 (默认 15000，上限 60000)
+  idleTimeout?: number, // v0.5.0+ 流式分片无数据静默超时 (默认 10000，上限 45000)
   onChunk?: (chunk: string) => boolean | void  // v0.4.0+ 流式回调；返回 false 可中断流
 }): {
   status: number,     // HTTP 状态码 (200, 404, 500 等)

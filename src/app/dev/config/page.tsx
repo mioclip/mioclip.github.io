@@ -76,7 +76,7 @@ export default function DevConfigPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">mioclip version</td>
                   <td className="py-3 px-3">String</td>
-                  <td className="py-3 px-3">Minimum required MioClip SemVer (<code>&quot;0.2.0&quot;</code> for submenus / JS modules / <code>openHtml</code> / <code>capture html</code>; <code>&quot;0.3.0&quot;</code> for <code>iconify:</code> online icons or fixed relative <code>mioclip.sleep()</code>; <code>&quot;0.4.0&quot;</code> for <code>file</code> / <code>folder</code> requirements, <code>mioclip.openPath</code>, <code>mioclip.showImage</code>, or streaming <code>fetch</code> <code>onChunk</code>). Incompatible installs show an upgrade prompt dialog. (<code>popclip version</code> is ignored.)</td>
+                  <td className="py-3 px-3">Minimum required MioClip SemVer (<code>&quot;0.2.0&quot;</code> for submenus / JS modules / <code>openHtml</code> / <code>capture html</code>; <code>&quot;0.3.0&quot;</code> for <code>iconify:</code> online icons or fixed relative <code>mioclip.sleep()</code>; <code>&quot;0.4.0&quot;</code> for <code>file</code> / <code>folder</code> requirements, <code>mioclip.openPath</code>, <code>mioclip.showImage</code>, <code>mioclip.fs</code>, <code>mioclip.storage</code>, or streaming <code>fetch</code> <code>onChunk</code>; <code>&quot;0.5.0&quot;</code> for Markdown &amp; detach/pin bubble window options, streaming <code>idleTimeout</code>, or <code>console.*</code> diagnostic log routing). Incompatible installs show an upgrade prompt dialog. (<code>popclip version</code> is ignored.)</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">submenu</td>
@@ -392,7 +392,7 @@ actions:
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">mioclip version</td>
                 <td className="py-3 px-3">String</td>
-                <td className="py-3 px-3">最低 MioClip 版本要求（<code>&quot;0.2.0&quot;</code> 用于子菜单 / JS Module / <code>openHtml</code> / <code>capture html</code>；<code>&quot;0.3.0&quot;</code> 用于 <code>iconify:</code> 在线图标或修复后的相对延时 <code>mioclip.sleep()</code>；<code>&quot;0.4.0&quot;</code> 用于 <code>file</code> / <code>folder</code> 门禁、<code>mioclip.openPath</code>、<code>mioclip.showImage</code> 与流式 <code>fetch</code> <code>onChunk</code>），低于要求时弹出升级提示框（自动忽略 <code>popclip version</code>）。</td>
+                <td className="py-3 px-3">最低 MioClip 版本要求（<code>&quot;0.2.0&quot;</code> 用于子菜单 / JS Module / <code>openHtml</code> / <code>capture html</code>；<code>&quot;0.3.0&quot;</code> 用于 <code>iconify:</code> 在线图标或修复后的相对延时 <code>mioclip.sleep()</code>；<code>&quot;0.4.0&quot;</code> 用于 <code>file</code> / <code>folder</code> 门禁、<code>mioclip.openPath</code>、<code>mioclip.showImage</code>、<code>mioclip.fs</code>、<code>mioclip.storage</code> 与流式 <code>fetch</code> <code>onChunk</code>；<code>&quot;0.5.0&quot;</code> 用于 Markdown 与独立置顶气泡窗口参数、流式 <code>idleTimeout</code> 及 <code>console.*</code> 诊断日志），低于要求时弹出升级提示框（自动忽略 <code>popclip version</code>）。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">submenu</td>

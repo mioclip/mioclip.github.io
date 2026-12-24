@@ -9,7 +9,7 @@ export default function DownloadPage() {
   const { t, lang } = useI18n();
 
   const copyWinget = () => {
-    navigator.clipboard.writeText("winget install MioClip.MioClip");
+    navigator.clipboard.writeText("winget install Unifan.MioClip");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -85,7 +85,7 @@ export default function DownloadPage() {
           {lang === "zh" ? "在 PowerShell 中执行以下命令快速安装或无缝更新：" : "Run this command in PowerShell to install or update:"}
         </p>
         <div className="flex items-center justify-between p-3.5 rounded-xl bg-[var(--well)] border border-[var(--border)] font-mono text-xs sm:text-sm text-[var(--accent)]">
-          <code>winget install MioClip.MioClip</code>
+          <code>winget install Unifan.MioClip</code>
           <button
             onClick={copyWinget}
             className="p-1.5 rounded-lg bg-[var(--card)] hover:bg-[var(--card-hover)] text-[var(--secondary)] hover:text-[var(--foreground)] transition-colors"

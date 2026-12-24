@@ -38,8 +38,13 @@ export default function GuideSettingsPage() {
             </div>
 
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
-              <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">Toolbar Size &amp; Tooltip Speed</h3>
-              <p className="text-xs text-[var(--secondary)]">Choose device-local <strong>Toolbar Size</strong> presets (Compact <code>36px</code> / Standard <code>40px</code> default / Large <code>44px</code> / Extra Large <code>48px</code>, <code>32px</code> minimum text button width; stackable with Interface Scale and stored in <code>local\locals.json</code>) and synced <strong>Tooltip Speed</strong> (Off / Fast / Normal / Slow default).</p>
+              <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">Toolbar Size, Overflow Collapse &amp; Tooltip Speed</h3>
+              <p className="text-xs text-[var(--secondary)]">Choose device-local <strong>Toolbar Size</strong> presets (Compact <code>36px</code> / Standard <code>40px</code> default / Large <code>44px</code> / Extra Large <code>48px</code>, <code>32px</code> minimum text button width; stackable with Interface Scale and stored in <code>local\locals.json</code>), configure the maximum visible toolbar items (overflow items collapse into a <code>...</code> menu with automatic screen-width fallback), and set synced <strong>Tooltip Speed</strong> (Off / Fast / Normal / Slow default).</p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">Check Extension Updates on Startup</h3>
+              <p className="text-xs text-[var(--secondary)]">Under <strong>General → System &amp; Shortcuts</strong> (enabled by default), MioClip runs a one-shot check for extension updates on launch and displays a subtle indicator dot on the sidebar and <strong>Update extensions</strong> button.</p>
             </div>
 
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
@@ -84,14 +89,14 @@ export default function GuideSettingsPage() {
                 <li><strong>Root (synced / backed up):</strong> <code>settings.json</code> (language, behavior, OS-bucketed <code>app rules</code>, cross-platform <code>excluded urls</code>, extension order/icons/sources, and non-path/non-secret options), <code>rule_subscriptions.json</code>, <code>rules\</code> (locally imported rule packs), and <code>extensions\</code>.</li>
                 <li><strong><code>local\locals.json</code> (device-only):</strong> theme, accent, window material, <code>ui scale</code>, <code>bar size</code>, <code>bar offset</code>, <code>bar offset x</code> (auto-migrated from pre-0.3.0 <code>settings.json</code>), hotkey, startup/silent launch, update mirror preference, cloud sync provider tab, and <code>path</code> extension options.</li>
                 <li><strong><code>local\secrets.json</code> (opt-in):</strong> extension API keys (<code>secret</code> options), encrypted at rest with <strong>Windows DPAPI (v0.4.0+)</strong> on Windows (auto-migrated from plaintext). Included or cleared during backup/restore only when <em>Include extension secrets</em> is enabled.</li>
-                <li><strong>Other <code>local\</code> files (never backed up):</strong> <code>cloud_sync.json</code>, <code>stats.json</code>, <code>mioclip.log</code>, <code>icon-cache\</code> (Iconify online icon cache), and <code>rules_cache\</code> (online subscription cache).</li>
+                <li><strong>Other <code>local\</code> files (never backed up):</strong> <code>cloud_sync.json</code>, <code>stats.json</code>, <code>mioclip.log</code>, <code>icon-cache\</code> (Iconify online icon cache), <code>store_cache\</code> (per-source extension store cache), <code>storage\</code> (extension KV state), <code>data\</code> (extension local data dirs), and <code>rules_cache\</code> (online subscription cache).</li>
               </ul>
             </div>
 
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
-              <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">About &amp; Update Notifications</h3>
+              <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">About, Updates &amp; Diagnostic Log Viewer</h3>
               <p className="text-xs text-[var(--secondary)]">
-                Check for signed updates, switch between Mirror and Official routes, and install updates right inside <strong>Settings → About</strong> (action buttons and download progress are pinned above the embedded release notes card). When a new version is available, a red dot appears on both the sidebar <strong>Settings</strong> entry and the <strong>About</strong> tab.
+                Check for signed updates, switch between Mirror and Official routes, and install updates right inside <strong>Settings → About</strong> (action buttons and download progress are pinned above the embedded release notes card). When a new version is available, a subtle dot appears on both the sidebar <strong>Settings</strong> entry and the <strong>About</strong> tab. Open the built-in <strong>Diagnostic Log</strong> viewer (bounded at <code>5 MiB</code>, reset on launch) to inspect live logs with level filters, a searchable source picker (including <code>ext:&lt;id&gt;</code>), debounced search, and a per-device verbose logging toggle.
               </p>
             </div>
           </div>
@@ -141,8 +146,13 @@ export default function GuideSettingsPage() {
           </div>
 
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
-            <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">工具条大小与按钮提示速度</h3>
-            <p className="text-xs text-[var(--secondary)]">提供按设备保存的四档<strong>工具条大小</strong>（紧凑 <code>36px</code> / 标准默认 <code>40px</code> / 舒适 <code>44px</code> / 特大 <code>48px</code>，最小文字宽度统一 <code>32px</code>，可与界面缩放叠加，存于 <code>local\locals.json</code>）与跨设备同步的四档<strong>按钮提示速度</strong>（关闭 / 快速 / 普通 / 慢速默认）。</p>
+            <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">工具条大小、溢出折叠与按钮提示速度</h3>
+            <p className="text-xs text-[var(--secondary)]">提供按设备保存的四档<strong>工具条大小</strong>（紧凑 <code>36px</code> / 标准默认 <code>40px</code> / 舒适 <code>44px</code> / 特大 <code>48px</code>，最小文字宽度统一 <code>32px</code>，可与界面缩放叠加，存于 <code>local\locals.json</code>）、可配置最大可见动作数（超出自动折叠进 <code>...</code> 菜单并按屏幕宽度兜底），以及跨设备同步的四档<strong>按钮提示速度</strong>（关闭 / 快速 / 普通 / 慢速默认）。</p>
+          </div>
+
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+            <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">启动时自动检测扩展更新</h3>
+            <p className="text-xs text-[var(--secondary)]">位于 <strong>常规设置 → 系统与快捷键</strong>（默认开启）。开启后启动时执行一次扩展更新检查，发现可更新扩展时在侧边栏与「更新扩展」按钮显示柔和红点提示。</p>
           </div>
 
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
@@ -187,14 +197,14 @@ export default function GuideSettingsPage() {
               <li><strong>根目录（随备份/同步）：</strong><code>settings.json</code>（语言、行为、按系统分桶的 <code>app rules</code>、跨平台 <code>excluded urls</code>、扩展排序/图标/来源及普通扩展参数）、<code>rule_subscriptions.json</code>、<code>rules\</code>（本地导入的规则包）和 <code>extensions\</code>。</li>
               <li><strong><code>local\locals.json</code>（仅本机，永不进备份）：</strong>主题、强调色、窗口材质、<code>ui scale</code>、<code>bar size</code>、<code>bar offset</code>、<code>bar offset x</code>（自动从 v0.2.0 及更早版本的 <code>settings.json</code> 一次性迁移）、全局热键、开机/静默启动、更新源、云同步页签及 <code>path</code> 类型扩展参数。</li>
               <li><strong><code>local\secrets.json</code>（按需同步）：</strong>独立存放 <code>secret</code> 类型扩展密钥，Windows 下自 <strong>v0.4.0+</strong> 起使用 <strong>Windows DPAPI</strong> 加密存储（旧明文自动无感迁移），仅在勾选“包含扩展密钥”时打包/恢复或清空。</li>
-              <li><strong>其余 <code>local\</code> 文件（永不进备份）：</strong><code>cloud_sync.json</code>、<code>stats.json</code>、<code>mioclip.log</code>、<code>icon-cache\</code>（Iconify 在线图标磁盘缓存）与 <code>rules_cache\</code>（在线订阅缓存）。</li>
+              <li><strong>其余 <code>local\</code> 文件（永不进备份）：</strong><code>cloud_sync.json</code>、<code>stats.json</code>、<code>mioclip.log</code>、<code>icon-cache\</code>（Iconify 在线图标磁盘缓存）、<code>store_cache\</code>（扩展商店源缓存）、<code>storage\</code>（扩展 KV 缓存）、<code>data\</code>（扩展数据目录）与 <code>rules_cache\</code>（在线订阅缓存）。</li>
             </ul>
           </div>
 
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
-            <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">关于与更新提醒</h3>
+            <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">关于、更新提醒与诊断日志查看器</h3>
             <p className="text-xs text-[var(--secondary)]">
-              原独立「关于」页已收纳至<strong>常规设置 → 关于</strong>，可检查签名更新与切换镜像优先级（操作按钮与下载进度条固定在更新日志卡片上方）；检测到新版本时，左侧导航栏<strong>常规设置</strong>与顶部<strong>关于</strong>页签会同步显示红点提示。
+              原独立「关于」页已收纳至<strong>常规设置 → 关于</strong>，可检查签名更新与切换镜像优先级（操作按钮与下载进度条固定在更新日志卡片上方）；检测到新版本时，左侧导航栏<strong>常规设置</strong>与顶部<strong>关于</strong>页签会同步显示柔和红点提示。同时内置<strong>诊断日志</strong>查看器（上限 <code>5 MiB</code>、启动重置），支持按级别与来源（含 <code>ext:&lt;id&gt;</code>）筛选、防抖搜索及本机详细日志开关。
             </p>
           </div>
         </div>

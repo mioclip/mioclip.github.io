@@ -87,8 +87,8 @@ export default function GuideExtensionsPage() {
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">Extension Management &amp; Appearance</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
-              <h3 className="font-bold text-[var(--foreground)] text-sm">Source Badges &amp; Batch Cloud Updates</h3>
-              <p className="text-xs text-[var(--secondary)]">Extensions are clearly tagged as Cloud (updatable), Local, or Built-in. Click the cloud-download toolbar button to check and upgrade all cloud extensions at once, or click the trash button to safely uninstall external extensions.</p>
+              <h3 className="font-bold text-[var(--foreground)] text-sm">In-App Store &amp; Selectable Batch Updates</h3>
+              <p className="text-xs text-[var(--secondary)]">Browse the built-in <strong>Discover</strong> store tab (virtualized list with custom HTTPS / loopback store sources, 6-hour disk caching, and mirror fallback — works in both Installer and Portable editions). Startup update checks add a subtle indicator dot on the sidebar and <strong>Update extensions</strong> button, opening a selectable modal with checkboxes, Select All, and Invert.</p>
             </div>
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
               <h3 className="font-bold text-[var(--foreground)] text-sm">Standalone Icon Customizer</h3>
@@ -103,8 +103,8 @@ export default function GuideExtensionsPage() {
               <p className="text-xs text-[var(--secondary)]">Inspect extension source files (with one-click <em>Copy as Snippet</em>), duplicate extensions to tweak locally, and use the built-in <strong>Cut</strong> action in editable fields. Incompatible <code>mioclip version</code> packages show an upgrade prompt dialog.</p>
             </div>
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1 sm:col-span-2">
-              <h3 className="font-bold text-[var(--foreground)] text-sm">New in v0.4.0: Native Image Bubbles, Path Detection &amp; Streaming AI</h3>
-              <p className="text-xs text-[var(--secondary)]">Extensions can now render inline <code>&lt;svg&gt;</code>, <code>data:image/...</code>, and local image files (≤ 4096×4096) in native preview bubbles with one-click copy (preserving GIF animation), recognize local files/folders separately (<code>file</code> / <code>folder</code> requirements + <code>openPath</code>), and stream AI responses live. Community extensions also display clickable author attribution badges on the store.</p>
+              <h3 className="font-bold text-[var(--foreground)] text-sm">New in v0.5.0: In-App Store, App Filtering, Markdown Bubbles &amp; Diagnostics</h3>
+              <p className="text-xs text-[var(--secondary)]">Includes the built-in <strong>Discover</strong> store tab with custom sources and startup update checks, per-extension allow/deny application filtering, upgraded source viewer, Markdown/scrollable/detachable/pinnable result bubbles, and a bounded 5 MiB diagnostic log viewer (alongside v0.4.0 native image/SVG bubbles with GIF copy, <code>file</code>/<code>folder</code> path requirements + <code>openPath</code>, and streaming AI).</p>
             </div>
           </div>
         </div>
@@ -230,8 +230,8 @@ export default function GuideExtensionsPage() {
         <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">扩展管理、批量更新与图标自定义</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
-            <h3 className="font-bold text-[var(--foreground)] text-sm">来源徽章、批量更新与卸载</h3>
-            <p className="text-xs text-[var(--secondary)]">列表清晰区分云端、本地与内置扩展。顶部提供「更新所有云端扩展」一键检测并批量升级；所有外部扩展支持通过删除按钮安全卸载并清理关联配置。</p>
+            <h3 className="font-bold text-[var(--foreground)] text-sm">应用内扩展商店与勾选批量更新</h3>
+            <p className="text-xs text-[var(--secondary)]">内置<strong>发现扩展</strong>商店页签（虚拟化列表、自定义 HTTPS / 回环商店源、6 小时磁盘缓存与镜像回退，安装版与便携版均可用）。启动单次检测扩展更新并在侧边栏与「更新扩展」按钮显示柔和红点；弹窗支持逐项勾选、全选、反选批量升级。</p>
           </div>
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
             <h3 className="font-bold text-[var(--foreground)] text-sm">独立图标外观定制</h3>
@@ -246,8 +246,8 @@ export default function GuideExtensionsPage() {
             <p className="text-xs text-[var(--secondary)]">扩展详情支持查看源码（含一键「复制为 Snippet」）、创建本地副本、点击选项描述中的超链接，并内置可编辑区<strong>剪切（Cut）</strong>动作；若安装包的 <code>mioclip version</code> 高于当前应用将弹出升级提示框。</p>
           </div>
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1 sm:col-span-2">
-            <h3 className="font-bold text-[var(--foreground)] text-sm">v0.4.0 新能力：原生图片气泡、本地路径识别与 AI 流式输出</h3>
-            <p className="text-xs text-[var(--secondary)]">扩展现已支持在原生气泡中预览内联 <code>&lt;svg&gt;</code>、<code>data:image/...</code> 及本地图片（≤ 4096×4096）并一键复制（保留 GIF 动图）；支持单独识别本地文件与目录（<code>file</code> / <code>folder</code> 门禁 + <code>openPath</code>）；支持 AI 实时流式刷新气泡。官网扩展中心亦已上线「作者精选」与社区作者署名标签。</p>
+            <h3 className="font-bold text-[var(--foreground)] text-sm">v0.5.0 新能力：应用内商店、应用过滤、Markdown 浮窗与诊断日志</h3>
+            <p className="text-xs text-[var(--secondary)]">新增应用内「发现扩展」商店与自定义源、启动更新检测、单扩展应用黑白名单过滤、升级版源码查看器、支持 Markdown/滚动/独立置顶的结果气泡，以及有界 5 MiB 诊断日志查看器（并包含 v0.4.0 原生图片/SVG 气泡与 GIF 复制、<code>file</code>/<code>folder</code> 路径门禁 + <code>openPath</code> 及 AI 流式输出）。</p>
           </div>
         </div>
       </div>

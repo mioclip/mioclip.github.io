@@ -80,6 +80,12 @@ export default function DevAiSkillPage() {
       prompt: lang === "en"
         ? "Create a MioClip extension (mioclip version: 0.4.0) that sends selected text to an OpenAI-compatible API with stream: true, parses SSE lines inside mioclip.fetch(..., { onChunk }), and updates the floating bubble live via mioclip.showText(acc, { preview: true })."
         : "帮我写一个 MioClip 扩展（mioclip version: 0.4.0）：调用 OpenAI 兼容接口（stream: true），通过 mioclip.fetch 的 onChunk 回调逐行解析 SSE 响应，并用 mioclip.showText(acc, { preview: true }) 实时流式刷新气泡内容。"
+    },
+    {
+      title: lang === "en" ? "Markdown Bubble, Detach/Pin & Local Cache (v0.5.0+)" : "Markdown 置顶浮窗与本地缓存 (v0.5.0+)",
+      prompt: lang === "en"
+        ? "Create a MioClip extension (mioclip version: 0.5.0) that caches API results in mioclip.storage (ttl: 3600), streams with idleTimeout: 10000, displays formatted Markdown in a pinned floating window via mioclip.showText(md, { preview: true, pinned: true }), and logs errors with console.warn for the Diagnostic Log viewer."
+        : "帮我写一个 MioClip 扩展（mioclip version: 0.5.0）：使用 mioclip.storage（ttl: 3600）缓存结果，流式请求设置 idleTimeout: 10000，用 mioclip.showText(md, { preview: true, pinned: true }) 在独立置顶 Markdown 浮窗展示结果，并通过 console.warn 输出错误供诊断日志查看器排查。"
     }
   ];
 

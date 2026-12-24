@@ -56,8 +56,8 @@ export default function GuideBasicsPage() {
               <p className="text-[var(--secondary)]">Hover folders or submenu extensions to expand up to 4 levels horizontally. Actions that support both a primary command and submenu run the primary action on left-click and open the submenu on right-click.</p>
             </div>
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
-              <h3 className="font-bold text-[var(--foreground)]">Live Preview Bubbles &amp; Cancel</h3>
-              <p className="text-[var(--secondary)]">Click a spinning action button to cancel a running script or AI stream immediately. Text preview bubbles support click-to-paste, and image/SVG preview bubbles support one-click copy (preserving GIF animation).</p>
+              <h3 className="font-bold text-[var(--foreground)]">Markdown Bubbles, Detach/Pin &amp; Recall</h3>
+              <p className="text-[var(--secondary)]">Slow actions collapse into a cancellable loading pill. Result bubbles natively render Markdown with scrolling for long output, support detaching/pinning as floating windows, and can be recalled via tray <strong>Show Last Result</strong>. Image/SVG bubbles support one-click copy (preserving GIF animation).</p>
             </div>
           </div>
         </div>
@@ -124,8 +124,8 @@ export default function GuideBasicsPage() {
             <p className="text-[var(--secondary)]">悬停文件夹或子菜单扩展可横向逐层展开（最多 4 层）。同时带有主动作和子菜单的按钮，左键直接执行主动作、右键打开子菜单。</p>
           </div>
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
-            <h3 className="font-bold text-[var(--foreground)]">预览气泡与随时取消</h3>
-            <p className="text-[var(--secondary)]">脚本或 AI 流式输出运行中，再次点击正在旋转的按钮可立即取消。文本预览气泡支持点击粘贴，图片 / SVG 气泡支持一键复制（保留 GIF 动图）。</p>
+            <h3 className="font-bold text-[var(--foreground)]">Markdown 气泡、独立置顶与回看</h3>
+            <p className="text-[var(--secondary)]">慢动作会自动折叠为可取消的加载胶囊。结果气泡原生支持轻量 Markdown 与长内容滚动，支持拆分为独立置顶浮窗，并可通过托盘「显示上次结果」快速回看。图片 / SVG 气泡支持一键复制（保留 GIF 动图）。</p>
           </div>
         </div>
       </div>
