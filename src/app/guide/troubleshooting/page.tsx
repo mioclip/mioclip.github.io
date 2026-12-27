@@ -20,6 +20,13 @@ export default function GuideTroubleshootingPage() {
 
         <div className="space-y-6">
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+            <h3 className="font-bold text-[var(--foreground)] text-base">Q: Why does text selection or the action bar not trigger on macOS (or stop working after an update)?</h3>
+            <p className="text-xs sm:text-sm text-[var(--secondary)] leading-relaxed">
+              A: Open <strong>System Settings → Privacy &amp; Security → Accessibility</strong> and make sure MioClip is enabled. If you upgraded an unsigned or ad-hoc-signed build, macOS may treat the new binary as untrusted — remove (<code>-</code>) the old MioClip entry, re-add it, and restart MioClip. (Note: <strong>Automation</strong> permission is only requested on demand when an extension runs AppleScript.)
+            </p>
+          </div>
+
+          <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <h3 className="font-bold text-[var(--foreground)] text-base">Q: Why does the action bar not popup in some specific applications?</h3>
             <p className="text-xs sm:text-sm text-[var(--secondary)] leading-relaxed">
               A: First check <strong>Rules → Subscriptions / Apps / Websites</strong> in case a silent rule matched that app or URL (you can still press the global hotkey, default <code>Ctrl+Alt+Q</code>, to trigger on demand). Also, for elevated/admin programs (e.g. Task Manager, Registry Editor), Windows UIPI prevents non-admin processes from reading their UI — run MioClip as Administrator if you need support there.
@@ -79,6 +86,13 @@ export default function GuideTroubleshootingPage() {
       </div>
 
       <div className="space-y-6">
+        <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+          <h3 className="font-bold text-[var(--foreground)] text-base">Q: macOS 上无法划词弹出，或更新版本后失效怎么办？</h3>
+          <p className="text-xs sm:text-sm text-[var(--secondary)] leading-relaxed">
+            A: 请前往 <strong>系统设置 → 隐私与安全性 → 辅助功能</strong> 确认已勾选 MioClip。若你使用的是未公证的临时签名包，覆盖更新版本后 macOS 可能重置信任状态，请点击 <code>-</code> 移除旧条目后重新添加 MioClip 并重启即可。（「自动化」权限仅在扩展运行 AppleScript 时按需弹窗。）
+          </p>
+        </div>
+
         <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
           <h3 className="font-bold text-[var(--foreground)] text-base">Q: 在某些特定程序中划词没有弹出动作栏？</h3>
           <p className="text-xs sm:text-sm text-[var(--secondary)] leading-relaxed">
