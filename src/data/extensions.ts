@@ -1466,18 +1466,19 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.open-path",
-    version: "1.0.0",
+    version: "1.1.0",
     minAppVersion: "0.4.0",
     name: "Open Path",
     nameZh: "打开本地路径",
     nameEn: "Open Path",
     category: "text_tools",
     icon: "iconify:lucide:folder-open",
-    description: "Detect existing local file or folder paths (including ~ home directory), reveal in your default file manager, or open files directly.",
-    descriptionZh: "自动识别本地文件或目录路径（支持 ~ 用户主目录与跨平台），在默认文件管理器中打开/定位，选中文件时额外显示打开文件按钮。",
-    hasOptions: false,
-    type: "js",
-    configYaml: "name:\n  en: Open Path\n  zh-CN: 打开本地路径\ndescription:\n  en: Detect existing local file or folder paths (including ~ home directory), reveal in your default file manager, or open files directly.\n  zh-CN: 自动识别本地文件或目录路径（支持 ~ 用户主目录与跨平台），在默认文件管理器中打开/定位，选中文件时额外显示打开文件按钮。\nversion: \"1.0.0\"\nmioclip version: \"0.4.0\"\nidentifier: com.mioclip.extension.open-path\nicon: iconify:lucide:folder-open\n\nactions:\n  - identifier: open-folder\n    title:\n      en: Open Folder\n      zh-CN: 打开目录\n    icon: iconify:lucide:folder-open\n    requirements: [folder]\n    javascript: |\n      const p = (mioclip.input.text || \"\").trim();\n      if (!p) return;\n      const isZh = String(mioclip.context.language || \"\").toLowerCase().startsWith(\"zh\");\n      if (!mioclip.openPath(p, { reveal: true })) {\n        mioclip.showFailure((isZh ? \"无法打开目录：\" : \"Failed to open folder: \") + p);\n      }\n\n  - identifier: reveal-file\n    title:\n      en: Reveal in Folder\n      zh-CN: 定位文件\n    icon: iconify:lucide:folder-search\n    requirements: [file]\n    javascript: |\n      const p = (mioclip.input.text || \"\").trim();\n      if (!p) return;\n      const isZh = String(mioclip.context.language || \"\").toLowerCase().startsWith(\"zh\");\n      if (!mioclip.openPath(p, { reveal: true })) {\n        mioclip.showFailure((isZh ? \"无法定位文件：\" : \"Failed to reveal file: \") + p);\n      }\n\n  - identifier: open-file\n    title:\n      en: Open File\n      zh-CN: 打开文件\n    icon: iconify:lucide:file-symlink\n    requirements: [file]\n    javascript: |\n      const p = (mioclip.input.text || \"\").trim();\n      if (!p) return;\n      const isZh = String(mioclip.context.language || \"\").toLowerCase().startsWith(\"zh\");\n      if (!mioclip.openPath(p)) {\n        mioclip.showFailure((isZh ? \"无法打开文件：\" : \"Failed to open file: \") + p);\n      }"
+    description: "Detect existing local file or folder paths (including ~ home directory), reveal in your default file manager, or open files directly. Collapses multiple actions into a submenu by default.",
+    descriptionZh: "自动识别本地文件或目录路径（支持 ~ 用户主目录与跨平台），在默认文件管理器中打开/定位；命中多个动作时默认自动折叠为子菜单，也可在扩展设置中切换为平铺显示。",
+    hasOptions: true,
+    optionsCount: 1,
+    type: "url",
+    configYaml: "name:\n  en: Open Path\n  zh-CN: 打开本地路径\ndescription:\n  en: Detect existing local file or folder paths (including ~ home directory), reveal in your default file manager, or open files directly. Collapses multiple actions into a submenu by default.\n  zh-CN: 自动识别本地文件或目录路径（支持 ~ 用户主目录与跨平台），在默认文件管理器中打开/定位；命中多个动作时默认自动折叠为子菜单，也可在扩展设置中切换为平铺显示。\nversion: \"1.1.0\"\nmioclip version: \"0.4.0\"\nidentifier: com.mioclip.extension.open-path\nicon: iconify:lucide:folder-open\n\noptions:\n  - identifier: collapse_menu\n    label:\n      en: Collapse into Submenu\n      zh-CN: 折叠为子菜单\n    type: boolean\n    default value: true\n\nsubmenu option: collapse_menu\nsubmenu:\n  - identifier: open-folder\n    title:\n      en: Open Folder\n      zh-CN: 打开目录\n    icon: iconify:lucide:folder-open\n    requirements: [folder]\n    javascript: |\n      const p = (mioclip.input.text || \"\").trim();\n      if (!p) return;\n      const isZh = String(mioclip.context.language || \"\").toLowerCase().startsWith(\"zh\");\n      if (!mioclip.openPath(p, { reveal: true })) {\n        mioclip.showFailure((isZh ? \"无法打开目录：\" : \"Failed to open folder: \") + p);\n      }\n\n  - identifier: reveal-file\n    title:\n      en: Reveal in Folder\n      zh-CN: 定位文件\n    icon: iconify:lucide:folder-search\n    requirements: [file]\n    javascript: |\n      const p = (mioclip.input.text || \"\").trim();\n      if (!p) return;\n      const isZh = String(mioclip.context.language || \"\").toLowerCase().startsWith(\"zh\");\n      if (!mioclip.openPath(p, { reveal: true })) {\n        mioclip.showFailure((isZh ? \"无法定位文件：\" : \"Failed to reveal file: \") + p);\n      }\n\n  - identifier: open-file\n    title:\n      en: Open File\n      zh-CN: 打开文件\n    icon: iconify:lucide:file-symlink\n    requirements: [file]\n    javascript: |\n      const p = (mioclip.input.text || \"\").trim();\n      if (!p) return;\n      const isZh = String(mioclip.context.language || \"\").toLowerCase().startsWith(\"zh\");\n      if (!mioclip.openPath(p)) {\n        mioclip.showFailure((isZh ? \"无法打开文件：\" : \"Failed to open file: \") + p);\n      }"
   },
   {
     id: "com.mioclip.extension.openstreetmap",
