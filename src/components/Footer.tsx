@@ -28,6 +28,14 @@ export default function Footer() {
             {[["/guide", "指南", "Guide"], ["/extensions", "扩展市场", "Extensions"], ["/dev", "开发文档", "Developer docs"], ["/download", "下载", "Download"]].map(([href, zh, en]) => (
               <Link key={href} href={getLocalizedHref(href)} className="transition-colors hover:text-[var(--ink)]">{lang === "zh" ? zh : en}</Link>
             ))}
+            <a
+              href="https://qm.qq.com/q/7HQbCOH2mY"
+              target="_blank"
+              rel="noreferrer"
+              className="transition-colors hover:text-[var(--ink)]"
+            >
+              {lang === "zh" ? "QQ 交流群" : "QQ Group"}
+            </a>
           </nav>
         </div>
       </div>
