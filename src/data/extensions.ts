@@ -64,7 +64,6 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.formatting": "Formatting",
   "com.mioclip.extension.full-half-width": "FullHalfWidth",
   "com.mioclip.extension.github-search": "GitHubSearch",
-  "com.mioclip.extension.glosbe": "Glosbe",
   "com.mioclip.extension.google-images": "GoogleImages",
   "com.mioclip.extension.google-maps": "GoogleMaps",
   "com.mioclip.extension.google-scholar": "GoogleScholar",
@@ -75,7 +74,6 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.hash-generator": "HashGenerator",
   "com.mioclip.extension.html-encode": "HTMLEncode",
   "com.mioclip.extension.imdb": "IMDb",
-  "com.mioclip.extension.increment-templated": "IncrementTemplated",
   "com.mioclip.extension.instant-translate": "InstantTranslate",
   "com.mioclip.extension.ip-lookup": "IPLookup",
   "com.mioclip.extension.jd-search": "JD",
@@ -84,8 +82,6 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.json-formatter": "JSONFormatter",
   "com.mioclip.extension.json-tailor": "JSONTailor",
   "com.mioclip.extension.jwt-decoder": "JWTDecoder",
-  "com.mioclip.extension.kagi-search": "KagiSearch",
-  "com.mioclip.extension.kagi-translate": "KagiTranslate",
   "com.mioclip.extension.large-type": "LargeType",
   "com.mioclip.extension.latex-to-mathml": "LatexToMathML",
   "com.mioclip.extension.lertaro-search": "LertaroSearch",
@@ -110,7 +106,6 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.open-path": "OpenPath",
   "com.mioclip.extension.openstreetmap": "OpenStreetMap",
   "com.mioclip.extension.open-urls": "OpenURLs",
-  "com.mioclip.extension.outdent": "Outdent",
   "com.mioclip.extension.pangu-spacing": "PanguSpacing",
   "com.mioclip.extension.paste-and-enter": "PasteAndEnter",
   "com.mioclip.extension.paste-and-match": "PasteAndMatch",
@@ -120,7 +115,6 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.pot-desktop": "PotTranslate",
   "com.mioclip.extension.preview-color": "PreviewColor",
   "com.mioclip.extension.preview-image": "PreviewImage",
-  "com.mioclip.extension.pubmed": "PubMed",
   "com.mioclip.extension.pypi-search": "PyPI",
   "com.amadeus.extension.py-dict-to-json": "PythonDictToJSON",
   "com.mioclip.extension.qr-code": "QRCode",
@@ -131,16 +125,13 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.reddit-search": "RedditSearch",
   "com.mioclip.extension.regex101": "RegexTest",
   "com.mioclip.extension.remove-spaces": "RemoveSpaces",
-  "com.mioclip.extension.reverse-lines": "ReverseLines",
   "com.mioclip.extension.reverso": "Reverso",
-  "com.mioclip.extension.rot13": "ROT13",
   "com.mioclip.extension.run-command": "RunCommand",
   "com.mioclip.extension.say": "Say",
   "com.mioclip.extension.iconify-search": "SearchIcons",
   "com.mioclip.extension.select-all": "SelectAll",
   "com.mioclip.extension.send-email": "SendEmail",
   "com.mioclip.extension.shorten-link": "ShortenLink",
-  "com.mioclip.extension.shuffle-lines": "ShuffleLines",
   "com.mioclip.extension.slugify": "Slugify",
   "com.mioclip.extension.snippets": "Snippets",
   "com.mioclip.extension.sort-lines": "SortLines",
@@ -165,7 +156,6 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.urban-dictionary": "UrbanDictionary",
   "com.mioclip.extension.url-encode": "URLEncode",
   "com.mioclip.extension.v2ex-search": "V2EXSearch",
-  "com.mioclip.extension.vat-calculator": "VATCalculator",
   "com.mioclip.extension.wayback-machine": "WaybackMachine",
   "com.mioclip.extension.wikipedia": "Wikipedia",
   "com.mioclip.extension.wolfram-alpha": "WolframAlpha",
@@ -823,21 +813,6 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     configYaml: "name:\n  en: GitHub Search\n  zh-CN: GitHub 搜索\ndescription:\n  en: Search repositories, code, and issues on GitHub.\n  zh-CN: 在 GitHub 搜索开源仓库、源码片段或 Issue 问题。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.github-search\nicon: github\noptions:\n  - identifier: search_type\n    label:\n      en: Search Type\n      zh: 搜索类型\n    type: multiple\n    values:\n      - repositories\n      - code\n      - issues\n      - commits\n      - users\n    value labels:\n      - Repositories (代码仓库)\n      - Code (代码)\n      - Issues (工单/问题)\n      - Commits (提交记录)\n      - Users (开发者)\n    default value: repositories\n\nactions:\n  - title: GitHub\n    url: https://github.com/search?q={mioclip text}&type={mioclip option search_type}\n    requirements: [text]"
   },
   {
-    id: "com.mioclip.extension.glosbe",
-    version: "1.0.0",
-    name: "Glosbe Dictionary",
-    nameZh: "Glosbe 词典",
-    nameEn: "Glosbe Dictionary",
-    category: "translation",
-    icon: "book-open",
-    description: "Look up words and example sentences in Glosbe multilingual dictionary.",
-    descriptionZh: "在 Glosbe 多语言词典中查询单词释义与双语例句。",
-    hasOptions: true,
-    optionsCount: 1,
-    type: "js",
-    configYaml: "name:\n  en: Glosbe Dictionary\n  zh-CN: Glosbe 词典\nidentifier: com.mioclip.extension.glosbe\nversion: \"1.0.0\"\nicon: book-open\ndescription:\n  en: Look up words and example sentences in Glosbe multilingual dictionary.\n  zh-CN: 在 Glosbe 多语言词典中查询单词释义与双语例句。\n\noptions:\n  - identifier: pair\n    label:\n      en: Language Pair\n      zh-CN: 语言方向\n    type: multiple\n    values: [\"en/zh\", \"zh/en\", \"en/ja\", \"en/de\", \"en/fr\"]\n    value labels: [\"英 → 中 (en/zh)\", \"中 → 英 (zh/en)\", \"英 → 日 (en/ja)\", \"英 → 德 (en/de)\", \"英 → 法 (en/fr)\"]\n    default value: \"en/zh\"\n\nactions:\n  - identifier: glosbe_lookup\n    title:\n      en: Glosbe\n      zh-CN: Glosbe 词典\n    icon: book-open\n    requirements: [text]\n    javascript: |\n      const text = (mioclip.input.text || \"\").trim();\n      if (!text) return;\n      const pair = String(mioclip.options.pair || \"en/zh\").trim();\n      const allowed = new Set([\"en/zh\", \"zh/en\", \"en/ja\", \"en/de\", \"en/fr\"]);\n      const seg = allowed.has(pair) ? pair : \"en/zh\";\n      mioclip.openUrl(`https://glosbe.com/${seg}/${encodeURIComponent(text)}`);"
-  },
-  {
     id: "com.mioclip.extension.google-images",
     version: "1.0.0",
     name: "Google Images",
@@ -985,21 +960,6 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     configYaml: "name:\n  en: IMDb\n  zh-CN: IMDb 影视资料\ndescription:\n  en: Search movies, TV shows, and cast on IMDb.\n  zh-CN: 在 IMDb 数据库搜索电影、剧集与演员资料。\nversion: \"1.0.2\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.imdb\nicon: \"iconify:simple-icons:imdb\"\nactions:\n  - title: IMDb\n    url: https://www.imdb.com/find?q=***\n    requirements: [text]"
   },
   {
-    id: "com.mioclip.extension.increment-templated",
-    version: "1.0.0",
-    name: "Increment Templated",
-    nameZh: "模板递增展开",
-    nameEn: "Increment Templated",
-    category: "text_tools",
-    icon: "layers",
-    description: "Repeat the selected text across multiple lines while incrementing its last number (preserving leading zeros).",
-    descriptionZh: "将选中文本按末尾数字递增展开为多行（自动保留前导零对齐，如 item-01 → item-01..item-05）。",
-    hasOptions: true,
-    optionsCount: 2,
-    type: "js",
-    configYaml: "name:\n  en: Increment Templated\n  zh-CN: 模板递增展开\nidentifier: com.mioclip.extension.increment-templated\nversion: \"1.0.0\"\nicon: layers\ndescription:\n  en: Repeat the selected text across multiple lines while incrementing its last number (preserving leading zeros).\n  zh-CN: 将选中文本按末尾数字递增展开为多行（自动保留前导零对齐，如 item-01 → item-01..item-05）。\n\noptions:\n  - identifier: count\n    label:\n      en: Lines to Generate\n      zh-CN: 生成行数\n    type: integer\n    min: 2\n    max: 50\n    step: 1\n    default value: 5\n  - identifier: step\n    label:\n      en: Increment Step\n      zh-CN: 递增步长\n    type: integer\n    min: -100\n    max: 100\n    step: 1\n    default value: 1\n\nactions:\n  - identifier: increment\n    title:\n      en: Increment Templated\n      zh-CN: 模板递增展开\n    icon: layers\n    requirements: [text]\n    regex: '.*\\d+.*'\n    after: paste-result\n    javascript: |\n      const text = mioclip.input.text || \"\";\n      const count = Math.max(2, Math.min(50, Math.floor(Number(mioclip.options.count) || 5)));\n      const stepRaw = Number(mioclip.options.step);\n      const step = Number.isFinite(stepRaw) && stepRaw !== 0 ? Math.trunc(stepRaw) : 1;\n      const matches = Array.from(text.matchAll(/\\d+/g));\n      if (matches.length === 0) {\n        mioclip.showFailure(\"未在选中文本中找到数字\");\n        return;\n      }\n      const last = matches[matches.length - 1];\n      const numStr = last[0];\n      const startIdx = last.index;\n      const prefix = text.slice(0, startIdx);\n      const suffix = text.slice(startIdx + numStr.length);\n      const base = parseInt(numStr, 10);\n      const padWidth = numStr.length > 1 && numStr.startsWith(\"0\") ? numStr.length : 0;\n      const out = [];\n      for (let i = 0; i < count; i++) {\n        const val = base + i * step;\n        const formatted = padWidth > 0 && val >= 0\n          ? String(val).padStart(padWidth, \"0\")\n          : String(val);\n        out.push(prefix + formatted + suffix);\n      }\n      return out.join(\"\\n\");"
-  },
-  {
     id: "com.mioclip.extension.instant-translate",
     version: "1.1.0",
     name: "Instant Translate",
@@ -1118,34 +1078,6 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     optionsCount: 1,
     type: "js",
     configYaml: "name:\n  en: JWT Decoder\n  zh-CN: JWT 解码查看\nidentifier: com.mioclip.extension.jwt-decoder\nversion: \"1.0.0\"\nmioclip version: \"0.2.0\"\nicon: key-round\ndescription:\n  en: Decode JSON Web Tokens (JWT) locally right inside a hover submenu, showing Header, Payload, expiration status, and claims without sending data online.\n  zh-CN: 本地离线解码 JWT（Header / Payload / 过期状态），悬停子菜单即可直接查看与复制各段内容，绝不联网泄露令牌。\n\noptions:\n  - identifier: mode\n    label:\n      en: Click Action\n      zh-CN: 点击结果时\n    type: multiple\n    values: [copy, paste]\n    value labels: [\"复制到剪贴板\", \"直接粘贴替换\"]\n    default value: copy\n\nactions:\n  - identifier: jwt_decode\n    title:\n      en: Decode JWT\n      zh-CN: JWT 解码\n    icon: key-round\n    requirements: [text]\n    regex: '^[A-Za-z0-9_-]{4,}\\.[A-Za-z0-9_-]{4,}\\.[A-Za-z0-9_-]*$'\n    module: main.js"
-  },
-  {
-    id: "com.mioclip.extension.kagi-search",
-    version: "1.0.1",
-    name: "Kagi Search",
-    nameZh: "Kagi 高级无广告搜索",
-    nameEn: "Kagi Search",
-    category: "search_ai",
-    icon: "search",
-    description: "Fast, private, and ad-free search powered by Kagi.",
-    descriptionZh: "使用干净、极速、无广告的高品质 Kagi 搜索引擎。",
-    hasOptions: false,
-    type: "url",
-    configYaml: "name:\n  en: Kagi Search\n  zh-CN: Kagi 高级无广告搜索\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.kagi-search\ndescription:\n  en: Fast, private, and ad-free search powered by Kagi.\n  zh-CN: 使用干净、极速、无广告的高品质 Kagi 搜索引擎。\nicon: search\nactions:\n  - title: Kagi Search\n    url: https://kagi.com/search?q=***\n    clean query: true\n    requirements:\n      - text"
-  },
-  {
-    id: "com.mioclip.extension.kagi-translate",
-    version: "1.0.0",
-    name: "Kagi Translate",
-    nameZh: "Kagi 翻译",
-    nameEn: "Kagi Translate",
-    category: "translation",
-    icon: "translate",
-    description: "Open selected text in Kagi Translate for fast, privacy-friendly translation.",
-    descriptionZh: "使用 Kagi Translate 打开并翻译选中文本。",
-    hasOptions: false,
-    type: "url",
-    configYaml: "name:\n  en: Kagi Translate\n  zh-CN: Kagi 翻译\nidentifier: com.mioclip.extension.kagi-translate\nversion: \"1.0.0\"\nicon: translate\ndescription:\n  en: Open selected text in Kagi Translate for fast, privacy-friendly translation.\n  zh-CN: 使用 Kagi Translate 打开并翻译选中文本。\n\nactions:\n  - identifier: kagi_translate\n    title:\n      en: Kagi Translate\n      zh-CN: Kagi 翻译\n    icon: translate\n    requirements: [text]\n    url: https://translate.kagi.com/?text=***"
   },
   {
     id: "com.mioclip.extension.large-type",
@@ -1509,20 +1441,6 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     configYaml: "name:\n  en: Open URLs\n  zh-CN: 批量打开链接\nversion: \"1.0.3\"\nidentifier: com.mioclip.extension.open-urls\ndescription:\n  en: Extract all web URLs from selected text and open them simultaneously in your\n    default browser.\n  zh-CN: 正则提取选中文本中的所有网址并批量在默认浏览器中打开。\nicon: externalLink\nactions:\n  - title:\n      en: Open All URLs\n      zh-CN: 打开所有链接\n    identifier: open_all\n    javascript: |\n      const text = mioclip.input.text;\n      const urlRegex = /(?:[a-z][a-z0-9+.-]{1,31}:\\/\\/[^\\s'\"<>()]+|\\bwww\\.[^\\s'\"<>()]+|\\b(?:[a-z0-9-]+\\.)+[a-z]{2,}(?::\\d{1,5})?(?:[/?#][^\\s'\"<>()]*)?)/gi;\n      const rawMatches = text.match(urlRegex) || [];\n      const normalize = (raw) => {\n        let s = raw.replace(/[.,;:!?'\"\\])}>]+$/, \"\");\n        if (!s) return \"\";\n        if (!/^[a-z][a-z0-9+.-]*:\\/\\//i.test(s)) {\n          s = \"https://\" + s;\n        }\n        return s;\n      };\n      const uniqueUrls = Array.from(new Set(rawMatches.map(normalize).filter(Boolean)));\n\n      if (uniqueUrls.length === 0) {\n        mioclip.showFailure(\"未检测到有效 URL 链接\");\n        return;\n      }\n\n      uniqueUrls.forEach((url) => {\n        if (typeof mioclip.openUrl === \"function\") {\n          mioclip.openUrl(url);\n        }\n      });\n\n      return `已打开 ${uniqueUrls.length} 个网页链接`;\n    requirements:\n      - urls\n    after: show-result"
   },
   {
-    id: "com.mioclip.extension.outdent",
-    version: "1.0.0",
-    name: "Outdent",
-    nameZh: "去掉公共缩进",
-    nameEn: "Outdent",
-    category: "text_tools",
-    icon: "text:⇤",
-    description: "Remove common leading indentation from selected code or text lines.",
-    descriptionZh: "一键移除选中多行代码/文本的公共前导缩进，方便粘贴到文档或聊天窗。",
-    hasOptions: false,
-    type: "js",
-    configYaml: "name:\n  en: Outdent\n  zh-CN: 去掉公共缩进\nidentifier: com.mioclip.extension.outdent\nversion: \"1.0.0\"\nicon: 'text:⇤'\ndescription:\n  en: Remove common leading indentation from selected code or text lines.\n  zh-CN: 一键移除选中多行代码/文本的公共前导缩进，方便粘贴到文档或聊天窗。\n\nactions:\n  - identifier: outdent\n    title:\n      en: Outdent\n      zh-CN: 去掉公共缩进\n    icon: 'text:⇤'\n    requirements: [text]\n    after: paste-result\n    javascript: |\n      const raw = (mioclip.input.text || \"\").replace(/\\t/g, \"    \");\n      const lines = raw.split(/\\r\\n|\\r|\\n/);\n      let minIndent = Infinity;\n      for (const line of lines) {\n        if (!line.trim()) continue;\n        const m = line.match(/^ */);\n        const n = m ? m[0].length : 0;\n        if (n < minIndent) minIndent = n;\n      }\n      if (!Number.isFinite(minIndent) || minIndent === 0) return mioclip.input.text;\n      return lines.map((line) => line.length >= minIndent ? line.slice(minIndent) : line.trimStart()).join(\"\\n\");"
-  },
-  {
     id: "com.mioclip.extension.pangu-spacing",
     version: "1.0.0",
     minAppVersion: "0.3.0",
@@ -1655,20 +1573,6 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: false,
     type: "js",
     configYaml: "name:\n  en: Preview Image\n  zh-CN: 图片 / SVG 预览\ndescription:\n  en: Preview selected local image paths (PNG/JPEG/WebP/GIF/SVG), inline <svg> markup, or base64 data:image URIs in a native MioClip bubble with one-click copy (preserves GIF animation).\n  zh-CN: 选中本地图片路径（PNG/JPEG/WebP/GIF/SVG）、内联 <svg> 代码或 Base64 data:image 链接时，直接在原生气泡中预览并支持一键复制（保留 GIF 动图）。\nversion: \"1.0.0\"\nmioclip version: \"0.4.0\"\nidentifier: com.mioclip.extension.preview-image\nicon: iconify:lucide:image\n\nactions:\n  - identifier: preview-local-image\n    title:\n      en: Preview Image\n      zh-CN: 预览图片\n    icon: iconify:lucide:image\n    requirements: [file]\n    regex: '(?i)\\.(?:png|jpe?g|webp|gif|svg)$'\n    javascript: |\n      const p = (mioclip.input.text || \"\").trim();\n      if (!p) return;\n      const name = p.split(/[\\\\/]/).pop() || p;\n      const isZh = String(mioclip.context.language || \"\").toLowerCase().startsWith(\"zh\");\n      if (!mioclip.showImage(p, { caption: name })) {\n        mioclip.showFailure(\n          isZh\n            ? \"无法预览图片（不支持的格式、文件损坏或超过 4096×4096）\"\n            : \"Cannot preview image (unsupported format, corrupt file, or > 4096×4096)\"\n        );\n      }\n\n  - identifier: preview-inline-svg\n    title:\n      en: Preview SVG\n      zh-CN: 预览 SVG\n    icon: iconify:lucide:file-code-2\n    requirements: [text]\n    regex: '(?s)^\\s*(<svg\\b.*</svg>)\\s*$'\n    javascript: |\n      const svg = (mioclip.input.text || \"\").trim();\n      if (!svg) return;\n      const isZh = String(mioclip.context.language || \"\").toLowerCase().startsWith(\"zh\");\n      if (!mioclip.showImage(svg, { caption: \"SVG\" })) {\n        mioclip.showFailure(isZh ? \"SVG 预览失败：内容无效或超出限制\" : \"SVG preview failed: invalid or oversized markup\");\n      }\n\n  - identifier: preview-data-uri\n    title:\n      en: Preview Image URI\n      zh-CN: 预览 Base64 图片\n    icon: iconify:lucide:image-play\n    requirements: [text]\n    regex: '(?i)^\\s*(data:image/(?:png|jpeg|jpg|webp|gif|svg\\+xml);base64,[A-Za-z0-9+/=\\s]+)\\s*$'\n    javascript: |\n      const raw = (mioclip.input.text || \"\").trim();\n      const commaIdx = raw.indexOf(\",\");\n      if (commaIdx < 0) return;\n      const header = raw.slice(0, commaIdx + 1);\n      const body = raw.slice(commaIdx + 1).replace(/\\s+/g, \"\");\n      const uri = header + body;\n      const mimeMatch = header.match(/^data:image\\/([^;]+);/i);\n      const label = mimeMatch ? mimeMatch[1].replace(\"+xml\", \"\").toUpperCase() : \"Image\";\n      const isZh = String(mioclip.context.language || \"\").toLowerCase().startsWith(\"zh\");\n      if (!mioclip.showImage(uri, { caption: label })) {\n        mioclip.showFailure(isZh ? \"Base64 图片解码失败或超过 4096×4096\" : \"Invalid base64 image or > 4096×4096\");\n      }"
-  },
-  {
-    id: "com.mioclip.extension.pubmed",
-    version: "1.0.1",
-    name: "PubMed",
-    nameZh: "PubMed 医学文献检索",
-    nameEn: "PubMed",
-    category: "search_ai",
-    icon: "dna",
-    description: "Search biomedical and life sciences journal literature at the National Library of Medicine.",
-    descriptionZh: "检索 NIH / PubMed 生物医药与生命科学期刊论文数据库。",
-    hasOptions: false,
-    type: "url",
-    configYaml: "name:\n  en: PubMed\n  zh-CN: PubMed 医学文献检索\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.pubmed\ndescription:\n  en: Search biomedical and life sciences journal literature at the National\n    Library of Medicine.\n  zh-CN: 检索 NIH / PubMed 生物医药与生命科学期刊论文数据库。\nicon: dna\nactions:\n  - title: PubMed\n    url: https://pubmed.ncbi.nlm.nih.gov/?term=***\n    clean query: true\n    requirements:\n      - text"
   },
   {
     id: "com.mioclip.extension.pypi-search",
@@ -1820,20 +1724,6 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     configYaml: "name:\n  en: Remove Spaces\n  zh-CN: 清除多余空格\ndescription:\n  en: Collapse duplicate spaces or strip all whitespace characters.\n  zh-CN: 消除所有多余空格或压缩连续空白字符。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.remove-spaces\nicon: eraser\nactions:\n  - title: 压缩空格\n    identifier: collapse\n    javascript: return mioclip.input.text.replace(/\\s+/g, ' ').trim();\n    requirements: [text]\n    after: paste-result\n\n  - title: 消除所有空格\n    identifier: remove_all\n    javascript: return mioclip.input.text.replace(/\\s+/g, '');\n    requirements: [text]\n    after: paste-result"
   },
   {
-    id: "com.mioclip.extension.reverse-lines",
-    version: "1.0.2",
-    name: "Reverse Lines",
-    nameZh: "多行倒序排列",
-    nameEn: "Reverse Lines",
-    category: "text_tools",
-    icon: "arrowUpDown",
-    description: "Reverse the order of selected lines (bottom to top).",
-    descriptionZh: "将选中的多行文本自底向上颠倒逆序排列。",
-    hasOptions: false,
-    type: "js",
-    configYaml: "name:\n  en: Reverse Lines\n  zh-CN: 多行倒序排列\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.reverse-lines\ndescription:\n  en: Reverse the order of selected lines (bottom to top).\n  zh-CN: 将选中的多行文本自底向上颠倒逆序排列。\nicon: arrowUpDown\nactions:\n  - title:\n      en: Reverse Order\n      zh-CN: 倒序排列\n    identifier: reverse\n    javascript: \"\n\n      \\            return mioclip.input.text\n\n      \\              .split(/\\\\r\\\\n|\\\\r|\\\\n/)\n\n      \\              .reverse()\n\n      \\              .join(\\\"\\\\n\\\");\n\n      \\          \"\n    regex: '(?s)^.*\\r?\\n.*$'\n    requirements:\n      - text\n    after: paste-result"
-  },
-  {
     id: "com.mioclip.extension.reverso",
     version: "1.0.0",
     name: "Reverso Context",
@@ -1847,20 +1737,6 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     optionsCount: 1,
     type: "url",
     configYaml: "name:\n  en: Reverso Context\n  zh-CN: Reverso 语境例句\ndescription:\n  en: Search real bilingual sentence examples and context translations on Reverso Context.\n  zh-CN: 在 Reverso Context 查询单词或短语在真实双语语境中的地道翻译与例句。\nversion: \"1.0.0\"\nidentifier: com.mioclip.extension.reverso\nicon: translate\noptions:\n  - identifier: direction\n    label:\n      en: Language Pair\n      zh-CN: 语言方向\n    type: multiple\n    values:\n      - english-chinese\n      - chinese-english\n      - english-japanese\n      - english-french\n      - english-german\n    value labels:\n      - 英 → 中 (English-Chinese)\n      - 中 → 英 (Chinese-English)\n      - 英 → 日 (English-Japanese)\n      - 英 → 法 (English-French)\n      - 英 → 德 (English-German)\n    default value: english-chinese\nactions:\n  - title:\n      en: Reverso\n      zh-CN: 语境例句\n    url: https://context.reverso.net/translation/{mioclip option direction}/{mioclip text}\n    clean query: true\n    requirements: [text]"
-  },
-  {
-    id: "com.mioclip.extension.rot13",
-    version: "1.0.1",
-    name: "ROT13 Cipher",
-    nameZh: "ROT13 密文转换",
-    nameEn: "ROT13 Cipher",
-    category: "text_tools",
-    icon: "key",
-    description: "Apply or decode the classic ROT13 Caesar cipher on English text.",
-    descriptionZh: "对选中的英文字母执行经典的 ROT13 凯撒密码位移加密/解密。",
-    hasOptions: false,
-    type: "js",
-    configYaml: "name:\n  en: ROT13 Cipher\n  zh-CN: ROT13 密文转换\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.rot13\ndescription:\n  en: Apply or decode the classic ROT13 Caesar cipher on English text.\n  zh-CN: 对选中的英文字母执行经典的 ROT13 凯撒密码位移加密/解密。\nicon: key\nactions:\n  - title:\n      en: ROT13 Encode/Decode\n      zh-CN: ROT13 编解码\n    identifier: rot13\n    javascript: \"\n\n      \\            return mioclip.input.text.replace(/[a-zA-Z]/g, c => {\n\n      \\              const code = c.charCodeAt(0);\n\n      \\              if (code >= 65 && code <= 90) {\n\n      \\                return String.fromCharCode(((code - 65 + 13) % 26) + 65);\n\n      \\              } else if (code >= 97 && code <= 122) {\n\n      \\                return String.fromCharCode(((code - 97 + 13) % 26) + 97);\n\n      \\              }\n\n      \\              return c;\n\n      \\            });\n\n      \\          \"\n    requirements:\n      - text\n    after: paste-result"
   },
   {
     id: "com.mioclip.extension.run-command",
@@ -1947,20 +1823,6 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: false,
     type: "js",
     configYaml: "name:\n  en: Shorten Link (is.gd)\n  zh-CN: is.gd 快速生成短链接\nversion: \"1.0.3\"\nidentifier: com.mioclip.extension.shorten-link\ndescription:\n  en: Shorten the selected URL using the is.gd API.\n  zh-CN: 通过 is.gd 免费服务将选中的长网址缩短为便携短链。\nicon: link\nactions:\n  - title:\n      en: Shorten URL\n      zh-CN: 生成短链接\n    identifier: shorten\n    javascript: |\n      const url = mioclip.input.text.trim();\n      try {\n        const res = await mioclip.fetch(`https://is.gd/create.php?format=simple&url=${encodeURIComponent(url)}`, {\n          timeout: 10000,\n        });\n        const body = (await res.text()).trim();\n        if (!res.ok || !body.startsWith(\"http\")) {\n          mioclip.showFailure(body || `HTTP ${res.status}`);\n          return;\n        }\n        return body;\n      } catch (err) {\n        mioclip.showFailure(\"生成短链失败: \" + (err?.message || err));\n      }\n    requirements:\n      - url\n    after: paste-result"
-  },
-  {
-    id: "com.mioclip.extension.shuffle-lines",
-    version: "1.0.2",
-    name: "Shuffle Lines",
-    nameZh: "随机打乱多行",
-    nameEn: "Shuffle Lines",
-    category: "text_tools",
-    icon: "shuffle",
-    description: "Randomize the order of selected lines using the Fisher-Yates algorithm.",
-    descriptionZh: "将选中的多行文本随机打乱排列顺序。",
-    hasOptions: false,
-    type: "js",
-    configYaml: "name:\n  en: Shuffle Lines\n  zh-CN: 随机打乱多行\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.shuffle-lines\ndescription:\n  en: Randomize the order of selected lines using the Fisher-Yates algorithm.\n  zh-CN: 将选中的多行文本随机打乱排列顺序。\nicon: shuffle\nactions:\n  - title:\n      en: Shuffle Lines\n      zh-CN: 随机打乱顺序\n    identifier: shuffle\n    javascript: \"\n\n      \\            const lines = mioclip.input.text.split(/\\\\r\\\\n|\\\\r|\\\\n/);\n\n      \\            for (let i = lines.length - 1; i > 0; i--) {\n\n      \\              const j = Math.floor(Math.random() * (i + 1));\n\n      \\              [lines[i], lines[j]] = [lines[j], lines[i]];\n\n      \\            }\n\n      \\            return lines.join(\\\"\\\\n\\\");\n\n      \\          \"\n    regex: '(?s)^.*\\r?\\n.*$'\n    requirements:\n      - text\n    after: paste-result"
   },
   {
     id: "com.mioclip.extension.slugify",
@@ -2311,22 +2173,6 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: false,
     type: "url",
     configYaml: "name:\n  en: V2EX Community\n  zh-CN: V2EX 程序员社区搜索\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.v2ex-search\ndescription:\n  en: Search discussions and questions on V2EX developer community.\n  zh-CN: 在 V2EX 开发者创意社区检索主题与交流讨论。\nicon: 'text:V2'\nactions:\n  - title: V2EX\n    url: https://www.google.com/search?q=site:v2ex.com/t/%20***\n    clean query: true\n    requirements:\n      - text"
-  },
-  {
-    id: "com.mioclip.extension.vat-calculator",
-    version: "1.0.0",
-    minAppVersion: "0.2.0",
-    name: "VAT Calculator",
-    nameZh: "含税/去税计算",
-    nameEn: "VAT Calculator",
-    category: "developer",
-    icon: "calculator",
-    description: "Calculate price including and excluding VAT/sales tax for the selected amount, click any submenu result to copy.",
-    descriptionZh: "根据选中金额快速计算含税价、税额与不含税价，展开子菜单可单独点击复制任意结果。",
-    hasOptions: true,
-    optionsCount: 1,
-    type: "js",
-    configYaml: "name:\n  en: VAT Calculator\n  zh-CN: 含税/去税计算\nidentifier: com.mioclip.extension.vat-calculator\nversion: \"1.0.0\"\nmioclip version: \"0.2.0\"\nicon: calculator\ndescription:\n  en: Calculate price including and excluding VAT/sales tax for the selected amount, click any submenu result to copy.\n  zh-CN: 根据选中金额快速计算含税价、税额与不含税价，展开子菜单可单独点击复制任意结果。\n\noptions:\n  - identifier: rate\n    label:\n      en: Tax Rate\n      zh-CN: 税率\n    type: number\n    min: 0\n    max: 100\n    step: 0.5\n    unit: \"%\"\n    default value: 13\n\nactions:\n  - identifier: calc_vat\n    title:\n      en: VAT Calculator\n      zh-CN: 含税/去税计算\n    icon: calculator\n    requirements: [text]\n    regex: '[¥$€£]?\\s*-?\\d[\\d,]*(?:\\.\\d+)?'\n    module: main.js"
   },
   {
     id: "com.mioclip.extension.wayback-machine",
