@@ -185,8 +185,8 @@ export default function DevRulesPage() {
               <p>Share <code>mioclip://subscribe-rules?url=...</code> on websites or READMEs. Clicking it launches MioClip and opens the preview checklist.</p>
             </div>
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
-              <div className="font-bold text-[var(--foreground)]">Local JSON File</div>
-              <p>Drag &amp; drop any <code>.json</code> rule manifest into MioClip&apos;s Subscriptions page or pick from disk for offline team sharing.</p>
+              <div className="font-bold text-[var(--foreground)]">Local <code>.miocliprules</code> / <code>.json</code> File</div>
+              <p>Double-click a <code>.miocliprules</code> file (associated on Windows &amp; macOS), or drag &amp; drop any <code>.miocliprules</code> / <code>.json</code> manifest into Subscriptions for offline team sharing.</p>
             </div>
           </div>
           <div className="p-3.5 rounded-xl bg-[var(--well)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -275,11 +275,11 @@ export default function DevRulesPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border)]">
-                <tr><td className="p-3 font-mono text-[var(--accent)]">process</td><td className="p-3">Include</td><td className="p-3">Executable basename (case-insensitive, supports <code>*</code> / <code>?</code> globs)</td></tr>
-                <tr><td className="p-3 font-mono text-[var(--accent)]">windowClass</td><td className="p-3">Include</td><td className="p-3">Win32 window class or root window class</td></tr>
+                <tr><td className="p-3 font-mono text-[var(--accent)]">process</td><td className="p-3">Include</td><td className="p-3">Windows executable basename or macOS lowercased app/process name (case-insensitive, supports <code>*</code> / <code>?</code> globs)</td></tr>
+                <tr><td className="p-3 font-mono text-[var(--accent)]">windowClass</td><td className="p-3">Include</td><td className="p-3">Windows: Win32 window/root class; macOS: lowercased App Bundle ID (e.g. <code>com.apple.terminal</code>)</td></tr>
                 <tr><td className="p-3 font-mono text-[var(--accent)]">windowTitle</td><td className="p-3">Include</td><td className="p-3">Window or root ancestor title</td></tr>
                 <tr><td className="p-3 font-mono text-amber-400">excludeProcess</td><td className="p-3">Exclude</td><td className="p-3">Rejects clause if process matches</td></tr>
-                <tr><td className="p-3 font-mono text-amber-400">excludeWindowClass</td><td className="p-3">Exclude</td><td className="p-3">Rejects clause if window or root class matches</td></tr>
+                <tr><td className="p-3 font-mono text-amber-400">excludeWindowClass</td><td className="p-3">Exclude</td><td className="p-3">Rejects clause if window/root class (Windows) or bundle ID (macOS) matches</td></tr>
                 <tr><td className="p-3 font-mono text-amber-400">excludeWindowTitle</td><td className="p-3">Exclude</td><td className="p-3">Rejects clause if title matches (e.g. <code>&quot;*Password*&quot;</code>)</td></tr>
               </tbody>
             </table>
@@ -469,8 +469,8 @@ export default function DevRulesPage() {
             <p>在网页或 README 放置 <code>mioclip://subscribe-rules?url=...</code> 链接，点击后会唤醒 MioClip 并弹出预览勾选窗。</p>
           </div>
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
-            <div className="font-bold text-[var(--foreground)]">本地文件拖入导入</div>
-            <p>直接将本地编写的 <code>.json</code> 文件拖入 MioClip「规则管理 → 规则订阅」界面或点击导入本地规则即可预览并启用。</p>
+            <div className="font-bold text-[var(--foreground)]">本地 <code>.miocliprules</code> / <code>.json</code> 导入</div>
+            <p>支持在 Windows 与 macOS 上双击 <code>.miocliprules</code> 文件直接导入，也可将 <code>.miocliprules</code> / <code>.json</code> 拖入「规则管理 → 规则订阅」界面预览并启用。</p>
           </div>
         </div>
         <div className="p-3.5 rounded-xl bg-[var(--well)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -559,11 +559,11 @@ export default function DevRulesPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border)]">
-              <tr><td className="p-3 font-mono text-[var(--accent)]">process</td><td className="p-3">正向包含</td><td className="p-3">可执行文件名（不区分大小写，如 <code>&quot;winword.exe&quot;</code>、<code>&quot;*browser.exe&quot;</code>）</td></tr>
-              <tr><td className="p-3 font-mono text-[var(--accent)]">windowClass</td><td className="p-3">正向包含</td><td className="p-3">目标控件或顶级窗口 Win32 类名</td></tr>
+              <tr><td className="p-3 font-mono text-[var(--accent)]">process</td><td className="p-3">正向包含</td><td className="p-3">Windows 可执行文件名或 macOS 小写应用/进程名（不区分大小写，如 <code>&quot;winword.exe&quot;</code>、<code>&quot;terminal&quot;</code>）</td></tr>
+              <tr><td className="p-3 font-mono text-[var(--accent)]">windowClass</td><td className="p-3">正向包含</td><td className="p-3">Windows 为控件/顶级窗口 Win32 类名；macOS 为小写 App Bundle ID（如 <code>&quot;com.apple.terminal&quot;</code>）</td></tr>
               <tr><td className="p-3 font-mono text-[var(--accent)]">windowTitle</td><td className="p-3">正向包含</td><td className="p-3">目标或顶层窗口标题</td></tr>
               <tr><td className="p-3 font-mono text-amber-400">excludeProcess</td><td className="p-3">反向排除</td><td className="p-3">命中这些进程时不应用本条规则</td></tr>
-              <tr><td className="p-3 font-mono text-amber-400">excludeWindowClass</td><td className="p-3">反向排除</td><td className="p-3">命中特定悬浮窗/子窗口类名时跳过</td></tr>
+              <tr><td className="p-3 font-mono text-amber-400">excludeWindowClass</td><td className="p-3">反向排除</td><td className="p-3">命中指定窗口类名（Windows）或 Bundle ID（macOS）时跳过</td></tr>
               <tr><td className="p-3 font-mono text-amber-400">excludeWindowTitle</td><td className="p-3">反向排除</td><td className="p-3">命中特定标题（如 <code>&quot;*Password*&quot;</code>）时跳过</td></tr>
             </tbody>
           </table>
