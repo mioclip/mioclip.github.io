@@ -35,14 +35,14 @@ export default function GuideBasicsPage() {
             <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <h3 className="font-bold text-[var(--foreground)] text-base text-purple-400">2. Mouse Hold Trigger</h3>
               <p className="text-xs sm:text-sm text-[var(--secondary)]">
-                Press and hold the left mouse button in an empty editable field for ~500ms <strong>or double-click</strong> to immediately bring up quick paste and action tools without pressing <code>Ctrl+V</code>.
+                Press and hold the left mouse button in an empty editable field for ~500ms <strong>or double-click</strong> to immediately bring up quick paste and action tools without pressing <code>Ctrl+V</code> / <code>⌘V</code>.
               </p>
             </div>
 
             <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <h3 className="font-bold text-[var(--foreground)] text-base text-emerald-400">3. Global Hotkey Trigger (Passive Mode)</h3>
               <p className="text-xs sm:text-sm text-[var(--secondary)]">
-                If you prefer manual control, disable auto-trigger in Preferences and wake up the palette on-demand using a global shortcut (default: <code>Ctrl+Alt+Q</code>). You can also bind a standalone <strong>Process Clipboard</strong> shortcut (v0.6.0+) to run selection actions directly on clipboard text.
+                If you prefer manual control, disable auto-trigger in Preferences and wake up the palette on-demand using a global shortcut (default: <code>Ctrl+Alt+Q</code> on Windows, customizable on macOS). You can also bind a standalone <strong>Process Clipboard</strong> shortcut (v0.6.0+) to run selection actions directly on clipboard text.
               </p>
             </div>
 
@@ -110,14 +110,14 @@ export default function GuideBasicsPage() {
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <h3 className="font-bold text-[var(--foreground)] text-base text-purple-400">2. 鼠标长按静止触发 (Hold Trigger)</h3>
             <p className="text-xs sm:text-sm text-[var(--secondary)]">
-              在空白可编辑输入框内按住鼠标左键约 500ms 不动<strong>或直接双击输入框</strong>，即可自动呼出快捷粘贴与动作菜单，免去按 <code>Ctrl+V</code> 的步骤。
+              在空白可编辑输入框内按住鼠标左键约 500ms 不动<strong>或直接双击输入框</strong>，即可自动呼出快捷粘贴与动作菜单，免去按 <code>Ctrl+V</code> / <code>⌘V</code> 的步骤。
             </p>
           </div>
 
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <h3 className="font-bold text-[var(--foreground)] text-base text-emerald-400">3. 全局热键被动触发 (Hotkey Mode)</h3>
             <p className="text-xs sm:text-sm text-[var(--secondary)]">
-              如果您不希望每次选中文本都自动弹窗，可在设置中关闭「划选自动触发」，转为纯被动模式：划选文字后按下快捷键（默认 <code>Ctrl+Alt+Q</code>）即刻唤醒动作栏。v0.6.0+ 还支持独立的「处理剪贴板」快捷键，无需划词直接对剪贴板内容弹出动作条。
+              如果您不希望每次选中文本都自动弹窗，可在设置中关闭「划选自动触发」，转为纯被动模式：划选文字后按下快捷键（Windows 默认 <code>Ctrl+Alt+Q</code>，macOS 可自定义）即刻唤醒动作栏。v0.6.0+ 还支持独立的「处理剪贴板」快捷键，无需划词直接对剪贴板内容弹出动作条。
             </p>
           </div>
 

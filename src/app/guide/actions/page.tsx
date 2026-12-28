@@ -12,7 +12,7 @@ export default function GuideActionsPage() {
         { title: "Open Link", desc: "Automatically lights up when selection is a valid URL, opening in default browser." },
         { title: "Search", desc: "Search selected text with your chosen engine (Bing, Google, Baidu, or DuckDuckGo)." },
         { title: "Cut", desc: "Cut selected text to clipboard and remove from input (requires editable area)." },
-        { title: "Copy", desc: "Copy selected text to Windows clipboard." },
+        { title: "Copy", desc: "Copy selected text to the system clipboard." },
         { title: "Paste", desc: "Paste current clipboard content to replace selection (or at caret on hold)." },
         { title: "Uppercase", desc: "Convert selected text to UPPERCASE and paste back in place." },
         { title: "Lowercase", desc: "Convert selected text to lowercase and paste back in place." },

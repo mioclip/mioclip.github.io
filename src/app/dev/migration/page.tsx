@@ -33,9 +33,9 @@ export default function DevMigrationPage() {
         <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs sm:text-sm text-amber-300 flex items-start gap-3">
           <AlertTriangle className="text-amber-400 shrink-0 mt-0.5" size={18} />
           <div className="space-y-1">
-            <div className="font-bold text-amber-300">Migration Notice: Legacy PopClip extensions cannot run on Windows directly</div>
+            <div className="font-bold text-amber-300">Migration Notice: Legacy plist / AppleScript PopClip extensions need conversion</div>
             <p className="text-amber-200/80 leading-relaxed text-xs">
-              Many legacy <code>.popclipext</code> packages use XML <code>Config.plist</code> or macOS-only AppleScript/Bash scripts. MioClip requires <code>Config.yaml</code> / <code>Config.json</code> with universal logic (URL / JavaScript / Key Combo). Use the online converter above to upgrade your extensions.
+              Many legacy <code>.popclipext</code> packages use XML <code>Config.plist</code> or macOS-only AppleScript/Bash scripts. MioClip (Windows &amp; macOS) requires <code>Config.yaml</code> / <code>Config.json</code> with universal logic (URL / JavaScript / Key Combo with <code>primary</code>). Use the online converter above to upgrade your extensions.
             </p>
           </div>
         </div>
@@ -52,7 +52,7 @@ export default function DevMigrationPage() {
               <thead>
                 <tr className="border-b border-[var(--border)] text-[var(--secondary)]">
                   <th className="py-2.5 px-3">Dimension</th>
-                  <th className="py-2.5 px-3">MioClip (Windows / Cross-Platform)</th>
+                  <th className="py-2.5 px-3">MioClip (Windows &amp; macOS)</th>
                   <th className="py-2.5 px-3">PopClip (macOS Only)</th>
                   <th className="py-2.5 px-3">Migration & Compatibility Note</th>
                 </tr>
@@ -180,9 +180,9 @@ export default function DevMigrationPage() {
       <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs sm:text-sm text-amber-300 flex items-start gap-3">
         <AlertTriangle className="text-amber-400 shrink-0 mt-0.5" size={18} />
         <div className="space-y-1">
-          <div className="font-bold text-amber-300">迁移前提须知：绝大多数旧版 PopClip 扩展无法直接在 Windows 下运行</div>
+          <div className="font-bold text-amber-300">迁移前提须知：旧版 plist / AppleScript PopClip 扩展需转换后使用</div>
           <p className="text-amber-200/80 leading-relaxed text-xs">
-            网络上现存的很多 <code>.popclipext</code> 包采用了旧式 <code>Config.plist</code> 或 macOS 独有的 AppleScript / Bash 脚本。在 MioClip 中，只有使用了 <code>Config.yaml</code> / <code>Config.json</code> 且动作是通用逻辑（URL / JS / 按键）的扩展才能被读取。包含 macOS 专属逻辑或旧 plist 的扩展<strong>必须使用上方工具转换配置文件并重构脚本</strong>。
+            网络上现存的很多 <code>.popclipext</code> 包采用了旧式 <code>Config.plist</code> 或 macOS 独有的 AppleScript 脚本。在 MioClip（Windows &amp; macOS）中，只有使用了 <code>Config.yaml</code> / <code>Config.json</code> 且动作是通用逻辑（URL / JS / 按键 <code>primary</code>）的扩展才能跨平台运行。包含旧 plist 的扩展<strong>请使用上方工具转换配置文件</strong>。
           </p>
         </div>
       </div>
@@ -199,7 +199,7 @@ export default function DevMigrationPage() {
             <thead>
               <tr className="border-b border-[var(--border)] text-[var(--secondary)]">
                 <th className="py-2.5 px-3">对比维度</th>
-                <th className="py-2.5 px-3">MioClip (Windows / 跨平台)</th>
+                <th className="py-2.5 px-3">MioClip (Windows &amp; macOS)</th>
                 <th className="py-2.5 px-3">PopClip (macOS 专属)</th>
                 <th className="py-2.5 px-3">兼容性与迁移说明</th>
               </tr>

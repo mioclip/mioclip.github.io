@@ -73,7 +73,7 @@ export default function DevJsApiPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.paste(text?) / pasteText(text?)</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                  <td className="py-3 px-3">Simulates Ctrl+V to paste into current focus (or writes text first if provided).</td>
+                  <td className="py-3 px-3">Simulates <code>Ctrl+V</code> (Windows/Linux) or <code>⌘V</code> (macOS) to paste into current focus (or writes text first if provided).</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.readClipboard()</td>
@@ -188,7 +188,7 @@ export default function DevJsApiPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.spawn(cmd, args?, opts?)</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                  <td className="py-3 px-3">Detaches and launches a desktop GUI app or CLI tool without blocking, returning <code>&#123; ok, pid, error &#125;</code> with automatic Windows foreground handoff.</td>
+                  <td className="py-3 px-3">Detaches and launches a desktop GUI app or CLI tool without blocking, returning <code>&#123; ok, pid, error &#125;</code> (Windows foreground handoff; macOS auto-wraps <code>.app</code> via <code>open -a</code>).</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.fetch(url, opts)</td>
@@ -548,7 +548,7 @@ if (img) {
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.paste(text?) / pasteText(text?)</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                <td className="py-3 px-3">写入剪贴板并模拟 Ctrl+V 粘贴到当前光标处（不传参使用系统现有内容）。</td>
+                <td className="py-3 px-3">写入剪贴板并模拟 <code>Ctrl+V</code>（Win/Linux）或 <code>⌘V</code>（macOS）粘贴到当前光标处（不传参使用系统现有内容）。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.readClipboard()</td>
@@ -663,7 +663,7 @@ if (img) {
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.spawn(cmd, args?, opts?)</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                <td className="py-3 px-3">非阻塞分离拉起桌面应用或进程，返回 <code>&#123; ok, pid, error &#125;</code>，并自动完成 Windows 前台激活交接。</td>
+                <td className="py-3 px-3">非阻塞分离拉起桌面应用或进程，返回 <code>&#123; ok, pid, error &#125;</code>（Windows 自动前台交接；macOS 自动用 <code>open -a</code> 启动 <code>.app</code>）。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.fetch(url, opts)</td>

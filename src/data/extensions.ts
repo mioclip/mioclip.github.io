@@ -26,6 +26,7 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.amap-search": "AmapSearch",
   "com.mioclip.extension.amazon": "Amazon",
   "com.mioclip.extension.append-clipboard": "Append",
+  "com.mioclip.extension.apple-dictionary": "AppleDictionary",
   "com.mioclip.extension.arxiv-search": "Arxiv",
   "com.mioclip.extension.baidu-search": "BaiduSearch",
   "com.mioclip.extension.baidu-translate": "BaiduTranslate",
@@ -35,6 +36,7 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.bilibili-search": "BilibiliSearch",
   "com.mioclip.extension.bing-search": "BingSearch",
   "com.mioclip.extension.bing-translator": "BingTranslator",
+  "com.mioclip.extension.bob": "BobTranslate",
   "com.mioclip.extension.brackets": "Brackets",
   "com.mioclip.extension.brave-search": "BraveSearch",
   "com.mioclip.extension.calculate": "Calculate",
@@ -220,6 +222,20 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     configYaml: "name:\n  en: Append to Clipboard\n  zh-CN: 追加到剪贴板\ndescription:\n  en: Append (or prepend) selected text to the existing clipboard contents with a configurable separator.\n  zh-CN: 将选中文本追加（或前置拼接）到现有剪贴板内容中，方便多次划词收集资料。\nversion: \"1.0.0\"\nidentifier: com.mioclip.extension.append-clipboard\nicon: plus\noptions:\n  - identifier: separator\n    label:\n      en: Separator\n      zh-CN: 拼接分隔符\n    type: multiple\n    values:\n      - newline\n      - space\n      - comma\n      - none\n    value labels:\n      - \"换行 (Newline)\"\n      - \"空格 (Space)\"\n      - \"逗号 (, )\"\n      - \"无分隔 (None)\"\n    default value: newline\n  - identifier: prepend\n    label:\n      en: Prepend before existing clipboard text\n      zh-CN: 拼接到现有剪贴板内容之前\n    type: boolean\n    default value: false\nactions:\n  - title:\n      en: Append\n      zh-CN: 追加复制\n    identifier: append\n    javascript: |\n      const selected = mioclip.input.text.trim();\n      const existing = (mioclip.readClipboard() || \"\").trim();\n      if (!existing) {\n        mioclip.copy(selected);\n        return;\n      }\n      const sepMap = {\n        newline: \"\\n\",\n        space: \" \",\n        comma: \", \",\n        none: \"\",\n      };\n      const sep = sepMap[mioclip.options.separator] ?? \"\\n\";\n      const prepend = mioclip.options.prepend === true || mioclip.options.prepend === \"1\";\n      const combined = prepend ? (selected + sep + existing) : (existing + sep + selected);\n      mioclip.copy(combined);\n    requirements: [text]"
   },
   {
+    id: "com.mioclip.extension.apple-dictionary",
+    version: "1.0.0",
+    name: "Apple Dictionary",
+    nameZh: "macOS 系统词典",
+    nameEn: "Apple Dictionary",
+    category: "developer",
+    icon: "bookOpen",
+    description: "Look up selected words or phrases instantly in macOS built-in Dictionary app via dict://.",
+    descriptionZh: "通过系统内置 dict:// 协议直接在 macOS「词典」应用中快速查词。",
+    hasOptions: false,
+    type: "url",
+    configYaml: "name:\n  en: Apple Dictionary\n  zh-CN: macOS 系统词典\ndescription:\n  en: Look up selected words or phrases instantly in macOS built-in Dictionary app via dict://.\n  zh-CN: 通过系统内置 dict:// 协议直接在 macOS「词典」应用中快速查词。\nversion: \"1.0.0\"\nidentifier: com.mioclip.extension.apple-dictionary\nicon: bookOpen\nplatforms: [macos]\nactions:\n  - title:\n      en: Dictionary\n      zh-CN: 系统词典\n    requirements: [text]\n    url: \"dict://***\""
+  },
+  {
     id: "com.mioclip.extension.arxiv-search",
     version: "1.0.1",
     name: "arXiv Research Papers",
@@ -354,6 +370,21 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: false,
     type: "url",
     configYaml: "name:\n  en: Bing Translator\n  zh-CN: 必应翻译\ndescription:\n  en: Translate selected text on Microsoft Bing Translator.\n  zh-CN: 在微软必应翻译网页端快速翻译选中文本。\nversion: \"1.0.0\"\nidentifier: com.mioclip.extension.bing-translator\nicon: translate\nactions:\n  - title:\n      en: Bing Translate\n      zh-CN: 必应翻译\n    url: https://www.bing.com/translator/?text=***\n    requirements: [text]"
+  },
+  {
+    id: "com.mioclip.extension.bob",
+    version: "1.0.0",
+    name: "Bob Translate",
+    nameZh: "Bob 翻译",
+    nameEn: "Bob Translate",
+    category: "developer",
+    icon: "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-4 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z\"/><path d=\"M9.5 8h3a2 2 0 0 1 0 4h-3V8Z\"/><path d=\"M9.5 12h3.5a2 2 0 0 1 0 4H9.5v-4Z\"/></svg>",
+    description: "Translate selected text with Bob on macOS via its AppleScript request API (requires Automation permission for Bob).",
+    descriptionZh: "通过 Bob 官方 AppleScript 接口在 macOS 上调用 Bob 划词翻译（首次使用需授权「自动化」控制 Bob）。",
+    hasOptions: true,
+    optionsCount: 2,
+    type: "js",
+    configYaml: "name:\n  en: Bob Translate\n  zh-CN: Bob 翻译\ndescription:\n  en: Translate selected text with Bob on macOS via its AppleScript request API (requires Automation permission for Bob).\n  zh-CN: 通过 Bob 官方 AppleScript 接口在 macOS 上调用 Bob 划词翻译（首次使用需授权「自动化」控制 Bob）。\nversion: \"1.0.0\"\nidentifier: com.mioclip.extension.bob\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-4 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z\"/><path d=\"M9.5 8h3a2 2 0 0 1 0 4h-3V8Z\"/><path d=\"M9.5 12h3.5a2 2 0 0 1 0 4H9.5v-4Z\"/></svg>'\nplatforms: [macos]\noptions:\n  - identifier: bundleId\n    label:\n      en: Bob Edition\n      zh-CN: Bob 版本\n    type: multiple\n    values: [auto, com.hezongyidev.Bob, com.ripperhe.Bob]\n    value labels:\n      - \"自动检测 (App Store / 社区版)\"\n      - \"Bob (App Store / Pro)\"\n      - \"Bob (旧版 / 社区版)\"\n    default value: auto\n  - identifier: windowLocation\n    label:\n      en: Window Position\n      zh-CN: 翻译窗口位置\n    type: multiple\n    values: [default, mouse, center]\n    value labels:\n      - \"跟随 Bob 默认设置\"\n      - \"鼠标位置 (mouse)\"\n      - \"屏幕居中 (center)\"\n    default value: default\n\nactions:\n  - title:\n      en: Bob\n      zh-CN: Bob 翻译\n    requirements: [text]\n    javascript: |\n      const text = mioclip.input.text.trim();\n      if (!text) return;\n      const body = { action: \"translateText\", text };\n      const loc = String(mioclip.options.windowLocation || \"default\").trim();\n      if (loc !== \"default\") {\n        body.windowLocation = loc;\n      }\n      const payload = JSON.stringify({ path: \"translate\", body });\n      const callBob = (appId) =>\n        mioclip.run(\"/usr/bin/osascript\", [\n          \"-e\",\n          \"on run argv\\n  tell application id (item 1 of argv) to request (item 2 of argv)\\nend run\",\n          \"--\",\n          appId,\n          payload\n        ]);\n\n      const choice = String(mioclip.options.bundleId || \"auto\").trim();\n      let res;\n      if (choice === \"auto\") {\n        res = callBob(\"com.hezongyidev.Bob\");\n        if (!res || res.code !== 0) {\n          res = callBob(\"com.ripperhe.Bob\");\n        }\n      } else {\n        res = callBob(choice);\n      }\n\n      if (!res || res.code !== 0) {\n        mioclip.showFailure(\"调用 Bob 失败：请确认已安装 Bob，并在「系统设置 → 隐私与安全性 → 自动化」中允许 MioClip 控制 Bob\");\n      }"
   },
   {
     id: "com.mioclip.extension.brackets",
@@ -688,18 +719,18 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.formatting",
-    version: "1.0.0",
+    version: "1.0.1",
     minAppVersion: "0.2.0",
     name: "Formatting",
     nameZh: "富文本格式",
     nameEn: "Formatting",
     category: "text_tools",
     icon: "text:BIU",
-    description: "Toggle bold, italic, or underline formatting via keyboard shortcuts inside a compact submenu.",
-    descriptionZh: "子菜单快捷加粗 / 斜体 / 下划线（Ctrl+B / Ctrl+I / Ctrl+U），适配 Word、WPS、飞书、Notion 等编辑器。",
+    description: "Toggle bold, italic, or underline formatting via cross-platform shortcuts (Ctrl/⌘+B/I/U) inside a compact submenu.",
+    descriptionZh: "子菜单快捷加粗 / 斜体 / 下划线（Ctrl/⌘+B / I / U），适配 Word、WPS、飞书、Notion 等编辑器。",
     hasOptions: false,
     type: "url",
-    configYaml: "name:\n  en: Formatting\n  zh-CN: 富文本格式\nidentifier: com.mioclip.extension.formatting\nversion: \"1.0.0\"\nmioclip version: \"0.2.0\"\nicon: 'text:BIU'\ndescription:\n  en: Toggle bold, italic, or underline formatting via keyboard shortcuts inside a compact submenu.\n  zh-CN: 子菜单快捷加粗 / 斜体 / 下划线（Ctrl+B / Ctrl+I / Ctrl+U），适配 Word、WPS、飞书、Notion 等编辑器。\nrequirements: [text, paste]\nsubmenu:\n  - identifier: bold\n    title:\n      en: Bold (Ctrl+B)\n      zh-CN: 加粗 (Ctrl+B)\n    icon: 'text:B'\n    key combo: ctrl b\n\n  - identifier: italic\n    title:\n      en: Italic (Ctrl+I)\n      zh-CN: 斜体 (Ctrl+I)\n    icon: 'text:I'\n    key combo: ctrl i\n\n  - identifier: underline\n    title:\n      en: Underline (Ctrl+U)\n      zh-CN: 下划线 (Ctrl+U)\n    icon: 'text:U'\n    key combo: ctrl u"
+    configYaml: "name:\n  en: Formatting\n  zh-CN: 富文本格式\nidentifier: com.mioclip.extension.formatting\nversion: \"1.0.1\"\nmioclip version: \"0.2.0\"\nicon: 'text:BIU'\ndescription:\n  en: Toggle bold, italic, or underline formatting via cross-platform shortcuts (Ctrl/⌘+B/I/U) inside a compact submenu.\n  zh-CN: 子菜单快捷加粗 / 斜体 / 下划线（Ctrl/⌘+B / I / U），适配 Word、WPS、飞书、Notion 等编辑器。\nrequirements: [text, paste]\nsubmenu:\n  - identifier: bold\n    title:\n      en: Bold (Ctrl/⌘+B)\n      zh-CN: 加粗 (Ctrl/⌘+B)\n    icon: 'text:B'\n    key combo: primary b\n\n  - identifier: italic\n    title:\n      en: Italic (Ctrl/⌘+I)\n      zh-CN: 斜体 (Ctrl/⌘+I)\n    icon: 'text:I'\n    key combo: primary i\n\n  - identifier: underline\n    title:\n      en: Underline (Ctrl/⌘+U)\n      zh-CN: 下划线 (Ctrl/⌘+U)\n    icon: 'text:U'\n    key combo: primary u"
   },
   {
     id: "com.mioclip.extension.full-half-width",
@@ -1272,18 +1303,18 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.open-in-browser",
-    version: "1.0.0",
+    version: "1.1.0",
     name: "Open in Browser",
     nameZh: "指定浏览器打开",
     nameEn: "Open in Browser",
     category: "text_tools",
     icon: "globe",
-    description: "Open selected URLs in a specific browser executable (Chrome, Edge, Firefox, Brave, Vivaldi), optionally in private mode.",
-    descriptionZh: "使用指定浏览器（Chrome / Edge / Firefox / Brave / Vivaldi）打开选中链接，支持无痕模式。",
+    description: "Open selected URLs in a specific browser (Chrome, Safari, Arc, Edge, Firefox, Brave, Vivaldi), optionally in private mode.",
+    descriptionZh: "使用指定浏览器（Chrome / Safari / Arc / Edge / Firefox / Brave / Vivaldi）打开选中链接，支持无痕模式。",
     hasOptions: true,
-    optionsCount: 2,
+    optionsCount: 4,
     type: "js",
-    configYaml: "name:\n  en: Open in Browser\n  zh-CN: 指定浏览器打开\nidentifier: com.mioclip.extension.open-in-browser\nversion: \"1.0.0\"\nicon: globe\nplatforms: [windows]\ndescription:\n  en: Open selected URLs in a specific browser executable (Chrome, Edge, Firefox, Brave, Vivaldi), optionally in private mode.\n  zh-CN: 使用指定浏览器（Chrome / Edge / Firefox / Brave / Vivaldi）打开选中链接，支持无痕模式。\n\noptions:\n  - identifier: browserPath\n    label:\n      en: Browser Executable\n      zh-CN: 浏览器程序路径\n    type: path\n    filters: [\"exe\"]\n    detect:\n      candidates:\n        - \"%ProgramFiles%\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\"\n        - \"%ProgramFiles(x86)%\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\"\n        - \"%LOCALAPPDATA%\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\"\n        - \"%ProgramFiles(x86)%\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\"\n        - \"%ProgramFiles%\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\"\n        - \"%ProgramFiles%\\\\Mozilla Firefox\\\\firefox.exe\"\n        - \"%ProgramFiles%\\\\BraveSoftware\\\\Brave-Browser\\\\Application\\\\brave.exe\"\n        - \"%LOCALAPPDATA%\\\\BraveSoftware\\\\Brave-Browser\\\\Application\\\\brave.exe\"\n        - \"%LOCALAPPDATA%\\\\Vivaldi\\\\Application\\\\vivaldi.exe\"\n  - identifier: incognito\n    label:\n      en: Open in Private / Incognito Window\n      zh-CN: 使用无痕 / 隐私窗口打开\n    type: boolean\n    default value: false\n\nactions:\n  - identifier: open_browser\n    title:\n      en: Open in Browser\n      zh-CN: 指定浏览器打开\n    icon: globe\n    requirements: [url]\n    javascript: |\n      const exe = String(mioclip.options.browserPath || \"\").trim();\n      if (!exe) {\n        mioclip.showFailure(\"请先在扩展设置中选择浏览器程序路径\");\n        return;\n      }\n      const targetUrl = (mioclip.input.text || \"\").trim();\n      if (!targetUrl) return;\n      const lower = exe.toLowerCase();\n      const args = [];\n      const priv = mioclip.options.incognito === true || mioclip.options.incognito === \"1\";\n      if (priv) {\n        if (lower.includes(\"msedge\")) {\n          args.push(\"--inprivate\");\n        } else if (lower.includes(\"firefox\")) {\n          args.push(\"-private-window\");\n        } else {\n          args.push(\"--incognito\");\n        }\n      }\n      args.push(targetUrl);\n      const res = mioclip.spawn(exe, args);\n      if (!res || !res.ok) {\n        mioclip.showFailure(`启动浏览器失败：${res && res.error ? res.error : \"未知错误\"}`);\n      }"
+    configYaml: "name:\n  en: Open in Browser\n  zh-CN: 指定浏览器打开\nidentifier: com.mioclip.extension.open-in-browser\nversion: \"1.1.0\"\nicon: globe\nplatforms: [windows, macos]\ndescription:\n  en: Open selected URLs in a specific browser (Chrome, Safari, Arc, Edge, Firefox, Brave, Vivaldi), optionally in private mode.\n  zh-CN: 使用指定浏览器（Chrome / Safari / Arc / Edge / Firefox / Brave / Vivaldi）打开选中链接，支持无痕模式。\n\noptions:\n  - identifier: browserPath\n    platforms: [windows]\n    label:\n      en: Browser Executable\n      zh-CN: 浏览器程序路径\n    type: path\n    filters: [\"exe\"]\n    detect:\n      candidates:\n        - \"%ProgramFiles%\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\"\n        - \"%ProgramFiles(x86)%\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\"\n        - \"%LOCALAPPDATA%\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\"\n        - \"%ProgramFiles(x86)%\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\"\n        - \"%ProgramFiles%\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\"\n        - \"%ProgramFiles%\\\\Mozilla Firefox\\\\firefox.exe\"\n        - \"%ProgramFiles%\\\\BraveSoftware\\\\Brave-Browser\\\\Application\\\\brave.exe\"\n        - \"%LOCALAPPDATA%\\\\BraveSoftware\\\\Brave-Browser\\\\Application\\\\brave.exe\"\n        - \"%LOCALAPPDATA%\\\\Vivaldi\\\\Application\\\\vivaldi.exe\"\n  - identifier: macBrowser\n    platforms: [macos]\n    label:\n      en: Browser\n      zh-CN: 浏览器\n    type: multiple\n    values: [\"Google Chrome\", \"Safari\", \"Arc\", \"Microsoft Edge\", \"Firefox\", \"Brave Browser\", \"Vivaldi\"]\n    default value: \"Google Chrome\"\n  - identifier: macBrowserPath\n    platforms: [macos]\n    label:\n      en: Custom Browser App (Optional)\n      zh-CN: 自定义浏览器应用路径（可选）\n    type: path\n    filters: [\"app\"]\n    default value: \"\"\n  - identifier: incognito\n    label:\n      en: Open in Private / Incognito Window\n      zh-CN: 使用无痕 / 隐私窗口打开\n    type: boolean\n    default value: false\n\nactions:\n  - identifier: open_browser\n    title:\n      en: Open in Browser\n      zh-CN: 指定浏览器打开\n    icon: globe\n    requirements: [url]\n    javascript: |\n      const targetUrl = (mioclip.input.text || \"\").trim();\n      if (!targetUrl) return;\n      const priv = mioclip.options.incognito === true || mioclip.options.incognito === \"1\";\n\n      if (mioclip.context.platform === \"macos\") {\n        const app = String(mioclip.options.macBrowserPath || \"\").trim() || String(mioclip.options.macBrowser || \"Google Chrome\").trim();\n        const lower = app.toLowerCase();\n        let args;\n        if (priv && !lower.includes(\"safari\")) {\n          const flag = lower.includes(\"edge\")\n            ? \"--inprivate\"\n            : lower.includes(\"firefox\")\n              ? \"-private-window\"\n              : \"--incognito\";\n          args = [\"-na\", app, \"--args\", flag, targetUrl];\n        } else {\n          args = [\"-a\", app, targetUrl];\n        }\n        const res = mioclip.spawn(\"/usr/bin/open\", args);\n        if (!res || !res.ok) {\n          mioclip.showFailure(`启动浏览器失败：${res && res.error ? res.error : \"未知错误\"}`);\n        }\n        return;\n      }\n\n      const exe = String(mioclip.options.browserPath || \"\").trim();\n      if (!exe) {\n        mioclip.showFailure(\"请先在扩展设置中选择浏览器程序路径\");\n        return;\n      }\n      const lower = exe.toLowerCase();\n      const args = [];\n      if (priv) {\n        if (lower.includes(\"msedge\")) {\n          args.push(\"--inprivate\");\n        } else if (lower.includes(\"firefox\")) {\n          args.push(\"-private-window\");\n        } else {\n          args.push(\"--incognito\");\n        }\n      }\n      args.push(targetUrl);\n      const res = mioclip.spawn(exe, args);\n      if (!res || !res.ok) {\n        mioclip.showFailure(`启动浏览器失败：${res && res.error ? res.error : \"未知错误\"}`);\n      }"
   },
   {
     id: "com.mioclip.extension.open-path",
@@ -1558,33 +1589,33 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.run-command",
-    version: "1.0.0",
+    version: "1.1.0",
     name: "Run Command",
     nameZh: "终端运行命令",
     nameEn: "Run Command",
     category: "developer",
     icon: "terminal",
-    description: "Run the selected text as a shell command in Windows Terminal, PowerShell, or Command Prompt.",
-    descriptionZh: "在 Windows Terminal、PowerShell 或 CMD 中运行选中的命令文本。",
+    description: "Run the selected text as a shell command in Windows Terminal, PowerShell, CMD, macOS Terminal, or iTerm2.",
+    descriptionZh: "在 Windows Terminal / PowerShell / CMD 或 macOS 终端 / iTerm2 中运行选中的命令文本。",
     hasOptions: true,
-    optionsCount: 2,
+    optionsCount: 3,
     type: "js",
-    configYaml: "name:\n  en: Run Command\n  zh-CN: 终端运行命令\nidentifier: com.mioclip.extension.run-command\nversion: \"1.0.0\"\nicon: terminal\nplatforms: [windows]\ndescription:\n  en: Run the selected text as a shell command in Windows Terminal, PowerShell, or Command Prompt.\n  zh-CN: 在 Windows Terminal、PowerShell 或 CMD 中运行选中的命令文本。\n\noptions:\n  - identifier: terminal\n    label:\n      en: Terminal\n      zh-CN: 终端程序\n    type: multiple\n    values: [wt, powershell, cmd]\n    value labels: [\"Windows Terminal (wt.exe)\", \"PowerShell\", \"命令提示符 (CMD)\"]\n    default value: wt\n  - identifier: keepOpen\n    label:\n      en: Keep Terminal Open After Exit\n      zh-CN: 执行完成后保持窗口打开\n    type: boolean\n    default value: true\n\nactions:\n  - identifier: run_cmd\n    title:\n      en: Run Command\n      zh-CN: 终端运行\n    icon: terminal\n    requirements: [text]\n    javascript: |\n      const cmdText = (mioclip.input.text || \"\").trim();\n      if (!cmdText) return;\n      const terminal = String(mioclip.options.terminal || \"wt\").trim();\n      const keep = mioclip.options.keepOpen === true || mioclip.options.keepOpen === \"1\";\n      let exe = \"wt.exe\";\n      let args = [];\n      if (terminal === \"powershell\") {\n        exe = \"powershell.exe\";\n        args = keep ? [\"-NoExit\", \"-Command\", cmdText] : [\"-Command\", cmdText];\n      } else if (terminal === \"cmd\") {\n        exe = \"cmd.exe\";\n        args = keep ? [\"/k\", cmdText] : [\"/c\", cmdText];\n      } else {\n        exe = \"wt.exe\";\n        args = keep\n          ? [\"powershell.exe\", \"-NoExit\", \"-Command\", cmdText]\n          : [\"powershell.exe\", \"-Command\", cmdText];\n      }\n      let res = mioclip.spawn(exe, args);\n      if ((!res || !res.ok) && terminal === \"wt\") {\n        res = mioclip.spawn(\"powershell.exe\", keep ? [\"-NoExit\", \"-Command\", cmdText] : [\"-Command\", cmdText]);\n      }\n      if (!res || !res.ok) {\n        mioclip.showFailure(`启动终端失败：${res && res.error ? res.error : \"未知错误\"}`);\n      }"
+    configYaml: "name:\n  en: Run Command\n  zh-CN: 终端运行命令\nidentifier: com.mioclip.extension.run-command\nversion: \"1.1.0\"\nicon: terminal\nplatforms: [windows, macos]\ndescription:\n  en: Run the selected text as a shell command in Windows Terminal, PowerShell, CMD, macOS Terminal, or iTerm2.\n  zh-CN: 在 Windows Terminal / PowerShell / CMD 或 macOS 终端 / iTerm2 中运行选中的命令文本。\n\noptions:\n  - identifier: terminal\n    platforms: [windows]\n    label:\n      en: Terminal\n      zh-CN: 终端程序\n    type: multiple\n    values: [wt, powershell, cmd]\n    value labels: [\"Windows Terminal (wt.exe)\", \"PowerShell\", \"命令提示符 (CMD)\"]\n    default value: wt\n  - identifier: macTerminal\n    platforms: [macos]\n    label:\n      en: Terminal App\n      zh-CN: 终端应用\n    type: multiple\n    values: [terminal, iterm]\n    value labels: [\"Terminal (系统终端)\", \"iTerm2\"]\n    default value: terminal\n  - identifier: keepOpen\n    label:\n      en: Keep Terminal Open After Exit\n      zh-CN: 执行完成后保持窗口打开\n    type: boolean\n    default value: true\n\nactions:\n  - identifier: run_cmd\n    title:\n      en: Run Command\n      zh-CN: 终端运行\n    icon: terminal\n    requirements: [text]\n    javascript: |\n      const cmdText = (mioclip.input.text || \"\").trim();\n      if (!cmdText) return;\n      const keep = mioclip.options.keepOpen === true || mioclip.options.keepOpen === \"1\";\n\n      if (mioclip.context.platform === \"macos\") {\n        const macTerminal = String(mioclip.options.macTerminal || \"terminal\").trim();\n        const fullCmd = keep ? cmdText : `${cmdText}; exit`;\n        const script = macTerminal === \"iterm\"\n          ? 'on run argv\\n  tell application \"iTerm\"\\n    activate\\n    if (count of windows) = 0 then\\n      create window with default profile command (item 1 of argv)\\n    else\\n      tell current session of current window to write text (item 1 of argv)\\n    end if\\n  end tell\\nend run'\n          : 'on run argv\\n  tell application \"Terminal\"\\n    activate\\n    do script (item 1 of argv)\\n  end tell\\nend run';\n        const res = mioclip.run(\"/usr/bin/osascript\", [\"-e\", script, \"--\", fullCmd]);\n        if (!res || res.code !== 0) {\n          const msg = res && res.stderr ? res.stderr.trim() : \"未知错误\";\n          mioclip.showFailure(`启动终端失败：${msg}`);\n        }\n        return;\n      }\n\n      const terminal = String(mioclip.options.terminal || \"wt\").trim();\n      let exe = \"wt.exe\";\n      let args = [];\n      if (terminal === \"powershell\") {\n        exe = \"powershell.exe\";\n        args = keep ? [\"-NoExit\", \"-Command\", cmdText] : [\"-Command\", cmdText];\n      } else if (terminal === \"cmd\") {\n        exe = \"cmd.exe\";\n        args = keep ? [\"/k\", cmdText] : [\"/c\", cmdText];\n      } else {\n        exe = \"wt.exe\";\n        args = keep\n          ? [\"powershell.exe\", \"-NoExit\", \"-Command\", cmdText]\n          : [\"powershell.exe\", \"-Command\", cmdText];\n      }\n      let res = mioclip.spawn(exe, args);\n      if ((!res || !res.ok) && terminal === \"wt\") {\n        res = mioclip.spawn(\"powershell.exe\", keep ? [\"-NoExit\", \"-Command\", cmdText] : [\"-Command\", cmdText]);\n      }\n      if (!res || !res.ok) {\n        mioclip.showFailure(`启动终端失败：${res && res.error ? res.error : \"未知错误\"}`);\n      }"
   },
   {
     id: "com.mioclip.extension.say",
-    version: "1.0.0",
+    version: "1.1.0",
     name: "Read Aloud (Say)",
     nameZh: "语音朗读",
     nameEn: "Read Aloud (Say)",
     category: "text_tools",
     icon: "volume2",
-    description: "Speak selected text aloud using Windows built-in Speech Synthesis.",
-    descriptionZh: "调用 Windows 系统内置语音引擎朗读选中的中文或英文文本，支持调节语速。",
+    description: "Speak selected text aloud using Windows built-in Speech Synthesis or macOS built-in `say`.",
+    descriptionZh: "调用 Windows 内置语音引擎或 macOS 自带 `say` 朗读选中的文本，支持调节语速。",
     hasOptions: true,
     optionsCount: 1,
     type: "js",
-    configYaml: "name:\n  en: Read Aloud (Say)\n  zh-CN: 语音朗读\ndescription:\n  en: Speak selected text aloud using Windows built-in Speech Synthesis.\n  zh-CN: 调用 Windows 系统内置语音引擎朗读选中的中文或英文文本，支持调节语速。\nversion: \"1.0.0\"\nidentifier: com.mioclip.extension.say\nicon: volume2\nplatforms: [windows]\noptions:\n  - identifier: rate\n    label:\n      en: Speech Rate\n      zh-CN: 朗读语速\n    type: multiple\n    values:\n      - \"-2\"\n      - \"0\"\n      - \"2\"\n      - \"4\"\n    value labels:\n      - \"稍慢 (-2)\"\n      - \"标准 (0)\"\n      - \"较快 (+2)\"\n      - \"快速 (+4)\"\n    default value: \"0\"\nactions:\n  - title:\n      en: Say\n      zh-CN: 朗读\n    identifier: say_text\n    javascript: |\n      const text = mioclip.input.text.trim();\n      if (!text) return;\n      const b64 = btoa(unescape(encodeURIComponent(text.slice(0, 2000))));\n      const rate = parseInt(mioclip.options.rate || \"0\", 10) || 0;\n      const cmd = `Add-Type -AssemblyName System.Speech; $s=New-Object System.Speech.Synthesis.SpeechSynthesizer; $s.Rate=${rate}; $t=[System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('${b64}')); $s.Speak($t)`;\n      mioclip.spawn(\"powershell.exe\", [\"-NoProfile\", \"-WindowStyle\", \"Hidden\", \"-Command\", cmd]);\n    requirements: [text]"
+    configYaml: "name:\n  en: Read Aloud (Say)\n  zh-CN: 语音朗读\ndescription:\n  en: Speak selected text aloud using Windows built-in Speech Synthesis or macOS built-in `say`.\n  zh-CN: 调用 Windows 内置语音引擎或 macOS 自带 `say` 朗读选中的文本，支持调节语速。\nversion: \"1.1.0\"\nidentifier: com.mioclip.extension.say\nicon: volume2\nplatforms: [windows, macos]\noptions:\n  - identifier: rate\n    label:\n      en: Speech Rate\n      zh-CN: 朗读语速\n    type: multiple\n    values:\n      - \"-2\"\n      - \"0\"\n      - \"2\"\n      - \"4\"\n    value labels:\n      - \"稍慢 (-2)\"\n      - \"标准 (0)\"\n      - \"较快 (+2)\"\n      - \"快速 (+4)\"\n    default value: \"0\"\nactions:\n  - title:\n      en: Say\n      zh-CN: 朗读\n    identifier: say_text\n    javascript: |\n      const text = mioclip.input.text.trim().slice(0, 2000);\n      if (!text) return;\n      const rateKey = String(mioclip.options.rate || \"0\");\n      if (mioclip.context.platform === \"macos\") {\n        const wpmMap = { \"-2\": \"140\", \"0\": \"185\", \"2\": \"230\", \"4\": \"280\" };\n        const wpm = wpmMap[rateKey] || \"185\";\n        const res = mioclip.spawn(\"/usr/bin/say\", [\"-r\", wpm, text]);\n        if (!res.ok) {\n          mioclip.showFailure(`朗读失败: ${res.error}`);\n        }\n        return;\n      }\n      const b64 = btoa(unescape(encodeURIComponent(text)));\n      const rate = parseInt(rateKey, 10) || 0;\n      const cmd = `Add-Type -AssemblyName System.Speech; $s=New-Object System.Speech.Synthesis.SpeechSynthesizer; $s.Rate=${rate}; $t=[System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('${b64}')); $s.Speak($t)`;\n      mioclip.spawn(\"powershell.exe\", [\"-NoProfile\", \"-WindowStyle\", \"Hidden\", \"-Command\", cmd]);\n    requirements: [text]"
   },
   {
     id: "com.mioclip.extension.iconify-search",
@@ -1602,17 +1633,17 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.select-all",
-    version: "1.0.0",
+    version: "1.0.1",
     name: "Select All",
     nameZh: "全选",
     nameEn: "Select All",
     category: "text_tools",
     icon: "checkSquare",
-    description: "Quickly select all content in the current editor or document using Ctrl+A.",
-    descriptionZh: "一键全选当前输入框或文档中的所有文本。",
+    description: "Quickly select all content in the current editor or document using Ctrl+A / ⌘A.",
+    descriptionZh: "一键全选当前输入框或文档中的所有文本（Ctrl+A / ⌘A）。",
     hasOptions: false,
     type: "keys",
-    configYaml: "name:\n  en: Select All\n  zh-CN: 全选\ndescription:\n  en: Quickly select all content in the current editor or document using Ctrl+A.\n  zh-CN: 一键全选当前输入框或文档中的所有文本。\nversion: \"1.0.0\"\nidentifier: com.mioclip.extension.select-all\nicon: checkSquare\nactions:\n  - title:\n      en: Select All\n      zh-CN: 全选\n    identifier: select_all\n    key combo: ctrl a\n    stay visible: true\n    requirements: [text]"
+    configYaml: "name:\n  en: Select All\n  zh-CN: 全选\ndescription:\n  en: Quickly select all content in the current editor or document using Ctrl+A / ⌘A.\n  zh-CN: 一键全选当前输入框或文档中的所有文本（Ctrl+A / ⌘A）。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.select-all\nicon: checkSquare\nactions:\n  - title:\n      en: Select All\n      zh-CN: 全选\n    identifier: select_all\n    key combo: primary a\n    stay visible: true\n    requirements: [text]"
   },
   {
     id: "com.mioclip.extension.send-email",
@@ -1689,18 +1720,18 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.sotto",
-    version: "1.0.0",
+    version: "1.1.0",
     name: "Sotto",
     nameZh: "Sotto 翻译",
     nameEn: "Sotto",
     category: "translation",
     icon: "<svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.5 1.75h7A2.75 2.75 0 0 1 14.25 4.5v5a2.75 2.75 0 0 1-2.75 2.75H7.2c-.4 0-.7.1-1.05.35L3.85 14.35c-.35.25-.75.02-.75-.4v-1.7a2.75 2.75 0 0 1-1.35-2.75v-5A2.75 2.75 0 0 1 4.5 1.75Z\"/><path d=\"M9.7 5.05c-.43-.5-1.05-.7-1.64-.7-.94 0-1.6.52-1.6 1.25 0 1.62 3.4.94 3.4 2.73 0 .78-.74 1.29-1.7 1.29-.75 0-1.44-.28-1.91-.82\"/></svg>",
-    description: "Invoke Windows Sotto via CLI (--translate-stdin) to pop up instant translation for selected text.",
-    descriptionZh: "通过命令行标准输入（--translate-stdin）调用 Windows 端 Sotto 弹出划词翻译浮窗。",
+    description: "Invoke Sotto on Windows or macOS via CLI (--translate-stdin) to pop up instant translation for selected text.",
+    descriptionZh: "通过命令行标准输入（--translate-stdin）调用 Windows / macOS 端 Sotto 弹出划词翻译浮窗。",
     hasOptions: true,
-    optionsCount: 1,
+    optionsCount: 2,
     type: "js",
-    configYaml: "name:\n  en: Sotto\n  zh-CN: Sotto 翻译\ndescription:\n  en: Invoke Windows Sotto via CLI (--translate-stdin) to pop up instant translation for selected text.\n  zh-CN: 通过命令行标准输入（--translate-stdin）调用 Windows 端 Sotto 弹出划词翻译浮窗。\nversion: \"1.0.0\"\nidentifier: com.mioclip.extension.sotto\nicon: '<svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.5 1.75h7A2.75 2.75 0 0 1 14.25 4.5v5a2.75 2.75 0 0 1-2.75 2.75H7.2c-.4 0-.7.1-1.05.35L3.85 14.35c-.35.25-.75.02-.75-.4v-1.7a2.75 2.75 0 0 1-1.35-2.75v-5A2.75 2.75 0 0 1 4.5 1.75Z\"/><path d=\"M9.7 5.05c-.43-.5-1.05-.7-1.64-.7-.94 0-1.6.52-1.6 1.25 0 1.62 3.4.94 3.4 2.73 0 .78-.74 1.29-1.7 1.29-.75 0-1.44-.28-1.91-.82\"/></svg>'\nplatforms: [windows]\noptions:\n  - identifier: exe_path\n    label:\n      en: Sotto Executable\n      zh-CN: Sotto 可执行文件路径\n    description:\n      en: Auto-detected from SOTTO_EXE, Windows installation records, or %LOCALAPPDATA%\\Programs\\Sotto\\Sotto.exe. Customize or browse for portable builds.\n      zh-CN: 自动检测 SOTTO_EXE 环境变量、系统安装记录或 %LOCALAPPDATA%\\Programs\\Sotto\\Sotto.exe，也可手动浏览选择便携版。\n    type: path\n    filters: [exe]\n    default value: \"%LOCALAPPDATA%\\\\Programs\\\\Sotto\\\\Sotto.exe\"\n    detect:\n      env: [SOTTO_EXE]\n      app names: [Sotto, doyuli.Sotto]\n      executable: Sotto.exe\n      candidates:\n        - \"%LOCALAPPDATA%\\\\Programs\\\\Sotto\\\\Sotto.exe\"\n        - \"%PROGRAMFILES%\\\\Sotto\\\\Sotto.exe\"\n\nactions:\n  - title:\n      en: Sotto\n      zh-CN: Sotto 翻译\n    javascript: |\n      const exe = (mioclip.options.exe_path || \"\").trim();\n      const text = mioclip.input.text.trim().slice(0, 18000);\n\n      if (!exe) {\n        mioclip.showFailure(\"请先在扩展设置中配置 Sotto.exe 路径\");\n        return;\n      }\n      if (!text) {\n        return;\n      }\n\n      const res = mioclip.spawn(exe, [\"--translate-stdin\"], { stdin: text });\n      if (!res.ok) {\n        mioclip.showFailure(`启动 Sotto 失败: ${res.error}`);\n      }\n    requirements: [text]"
+    configYaml: "name:\n  en: Sotto\n  zh-CN: Sotto 翻译\ndescription:\n  en: Invoke Sotto on Windows or macOS via CLI (--translate-stdin) to pop up instant translation for selected text.\n  zh-CN: 通过命令行标准输入（--translate-stdin）调用 Windows / macOS 端 Sotto 弹出划词翻译浮窗。\nversion: \"1.1.0\"\nidentifier: com.mioclip.extension.sotto\nicon: '<svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.5 1.75h7A2.75 2.75 0 0 1 14.25 4.5v5a2.75 2.75 0 0 1-2.75 2.75H7.2c-.4 0-.7.1-1.05.35L3.85 14.35c-.35.25-.75.02-.75-.4v-1.7a2.75 2.75 0 0 1-1.35-2.75v-5A2.75 2.75 0 0 1 4.5 1.75Z\"/><path d=\"M9.7 5.05c-.43-.5-1.05-.7-1.64-.7-.94 0-1.6.52-1.6 1.25 0 1.62 3.4.94 3.4 2.73 0 .78-.74 1.29-1.7 1.29-.75 0-1.44-.28-1.91-.82\"/></svg>'\nplatforms: [windows, macos]\noptions:\n  - identifier: exe_path\n    platforms: [windows]\n    label:\n      en: Sotto Executable\n      zh-CN: Sotto 可执行文件路径\n    description:\n      en: Auto-detected from SOTTO_EXE, Windows installation records, or %LOCALAPPDATA%\\Programs\\Sotto\\Sotto.exe. Customize or browse for portable builds.\n      zh-CN: 自动检测 SOTTO_EXE 环境变量、系统安装记录或 %LOCALAPPDATA%\\Programs\\Sotto\\Sotto.exe，也可手动浏览选择便携版。\n    type: path\n    filters: [exe]\n    default value: \"%LOCALAPPDATA%\\\\Programs\\\\Sotto\\\\Sotto.exe\"\n    detect:\n      env: [SOTTO_EXE]\n      app names: [Sotto, doyuli.Sotto]\n      executable: Sotto.exe\n      candidates:\n        - \"%LOCALAPPDATA%\\\\Programs\\\\Sotto\\\\Sotto.exe\"\n        - \"%PROGRAMFILES%\\\\Sotto\\\\Sotto.exe\"\n\n  - identifier: mac_app_path\n    platforms: [macos]\n    label:\n      en: Sotto App Path\n      zh-CN: Sotto 应用路径 (.app)\n    description:\n      en: Defaults to /Applications/Sotto.app; automatically falls back to resolving Bundle ID app.sotto via NSWorkspace.\n      zh-CN: 默认检测 /Applications/Sotto.app，未找到时自动通过 Bundle ID（app.sotto）定位已安装的 Sotto。\n    type: path\n    filters: [app]\n    default value: \"/Applications/Sotto.app\"\n\nactions:\n  - title:\n      en: Sotto\n      zh-CN: Sotto 翻译\n    javascript: |\n      const text = mioclip.input.text.trim().slice(0, 18000);\n      if (!text) {\n        return;\n      }\n\n      if (mioclip.context.platform === \"macos\") {\n        const resolveBin = (p) => {\n          const clean = String(p || \"\").trim().replace(/\\/+$/, \"\");\n          if (!clean) return \"\";\n          return clean.endsWith(\".app\") ? `${clean}/Contents/MacOS/Sotto` : clean;\n        };\n\n        let bin = resolveBin(mioclip.options.mac_app_path);\n        if (!bin || !mioclip.fs.exists(bin)) {\n          const defBin = \"/Applications/Sotto.app/Contents/MacOS/Sotto\";\n          if (mioclip.fs.exists(defBin)) {\n            bin = defBin;\n          } else {\n            const found = mioclip.run(\"/usr/bin/osascript\", [\n              \"-l\", \"JavaScript\",\n              \"-e\", 'ObjC.import(\"AppKit\"); var u = $.NSWorkspace.sharedWorkspace.URLForApplicationWithBundleIdentifier(\"app.sotto\"); u ? u.path.js : \"\"'\n            ]);\n            const appPath = found && found.code === 0 ? String(found.stdout || \"\").trim() : \"\";\n            bin = appPath ? resolveBin(appPath) : \"\";\n          }\n        }\n\n        if (!bin || !mioclip.fs.exists(bin)) {\n          mioclip.showFailure(\"未找到 Sotto.app，请确认已安装 Sotto 或在扩展设置中指定路径\");\n          return;\n        }\n\n        const res = mioclip.spawn(bin, [\"--translate-stdin\"], { stdin: text });\n        if (!res.ok) {\n          mioclip.showFailure(`启动 Sotto 失败: ${res.error}`);\n        }\n        return;\n      }\n\n      const exe = (mioclip.options.exe_path || \"\").trim();\n      if (!exe) {\n        mioclip.showFailure(\"请先在扩展设置中配置 Sotto.exe 路径\");\n        return;\n      }\n\n      const res = mioclip.spawn(exe, [\"--translate-stdin\"], { stdin: text });\n      if (!res.ok) {\n        mioclip.showFailure(`启动 Sotto 失败: ${res.error}`);\n      }\n    requirements: [text]"
   },
   {
     id: "com.mioclip.extension.spotify-search",

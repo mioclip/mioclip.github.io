@@ -14,7 +14,7 @@ export default function DevOverviewPage() {
           <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">Developer Reference / Overview</div>
           <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">MioClip Extension Development</h1>
           <p className="text-[var(--secondary)]">
-            MioClip adopts a clean, declarative extension model. You can build complete, high-performance Windows text selection extensions using YAML, JavaScript, or PowerShell in minutes.
+            MioClip adopts a clean, declarative extension model. You can build complete, high-performance Windows &amp; macOS text selection and Tools Bar extensions using YAML, JavaScript, or shell scripts in minutes.
           </p>
         </div>
 
@@ -124,7 +124,7 @@ actions:
         <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">Developer Reference / Overview</div>
         <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">MioClip 扩展开发概述</h1>
         <p className="text-[var(--secondary)]">
-          MioClip 采用简洁直观的声明式扩展模型。开发者可以使用 YAML、JSON 或脚本，在几分钟内构建出功能完备的 Windows 划词动作扩展。
+          MioClip 采用简洁直观的声明式扩展模型。开发者可以使用 YAML、JSON 或脚本，在几分钟内构建出功能完备的 Windows &amp; macOS 划词与工具条扩展。
         </p>
       </div>
 

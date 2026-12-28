@@ -35,13 +35,13 @@ export default function DevVariablesPage() {
           </div>
 
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
-            <h3 className="font-bold text-[var(--foreground)] text-base text-purple-400">PowerShell Environment Variables</h3>
+            <h3 className="font-bold text-[var(--foreground)] text-base text-purple-400">Shell Script Environment Variables (PowerShell / POSIX sh)</h3>
             <ul className="space-y-2 text-xs sm:text-sm text-[var(--secondary)]">
               <li>
-                <code>$env:MIOCLIP_TEXT</code>: Raw selected text.
+                <code>MIOCLIP_TEXT</code> (<code>$env:MIOCLIP_TEXT</code> on PowerShell, <code>$MIOCLIP_TEXT</code> on macOS/Linux): Raw selected text.
               </li>
               <li>
-                <code>$env:MIOCLIP_OPTION_&lt;ID&gt;</code>: Option value configured by the user (e.g., <code>$env:MIOCLIP_OPTION_TARGET_LANG</code>).
+                <code>MIOCLIP_OPTION_&lt;ID&gt;</code>: Option value configured by the user (e.g., <code>MIOCLIP_OPTION_TARGET_LANG</code>).
               </li>
             </ul>
           </div>
@@ -88,13 +88,13 @@ export default function DevVariablesPage() {
         </div>
 
         <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
-          <h3 className="font-bold text-[var(--foreground)] text-base text-purple-400">PowerShell 环境变量</h3>
+          <h3 className="font-bold text-[var(--foreground)] text-base text-purple-400">Shell 脚本环境变量（PowerShell / POSIX sh）</h3>
           <ul className="space-y-2 text-xs sm:text-sm text-[var(--secondary)]">
             <li>
-              <code>$env:MIOCLIP_TEXT</code>：用户选中的原始文本。
+              <code>MIOCLIP_TEXT</code>（PowerShell 中为 <code>$env:MIOCLIP_TEXT</code>，macOS/Linux 中为 <code>$MIOCLIP_TEXT</code>）：用户选中的原始文本。
             </li>
             <li>
-              <code>$env:MIOCLIP_OPTION_&lt;ID&gt;</code>：用户配置的选项值（如 <code>$env:MIOCLIP_OPTION_TARGET_LANG</code>）。
+              <code>MIOCLIP_OPTION_&lt;ID&gt;</code>：用户配置的选项值（如 <code>MIOCLIP_OPTION_TARGET_LANG</code>）。
             </li>
           </ul>
         </div>

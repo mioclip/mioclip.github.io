@@ -54,8 +54,8 @@ export default function DevAiSkillPage() {
     {
       title: lang === "en" ? "Desktop App CLI Integration (Path Auto-Detection + spawn)" : "本地桌面软件 CLI 联动 (路径自动检测 + spawn)",
       prompt: lang === "en"
-        ? "Create a Windows MioClip extension that invokes my local translator/tool CLI with selected text. Declare a type: path option with env/registry/candidate detect rules and launch it non-blockingly with mioclip.spawn."
-        : "帮我写一个 Windows MioClip 扩展：选中文字后通过命令行调用本地翻译/工具软件。请使用 type: path 与 detect 自动检测安装路径（支持手动浏览），并用 mioclip.spawn 非阻塞拉起程序。"
+        ? "Create a cross-platform (Windows & macOS) MioClip extension that invokes my local translator/tool CLI with selected text. Declare platform-scoped type: path options (Windows detect + macOS /Applications/*.app) and launch it non-blockingly with mioclip.spawn."
+        : "帮我写一个跨平台（Windows & macOS）MioClip 扩展：选中文字后通过命令行调用本地翻译/工具软件。请使用按平台区分的 type: path 选项（Windows 配置 detect，macOS 指向 /Applications/*.app），并用 mioclip.spawn 非阻塞拉起程序。"
     },
     {
       title: lang === "en" ? "Dynamic List & Variable Picker (type: list + from option)" : "动态列表与变量插入菜单 (type: list + from option)",

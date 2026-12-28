@@ -114,7 +114,7 @@ export default function DevOptionsPage() {
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">7. File &amp; Executable Path (path / file)</h3>
               <p className="text-xs text-[var(--secondary)]">
-                Renders a text field paired with a native file picker button. Stored in <code>local\locals.json</code> so machine-specific paths never sync or overwrite other devices during backup/cloud restore. Supports <code>%ENV%</code> expansion (e.g. <code>%LOCALAPPDATA%</code>), optional <code>filters</code> (unrestricted by default; <code>All Files (*.*)</code> is always selectable), and declarative Windows <code>detect</code> auto-detection across environment variables, registry <code>App Paths</code> / <code>Uninstall</code> entries, and fallback candidates.
+                Renders a text field paired with a native file picker button. Stored in <code>local\locals.json</code> so machine-specific paths never sync or overwrite other devices during backup/cloud restore. Supports cross-platform <code>~</code> / <code>$HOME</code> / <code>%ENV%</code> expansion (e.g. <code>%LOCALAPPDATA%</code> or <code>/Applications/MyTool.app</code> on macOS), optional <code>filters</code> (unrestricted by default; <code>All Files (*.*)</code> is always selectable), and declarative Windows <code>detect</code> auto-detection across environment variables, registry <code>App Paths</code> / <code>Uninstall</code> entries, and fallback candidates.
               </p>
               <div className="p-3 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--foreground)]">
                 <pre>{`- identifier: exe_path
@@ -299,7 +299,7 @@ export default function DevOptionsPage() {
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">7. 文件与程序路径 (path / file)</h3>
             <p className="text-xs text-[var(--secondary)]">
-              渲染为路径输入框与原生文件浏览按钮。值仅保存于本机 <code>local\locals.json</code>，跨设备备份/恢复时不会互相覆盖。支持 <code>%ENV%</code> 环境变量动态展开、可选 <code>filters</code>（默认不限制文件后缀，文件对话框始终可选 <code>All Files (*.*)</code>），以及通过 <code>detect</code> 声明式自动检测安装路径（依次读取环境变量、Windows 注册表 <code>App Paths</code> / <code>Uninstall</code> 记录与候选路径）。
+              渲染为路径输入框与原生文件浏览按钮。值仅保存于本机 <code>local/locals.json</code>，跨设备备份/恢复时不会互相覆盖。支持跨平台 <code>~</code> / <code>$HOME</code> / <code>%ENV%</code> 展开（macOS 可指向 <code>/Applications/MyTool.app</code>，<code>mioclip.spawn</code> 会自动以 <code>open -a</code> 启动）、可选 <code>filters</code>（默认不限制文件后缀，文件对话框始终可选 <code>All Files (*.*)</code>），以及 Windows 下的 <code>detect</code> 声明式自动检测安装路径（依次读取环境变量、注册表 <code>App Paths</code> / <code>Uninstall</code> 记录与候选路径）。
             </p>
             <div className="p-3 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--foreground)]">
               <pre>{`- identifier: exe_path
