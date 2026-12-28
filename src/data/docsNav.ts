@@ -20,7 +20,7 @@ export function getGuideNav(lang: Language): NavSection[] {
       {
         title: "Ecosystem & Resources",
         items: [
-          { title: "Extension Hub (131)", href: "/extensions" },
+          { title: "Extension Hub (135)", href: "/extensions" },
           { title: "Developer Reference", href: "/dev" },
           { title: "Download Center", href: "/download" },
         ],
@@ -45,7 +45,7 @@ export function getGuideNav(lang: Language): NavSection[] {
     {
       title: "产品与生态",
       items: [
-        { title: "扩展中心 (131)", href: "/extensions" },
+        { title: "扩展中心 (135)", href: "/extensions" },
         { title: "开发者参考 (Reference)", href: "/dev" },
         { title: "下载中心 (Download)", href: "/download" },
       ],

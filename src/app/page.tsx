@@ -11,7 +11,7 @@ export default function Home() {
   const zh = lang === "zh";
   const destinations = [
     { href: "/guide", icon: BookOpen, title: zh ? "从划词与工具条开始" : "Start with triggers & tools", detail: zh ? "配置划词自动弹出、长按/双击粘贴与中键快捷工具条，按应用与网站精细控制。" : "Configure selection popups, hold/double-click paste, and the middle-hold Quick Tools Bar." },
-    { href: "/extensions", icon: Layers, title: zh ? "挑选划词与工具条扩展" : "Pick actions & tools", detail: zh ? "内置 131+ 官方扩展并深度兼容 PopClip，覆盖翻译、AI、开发工具与快捷工具条效率插件。" : "Browse 131+ official & PopClip-compatible extensions for translation, AI, dev workflows, and the Tools Bar." },
+    { href: "/extensions", icon: Layers, title: zh ? "挑选划词与工具条扩展" : "Pick actions & tools", detail: zh ? "内置 135+ 官方扩展并深度兼容 PopClip，覆盖翻译、AI、开发工具与快捷工具条效率插件。" : "Browse 135+ official & PopClip-compatible extensions for translation, AI, dev workflows, and the Tools Bar." },
     { href: "/dev/ui-extensions", icon: Sparkles, title: zh ? "打造原生 UI 效率扩展" : "Build native UI extensions", detail: zh ? "用声明式 JS 构建可置顶浮窗、动态子菜单与事件驱动的跨平台原生小工具。" : "Create floating panels, dynamic submenus, and event-driven productivity tools with declarative JS." },
     { href: "/dev", icon: Braces, title: zh ? "编写脚本与自定义工作流" : "Script your own workflow", detail: zh ? "把选中文字或快捷命令交给 JS / Shell / URL，几行配置即可沉淀自己的效率动作。" : "Wire selected text or zero-selection commands to JS, shell, or URLs in minutes." },
   ];

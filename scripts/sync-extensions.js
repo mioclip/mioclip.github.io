@@ -62,6 +62,9 @@ const categoryMap = {
   'com.mioclip.extension.bing-translator': 'translation',
   'com.mioclip.extension.online-dictionary': 'translation',
   'com.mioclip.extension.instant-translate': 'translation',
+  'com.mioclip.extension.multi-translate': 'translation',
+  'com.mioclip.extension.apple-dictionary': 'translation',
+  'com.mioclip.extension.bob': 'translation',
 
   // Search & AI & Academic
   'com.mioclip.extension.google-search': 'search_ai',
@@ -117,6 +120,7 @@ const categoryMap = {
   'com.mioclip.extension.paste-and-match': 'text_tools',
   'com.mioclip.extension.paste-and-enter': 'text_tools',
   'com.mioclip.extension.append-clipboard': 'text_tools',
+  'com.mioclip.extension.clipboard-history': 'text_tools',
   'com.mioclip.extension.swap-clipboard': 'text_tools',
   'com.mioclip.extension.select-all': 'text_tools',
   'com.mioclip.extension.delete-selection': 'text_tools',
@@ -182,6 +186,8 @@ const categoryMap = {
   'com.mioclip.extension.ticktick': 'shopping',
   'com.mioclip.extension.logseq': 'shopping',
   'com.mioclip.extension.currency-convert': 'shopping',
+  'com.mioclip.extension.quick-launcher': 'shopping',
+  'com.mioclip.extension.todo': 'shopping',
 };
 
 function actionUsesJs(act) {

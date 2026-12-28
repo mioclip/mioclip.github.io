@@ -27,7 +27,7 @@ const CATEGORIES_CONFIG: CategoryMeta[] = [
 ];
 
 const PINNED_BY_CATEGORY: Record<string, string[]> = {
-  translation: ["com.mioclip.extension.instant-translate"],
+  translation: ["com.mioclip.extension.instant-translate", "com.mioclip.extension.multi-translate"],
 };
 
 function findExtByHash(hash: string): ExtensionItem | null {
