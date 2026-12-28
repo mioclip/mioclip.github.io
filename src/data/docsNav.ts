@@ -19,7 +19,7 @@ export function getGuideNav(lang: Language): NavSection[] {
       {
         title: "Ecosystem & Resources",
         items: [
-          { title: "Extension Hub (126+)", href: "/extensions" },
+          { title: "Extension Hub (129)", href: "/extensions" },
           { title: "Developer Reference", href: "/dev" },
           { title: "Download Center", href: "/download" },
         ],
@@ -43,7 +43,7 @@ export function getGuideNav(lang: Language): NavSection[] {
     {
       title: "产品与生态",
       items: [
-        { title: "扩展中心 (126+)", href: "/extensions" },
+        { title: "扩展中心 (129)", href: "/extensions" },
         { title: "开发者参考 (Reference)", href: "/dev" },
         { title: "下载中心 (Download)", href: "/download" },
       ],
@@ -66,6 +66,7 @@ export function getDevNav(lang: Language): NavSection[] {
           { title: "Options & Schema", href: "/dev/options" },
           { title: "Action Types & Scripts", href: "/dev/actions" },
           { title: "JavaScript API Reference", href: "/dev/js-api", badge: "API" },
+          { title: "UI Extensions", href: "/dev/ui-extensions", badge: "New" },
           { title: "Variables & Placeholders", href: "/dev/variables" },
           { title: "PopClip Converter Tool", href: "/dev/migration", badge: "Tool" },
         ],
@@ -93,6 +94,7 @@ export function getDevNav(lang: Language): NavSection[] {
         { title: "参数选项定义 (Options)", href: "/dev/options" },
         { title: "动作类型与脚本 (Actions)", href: "/dev/actions" },
         { title: "JavaScript 脚本 API 手册", href: "/dev/js-api", badge: "API" },
+        { title: "UI 扩展开发", href: "/dev/ui-extensions", badge: "New" },
         { title: "占位符与环境变量", href: "/dev/variables" },
         { title: "PopClip 扩展转换器", href: "/dev/migration", badge: "Tool" },
       ],

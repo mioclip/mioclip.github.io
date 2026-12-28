@@ -6,8 +6,8 @@ import { LanguageProvider } from "@/i18n/LanguageContext";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mioclip.github.io"),
-  title: "MioClip - Windows 版 PopClip | 高性能原生划词工具条",
-  description: "对标 macOS PopClip 的 Windows 原生高性能划词工具条。纯 Rust + NSH Direct2D 打造，无 Electron / WebView 开销，兼容 PopClip 扩展生态，内置 150+ 官方扩展与规则订阅。",
+  title: "MioClip - Windows & macOS 原生划词与效率工具条",
+  description: "跨平台高性能原生划词与桌面效率工具（Windows / macOS）。纯 Rust + NSH 原生渲染，无 Electron / WebView 开销，集成划词动作条、中键/热键独立快捷工具条、声明式原生 UI 扩展与 PopClip 扩展生态。",
   icons: {
     apple: "/mioclip-icon.png",
   },

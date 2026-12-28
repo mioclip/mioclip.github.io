@@ -62,6 +62,12 @@ export default function DevActionsPage() {
                   <td className="py-3 px-3">Simulates standard keyboard shortcuts (e.g. <code>ctrl c</code>, <code>ctrl v</code>).</td>
                 </tr>
                 <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--accent)] font-bold">Tools Bar Commands</td>
+                  <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-[var(--doc-highlight-soft)] text-[var(--doc-highlight)] font-semibold text-xs">v0.6.0+</span></td>
+                  <td className="py-3 px-3"><span className="text-[var(--foreground)] font-medium">Universal</span></td>
+                  <td className="py-3 px-3">Zero-selection commands with dynamic <code>populateCommand</code> submenus, <code>appicon:</code> / <code>labeled:</code> icons, and UI Engine v2 panels. See <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI Extensions</Link>.</td>
+                </tr>
+                <tr>
                   <td className="py-3 px-3 font-mono text-amber-400">PowerShell (.ps1)</td>
                   <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 font-semibold text-xs">Not Recommended</span></td>
                   <td className="py-3 px-3"><span className="text-amber-400 font-medium">Windows Only</span></td>
@@ -456,6 +462,10 @@ exports.actions = function (input) {
 };`}</pre>
           </div>
         </div>
+      </div>
+
+      <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm text-[var(--secondary)]">
+        <strong>v0.6.0+ 扩展命令与 UI 面板：</strong>如需无需划词的快捷工具条命令（<code>commands</code> / <code>populateCommand</code>）或交互式原生面板（<code>showUI</code>），请查看 <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI 扩展开发专题</Link>。
       </div>
 
       <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">

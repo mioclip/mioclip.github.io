@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ArrowLeft, Shield, Globe, Monitor, Zap, CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowLeft, Shield, Globe, Monitor, Zap, Wrench, Sparkles } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageContext";
 
 export default function GuideRulesPage() {
@@ -22,7 +22,7 @@ export default function GuideRulesPage() {
         <div className="p-4 rounded-xl bg-[var(--card-hover)] border border-[var(--border)] flex items-start gap-3">
           <Zap className="text-[var(--accent)] mt-0.5 flex-shrink-0" size={18} />
           <div className="text-xs sm:text-sm text-[var(--secondary)]">
-            <strong className="text-[var(--foreground)]">Manual Priority & Global Hotkey:</strong> Local rules added in <strong>Apps</strong> or <strong>Websites</strong> always override any subscribed rule. Even in silent/disabled apps, pressing your global hotkey (default: <code className="text-[var(--foreground)] bg-[var(--card-hover)] px-1.5 py-0.5 rounded">Ctrl + Alt + Q</code>) brings up the toolbar on demand.
+            <strong className="text-[var(--foreground)]">Manual Priority & Global Hotkey:</strong> Local rules added in <strong>Apps</strong>, <strong>Websites</strong>, or <strong>Tools Bar</strong> always override any subscribed rule. Even in silent/disabled apps, pressing your global hotkey (default: <code className="text-[var(--foreground)] bg-[var(--card-hover)] px-1.5 py-0.5 rounded">Ctrl + Alt + Q</code>) brings up the toolbar on demand.
           </div>
         </div>
 
@@ -80,7 +80,7 @@ export default function GuideRulesPage() {
           <div className="grid sm:grid-cols-2 gap-3">
             <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
               <h3 className="font-bold text-[var(--foreground)] text-xs text-[var(--accent)]">Process Name Matching</h3>
-              <p className="text-xs text-[var(--secondary)]">Type <code>code</code> or <code>code.exe</code>. Case-insensitive and <code>.exe</code> suffix is handled automatically.</p>
+              <p className="text-xs text-[var(--secondary)]">Type <code>code</code> or <code>code.exe</code> on Windows, or app/process names on macOS. Matching is case-insensitive and rules are stored in separate per-OS buckets so cross-platform sync stays clean.</p>
             </div>
             <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
               <h3 className="font-bold text-[var(--foreground)] text-xs text-[var(--accent)]">Wildcards Support</h3>
@@ -148,11 +148,32 @@ export default function GuideRulesPage() {
           </div>
         </div>
 
-        {/* Section 3: Multi-browser Architecture */}
+        {/* Section 4: Quick Tools Bar Rules */}
+        <div className="space-y-4">
+          <div className="flex items-center gap-2 border-b border-[var(--border)] pb-2">
+            <Wrench className="text-[var(--accent)]" size={20} />
+            <h2 className="text-xl font-bold text-[var(--foreground)]">4. Quick Tools Bar Rules &amp; Game Suppression</h2>
+          </div>
+          <p className="text-xs sm:text-sm text-[var(--secondary)]">
+            Control where the independent Quick Tools Bar (middle-button hold trigger) stays quiet—ideal for CAD tools, 3D editors, and fullscreen games:
+          </p>
+          <div className="grid sm:grid-cols-2 gap-3 text-xs">
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)]">Per-App Tools Bar Rules</h3>
+              <p className="text-[var(--secondary)]">Add executables or app names under <strong>Rules → Tools Bar</strong> to silence the middle-hold trigger inside specific apps (stored separately per OS).</p>
+            </div>
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <h3 className="font-bold text-[var(--foreground)]">Automatic Fullscreen Suppression</h3>
+              <p className="text-[var(--secondary)]">Includes 4-layer Windows fullscreen game detection and macOS <code>AXFullScreen</code> suppression, plus adjustable drag sensitivity (<code>6</code> / <code>10</code> / <code>16 DIP</code>) in Settings.</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Section 5: Multi-browser Architecture */}
         <div className="space-y-4">
           <div className="flex items-center gap-2 border-b border-[var(--border)] pb-2">
             <Shield className="text-[var(--accent)]" size={20} />
-            <h2 className="text-xl font-bold text-[var(--foreground)]">4. Supported Browsers & Architecture</h2>
+            <h2 className="text-xl font-bold text-[var(--foreground)]">5. Supported Browsers & Architecture</h2>
           </div>
           <div className="grid sm:grid-cols-2 gap-3">
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
@@ -199,7 +220,7 @@ export default function GuideRulesPage() {
         <div className="p-4 rounded-xl bg-[var(--card-hover)] border border-[var(--border)] flex items-start gap-3">
           <Zap className="text-[var(--accent)] mt-0.5 flex-shrink-0" size={18} />
           <div className="text-xs sm:text-sm text-[var(--secondary)]">
-            <strong className="text-[var(--foreground)]">用户本地规则优先 &amp; 快捷键随时生效：</strong>您在「应用规则 / 网址规则」中手动添加的条目永远优先于所有订阅源；即便应用被设为「完全静默」，使用全局快捷键（默认 <code className="text-[var(--foreground)] bg-[var(--card-hover)] px-1.5 py-0.5 rounded">Ctrl + Alt + Q</code>）仍可随时呼出动作栏。
+            <strong className="text-[var(--foreground)]">用户本地规则优先 &amp; 快捷键随时生效：</strong>您在「应用规则 / 网址规则 / 工具条规则」中手动添加的条目永远优先于所有订阅源；即便应用被设为「完全静默」，使用全局快捷键（默认 <code className="text-[var(--foreground)] bg-[var(--card-hover)] px-1.5 py-0.5 rounded">Ctrl + Alt + Q</code>）仍可随时呼出动作栏。
           </div>
         </div>
 
@@ -257,7 +278,7 @@ export default function GuideRulesPage() {
         <div className="grid sm:grid-cols-2 gap-3">
           <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
             <h3 className="font-bold text-[var(--foreground)] text-xs text-[var(--accent)]">进程名精准匹配</h3>
-            <p className="text-xs text-[var(--secondary)]">输入 <code>code</code> 或 <code>code.exe</code> 均可。系统自动忽略大小写并自适应 <code>.exe</code> 后缀。</p>
+            <p className="text-xs text-[var(--secondary)]">Windows 输入 <code>code</code> 或 <code>code.exe</code>，macOS 输入应用或进程名即可；忽略大小写，且按操作系统分桶存储，跨平台同步互不干扰。</p>
           </div>
           <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
             <h3 className="font-bold text-[var(--foreground)] text-xs text-[var(--accent)]">通配符模糊匹配</h3>
@@ -325,11 +346,32 @@ export default function GuideRulesPage() {
         </div>
       </div>
 
-      {/* 第三部分：浏览器适配与架构 */}
+      {/* 第四部分：快捷工具条规则与全屏游戏抑制 */}
+      <div className="space-y-4">
+        <div className="flex items-center gap-2 border-b border-[var(--border)] pb-2">
+          <Wrench className="text-[var(--accent)]" size={20} />
+          <h2 className="text-xl font-bold text-[var(--foreground)]">4. 快捷工具条规则与全屏游戏抑制</h2>
+        </div>
+        <p className="text-xs sm:text-sm text-[var(--secondary)]">
+          独立控制鼠标中键长按呼出快捷工具条的静默范围，避免干扰 CAD、三维建模或游戏操作：
+        </p>
+        <div className="grid sm:grid-cols-2 gap-3 text-xs">
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+            <h3 className="font-bold text-[var(--foreground)]">按应用屏蔽工具条</h3>
+            <p className="text-[var(--secondary)]">在<strong>规则管理 → 工具条</strong>中添加进程或应用名，即可在这些应用内屏蔽中键长按呼出（按系统独立保存）。</p>
+          </div>
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+            <h3 className="font-bold text-[var(--foreground)]">自动全屏抑制与灵敏度</h3>
+            <p className="text-[var(--secondary)]">内置 Windows 4 层全屏游戏抑制与 macOS <code>AXFullScreen</code> 抑制，并可在设置中调整防误触位移灵敏度（<code>6</code> / <code>10</code> / <code>16 DIP</code>）。</p>
+          </div>
+        </div>
+      </div>
+
+      {/* 第五部分：浏览器适配与架构 */}
       <div className="space-y-4">
         <div className="flex items-center gap-2 border-b border-[var(--border)] pb-2">
           <Shield className="text-[var(--accent)]" size={20} />
-          <h2 className="text-xl font-bold text-[var(--foreground)]">4. 浏览器支持与缓存架构</h2>
+          <h2 className="text-xl font-bold text-[var(--foreground)]">5. 浏览器支持与缓存架构</h2>
         </div>
         <div className="grid sm:grid-cols-2 gap-3">
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">

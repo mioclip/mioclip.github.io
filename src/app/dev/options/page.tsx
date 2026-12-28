@@ -103,7 +103,7 @@ export default function DevOptionsPage() {
 
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <h3 className="font-bold text-[var(--foreground)] text-sm text-[var(--accent)]">6. Secret Credentials (secret)</h3>
-              <p className="text-xs text-[var(--secondary)]">Masked password field for storing sensitive API keys such as OpenAI tokens. Persisted separately in <code>local\secrets.json</code> (never in <code>settings.json</code>) and included in backups/cloud sync only when the user enables <em>Include extension secrets</em>.</p>
+              <p className="text-xs text-[var(--secondary)]">Masked password field for storing sensitive API keys such as OpenAI tokens. Persisted separately in OS-encrypted <code>local\secrets.json</code> (alongside runtime <code>mioclip.storage.secret</code> in <code>local\secret_storage\</code>; synced only when <em>Include extension secrets</em> is enabled, while <code>mioclip.storage.sync</code> lives in <code>sync_storage\</code>).</p>
               <div className="p-3 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--foreground)]">
                 <pre>{`- identifier: api_key
   label: OpenAI API Key
@@ -173,6 +173,10 @@ export default function DevOptionsPage() {
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)]">
+          <strong>Need a richer Settings panel? (v0.6.0+):</strong> Declare <code>settings ui: true</code> in <code>Config.yaml</code> and export <code>settingsUI</code> / <code>onSettingsAction</code> to render a full Declarative UI Engine v2 panel inside Settings. See <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI Extensions</Link>.
         </div>
 
         <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">
@@ -354,6 +358,10 @@ export default function DevOptionsPage() {
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)]">
+        <strong>需要更复杂的自定义设置页？（v0.6.0+）：</strong>在 <code>Config.yaml</code> 中声明 <code>settings ui: true</code> 并导出 <code>settingsUI</code> / <code>onSettingsAction</code>，即可在设置弹窗内直接渲染声明式 UI 引擎 v2 界面（<code>mioclip.storage.secret</code> 存于 <code>local/secret_storage/</code>，<code>mioclip.storage.sync</code> 存于 <code>sync_storage/</code>）。详见 <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI 扩展开发专题</Link>。
       </div>
 
       <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">

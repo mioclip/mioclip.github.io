@@ -60,6 +60,7 @@ export default function GuideInstallationPage() {
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">First Launch</h2>
           <ol className="list-decimal pl-5 space-y-3">
             <li>Run <code>MioClip.exe</code> (Windows) or open <code>MioClip.app</code> (macOS). On Windows, the app minimizes to the <strong>System Tray</strong>; on macOS, it lives in the menu bar.</li>
+            <li>On first launch, follow the interactive <strong>Onboarding Wizard</strong> (with macOS Accessibility guidance and a 30-second virtual sandbox for selection, hold/double-click paste, and the Tools Bar). Replay it anytime under <strong>Settings → General → Onboarding Guide</strong> or <strong>About → Start Guide</strong>.</li>
             <li>Select any text in your browser, editor, or app with your mouse. The MioClip action bar will appear above your cursor.</li>
             <li>Right-click the tray/menu bar icon to access <strong>Preferences</strong> or quit the application.</li>
           </ol>
@@ -128,6 +129,7 @@ export default function GuideInstallationPage() {
         <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">首次启动</h2>
         <ol className="list-decimal pl-5 space-y-3">
           <li>Windows 运行 <code>MioClip.exe</code> 后常驻于右下角<strong>系统托盘</strong>；macOS 打开 <code>MioClip.app</code> 后常驻于顶部菜单栏。</li>
+          <li>首次启动会弹出交互式<strong>新手引导</strong>，引导 macOS 辅助功能授权并在虚拟沙盒中体验划词、长按/双击粘贴与快捷工具条；日后可在「常规设置 → 新手引导」或「关于 → 开始引导」随时重开。</li>
           <li>在任意文本框、浏览器或文档编辑器中用鼠标划选一段文本，MioClip 动作栏将立即在鼠标上方浮现。</li>
           <li>右键点击托盘 / 菜单栏图标，可选择「偏好设置」或「退出程序」。</li>
         </ol>

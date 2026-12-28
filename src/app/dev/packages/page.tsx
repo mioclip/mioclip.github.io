@@ -22,16 +22,20 @@ export default function DevPackagesPage() {
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">Directory Layout</h2>
           <div className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--foreground)]">
             <pre>{`MyExtension.mioclipext/
-├── Config.yaml          # Primary manifest file (Required, also supports Config.json)
+├── Config.yaml          # Primary manifest (Required; actions, commands, options, events)
+├── main.js              # (Optional) JS module entry (UI extensions, commands, lifecycle hooks)
 ├── icon.png / icon.svg  # (Optional) Custom icon file
-└── script.js            # (Optional) External standalone JavaScript script`}</pre>
+└── script.js            # (Optional) External standalone JavaScript / shell script`}</pre>
           </div>
         </div>
 
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">Single-File Distribution (.mioclipextz)</h2>
           <p className="text-xs sm:text-sm text-[var(--secondary)]">
-            A <code>.mioclipextz</code> file is a standard Zip archive of a <code>.mioclipext</code> directory. Simply compress the directory and rename the file extension to <code>.mioclipextz</code>. MioClip extracts and activates it automatically.
+            A <code>.mioclipextz</code> file is a standard Zip archive of a <code>.mioclipext</code> directory. Simply compress the directory and rename the extension to <code>.mioclipextz</code>. Double-click to install on both <strong>Windows</strong> (via installer) and <strong>macOS</strong> (via <code>MioClip.app</code> file association), or drag and drop directly into the Extensions Center. For declarative UI panels and Tools Bar commands, see the{" "}
+            <Link href={getLocalizedHref("/dev/ui-extensions")} className="text-[var(--accent)] font-semibold hover:underline">
+              UI Extensions Guide
+            </Link>.
           </p>
         </div>
 
@@ -63,16 +67,20 @@ export default function DevPackagesPage() {
         <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">目录组织形式</h2>
         <div className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--foreground)]">
           <pre>{`MyExtension.mioclipext/
-├── Config.yaml          # 核心配置文件 (必填，也支持 Config.json)
-├── icon.png / icon.svg  # (可选) 自定义图标文件
-└── script.js            # (可选) 独立的外部 JavaScript 脚本`}</pre>
+├── Config.yaml          # 核心配置文件（必填；声明 actions、commands、options、events）
+├── main.js              # （可选）JS 模块入口（UI 扩展、工具条命令、生命周期钩子）
+├── icon.png / icon.svg  # （可选）自定义图标文件
+└── script.js            # （可选）独立的外部 JavaScript / Shell 脚本`}</pre>
         </div>
       </div>
 
       <div className="space-y-4">
         <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">单文件打包分发 (.mioclipextz)</h2>
         <p className="text-xs sm:text-sm text-[var(--secondary)]">
-          <code>.mioclipextz</code> 是一个标准的 Zip 格式压缩包，只需将 <code>.mioclipext</code> 目录直接压缩并将扩展名重命名为 <code>.mioclipextz</code> 即可。MioClip 在检测到该文件时会自动解压加载。
+          <code>.mioclipextz</code> 是一个标准的 Zip 格式压缩包，只需将 <code>.mioclipext</code> 目录压缩并重命名为 <code>.mioclipextz</code> 即可。支持在 <strong>Windows</strong>（安装包）与 <strong>macOS</strong>（<code>MioClip.app</code> 文件关联）上双击一键安装，也可直接拖入客户端扩展中心。如需开发声明式 UI 浮窗与快捷工具条命令，请参阅{" "}
+          <Link href={getLocalizedHref("/dev/ui-extensions")} className="text-[var(--accent)] font-semibold hover:underline">
+            UI 扩展开发专题
+          </Link>。
         </p>
       </div>
 

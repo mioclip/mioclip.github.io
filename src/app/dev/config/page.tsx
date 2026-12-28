@@ -76,7 +76,22 @@ export default function DevConfigPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">mioclip version</td>
                   <td className="py-3 px-3">String</td>
-                  <td className="py-3 px-3">Minimum required MioClip SemVer (<code>&quot;0.2.0&quot;</code> for submenus / JS modules / <code>openHtml</code> / <code>capture html</code>; <code>&quot;0.3.0&quot;</code> for <code>iconify:</code> online icons or fixed relative <code>mioclip.sleep()</code>; <code>&quot;0.4.0&quot;</code> for <code>file</code> / <code>folder</code> requirements, <code>mioclip.openPath</code>, <code>mioclip.showImage</code>, <code>mioclip.fs</code>, <code>mioclip.storage</code>, or streaming <code>fetch</code> <code>onChunk</code>; <code>&quot;0.5.0&quot;</code> for Markdown &amp; detach/pin bubble window options, streaming <code>idleTimeout</code>, or <code>console.*</code> diagnostic log routing). Incompatible installs show an upgrade prompt dialog. (<code>popclip version</code> is ignored.)</td>
+                  <td className="py-3 px-3">Minimum required MioClip SemVer (<code>&quot;0.2.0&quot;</code>–<code>&quot;0.5.0&quot;</code> for earlier features; <code>&quot;0.6.0&quot;</code> for UI Engine v2, <code>menu</code>/<code>progress</code>, <code>commands</code>/<code>populateCommand</code>, <code>settings ui</code>, <code>events</code>/<code>entitlements</code>, <code>mioclip.dialog.*</code>, <code>download</code>/<code>downloadAll</code>, <code>storage.sync</code>/<code>secret</code>, <code>appicon:</code>/<code>labeled:</code>, and <code>notifyUI</code>). Incompatible installs show an upgrade prompt dialog. (<code>popclip version</code> is ignored.)</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--accent)]">commands / settings ui</td>
+                  <td className="py-3 px-3">Array / Bool</td>
+                  <td className="py-3 px-3"><strong>v0.6.0+</strong> — <code>commands</code> declares zero-selection Tools Bar commands (<code>&#123; id, title?, mode?: &quot;panel&quot; | &quot;silent&quot;, icon? &#125;</code>; exporting <code>populateCommand</code> enables dynamic submenus automatically). <code>settings ui: true</code> renders custom Settings UI via <code>settingsUI</code> / <code>onSettingsAction</code>. See <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI Extensions</Link>.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--accent)]">events / entitlements</td>
+                  <td className="py-3 px-3">Array</td>
+                  <td className="py-3 px-3"><strong>v0.6.0+</strong> — Subscribes a persistent 16 MiB background VM (e.g. <code>events: [clipboard.change]</code> with <code>entitlements: [clipboard]</code>) using <code>onStart</code> / <code>onEvent</code> / <code>onStop</code>.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--accent)]">position mode / lock position mode</td>
+                  <td className="py-3 px-3">String / Bool</td>
+                  <td className="py-3 px-3"><strong>v0.6.0+</strong> — Default window position mode (<code>&quot;cursor&quot;</code> | <code>&quot;remember&quot;</code> | <code>&quot;perScreen&quot;</code>) and optional lock against user overrides.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">submenu</td>
@@ -392,7 +407,22 @@ actions:
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">mioclip version</td>
                 <td className="py-3 px-3">String</td>
-                <td className="py-3 px-3">最低 MioClip 版本要求（<code>&quot;0.2.0&quot;</code> 用于子菜单 / JS Module / <code>openHtml</code> / <code>capture html</code>；<code>&quot;0.3.0&quot;</code> 用于 <code>iconify:</code> 在线图标或修复后的相对延时 <code>mioclip.sleep()</code>；<code>&quot;0.4.0&quot;</code> 用于 <code>file</code> / <code>folder</code> 门禁、<code>mioclip.openPath</code>、<code>mioclip.showImage</code>、<code>mioclip.fs</code>、<code>mioclip.storage</code> 与流式 <code>fetch</code> <code>onChunk</code>；<code>&quot;0.5.0&quot;</code> 用于 Markdown 与独立置顶气泡窗口参数、流式 <code>idleTimeout</code> 及 <code>console.*</code> 诊断日志），低于要求时弹出升级提示框（自动忽略 <code>popclip version</code>）。</td>
+                <td className="py-3 px-3">最低 MioClip 版本要求（<code>&quot;0.2.0&quot;</code>–<code>&quot;0.5.0&quot;</code> 对应早期能力；<code>&quot;0.6.0&quot;</code> 用于 UI 引擎 v2、<code>menu</code>/<code>progress</code>、<code>commands</code>/<code>populateCommand</code>、<code>settings ui</code>、<code>events</code>/<code>entitlements</code>、<code>mioclip.dialog.*</code>、<code>download</code>/<code>downloadAll</code>、<code>storage.sync</code>/<code>secret</code>、<code>appicon:</code>/<code>labeled:</code> 与 <code>notifyUI</code>），低于要求时弹出升级提示框（自动忽略 <code>popclip version</code>）。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--accent)]">commands / settings ui</td>
+                <td className="py-3 px-3">Array / Bool</td>
+                <td className="py-3 px-3"><strong>v0.6.0+</strong> — <code>commands</code> 声明无需划词的 Tools Bar 命令（<code>&#123; id, title?, mode?: &quot;panel&quot; | &quot;silent&quot;, icon? &#125;</code>；导出 <code>populateCommand</code> 即自动启用动态子菜单）。<code>settings ui: true</code> 通过 <code>settingsUI</code> / <code>onSettingsAction</code> 渲染自定义设置页。详见 <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI 扩展专题</Link>。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--accent)]">events / entitlements</td>
+                <td className="py-3 px-3">Array</td>
+                <td className="py-3 px-3"><strong>v0.6.0+</strong> — 启用常驻 16 MiB 后台事件 VM（如 <code>events: [clipboard.change]</code> 配合 <code>entitlements: [clipboard]</code>），导出 <code>onStart</code> / <code>onEvent</code> / <code>onStop</code>。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--accent)]">position mode / lock position mode</td>
+                <td className="py-3 px-3">String / Bool</td>
+                <td className="py-3 px-3"><strong>v0.6.0+</strong> — 设置默认弹窗定位模式（<code>&quot;cursor&quot;</code> | <code>&quot;remember&quot;</code> | <code>&quot;perScreen&quot;</code>）以及是否锁定禁止用户覆盖。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">submenu</td>

@@ -93,27 +93,47 @@ export default function DevJsApiPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showImage(src, opts?)</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                  <td className="py-3 px-3"><strong>v0.4.0+ / v0.5.0</strong> — Displays an inline <code>&lt;svg&gt;</code>, <code>data:image/...</code> (PNG/JPEG/WebP/GIF), or local image file (≤ 4096×4096) in a native preview bubble with 1-click copy (preserves GIF animation). <code>opts</code>: <code>&#123; caption?, width?, height?, detach?, alwaysOnTop?, pinned?, showCopy?, showPin? &#125;</code>.</td>
+                  <td className="py-3 px-3"><strong>v0.4.0+/v0.6.0</strong> — Displays an inline <code>&lt;svg&gt;</code>, <code>data:image/...</code> (PNG/JPEG/WebP/GIF), or local image file (≤ 4096×4096) in a native preview bubble with 1-click copy (preserves GIF animation). <code>opts</code>: <code>&#123; caption?, width?, height?, window? &#125;</code>.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showText(text, opts?)</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                  <td className="py-3 px-3"><strong>v0.5.0+</strong> — Renders lightweight Markdown with scrolling for long output in a floating bubble, centered large card (<code>&#123; style: &quot;large&quot; &#125;</code>), or clickable-paste preview (<code>&#123; preview: true &#125;</code>). Window controls: <code>detach</code>, <code>alwaysOnTop</code>, <code>pinned</code> (implies detach+top), <code>showCopy</code> (default <code>true</code>), <code>showPin</code> (default <code>false</code> on transient bubbles, <code>true</code> when detached).</td>
+                  <td className="py-3 px-3"><strong>v0.5.0+/v0.6.0</strong> — Renders lightweight Markdown with scrolling in a floating bubble, centered large card (<code>style: &quot;large&quot;</code>), or preview (<code>preview: true</code>). Pass unified <code>window: &#123; movable?, resizable?, closeOnBlur?, alwaysOnTop?, rememberPosition?, showCopy?, showPin?, showSettings? &#125;</code>.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showUI / patchUI / toast / pushUI / popUI / closeUI / notifyUI</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                  <td className="py-3 px-3"><strong>v0.6.0+</strong> — Declarative UI Engine v2 (19 primitives, 16 atomic <code>UiOp</code>s, <code>ViewStack</code>, <code>setUIState</code>, <code>hostNotify</code>). See the dedicated <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI Extensions Guide</Link>.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.dialog.&#123;openFile, openFolder, saveFile&#125;</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Async</td>
+                  <td className="py-3 px-3"><strong>v0.6.0+</strong> — Native cross-platform file/folder pickers returning a <code>Promise</code> (single-flight guard, pauses timeout up to 30 min, disabled in <code>populate</code>/<code>populateCommand</code>).</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.download / downloadAll / fetchAll</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Async / Sync</td>
+                  <td className="py-3 px-3"><strong>v0.6.0+</strong> — Async binary downloads (≤ 20 MiB, <code>downloadAll</code> ≤ 32 tasks / 1..8 concurrency) and parallel HTTP <code>fetchAll</code> (≤ 16 requests, 2 MiB each).</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.clipboard.writeImage / triggerActions</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                  <td className="py-3 px-3"><strong>v0.6.0+</strong> — Copies a local image file to clipboard (blocking secret paths), or opens the selection action bar for given text.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.context</td>
                   <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
-                  <td className="py-3 px-3"><code>&#123; appName, appIdentifier, process, platform, language, appVersion, extensionDir, dataDir, canPaste, canCut, hasFormatting &#125;</code>. Reading <code>dataDir</code> lazily creates <code>local/data/&lt;ext_id&gt;/</code>.</td>
+                  <td className="py-3 px-3"><code>&#123; appName, appIdentifier, process, platform, language, appVersion, extensionDir, dataDir, cacheDir, canPaste, canCut, hasFormatting &#125;</code>. Lazy <code>dataDir</code> / <code>cacheDir</code> have 200 MiB quotas each.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.fs</td>
                   <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
-                  <td className="py-3 px-3"><strong>v0.4.0+</strong> — Cross-platform UTF-8 text file helpers (≤ 2 MiB, atomic writes, <code>~</code>/env expansion): <code>exists</code>, <code>readText</code>, <code>writeText</code>, <code>appendText</code>.</td>
+                  <td className="py-3 px-3"><strong>v0.4.0+/v0.6.0</strong> — Cross-platform UTF-8 text file helpers (≤ 4 MiB, atomic writes, <code>~</code>/env expansion): <code>exists</code>, <code>readText</code>, <code>writeText</code>, <code>appendText</code>, <code>remove</code> (confined to <code>dataDir</code>/<code>cacheDir</code>).</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.storage</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.storage / .sync / .secret</td>
                   <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
-                  <td className="py-3 px-3"><strong>v0.4.0+</strong> — Per-extension machine-local KV cache under <code>local/storage/</code> (≤ 256 keys / 256 KiB): <code>get</code>, <code>set(k, v, &#123; ttl? &#125;)</code>, <code>remove</code>, <code>clear</code>.</td>
+                  <td className="py-3 px-3"><strong>v0.4.0+/v0.6.0</strong> — Three isolated KV stores (≤ 256 keys / 256 KiB): local <code>storage</code> (TTL), cloud-synced <code>storage.sync</code>, and OS-encrypted <code>storage.secret</code>. All provide <code>get(k?)</code>, <code>set</code>, <code>remove</code>, <code>clear</code>, <code>keys</code>.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showSuccess(msg?)</td>
@@ -425,8 +445,8 @@ mioclip.openPath(mioclip.input.text, { reveal: true });`}</pre>
             <ArrowLeft size={14} />
             <span>Prev: Actions</span>
           </Link>
-          <Link href={getLocalizedHref("/dev/generator")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
-            <span>Try in Live Generator</span>
+          <Link href={getLocalizedHref("/dev/ui-extensions")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
+            <span>Next: UI Extensions</span>
             <ArrowRight size={14} />
           </Link>
         </div>
@@ -519,27 +539,47 @@ mioclip.openPath(mioclip.input.text, { reveal: true });`}</pre>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showImage(src, opts?)</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                <td className="py-3 px-3"><strong>v0.4.0+ / v0.5.0</strong> — 在原生气泡中预览内联 <code>&lt;svg&gt;</code>、<code>data:image/...</code>（PNG/JPEG/WebP/GIF）或本地图片路径（≤ 4096×4096），支持一键复制（保留 GIF 动图）。<code>opts</code>: <code>&#123; caption?, width?, height?, detach?, alwaysOnTop?, pinned?, showCopy?, showPin? &#125;</code>。</td>
+                <td className="py-3 px-3"><strong>v0.4.0+/v0.6.0</strong> — 在原生气泡中预览内联 <code>&lt;svg&gt;</code>、<code>data:image/...</code>（PNG/JPEG/WebP/GIF）或本地图片路径（≤ 4096×4096），支持一键复制（保留 GIF 动图）。<code>opts</code>: <code>&#123; caption?, width?, height?, window? &#125;</code>。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showText(text, opts?)</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                <td className="py-3 px-3"><strong>v0.5.0+</strong> — 在工具条旁展示结果气泡（自动支持轻量 Markdown 与长内容滚动）、大字卡片（<code>&#123; style: &quot;large&quot; &#125;</code>）或可点击粘贴预览（<code>&#123; preview: true &#125;</code>）。窗口参数：<code>detach</code>、<code>alwaysOnTop</code>、<code>pinned</code>（隐含分离+置顶）、<code>showCopy</code>（默认 <code>true</code>）、<code>showPin</code>（瞬态默认 <code>false</code>，分离默认 <code>true</code>）。</td>
+                <td className="py-3 px-3"><strong>v0.5.0+/v0.6.0</strong> — 在工具条旁展示结果气泡（自动支持轻量 Markdown 与长内容滚动）、大字卡片（<code>style: &quot;large&quot;</code>）或预览（<code>preview: true</code>）。统一窗口参数：<code>window: &#123; movable?, resizable?, closeOnBlur?, alwaysOnTop?, rememberPosition?, showCopy?, showPin?, showSettings? &#125;</code>。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showUI / patchUI / toast / pushUI / popUI / closeUI / notifyUI</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                <td className="py-3 px-3"><strong>v0.6.0+</strong> — 声明式 UI 引擎 v2（19 个原语、16 种原子 <code>UiOp</code>、<code>ViewStack</code>、<code>setUIState</code>、<code>hostNotify</code>）。详见 <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI 扩展开发专题</Link>。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.dialog.&#123;openFile, openFolder, saveFile&#125;</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Async</td>
+                <td className="py-3 px-3"><strong>v0.6.0+</strong> — 跨平台原生文件/文件夹选择对话框，返回 <code>Promise</code>（单飞锁、暂停超时至 30 分钟、<code>populate</code>/<code>populateCommand</code> 中禁用）。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.download / downloadAll / fetchAll</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Async / Sync</td>
+                <td className="py-3 px-3"><strong>v0.6.0+</strong> — 异步二进制下载（≤ 20 MiB，<code>downloadAll</code> 最多 32 任务 / 1..8 并发）及并发 HTTP <code>fetchAll</code>（≤ 16 路，每路 2 MiB）。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.clipboard.writeImage / triggerActions</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                <td className="py-3 px-3"><strong>v0.6.0+</strong> — 将本地图片写入剪贴板（拦截密钥目录），或对指定文本直接弹出划词动作条。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.context</td>
                 <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
-                <td className="py-3 px-3"><code>&#123; appName, appIdentifier, process, platform, language, appVersion, extensionDir, dataDir, canPaste, canCut, hasFormatting &#125;</code>；首次读取 <code>dataDir</code> 时按需创建 <code>local/data/&lt;ext_id&gt;/</code>。</td>
+                <td className="py-3 px-3"><code>&#123; appName, appIdentifier, process, platform, language, appVersion, extensionDir, dataDir, cacheDir, canPaste, canCut, hasFormatting &#125;</code>；<code>dataDir</code> / <code>cacheDir</code> 按需懒创建并各限额 200 MiB。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.fs</td>
                 <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
-                <td className="py-3 px-3"><strong>v0.4.0+</strong> — 跨平台 UTF-8 文本文件 API（≤ 2 MiB、原子写入、支持 <code>~</code> 与环境变量展开）：<code>exists</code>、<code>readText</code>、<code>writeText</code>、<code>appendText</code>。</td>
+                <td className="py-3 px-3"><strong>v0.4.0+/v0.6.0</strong> — 跨平台 UTF-8 文本文件 API（≤ 4 MiB、原子写入、支持 <code>~</code> 与环境变量展开）：<code>exists</code>、<code>readText</code>、<code>writeText</code>、<code>appendText</code>、<code>remove</code>（仅限 <code>dataDir</code>/<code>cacheDir</code>）。</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.storage</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.storage / .sync / .secret</td>
                 <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
-                <td className="py-3 px-3"><strong>v0.4.0+</strong> — 按扩展隔离的本机 KV 缓存（<code>local/storage/</code>，≤ 256 键 / 256 KiB）：<code>get</code>、<code>set(k, v, &#123; ttl? &#125;)</code>、<code>remove</code>、<code>clear</code>。</td>
+                <td className="py-3 px-3"><strong>v0.4.0+/v0.6.0</strong> — 三套隔离 KV 存储（各 ≤ 256 键 / 256 KiB）：本机 <code>storage</code>（支持 TTL）、云同步 <code>storage.sync</code> 与系统加密 <code>storage.secret</code>；均提供 <code>get(k?)</code>、<code>set</code>、<code>remove</code>、<code>clear</code>、<code>keys</code>。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showSuccess(msg?)</td>
@@ -940,8 +980,8 @@ mioclip.paste(processed);`}</pre>
           <ArrowLeft size={14} />
           <span>上一页：动作类型与脚本</span>
         </Link>
-        <Link href={getLocalizedHref("/dev/generator")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
-          <span>进入在线扩展生成器实测</span>
+        <Link href={getLocalizedHref("/dev/ui-extensions")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
+          <span>下一步：UI 扩展开发</span>
           <ArrowRight size={14} />
         </Link>
       </div>

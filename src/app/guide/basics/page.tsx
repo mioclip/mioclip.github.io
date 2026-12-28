@@ -19,7 +19,7 @@ export default function GuideBasicsPage() {
         </div>
 
         <div className="space-y-6">
-          <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">Three Core Trigger Modes</h2>
+          <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">Four Core Trigger Modes</h2>
 
           <div className="space-y-4">
             <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
@@ -35,14 +35,21 @@ export default function GuideBasicsPage() {
             <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <h3 className="font-bold text-[var(--foreground)] text-base text-purple-400">2. Mouse Hold Trigger</h3>
               <p className="text-xs sm:text-sm text-[var(--secondary)]">
-                Press and hold the mouse button in an empty text field for &gt;500ms to immediately bring up quick paste and action tools without pressing <code>Ctrl+V</code>.
+                Press and hold the left mouse button in an empty editable field for ~500ms <strong>or double-click</strong> to immediately bring up quick paste and action tools without pressing <code>Ctrl+V</code>.
               </p>
             </div>
 
             <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <h3 className="font-bold text-[var(--foreground)] text-base text-emerald-400">3. Global Hotkey Trigger (Passive Mode)</h3>
               <p className="text-xs sm:text-sm text-[var(--secondary)]">
-                If you prefer manual control, disable auto-trigger in Preferences and wake up the palette on-demand using a global shortcut (default: <code>Ctrl+Alt+Q</code>).
+                If you prefer manual control, disable auto-trigger in Preferences and wake up the palette on-demand using a global shortcut (default: <code>Ctrl+Alt+Q</code>). You can also bind a standalone <strong>Process Clipboard</strong> shortcut (v0.6.0+) to run selection actions directly on clipboard text.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+              <h3 className="font-bold text-[var(--foreground)] text-base text-[var(--accent)]">4. Independent Tools Bar &amp; Middle-Hold Trigger (v0.6.0+)</h3>
+              <p className="text-xs sm:text-sm text-[var(--secondary)]">
+                Hold the <strong>middle mouse button</strong> for <code>300ms</code> (with 80ms scroll-wheel grace and 4-layer fullscreen game suppression) or press your configured Tools Bar hotkey to open zero-selection extension commands and dynamic submenus anywhere. Trackpad users without a middle button can bind a shortcut in <strong>Settings → Shortcuts &amp; triggers</strong>. First-run users are greeted with an interactive <strong>Onboarding Wizard</strong> featuring virtual sandbox exercises (replayable anytime via <strong>General → Onboarding Guide</strong> or <strong>About → Start Guide</strong>).
               </p>
             </div>
           </div>
@@ -87,7 +94,7 @@ export default function GuideBasicsPage() {
       </div>
 
       <div className="space-y-6">
-        <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">三种核心触发模式</h2>
+        <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">四种核心触发模式</h2>
 
         <div className="space-y-4">
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
@@ -103,14 +110,21 @@ export default function GuideBasicsPage() {
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <h3 className="font-bold text-[var(--foreground)] text-base text-purple-400">2. 鼠标长按静止触发 (Hold Trigger)</h3>
             <p className="text-xs sm:text-sm text-[var(--secondary)]">
-              在空白文本输入框或网页区域按住鼠标左键不动超过 500ms（可在设置中微调），将自动呼出快捷粘贴与动作菜单，免去按 <code>Ctrl+V</code> 的步骤。
+              在空白可编辑输入框内按住鼠标左键约 500ms 不动<strong>或直接双击输入框</strong>，即可自动呼出快捷粘贴与动作菜单，免去按 <code>Ctrl+V</code> 的步骤。
             </p>
           </div>
 
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <h3 className="font-bold text-[var(--foreground)] text-base text-emerald-400">3. 全局热键被动触发 (Hotkey Mode)</h3>
             <p className="text-xs sm:text-sm text-[var(--secondary)]">
-              如果您不希望每次选中文本都自动弹窗，可在设置中关闭「划选自动触发」，转为纯被动模式：划选文字后按下快捷键（默认 <code>Ctrl+Alt+Q</code>）即刻唤醒动作栏。
+              如果您不希望每次选中文本都自动弹窗，可在设置中关闭「划选自动触发」，转为纯被动模式：划选文字后按下快捷键（默认 <code>Ctrl+Alt+Q</code>）即刻唤醒动作栏。v0.6.0+ 还支持独立的「处理剪贴板」快捷键，无需划词直接对剪贴板内容弹出动作条。
+            </p>
+          </div>
+
+          <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+            <h3 className="font-bold text-[var(--foreground)] text-base text-[var(--accent)]">4. 独立快捷工具条与中键长按呼出（v0.6.0+）</h3>
+            <p className="text-xs sm:text-sm text-[var(--secondary)]">
+              按住<strong>鼠标中键 300ms</strong>（内置 80ms 滚轮宽限与 4 层全屏游戏抑制）或按下工具条快捷键，即可随时呼出无需划词的扩展命令与动态子菜单；使用触控板或无中键鼠标时，可在「偏好设置 → 快捷键与触发」绑定快捷键。首次启动还提供交互式<strong>新手引导</strong>，通过虚拟沙盒快速上手划词、粘贴与工具条操作（可在「常规设置 → 新手引导」或「关于 → 开始引导」随时重开）。
             </p>
           </div>
         </div>

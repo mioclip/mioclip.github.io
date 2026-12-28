@@ -25,7 +25,7 @@ export default function DevOverviewPage() {
           </h3>
           <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm text-[var(--secondary)]">
             <li><strong>Declarative Simplicity</strong>: No build steps or bundlers required — create a single <code>Config.yaml</code> to run immediately.</li>
-            <li><strong>Lightweight QuickJS Engine</strong>: Built-in JavaScript execution engine without Node.js or WebView2 bloat.</li>
+            <li><strong>Lightweight QuickJS &amp; UI Engine v2 (v0.6.0)</strong>: Built-in async JavaScript execution plus 19 pure-Rust native UI primitives, Tools Bar commands, custom settings UI, and event VMs without Node.js or WebView2 bloat.</li>
             <li><strong>Configurable Options</strong>: Declaratively add checkboxes, segmented selectors, text inputs, and secret keys in the UI.</li>
             <li><strong>PopClip Converter & Migration</strong>: Dedicated online migration tools to upgrade legacy PopClip packages into modern MioClip extensions.</li>
           </ul>
@@ -47,6 +47,26 @@ export default function DevOverviewPage() {
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold text-xs transition-colors shrink-0"
           >
             <span>Explore AI Skill</span>
+            <ArrowRight size={14} />
+          </Link>
+        </div>
+
+        {/* UI Extensions Callout */}
+        <div className="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
+              <span>New in v0.6.0</span>
+            </div>
+            <h4 className="text-base font-bold text-[var(--foreground)]">Build Native UI Extensions &amp; Tools Bar Commands</h4>
+            <p className="text-xs text-[var(--secondary)]">
+              Create resizable interactive panels (19 primitives), dynamic Tools Bar submenus via <code>populateCommand</code>, custom <code>settings ui</code> panels, and live clipboard event VMs.
+            </p>
+          </div>
+          <Link
+            href={getLocalizedHref("/dev/ui-extensions")}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card-hover)] hover:bg-[var(--well)] text-[var(--foreground)] border border-[var(--border)] font-semibold text-xs transition-colors shrink-0"
+          >
+            <span>UI Extensions Guide</span>
             <ArrowRight size={14} />
           </Link>
         </div>
@@ -115,7 +135,7 @@ actions:
         </h3>
         <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm text-[var(--secondary)]">
           <li><strong>极简声明式配置</strong>：无需复杂的编译过程，编写一个 <code>Config.yaml</code> 文件即可立即生效。</li>
-          <li><strong>内置 QuickJS 轻量引擎</strong>：原生支持现代 JavaScript 与异步 fetch，零 Node.js / WebView2 笨重依赖。</li>
+          <li><strong>内置异步 QuickJS 与 UI 引擎 v2（v0.6.0）</strong>：零 Node.js / WebView2 依赖，提供异步 <code>fetch</code>/<code>download</code>/<code>dialog</code>、19 个原生 UI 原语、Tools Bar 命令、自定义设置页与后台事件 VM。</li>
           <li><strong>参数化选项 (Options)</strong>：支持为扩展声明开关、单选分段、输入框与凭据选项。</li>
           <li><strong>在线转换与迁移工具</strong>：提供专用的 PopClip 在线转换器，一键重构历史扩展资产。</li>
         </ul>
@@ -137,6 +157,26 @@ actions:
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold text-xs transition-colors shrink-0"
         >
           <span>查看 AI Skill 指南</span>
+          <ArrowRight size={14} />
+        </Link>
+      </div>
+
+      {/* UI Extensions Callout */}
+      <div className="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
+            <span>v0.6.0 新特性</span>
+          </div>
+          <h4 className="text-base font-bold text-[var(--foreground)]">开发声明式 UI 扩展与 Tools Bar 命令</h4>
+          <p className="text-xs text-[var(--secondary)]">
+            使用 19 个纯 Rust 原生原语构建可缩放交互面板，结合 <code>populateCommand</code> 动态子菜单、<code>settings ui</code> 自定义设置页与 <code>notifyUI</code> 实时推送。
+          </p>
+        </div>
+        <Link
+          href={getLocalizedHref("/dev/ui-extensions")}
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card-hover)] hover:bg-[var(--well)] text-[var(--foreground)] border border-[var(--border)] font-semibold text-xs transition-colors shrink-0"
+        >
+          <span>查看 UI 扩展专题</span>
           <ArrowRight size={14} />
         </Link>
       </div>

@@ -86,6 +86,12 @@ export default function DevAiSkillPage() {
       prompt: lang === "en"
         ? "Create a MioClip extension (mioclip version: 0.5.0) that caches API results in mioclip.storage (ttl: 3600), streams with idleTimeout: 10000, displays formatted Markdown in a pinned floating window via mioclip.showText(md, { preview: true, pinned: true }), and logs errors with console.warn for the Diagnostic Log viewer."
         : "帮我写一个 MioClip 扩展（mioclip version: 0.5.0）：使用 mioclip.storage（ttl: 3600）缓存结果，流式请求设置 idleTimeout: 10000，用 mioclip.showText(md, { preview: true, pinned: true }) 在独立置顶 Markdown 浮窗展示结果，并通过 console.warn 输出错误供诊断日志查看器排查。"
+    },
+    {
+      title: lang === "en" ? "UI Extension + Tools Bar Command & Dynamic Submenu (v0.6.0+)" : "UI 扩展与 Tools Bar 动态子菜单 (v0.6.0+)",
+      prompt: lang === "en"
+        ? "Create a MioClip v0.6.0 UI extension (mioclip version: 0.6.0) with a Tools Bar command (`commands: [{ id: 'open', mode: 'panel' }]`), `exports.populateCommand` returning items with `appicon:<path>` for apps and `showTitle: true` for folders, a resizable `mioclip.showUI` panel using `scroll` (`filterBy`, `keyboardNav`) + `menu`, `await mioclip.dialog.openFile/openFolder` pickers, and atomic `mioclip.patchUI(ops[])`."
+        : "帮我写一个 MioClip v0.6.0 UI 扩展（mioclip version: 0.6.0）：声明 Tools Bar 命令（commands: [{ id: 'open', mode: 'panel' }]），用 populateCommand 返回带 appicon:<path> 应用图标和 showTitle: true 文件夹的动态子菜单；打开可缩放的 showUI 面板（含 filterBy + keyboardNav 滚动列表与 menu 菜单），使用 await mioclip.dialog.openFile/openFolder 添加条目，并用原子 patchUI(ops[]) 局部刷新。"
     }
   ];
 

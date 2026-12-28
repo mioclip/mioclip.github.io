@@ -48,9 +48,9 @@ export default function DevVariablesPage() {
         </div>
 
         <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">
-          <Link href={getLocalizedHref("/dev/js-api")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] font-semibold transition-colors">
+          <Link href={getLocalizedHref("/dev/ui-extensions")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] font-semibold transition-colors">
             <ArrowLeft size={14} />
-            <span>Prev: JavaScript API</span>
+            <span>Prev: UI Extensions</span>
           </Link>
           <Link href={getLocalizedHref("/dev/migration")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
             <span>Next: PopClip Migration</span>
@@ -101,9 +101,9 @@ export default function DevVariablesPage() {
       </div>
 
       <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">
-        <Link href={getLocalizedHref("/dev/js-api")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] font-semibold transition-colors">
+        <Link href={getLocalizedHref("/dev/ui-extensions")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] font-semibold transition-colors">
           <ArrowLeft size={14} />
-          <span>上一页：JavaScript API</span>
+          <span>上一页：UI 扩展开发</span>
         </Link>
         <Link href={getLocalizedHref("/dev/migration")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
           <span>下一步：PopClip 迁移指南</span>
