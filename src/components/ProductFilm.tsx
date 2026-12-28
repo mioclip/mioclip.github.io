@@ -77,8 +77,8 @@ export default function ProductFilm() {
       <div className="mt-3 flex items-center justify-between gap-4 px-1 text-[13px] text-[var(--ink-muted)]">
         <span>
           {zh
-            ? "实机操作演示"
-            : "A native, English-language product demo"}
+            ? "实机画面与动效演示 · 60 fps"
+            : "App footage and motion graphics · 60 fps"}
         </span>
         <a
           href={videoPath}
