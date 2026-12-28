@@ -192,6 +192,7 @@ function actionUsesJs(act) {
 }
 
 function determineType(parsed) {
+  if (parsed.module || parsed.javascript || parsed['javascript file']) return 'js';
   const actions = Array.isArray(parsed.actions) ? parsed.actions : (parsed.action ? [parsed.action] : []);
   for (const act of actions) {
     if (actionUsesJs(act)) return 'js';
@@ -199,6 +200,7 @@ function determineType(parsed) {
     if (act['key combo'] || act['key combos']) return 'keys';
     if (act.url) return 'url';
   }
+  if (Array.isArray(parsed.commands) && parsed.commands.length > 0) return 'js';
   return 'url';
 }
 
@@ -299,6 +301,7 @@ for (const folder of folders) {
   const icon = String(parsed.icon || '⚡');
   const hasOptions = Array.isArray(parsed.options) && parsed.options.length > 0;
   const optionsCount = hasOptions ? parsed.options.length : undefined;
+  const hasCommands = Array.isArray(parsed.commands) && parsed.commands.length > 0;
   const type = determineType(parsed);
   const category = categoryMap[id] || 'developer';
 
@@ -329,6 +332,7 @@ for (const folder of folders) {
     description: descEn,
     descriptionZh: descZh,
     hasOptions,
+    hasCommands,
     optionsCount,
     type,
     configYaml: rawYaml,
@@ -353,6 +357,7 @@ export interface ExtensionItem {
   description: string;
   descriptionZh: string;
   hasOptions: boolean;
+  hasCommands?: boolean;
   optionsCount?: number;
   type: 'url' | 'js' | 'powershell' | 'keys';
   configYaml: string;
@@ -380,7 +385,7 @@ for (const item of items) {
     icon: ${JSON.stringify(item.icon)},
     description: ${JSON.stringify(item.description)},
     descriptionZh: ${JSON.stringify(item.descriptionZh)},
-    hasOptions: ${item.hasOptions},${item.optionsCount ? `\n    optionsCount: ${item.optionsCount},` : ''}
+    hasOptions: ${item.hasOptions},${item.hasCommands ? `\n    hasCommands: true,` : ''}${item.optionsCount ? `\n    optionsCount: ${item.optionsCount},` : ''}
     type: ${JSON.stringify(item.type)},
     configYaml: ${JSON.stringify(item.configYaml)}
   },
@@ -442,6 +447,7 @@ async function main() {
       if (featuredOrder !== undefined) entry.featuredOrder = featuredOrder;
       entry.type = item.type;
       entry.hasOptions = item.hasOptions;
+      if (item.hasCommands) entry.hasCommands = true;
       entry.downloadUrl = `${STORE_BASE_URL}/${item.folderName}.mioclipextz`;
       return entry;
     });

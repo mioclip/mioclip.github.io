@@ -15,6 +15,7 @@ export interface ExtensionItem {
   description: string;
   descriptionZh: string;
   hasOptions: boolean;
+  hasCommands?: boolean;
   optionsCount?: number;
   type: 'url' | 'js' | 'powershell' | 'keys';
   configYaml: string;

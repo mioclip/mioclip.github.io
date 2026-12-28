@@ -3,7 +3,7 @@ import CopyInstallLink from './CopyInstallLink';
 
 import { ExtensionItem, getExtensionPackageName } from "@/data/extensions";
 import { FEATURED_EXTENSION_ID_SET } from "@/data/featuredExtensions";
-import { Settings, PackagePlus, Star, User, ArrowUpRight } from "lucide-react";
+import { Settings, PackagePlus, Star, User, ArrowUpRight, Wrench } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageContext";
 import ExtensionIcon from "@/components/ExtensionIcon";
 
@@ -71,6 +71,15 @@ export default function DirectoryEntry({ extension, onOpenModal }: Props) {
             <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500/12 text-amber-700 dark:text-amber-400 border border-amber-500/30 inline-flex items-center gap-0.5">
               <Star size={10} className="fill-current" aria-hidden="true" />
               <span>{lang === "zh" ? "作者精选" : "Editor's Pick"}</span>
+            </span>
+          )}
+          {extension.hasCommands && (
+            <span
+              title={lang === "zh" ? "支持通过快捷工具条触发" : "Available in the Quick Tools Bar"}
+              className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-500/30 inline-flex items-center gap-0.5"
+            >
+              <Wrench size={10} aria-hidden="true" />
+              <span>{lang === "zh" ? "工具条" : "Tools"}</span>
             </span>
           )}
           <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border ${typeBadge.bg}`}>

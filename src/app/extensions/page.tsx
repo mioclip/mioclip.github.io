@@ -5,7 +5,7 @@ import { EXTENSIONS_DATA, ExtensionItem } from "@/data/extensions";
 import { FEATURED_EXTENSION_IDS } from "@/data/featuredExtensions";
 import DirectoryEntry from "@/components/DirectoryEntry";
 import ExtensionModal from "@/components/ExtensionModal";
-import { Search, Sparkles, Star, X, Filter, Globe, PenLine, Zap, Package, type LucideIcon } from "lucide-react";
+import { Search, Sparkles, Star, X, Filter, Globe, PenLine, Zap, Package, Wrench, type LucideIcon } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageContext";
 
 type ArrangeMode = "categories" | "alpha" | "newest";
@@ -101,26 +101,39 @@ export default function ExtensionsPage() {
     });
   }, []);
 
+  // Extensions exposing Quick Tools Bar commands
+  const toolsItems = useMemo(
+    () => EXTENSIONS_DATA.filter((e) => Boolean(e.hasCommands)),
+    []
+  );
+
   // Category counts for badges
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = {
       all: EXTENSIONS_DATA.length,
       featured: featuredItems.length,
+      tools: toolsItems.length,
     };
     CATEGORIES_CONFIG.forEach((cat) => {
       counts[cat.id] = EXTENSIONS_DATA.filter((e) => e.category === cat.id).length;
     });
     return counts;
-  }, [featuredItems.length]);
+  }, [featuredItems.length, toolsItems.length]);
 
   // Filtered extensions
   const filtered = useMemo(() => {
     const q = search.toLowerCase().trim();
-    const base = selectedCategory === "featured" ? featuredItems : EXTENSIONS_DATA;
+    const base =
+      selectedCategory === "featured"
+        ? featuredItems
+        : selectedCategory === "tools"
+          ? toolsItems
+          : EXTENSIONS_DATA;
     return base.filter((ext) => {
       const matchCat =
         selectedCategory === "all" ||
         selectedCategory === "featured" ||
+        selectedCategory === "tools" ||
         ext.category === selectedCategory;
       if (!matchCat) return false;
       if (!q) return true;
@@ -135,7 +148,7 @@ export default function ExtensionsPage() {
       const authorMatch = ext.author && ext.author.toLowerCase().includes(q);
       return nameMatch || idMatch || descMatch || authorMatch;
     });
-  }, [search, selectedCategory, featuredItems]);
+  }, [search, selectedCategory, featuredItems, toolsItems]);
 
   // Grouped by category
   const categorizedGroups = useMemo(() => {
@@ -188,8 +201,8 @@ export default function ExtensionsPage() {
         </h1>
         <p className="text-[var(--secondary)] text-sm">
           {lang === "zh"
-            ? "即时划词快捷动作，点击扩展名称查看详情与参数，支持一键安装。"
-            : "Instant text actions for Windows. Click extension name to view details & options."}
+            ? "涵盖划词动作与快捷工具条效率扩展，点击扩展名称查看详情与参数，支持一键安装。"
+            : "Selection actions and Quick Tools Bar extensions for Windows & macOS. Click any extension for details and one-click install."}
         </p>
       </div>
 
@@ -259,6 +272,24 @@ export default function ExtensionsPage() {
               <span className="opacity-70 text-[10px]">({categoryCounts.featured})</span>
             </button>
 
+            {/* Quick Tools Bar chip */}
+            <button
+              onClick={() => setSelectedCategory("tools")}
+              className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all flex items-center gap-1 cursor-pointer ${
+                selectedCategory === "tools"
+                  ? "bg-[var(--action)] text-[var(--action-text)] font-semibold shadow-sm"
+                  : "bg-[var(--card)] text-[var(--secondary)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] border border-[var(--border)]"
+              }`}
+            >
+              <Wrench
+                size={14}
+                aria-hidden="true"
+                className={selectedCategory === "tools" ? "" : "text-sky-500"}
+              />
+              <span>{lang === "zh" ? "快捷工具条" : "Tools Bar"}</span>
+              <span className="opacity-70 text-[10px]">({categoryCounts.tools})</span>
+            </button>
+
             {/* Individual Category Chips */}
             {CATEGORIES_CONFIG.map((cat) => (
               <button
@@ -325,9 +356,13 @@ export default function ExtensionsPage() {
             ? lang === "zh"
               ? `显示 ${filtered.length} 个作者精选扩展（总计 ${EXTENSIONS_DATA.length} 款）`
               : `Showing ${filtered.length} editor's picks (${EXTENSIONS_DATA.length} total)`
-            : lang === "zh"
-              ? `显示 ${filtered.length} 个扩展（总计 ${EXTENSIONS_DATA.length} 款）`
-              : `Showing ${filtered.length} of ${EXTENSIONS_DATA.length} extensions`}
+            : selectedCategory === "tools"
+              ? lang === "zh"
+                ? `显示 ${filtered.length} 个快捷工具条扩展（总计 ${EXTENSIONS_DATA.length} 款）`
+                : `Showing ${filtered.length} tools bar extensions (${EXTENSIONS_DATA.length} total)`
+              : lang === "zh"
+                ? `显示 ${filtered.length} 个扩展（总计 ${EXTENSIONS_DATA.length} 款）`
+                : `Showing ${filtered.length} of ${EXTENSIONS_DATA.length} extensions`}
         </span>
         {(search || selectedCategory !== "all") && (
           <button
@@ -365,8 +400,28 @@ export default function ExtensionsPage() {
             </section>
           )}
 
+          {arrange === "categories" && selectedCategory === "tools" && (
+            <section className="space-y-2">
+              <div className="flex items-center gap-2 pb-1.5 border-b border-[var(--border)]">
+                <Wrench size={18} aria-hidden="true" className="text-sky-500" />
+                <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] tracking-tight">
+                  {lang === "zh" ? "快捷工具条" : "Tools Bar"}
+                </h2>
+                <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--well)] border border-[var(--border)] text-[var(--secondary)] font-mono">
+                  {filtered.length}
+                </span>
+              </div>
+              <div className="flex flex-col space-y-1 divide-y divide-[var(--border)]/30">
+                {filtered.map((ext) => (
+                  <DirectoryEntry key={ext.id} extension={ext} onOpenModal={handleOpenModal} />
+                ))}
+              </div>
+            </section>
+          )}
+
           {arrange === "categories" &&
             selectedCategory !== "featured" &&
+            selectedCategory !== "tools" &&
             categorizedGroups.map((group) => (
               <section key={group.meta.id} className="space-y-2">
                 <div className="flex items-center gap-2 pb-1.5 border-b border-[var(--border)]">

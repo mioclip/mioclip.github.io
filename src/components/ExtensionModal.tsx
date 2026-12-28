@@ -2,7 +2,7 @@
 import CopyInstallLink from './CopyInstallLink';
 
 import { ExtensionItem, getExtensionPackageName } from "@/data/extensions";
-import { X, Copy, Check, Download, PackagePlus, ArrowRight, ExternalLink, User } from "lucide-react";
+import { X, Copy, Check, Download, PackagePlus, ArrowRight, ExternalLink, User, Wrench } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useI18n } from "@/i18n/LanguageContext";
@@ -106,6 +106,15 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
               <h3 className="font-bold text-[var(--foreground)] text-lg">
                 {lang === "en" ? (extension.nameEn || extension.name) : (extension.nameZh || extension.name)}
                 {extension.version && <span className="ml-2 text-xs font-normal text-[var(--secondary)]">v{extension.version}</span>}
+                {extension.hasCommands && (
+                  <span
+                    title={lang === "zh" ? "支持通过快捷工具条触发" : "Available in the Quick Tools Bar"}
+                    className="ml-2 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-500/30 inline-flex items-center gap-0.5"
+                  >
+                    <Wrench size={10} aria-hidden="true" />
+                    <span>{lang === "zh" ? "快捷工具条" : "Tools Bar"}</span>
+                  </span>
+                )}
               </h3>
               <p className="break-all text-xs text-[var(--secondary)] font-mono">{extension.id}</p>
               {extension.author && (
