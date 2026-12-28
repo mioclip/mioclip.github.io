@@ -25,7 +25,7 @@ export default function DevOverviewPage() {
           </h3>
           <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm text-[var(--secondary)]">
             <li><strong>Declarative Simplicity</strong>: No build steps or bundlers required — create a single <code>Config.yaml</code> to run immediately.</li>
-            <li><strong>Lightweight QuickJS &amp; UI Engine v2 (v0.6.0)</strong>: Built-in async JavaScript execution plus 19 pure-Rust native UI primitives, Tools Bar commands, custom settings UI, and event VMs without Node.js or WebView2 bloat.</li>
+            <li><strong>Lightweight QuickJS &amp; Declarative UI Engine (v0.6.0)</strong>: Built-in async JavaScript execution plus 19 pure-Rust native UI primitives, Tools Bar commands, custom settings UI, and event VMs without Node.js or WebView2 bloat.</li>
             <li><strong>Configurable Options</strong>: Declaratively add checkboxes, segmented selectors, text inputs, and secret keys in the UI.</li>
             <li><strong>PopClip Converter & Migration</strong>: Dedicated online migration tools to upgrade legacy PopClip packages into modern MioClip extensions.</li>
           </ul>
@@ -135,7 +135,7 @@ actions:
         </h3>
         <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm text-[var(--secondary)]">
           <li><strong>极简声明式配置</strong>：无需复杂的编译过程，编写一个 <code>Config.yaml</code> 文件即可立即生效。</li>
-          <li><strong>内置异步 QuickJS 与 UI 引擎 v2（v0.6.0）</strong>：零 Node.js / WebView2 依赖，提供异步 <code>fetch</code>/<code>download</code>/<code>dialog</code>、19 个原生 UI 原语、Tools Bar 命令、自定义设置页与后台事件 VM。</li>
+          <li><strong>内置异步 QuickJS 与 声明式 UI 引擎（v0.6.0）</strong>：零 Node.js / WebView2 依赖，提供异步 <code>fetch</code>/<code>download</code>/<code>dialog</code>、19 个原生 UI 原语、Tools Bar 命令、自定义设置页与后台事件 VM。</li>
           <li><strong>参数化选项 (Options)</strong>：支持为扩展声明开关、单选分段、输入框与凭据选项。</li>
           <li><strong>在线转换与迁移工具</strong>：提供专用的 PopClip 在线转换器，一键重构历史扩展资产。</li>
         </ul>

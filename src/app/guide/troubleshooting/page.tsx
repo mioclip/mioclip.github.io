@@ -57,7 +57,7 @@ export default function GuideTroubleshootingPage() {
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <h3 className="font-bold text-[var(--foreground)] text-base">Q: An extension says it requires a newer MioClip version, or online updates are slow?</h3>
             <p className="text-xs sm:text-sm text-[var(--secondary)] leading-relaxed">
-              A: Open <strong>Settings → About</strong> to update MioClip to the latest release (<strong>v0.6.0+</strong> is required for UI Engine v2 panels, Tools Bar <code>commands</code>/<code>populateCommand</code>, <code>settings ui</code>, <code>mioclip.dialog.*</code>, and <code>appicon:</code> icons). If GitHub downloads are slow, switch the update route between <strong>Mirror</strong> and <strong>Official</strong>.
+              A: Open <strong>Settings → About</strong> to update MioClip to the latest release (<strong>v0.6.0+</strong> is required for Declarative UI Engine panels, Tools Bar <code>commands</code>/<code>populateCommand</code>, <code>settings ui</code>, <code>mioclip.dialog.*</code>, and <code>appicon:</code> icons). If GitHub downloads are slow, switch the update route between <strong>Mirror</strong> and <strong>Official</strong>.
             </p>
           </div>
 
@@ -131,7 +131,7 @@ export default function GuideTroubleshootingPage() {
         <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
           <h3 className="font-bold text-[var(--foreground)] text-base">Q: 提示扩展需要更高版本 MioClip，或检查更新较慢怎么办？</h3>
           <p className="text-xs sm:text-sm text-[var(--secondary)] leading-relaxed">
-            A: 请前往 <strong>常规设置 → 关于</strong> 升级客户端（UI 引擎 v2 面板、Tools Bar 命令/动态子菜单、<code>settings ui</code>、文件选择器与 <code>appicon:</code> 图标需要 <strong>v0.6.0 及以上</strong>）。若直连 GitHub 较慢，可切换镜像加速源后再试。
+            A: 请前往 <strong>常规设置 → 关于</strong> 升级客户端（声明式 UI 引擎 面板、Tools Bar 命令/动态子菜单、<code>settings ui</code>、文件选择器与 <code>appicon:</code> 图标需要 <strong>v0.6.0 及以上</strong>）。若直连 GitHub 较慢，可切换镜像加速源后再试。
           </p>
         </div>
 

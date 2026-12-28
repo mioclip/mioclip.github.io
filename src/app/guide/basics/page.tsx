@@ -74,8 +74,8 @@ export default function GuideBasicsPage() {
             <ArrowLeft size={14} />
             <span>Prev: Installation</span>
           </Link>
-          <Link href={getLocalizedHref("/guide/actions")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
-            <span>Next: Built-in Actions</span>
+          <Link href={getLocalizedHref("/guide/tools-bar")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
+            <span>Next: Tools Bar</span>
             <ArrowRight size={14} />
           </Link>
         </div>
@@ -149,8 +149,8 @@ export default function GuideBasicsPage() {
           <ArrowLeft size={14} />
           <span>上一页：安装指南</span>
         </Link>
-        <Link href={getLocalizedHref("/guide/actions")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
-          <span>下一步：内置动作</span>
+        <Link href={getLocalizedHref("/guide/tools-bar")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
+          <span>下一步：快捷工具条</span>
           <ArrowRight size={14} />
         </Link>
       </div>

@@ -76,7 +76,7 @@ export default function DevConfigPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">mioclip version</td>
                   <td className="py-3 px-3">String</td>
-                  <td className="py-3 px-3">Minimum required MioClip SemVer (<code>&quot;0.2.0&quot;</code>–<code>&quot;0.5.0&quot;</code> for earlier features; <code>&quot;0.6.0&quot;</code> for UI Engine v2, <code>menu</code>/<code>progress</code>, <code>commands</code>/<code>populateCommand</code>, <code>settings ui</code>, <code>events</code>/<code>entitlements</code>, <code>mioclip.dialog.*</code>, <code>download</code>/<code>downloadAll</code>, <code>storage.sync</code>/<code>secret</code>, <code>appicon:</code>/<code>labeled:</code>, and <code>notifyUI</code>). Incompatible installs show an upgrade prompt dialog. (<code>popclip version</code> is ignored.)</td>
+                  <td className="py-3 px-3">Minimum required MioClip SemVer (<code>&quot;0.2.0&quot;</code>–<code>&quot;0.5.0&quot;</code> for earlier features; <code>&quot;0.6.0&quot;</code> for Declarative UI Engine, <code>menu</code>/<code>progress</code>, <code>commands</code>/<code>populateCommand</code>, <code>settings ui</code>, <code>events</code>/<code>entitlements</code>, <code>mioclip.dialog.*</code>, <code>download</code>/<code>downloadAll</code>, <code>storage.sync</code>/<code>secret</code>, <code>appicon:</code>/<code>labeled:</code>, and <code>notifyUI</code>). Incompatible installs show an upgrade prompt dialog. (<code>popclip version</code> is ignored.)</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">commands / settings ui</td>
@@ -407,7 +407,7 @@ actions:
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">mioclip version</td>
                 <td className="py-3 px-3">String</td>
-                <td className="py-3 px-3">最低 MioClip 版本要求（<code>&quot;0.2.0&quot;</code>–<code>&quot;0.5.0&quot;</code> 对应早期能力；<code>&quot;0.6.0&quot;</code> 用于 UI 引擎 v2、<code>menu</code>/<code>progress</code>、<code>commands</code>/<code>populateCommand</code>、<code>settings ui</code>、<code>events</code>/<code>entitlements</code>、<code>mioclip.dialog.*</code>、<code>download</code>/<code>downloadAll</code>、<code>storage.sync</code>/<code>secret</code>、<code>appicon:</code>/<code>labeled:</code> 与 <code>notifyUI</code>），低于要求时弹出升级提示框（自动忽略 <code>popclip version</code>）。</td>
+                <td className="py-3 px-3">最低 MioClip 版本要求（<code>&quot;0.2.0&quot;</code>–<code>&quot;0.5.0&quot;</code> 对应早期能力；<code>&quot;0.6.0&quot;</code> 用于 声明式 UI 引擎、<code>menu</code>/<code>progress</code>、<code>commands</code>/<code>populateCommand</code>、<code>settings ui</code>、<code>events</code>/<code>entitlements</code>、<code>mioclip.dialog.*</code>、<code>download</code>/<code>downloadAll</code>、<code>storage.sync</code>/<code>secret</code>、<code>appicon:</code>/<code>labeled:</code> 与 <code>notifyUI</code>），低于要求时弹出升级提示框（自动忽略 <code>popclip version</code>）。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">commands / settings ui</td>

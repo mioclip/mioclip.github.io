@@ -65,7 +65,7 @@ export default function DevActionsPage() {
                   <td className="py-3 px-3 font-mono text-[var(--accent)] font-bold">Tools Bar Commands</td>
                   <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-[var(--doc-highlight-soft)] text-[var(--doc-highlight)] font-semibold text-xs">v0.6.0+</span></td>
                   <td className="py-3 px-3"><span className="text-[var(--foreground)] font-medium">Universal</span></td>
-                  <td className="py-3 px-3">Zero-selection commands with dynamic <code>populateCommand</code> submenus, <code>appicon:</code> / <code>labeled:</code> icons, and UI Engine v2 panels. See <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI Extensions</Link>.</td>
+                  <td className="py-3 px-3">Zero-selection commands with dynamic <code>populateCommand</code> submenus, <code>appicon:</code> / <code>labeled:</code> icons, and Declarative UI panels. See <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI Extensions</Link>.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-amber-400">PowerShell (.ps1)</td>

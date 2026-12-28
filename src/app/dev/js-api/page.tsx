@@ -103,7 +103,7 @@ export default function DevJsApiPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showUI / patchUI / toast / pushUI / popUI / closeUI / notifyUI</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                  <td className="py-3 px-3"><strong>v0.6.0+</strong> — Declarative UI Engine v2 (19 primitives, 16 atomic <code>UiOp</code>s, <code>ViewStack</code>, <code>setUIState</code>, <code>hostNotify</code>). See the dedicated <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI Extensions Guide</Link>.</td>
+                  <td className="py-3 px-3"><strong>v0.6.0+</strong> — Declarative UI Engine (19 primitives, 16 atomic <code>UiOp</code>s, <code>ViewStack</code>, <code>setUIState</code>, <code>hostNotify</code>). See the dedicated <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI Extensions Guide</Link>.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.dialog.&#123;openFile, openFolder, saveFile&#125;</td>
@@ -121,6 +121,16 @@ export default function DevJsApiPage() {
                   <td className="py-3 px-3"><strong>v0.6.0+</strong> — Copies a local image file to clipboard (blocking secret paths), or opens the selection action bar for given text.</td>
                 </tr>
                 <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.clipboard.writeImage / readImage</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                  <td className="py-3 px-3"><strong>v0.6.0+</strong> — <code>writeImage(path)</code> copies a local image to clipboard; <code>readImage()</code> saves the current clipboard image as a deduplicated PNG in <code>&lt;cacheDir&gt;/clipboard/</code> returning <code>&#123; path, width, height, bytes &#125;</code> or <code>null</code>.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.notify(titleOrOpts, body?)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                  <td className="py-3 px-3"><strong>v0.6.0+</strong> — Non-blocking cross-platform OS notification (alias <code>popclip.notify</code>; max 5 per 5s; title ≤ 128, body ≤ 512; WinRT Toast / macOS <code>osascript</code> / Linux <code>notify-send</code>).</td>
+                </tr>
+                <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.context</td>
                   <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
                   <td className="py-3 px-3"><code>&#123; appName, appIdentifier, process, platform, language, appVersion, extensionDir, dataDir, cacheDir, canPaste, canCut, hasFormatting &#125;</code>. Lazy <code>dataDir</code> / <code>cacheDir</code> have 200 MiB quotas each.</td>
@@ -128,7 +138,7 @@ export default function DevJsApiPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.fs</td>
                   <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
-                  <td className="py-3 px-3"><strong>v0.4.0+/v0.6.0</strong> — Cross-platform UTF-8 text file helpers (≤ 4 MiB, atomic writes, <code>~</code>/env expansion): <code>exists</code>, <code>readText</code>, <code>writeText</code>, <code>appendText</code>, <code>remove</code> (confined to <code>dataDir</code>/<code>cacheDir</code>).</td>
+                  <td className="py-3 px-3"><strong>v0.4.0+/v0.6.0</strong> — Cross-platform file helpers (text ≤ 4 MiB, Base64 binary ≤ 8 MiB, atomic writes, <code>~</code>/env expansion): <code>exists</code>, <code>readText</code>, <code>writeText</code>, <code>appendText</code>, <code>readBase64</code>, <code>writeBase64</code> (auto-strips <code>data:*;base64,</code>), <code>remove</code> (confined to <code>dataDir</code>/<code>cacheDir</code>).</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.storage / .sync / .secret</td>
@@ -339,6 +349,11 @@ if (!proc.ok) {
   method?: "GET" | "POST" | "PUT" | "DELETE" | "HEAD",
   headers?: Record<string, string>,
   body?: string,
+  bodyFile?: string,    // v0.6.0+ stream raw file bytes directly from disk (<= 20 MiB)
+  multipart?: Array<    // v0.6.0+ RFC 7578 multipart/form-data streamed from disk (<= 20 MiB)
+    | { name: string; value: string }
+    | { name: string; filePath: string; filename?: string; contentType?: string }
+  >,
   timeout?: number,     // Connect + headers timeout in ms (default: 15000, max: 60000)
   idleTimeout?: number, // v0.5.0+ per-chunk silence timeout for streams (default: 10000, max: 45000)
   onChunk?: (chunk: string) => boolean | void  // v0.4.0+ SSE streaming; return false to abort
@@ -393,6 +408,20 @@ await mioclip.fetch(\`\${baseUrl}/chat/completions\`, {
                 <span className="text-[var(--secondary)]">// Example C: v0.4.0+ Native image preview &amp; local path opener</span>
                 <pre>{`mioclip.showImage("<svg viewBox='0 0 100 100'>...</svg>", { caption: "QR", width: 260 });
 mioclip.openPath(mioclip.input.text, { reveal: true });`}</pre>
+              </div>
+              <div>
+                <span className="text-[var(--secondary)]">// Example D: v0.6.0+ Clipboard image → disk-streamed multipart upload → OS notification</span>
+                <pre>{`const img = mioclip.clipboard.readImage();
+if (img) {
+  await mioclip.fetch("https://api.example.com/upload", {
+    method: "POST",
+    multipart: [
+      { name: "source", value: "mioclip" },
+      { name: "file", filePath: img.path, filename: "clip.png", contentType: "image/png" }
+    ]
+  });
+  mioclip.notify("Upload complete", \`\${img.width}x\${img.height}\`);
+}`}</pre>
               </div>
             </div>
           </div>
@@ -549,7 +578,7 @@ mioclip.openPath(mioclip.input.text, { reveal: true });`}</pre>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showUI / patchUI / toast / pushUI / popUI / closeUI / notifyUI</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                <td className="py-3 px-3"><strong>v0.6.0+</strong> — 声明式 UI 引擎 v2（19 个原语、16 种原子 <code>UiOp</code>、<code>ViewStack</code>、<code>setUIState</code>、<code>hostNotify</code>）。详见 <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI 扩展开发专题</Link>。</td>
+                <td className="py-3 px-3"><strong>v0.6.0+</strong> — 声明式 UI 引擎（19 个原语、16 种原子 <code>UiOp</code>、<code>ViewStack</code>、<code>setUIState</code>、<code>hostNotify</code>）。详见 <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI 扩展开发专题</Link>。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.dialog.&#123;openFile, openFolder, saveFile&#125;</td>
@@ -572,9 +601,19 @@ mioclip.openPath(mioclip.input.text, { reveal: true });`}</pre>
                 <td className="py-3 px-3"><code>&#123; appName, appIdentifier, process, platform, language, appVersion, extensionDir, dataDir, cacheDir, canPaste, canCut, hasFormatting &#125;</code>；<code>dataDir</code> / <code>cacheDir</code> 按需懒创建并各限额 200 MiB。</td>
               </tr>
               <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.clipboard.writeImage / readImage</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                <td className="py-3 px-3"><strong>v0.6.0+</strong> — <code>writeImage(path)</code> 将本地图片写入剪贴板；<code>readImage()</code> 按需读取剪贴板图片并以 SHA-256 去重 PNG 存至 <code>&lt;cacheDir&gt;/clipboard/</code>，返回 <code>&#123; path, width, height, bytes &#125;</code> 或 <code>null</code>。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.notify(titleOrOpts, body?)</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                <td className="py-3 px-3"><strong>v0.6.0+</strong> — 非阻塞跨平台系统通知（别名 <code>popclip.notify</code>，5 秒最多 5 条防刷屏限流，<code>title ≤ 128</code>、<code>body ≤ 512</code>；Windows WinRT Toast / macOS <code>osascript</code> / Linux <code>notify-send</code>）。</td>
+              </tr>
+              <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.fs</td>
                 <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
-                <td className="py-3 px-3"><strong>v0.4.0+/v0.6.0</strong> — 跨平台 UTF-8 文本文件 API（≤ 4 MiB、原子写入、支持 <code>~</code> 与环境变量展开）：<code>exists</code>、<code>readText</code>、<code>writeText</code>、<code>appendText</code>、<code>remove</code>（仅限 <code>dataDir</code>/<code>cacheDir</code>）。</td>
+                <td className="py-3 px-3"><strong>v0.4.0+/v0.6.0</strong> — 跨平台文件 API（文本 ≤ 4 MiB、Base64 二进制 ≤ 8 MiB、原子写入、支持 <code>~</code> 与环境变量展开）：<code>exists</code>、<code>readText</code>、<code>writeText</code>、<code>appendText</code>、<code>readBase64</code>、<code>writeBase64</code>（自动剥离 <code>data:*;base64,</code>）、<code>remove</code>（仅限 <code>dataDir</code>/<code>cacheDir</code>）。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.storage / .sync / .secret</td>
@@ -790,6 +829,11 @@ if (!proc.ok) {
   method?: "GET" | "POST" | "PUT" | "DELETE" | "HEAD",
   headers?: Record<string, string>,
   body?: string,
+  bodyFile?: string,    // v0.6.0+ 直接从磁盘流式上传原始文件字节 (上限 20 MiB)
+  multipart?: Array<    // v0.6.0+ Rust 侧编码 RFC 7578 multipart/form-data 直传 (上限 20 MiB)
+    | { name: string; value: string }
+    | { name: string; filePath: string; filename?: string; contentType?: string }
+  >,
   timeout?: number,     // 建连与响应头超时毫秒数 (默认 15000，上限 60000)
   idleTimeout?: number, // v0.5.0+ 流式分片无数据静默超时 (默认 10000，上限 45000)
   onChunk?: (chunk: string) => boolean | void  // v0.4.0+ 流式回调；返回 false 可中断流
@@ -858,6 +902,21 @@ await mioclip.fetch(\`\${baseUrl}/chat/completions\`, {
               <span className="text-[var(--secondary)]">// 示例 D: v0.4.0+ 原生图片气泡与本地路径打开</span>
               <pre>{`mioclip.showImage("<svg viewBox='0 0 100 100'>...</svg>", { caption: "QR", width: 260 });
 mioclip.openPath(mioclip.input.text, { reveal: true });`}</pre>
+            </div>
+
+            <div>
+              <span className="text-[var(--secondary)]">// 示例 E: v0.6.0+ 剪贴板读图 → 磁盘直传 multipart → 系统通知</span>
+              <pre>{`const img = mioclip.clipboard.readImage();
+if (img) {
+  await mioclip.fetch("https://api.example.com/upload", {
+    method: "POST",
+    multipart: [
+      { name: "source", value: "mioclip" },
+      { name: "file", filePath: img.path, filename: "clip.png", contentType: "image/png" }
+    ]
+  });
+  mioclip.notify("上传完成", \`\${img.width}×\${img.height}\`);
+}`}</pre>
             </div>
           </div>
         </div>

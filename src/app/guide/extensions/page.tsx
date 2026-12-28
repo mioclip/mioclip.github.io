@@ -104,7 +104,7 @@ export default function GuideExtensionsPage() {
             </div>
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1 sm:col-span-2">
               <h3 className="font-bold text-[var(--foreground)] text-sm">New in v0.6.0: UI Extensions, Tools Bar Commands, App Icons &amp; More</h3>
-              <p className="text-xs text-[var(--secondary)]">Adds <strong>Declarative UI Engine v2</strong> (19 native primitives, resizable panels, <code>menu</code> with shortcut hints), independent <strong>Tools Bar</strong> commands with dynamic <code>populateCommand</code> submenus, <code>settings ui: true</code> custom settings panels, native <code>appicon:&lt;path&gt;</code> app icons and <code>labeled:</code> Icon + Title display, cross-platform <code>mioclip.dialog.*</code> pickers, and Windows/macOS <code>.mioclipextz</code> file associations (on top of v0.5.0 Discover store, batch updates, app filtering, and 5 MiB diagnostic logs).</p>
+              <p className="text-xs text-[var(--secondary)]">Adds <strong>Declarative UI Engine</strong> (19 native primitives, resizable panels, <code>menu</code> with shortcut hints), independent <strong>Tools Bar</strong> commands with dynamic <code>populateCommand</code> submenus, <code>settings ui: true</code> custom settings panels, native <code>appicon:&lt;path&gt;</code> app icons and <code>labeled:</code> Icon + Title display, cross-platform <code>mioclip.dialog.*</code> pickers, and Windows/macOS <code>.mioclipextz</code> file associations (on top of v0.5.0 Discover store, batch updates, app filtering, and 5 MiB diagnostic logs).</p>
             </div>
           </div>
         </div>
@@ -247,7 +247,7 @@ export default function GuideExtensionsPage() {
           </div>
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1 sm:col-span-2">
             <h3 className="font-bold text-[var(--foreground)] text-sm">v0.6.0 新能力：UI 扩展、Tools Bar 命令、原生应用图标与图文并显</h3>
-            <p className="text-xs text-[var(--secondary)]">新增<strong>声明式 UI 引擎 v2</strong>（19 个原生原语、可缩放窗口、带快捷键提示的 <code>menu</code>）、独立 <strong>Tools Bar</strong> 扩展命令与 <code>populateCommand</code> 动态子菜单、<code>settings ui: true</code> 自定义设置页、跨平台 <code>appicon:&lt;path&gt;</code> 应用图标提取与 <code>labeled:</code> 图标+文字显示、<code>mioclip.dialog.*</code> 文件选择器及 Windows/macOS <code>.mioclipextz</code> 文件关联（并包含 v0.5.0 应用内商店、批量更新、应用过滤与 5 MiB 诊断日志）。</p>
+            <p className="text-xs text-[var(--secondary)]">新增<strong>声明式 UI 引擎</strong>（19 个原生原语、可缩放窗口、带快捷键提示的 <code>menu</code>）、独立 <strong>Tools Bar</strong> 扩展命令与 <code>populateCommand</code> 动态子菜单、<code>settings ui: true</code> 自定义设置页、跨平台 <code>appicon:&lt;path&gt;</code> 应用图标提取与 <code>labeled:</code> 图标+文字显示、<code>mioclip.dialog.*</code> 文件选择器及 Windows/macOS <code>.mioclipextz</code> 文件关联（并包含 v0.5.0 应用内商店、批量更新、应用过滤与 5 MiB 诊断日志）。</p>
           </div>
         </div>
       </div>

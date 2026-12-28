@@ -9,6 +9,7 @@ export function getGuideNav(lang: Language): NavSection[] {
         items: [
           { title: "Welcome & Installation", href: "/guide" },
           { title: "Basics & Triggers", href: "/guide/basics" },
+          { title: "Tools Bar", href: "/guide/tools-bar", badge: "New" },
           { title: "Built-in Quick Actions", href: "/guide/actions" },
           { title: "Extension Management", href: "/guide/extensions" },
           { title: "Rule Subscriptions & Exclusions", href: "/guide/rules" },
@@ -33,6 +34,7 @@ export function getGuideNav(lang: Language): NavSection[] {
       items: [
         { title: "欢迎与安装 (Installation)", href: "/guide" },
         { title: "基础与触发机制 (Basics)", href: "/guide/basics" },
+        { title: "快捷工具条 (Tools Bar)", href: "/guide/tools-bar", badge: "New" },
         { title: "内置快捷动作 (Built-in Actions)", href: "/guide/actions" },
         { title: "扩展安装与管理 (Extensions)", href: "/guide/extensions" },
         { title: "规则订阅与排除设置 (Rules)", href: "/guide/rules" },
