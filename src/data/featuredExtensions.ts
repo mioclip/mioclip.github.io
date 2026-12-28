@@ -1,9 +1,9 @@
 export const FEATURED_EXTENSION_IDS: readonly string[] = [
   "com.mioclip.extension.clipboard-history",
   "com.mioclip.extension.quick-launcher",
-  "com.mioclip.extension.todo",
-  "com.mioclip.extension.multi-translate",
   "com.mioclip.extension.instant-translate",
+  "com.mioclip.extension.multi-translate",
+  "com.mioclip.extension.todo",
   "com.mioclip.extension.snippets",
   "com.mioclip.extension.ai-rewrite",
   "com.mioclip.extension.open-path",
