@@ -113,17 +113,42 @@ export default function DevJsApiPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.download / downloadAll / fetchAll</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Async / Sync</td>
-                  <td className="py-3 px-3"><strong>v0.6.0+</strong> — Async binary downloads (≤ 20 MiB, <code>downloadAll</code> ≤ 32 tasks / 1..8 concurrency) and parallel HTTP <code>fetchAll</code> (≤ 16 requests, 2 MiB each).</td>
+                  <td className="py-3 px-3"><strong>v0.6.0+/v0.7.0</strong> — Async binary downloads (<strong>v0.7.0+</strong>: ≤ 64 MiB, <code>useMirror</code>, <code>threads</code> 1..8, throttled <code>onProgress</code> 150ms, plus <code>mioclip.net.resolveMirrorUrls</code>; <code>downloadAll</code> ≤ 32 tasks) and parallel HTTP <code>fetchAll</code> (≤ 16 requests, 2 MiB each).</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.clipboard.writeImage / triggerActions</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.clipboard.&#123;readImage, writeImage, readFiles, writeFiles&#125; / triggerActions</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                  <td className="py-3 px-3"><strong>v0.6.0+</strong> — Copies a local image file to clipboard (blocking secret paths), or opens the selection action bar for given text.</td>
+                  <td className="py-3 px-3"><strong>v0.6.0+/v0.7.0</strong> — <code>writeImage(path)</code> copies a local image to clipboard; <code>readImage()</code> saves the clipboard image as a deduplicated PNG in <code>&lt;cacheDir&gt;/clipboard/</code>; <strong>v0.7.0+</strong> <code>readFiles()</code>/<code>writeFiles(paths)</code> handle file lists (<code>CF_HDROP</code> / <code>public.file-url</code>); <code>triggerActions(text)</code> opens the selection bar.</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.clipboard.writeImage / readImage</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.extensions.&#123;list, invoke, call&#125;</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Sync / Async</td>
+                  <td className="py-3 px-3"><strong>v0.7.0+</strong> — Capability discovery &amp; loose-coupled cross-extension invocation. <code>list(&#123; provides? &#125;)</code> returns enabled extensions (incl. <code>version</code> &amp; <code>provides</code>); <code>invoke(id, &#123; service, payload &#125;)</code> opens target UI/bubble; <code>await call(id, &#123; service, payload, timeout? &#125;)</code> returns <code>&#123; ok, data?, reason?, error? &#125;</code>.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.screen.captureRegion / ocr.recognize</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Async</td>
+                  <td className="py-3 px-3"><strong>v0.7.0+</strong> — Interactive region screenshot capture (returns <code>&#123; path, width, height, bytes &#125; | null</code>) and native offline OS OCR (Windows WinRT w/ dark-mode inversion / macOS 13+ Apple Vision, returning <code>&#123; text, lines, language &#125;</code>).</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.audio.&#123;play, playBase64, speak, stop, isPlaying&#125;</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                  <td className="py-3 px-3"><strong>v0.6.0+</strong> — <code>writeImage(path)</code> copies a local image to clipboard; <code>readImage()</code> saves the current clipboard image as a deduplicated PNG in <code>&lt;cacheDir&gt;/clipboard/</code> returning <code>&#123; path, width, height, bytes &#125;</code> or <code>null</code>.</td>
+                  <td className="py-3 px-3"><strong>v0.7.0+</strong> — Cross-platform audio playback &amp; OS TTS: local files (never deleted), <code>http(s)</code> URLs, base64/data-URI clips (≤ 16 MiB), and offline OS <code>speak(text, &#123; lang? &#125;)</code>.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.net.wsConnect(url, opts?)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Async</td>
+                  <td className="py-3 px-3"><strong>v0.7.0+</strong> — Native WebSocket client (<code>ws://</code> / <code>wss://</code> via <code>tungstenite</code> + <code>rustls</code> platform verifier) returning <code>&#123; id, closed, send, sendBase64, recv, close &#125;</code> (auto Ping/Pong, ≤ 8 conns, ≤ 16 MiB/msg, auto cleanup on exit).</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.text.segment(text, opts?)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                  <td className="py-3 px-3"><strong>v0.7.0+</strong> — OS-native text segmentation (Windows <code>WordsSegmenter</code> / macOS <code>CFStringTokenizer</code> / grapheme splitter). Supports <code>&#123; lang?, granularity?, detailed?, keepPunctuation? &#125;</code> returning <code>isWordLike</code>.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.archive / mioclip.crypto</td>
+                  <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
+                  <td className="py-3 px-3"><strong>v0.7.0+</strong> — Native ZIP <code>archive.&#123;zip, unzip, list&#125;</code> and <code>crypto.&#123;hash, hmac, uuid, randomBytes&#125;</code> (<code>md5</code>/<code>sha1</code>/<code>sha256</code>/<code>sha512</code>, binary <code>keyEncoding</code>).</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.notify(titleOrOpts, body?)</td>
@@ -138,7 +163,7 @@ export default function DevJsApiPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.fs</td>
                   <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
-                  <td className="py-3 px-3"><strong>v0.4.0+/v0.6.0</strong> — Cross-platform file helpers (text ≤ 4 MiB, Base64 binary ≤ 8 MiB, atomic writes, <code>~</code>/env expansion): <code>exists</code>, <code>readText</code>, <code>writeText</code>, <code>appendText</code>, <code>readBase64</code>, <code>writeBase64</code> (auto-strips <code>data:*;base64,</code>), <code>remove</code> (confined to <code>dataDir</code>/<code>cacheDir</code>).</td>
+                  <td className="py-3 px-3"><strong>v0.4.0+/v0.6.0/v0.7.0</strong> — Cross-platform file helpers (text ≤ 4 MiB, Base64 binary ≤ 8 MiB, atomic writes, <code>~</code>/env expansion): <code>exists</code>, <code>readText</code>, <code>writeText</code>, <code>appendText</code>, <code>readBase64</code>, <code>writeBase64</code>, <code>remove</code> (confined to <code>dataDir</code>/<code>cacheDir</code>), plus <strong>v0.7.0+</strong> <code>stat</code>, <code>readDir</code>, <code>copyFile</code>.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.storage / .sync / .secret</td>
@@ -349,6 +374,7 @@ if (!proc.ok) {
   method?: "GET" | "POST" | "PUT" | "DELETE" | "HEAD",
   headers?: Record<string, string>,
   body?: string,
+  responseType?: "text" | "base64", // v0.7.0+ binary response encoded as base64 (<= 16 MiB)
   bodyFile?: string,    // v0.6.0+ stream raw file bytes directly from disk (<= 20 MiB)
   multipart?: Array<    // v0.6.0+ RFC 7578 multipart/form-data streamed from disk (<= 20 MiB)
     | { name: string; value: string }
@@ -422,6 +448,28 @@ if (img) {
   });
   mioclip.notify("Upload complete", \`\${img.width}x\${img.height}\`);
 }`}</pre>
+              </div>
+              <div>
+                <span className="text-[var(--secondary)]">// Example E: v0.7.0+ Cross-extension call, base64 TTS audio &amp; WebSocket client</span>
+                <pre>{`const translators = mioclip.extensions.list({ provides: "translate.text" });
+if (translators.length) {
+  const tr = await mioclip.extensions.call(translators[0].id, {
+    service: "translate.text", payload: { text: mioclip.input.text, to: "zh-CN" }
+  });
+  if (tr.ok) mioclip.showText(String(tr.data.text || tr.data));
+}
+
+const audioRes = await mioclip.fetch("https://api.openai.com/v1/audio/speech", {
+  method: "POST", responseType: "base64",
+  headers: { "Content-Type": "application/json", Authorization: \`Bearer \${apiKey}\` },
+  body: JSON.stringify({ model: "gpt-4o-mini-tts", voice: "alloy", input: "Hello MioClip" })
+});
+if (audioRes.ok) mioclip.audio.playBase64(audioRes.text(), "mp3");
+
+const ws = await mioclip.net.wsConnect("wss://example.com/stream", { headers: { Origin: "https://example.com" } });
+ws.send("ping");
+const msg = await ws.recv(5000);
+ws.close();`}</pre>
               </div>
             </div>
           </div>
@@ -588,22 +636,47 @@ if (img) {
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.download / downloadAll / fetchAll</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Async / Sync</td>
-                <td className="py-3 px-3"><strong>v0.6.0+</strong> — 异步二进制下载（≤ 20 MiB，<code>downloadAll</code> 最多 32 任务 / 1..8 并发）及并发 HTTP <code>fetchAll</code>（≤ 16 路，每路 2 MiB）。</td>
+                <td className="py-3 px-3"><strong>v0.6.0+/v0.7.0</strong> — 异步二进制下载（<strong>v0.7.0+</strong>：上限 64 MiB、<code>useMirror</code> 镜像回退、<code>threads</code> 1..8 并发分片、<code>onProgress</code> 150ms 节流及 <code>mioclip.net.resolveMirrorUrls</code>；<code>downloadAll</code> 最多 32 任务）及并发 HTTP <code>fetchAll</code>（≤ 16 路，每路 2 MiB）。</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.clipboard.writeImage / triggerActions</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.clipboard.&#123;readImage, writeImage, readFiles, writeFiles&#125; / triggerActions</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                <td className="py-3 px-3"><strong>v0.6.0+</strong> — 将本地图片写入剪贴板（拦截密钥目录），或对指定文本直接弹出划词动作条。</td>
+                <td className="py-3 px-3"><strong>v0.6.0+/v0.7.0</strong> — <code>writeImage(path)</code> 将本地图片写入剪贴板；<code>readImage()</code> 将剪贴板图片按 SHA-256 去重存至 <code>&lt;cacheDir&gt;/clipboard/</code>；<strong>v0.7.0+</strong> <code>readFiles()</code>/<code>writeFiles(paths)</code> 支持文件列表（<code>CF_HDROP</code> / <code>public.file-url</code>）；<code>triggerActions(text)</code> 唤出划词动作条。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.extensions.&#123;list, invoke, call&#125;</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Sync / Async</td>
+                <td className="py-3 px-3"><strong>v0.7.0+</strong> — 跨扩展能力发现与松耦合调用：<code>list(&#123; provides? &#125;)</code> 返回已启用扩展（含 <code>version</code> 与 <code>provides</code>）；<code>invoke(id, &#123; service, payload &#125;)</code> 打开对方界面/气泡；<code>await call(id, &#123; service, payload, timeout? &#125;)</code> 返回 <code>&#123; ok, data?, reason?, error? &#125;</code>。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.screen.captureRegion / ocr.recognize</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Async</td>
+                <td className="py-3 px-3"><strong>v0.7.0+</strong> — 跨平台交互式区域截图（返回 <code>&#123; path, width, height, bytes &#125; | null</code>）与原生离线系统 OCR（Windows WinRT 含暗色背景反色预处理 / macOS 13+ Apple Vision，返回 <code>&#123; text, lines, language &#125;</code>）。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.audio.&#123;play, playBase64, speak, stop, isPlaying&#125;</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                <td className="py-3 px-3"><strong>v0.7.0+</strong> — 跨平台音频播放与系统 TTS：支持本地音频文件（不删除原文件）、<code>http(s)</code> 链接、base64/data-URI（上限 16 MiB）及离线系统 <code>speak(text, &#123; lang? &#125;)</code>。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.net.wsConnect(url, opts?)</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Async</td>
+                <td className="py-3 px-3"><strong>v0.7.0+</strong> — 原生 WebSocket 客户端（<code>ws://</code> / <code>wss://</code>，复用 <code>tungstenite</code> + <code>rustls</code> 系统证书校验），返回 <code>&#123; id, closed, send, sendBase64, recv, close &#125;</code>（自动 Ping/Pong、≤ 8 连接、≤ 16 MiB/消息、退出自动清理）。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.text.segment(text, opts?)</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                <td className="py-3 px-3"><strong>v0.7.0+</strong> — OS 原生文本分词（Windows <code>WordsSegmenter</code> / macOS <code>CFStringTokenizer</code> / 字素簇切分），支持 <code>&#123; lang?, granularity?, detailed?, keepPunctuation? &#125;</code> 并返回 <code>isWordLike</code>。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.archive / mioclip.crypto</td>
+                <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
+                <td className="py-3 px-3"><strong>v0.7.0+</strong> — 原生 ZIP <code>archive.&#123;zip, unzip, list&#125;</code> 与 <code>crypto.&#123;hash, hmac, uuid, randomBytes&#125;</code>（<code>md5</code>/<code>sha1</code>/<code>sha256</code>/<code>sha512</code>，支持二进制 <code>keyEncoding</code>）。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.context</td>
                 <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
                 <td className="py-3 px-3"><code>&#123; appName, appIdentifier, process, platform, language, appVersion, extensionDir, dataDir, cacheDir, canPaste, canCut, hasFormatting &#125;</code>；<code>dataDir</code> / <code>cacheDir</code> 按需懒创建并各限额 200 MiB。</td>
-              </tr>
-              <tr>
-                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.clipboard.writeImage / readImage</td>
-                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                <td className="py-3 px-3"><strong>v0.6.0+</strong> — <code>writeImage(path)</code> 将本地图片写入剪贴板；<code>readImage()</code> 按需读取剪贴板图片并以 SHA-256 去重 PNG 存至 <code>&lt;cacheDir&gt;/clipboard/</code>，返回 <code>&#123; path, width, height, bytes &#125;</code> 或 <code>null</code>。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.notify(titleOrOpts, body?)</td>
@@ -613,7 +686,7 @@ if (img) {
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.fs</td>
                 <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
-                <td className="py-3 px-3"><strong>v0.4.0+/v0.6.0</strong> — 跨平台文件 API（文本 ≤ 4 MiB、Base64 二进制 ≤ 8 MiB、原子写入、支持 <code>~</code> 与环境变量展开）：<code>exists</code>、<code>readText</code>、<code>writeText</code>、<code>appendText</code>、<code>readBase64</code>、<code>writeBase64</code>（自动剥离 <code>data:*;base64,</code>）、<code>remove</code>（仅限 <code>dataDir</code>/<code>cacheDir</code>）。</td>
+                <td className="py-3 px-3"><strong>v0.4.0+/v0.6.0/v0.7.0</strong> — 跨平台文件 API（文本 ≤ 4 MiB、Base64 二进制 ≤ 8 MiB、原子写入、支持 <code>~</code> 与环境变量展开）：<code>exists</code>、<code>readText</code>、<code>writeText</code>、<code>appendText</code>、<code>readBase64</code>、<code>writeBase64</code>、<code>remove</code>（仅限 <code>dataDir</code>/<code>cacheDir</code>），以及 <strong>v0.7.0+</strong> <code>stat</code>、<code>readDir</code>、<code>copyFile</code>。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.storage / .sync / .secret</td>
@@ -829,6 +902,7 @@ if (!proc.ok) {
   method?: "GET" | "POST" | "PUT" | "DELETE" | "HEAD",
   headers?: Record<string, string>,
   body?: string,
+  responseType?: "text" | "base64", // v0.7.0+ 以 base64 返回二进制响应 (上限 16 MiB)
   bodyFile?: string,    // v0.6.0+ 直接从磁盘流式上传原始文件字节 (上限 20 MiB)
   multipart?: Array<    // v0.6.0+ Rust 侧编码 RFC 7578 multipart/form-data 直传 (上限 20 MiB)
     | { name: string; value: string }
@@ -917,6 +991,29 @@ if (img) {
   });
   mioclip.notify("上传完成", \`\${img.width}×\${img.height}\`);
 }`}</pre>
+            </div>
+
+            <div>
+              <span className="text-[var(--secondary)]">// 示例 F: v0.7.0+ 跨扩展调用、base64 语音播放与原生 WebSocket</span>
+              <pre>{`const translators = mioclip.extensions.list({ provides: "translate.text" });
+if (translators.length) {
+  const tr = await mioclip.extensions.call(translators[0].id, {
+    service: "translate.text", payload: { text: mioclip.input.text, to: "zh-CN" }
+  });
+  if (tr.ok) mioclip.showText(String(tr.data.text || tr.data));
+}
+
+const audioRes = await mioclip.fetch("https://api.openai.com/v1/audio/speech", {
+  method: "POST", responseType: "base64",
+  headers: { "Content-Type": "application/json", Authorization: \`Bearer \${apiKey}\` },
+  body: JSON.stringify({ model: "gpt-4o-mini-tts", voice: "alloy", input: "你好 MioClip" })
+});
+if (audioRes.ok) mioclip.audio.playBase64(audioRes.text(), "mp3");
+
+const ws = await mioclip.net.wsConnect("wss://example.com/stream", { headers: { Origin: "https://example.com" } });
+ws.send("ping");
+const msg = await ws.recv(5000);
+ws.close();`}</pre>
             </div>
           </div>
         </div>

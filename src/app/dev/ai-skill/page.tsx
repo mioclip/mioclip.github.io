@@ -92,6 +92,12 @@ export default function DevAiSkillPage() {
       prompt: lang === "en"
         ? "Create a MioClip v0.6.0 UI extension (mioclip version: 0.6.0) with a Tools Bar command (`commands: [{ id: 'open', mode: 'panel' }]`), `exports.populateCommand` returning items with `appicon:<path>` for apps and `showTitle: true` for folders, a resizable `mioclip.showUI` panel using `scroll` (`filterBy`, `keyboardNav`) + `menu`, `await mioclip.dialog.openFile/openFolder` pickers, and atomic `mioclip.patchUI(ops[])`."
         : "帮我写一个 MioClip v0.6.0 UI 扩展（mioclip version: 0.6.0）：声明 Tools Bar 命令（commands: [{ id: 'open', mode: 'panel' }]），用 populateCommand 返回带 appicon:<path> 应用图标和 showTitle: true 文件夹的动态子菜单；打开可缩放的 showUI 面板（含 filterBy + keyboardNav 滚动列表与 menu 菜单），使用 await mioclip.dialog.openFile/openFolder 添加条目，并用原子 patchUI(ops[]) 局部刷新。"
+    },
+    {
+      title: lang === "en" ? "Cross-Extension TTS / OCR Service Extension (v0.7.0+)" : "跨扩展能力服务与语音/OCR 扩展 (v0.7.0+)",
+      prompt: lang === "en"
+        ? "Create a MioClip v0.7.0 extension (mioclip version: 0.7.0) that declares `provides: [tts.speak]`, exports `services['tts.speak']`, fetches or streams synthesized audio via `mioclip.fetch({ responseType: 'base64' })` or `await mioclip.net.wsConnect('wss://...')`, plays it with `mioclip.audio.playBase64(b64, 'mp3')` (falling back to `mioclip.audio.speak`), and uses searchable `ui.combobox` in `settingsUI`."
+        : "帮我写一个 MioClip v0.7.0 扩展（mioclip version: 0.7.0）：声明 `provides: [tts.speak]` 并导出 `services['tts.speak']`，使用 `mioclip.fetch({ responseType: 'base64' })` 或 `await mioclip.net.wsConnect('wss://...')` 获取音频并调用 `mioclip.audio.playBase64(b64, 'mp3')` 播放（失败回退 `mioclip.audio.speak`），在 `settingsUI` 中使用可搜索的 `ui.combobox` 选择音色。"
     }
   ];
 

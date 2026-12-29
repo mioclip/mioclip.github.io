@@ -76,7 +76,12 @@ export default function DevConfigPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">mioclip version</td>
                   <td className="py-3 px-3">String</td>
-                  <td className="py-3 px-3">Minimum required MioClip SemVer (<code>&quot;0.2.0&quot;</code>–<code>&quot;0.5.0&quot;</code> for earlier features; <code>&quot;0.6.0&quot;</code> for Declarative UI Engine, <code>menu</code>/<code>progress</code>, <code>commands</code>/<code>populateCommand</code>, <code>settings ui</code>, <code>events</code>/<code>entitlements</code>, <code>mioclip.dialog.*</code>, <code>download</code>/<code>downloadAll</code>, <code>storage.sync</code>/<code>secret</code>, <code>appicon:</code>/<code>labeled:</code>, and <code>notifyUI</code>). Incompatible installs show an upgrade prompt dialog. (<code>popclip version</code> is ignored.)</td>
+                  <td className="py-3 px-3">Minimum required MioClip SemVer (<code>&quot;0.2.0&quot;</code>–<code>&quot;0.6.0&quot;</code> for earlier features; <code>&quot;0.7.0&quot;</code> for <code>provides</code>/<code>services</code> &amp; <code>extensions.call</code>, <code>screen.captureRegion</code>, <code>ocr.recognize</code>, <code>mioclip.audio</code>, <code>fetch({`{`} responseType: &quot;base64&quot; {`}`})</code>, <code>mioclip.net.wsConnect</code>, <code>download</code> 64 MiB/mirrors/threads, <code>text.segment</code>, <code>archive</code>/<code>crypto</code>, <code>clipboard.readFiles</code>/<code>writeFiles</code>, <code>ui.combobox</code>, and <code>extension.installed</code>). Incompatible installs show an upgrade prompt dialog. (<code>popclip version</code> is ignored.)</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--accent)]">provides</td>
+                  <td className="py-3 px-3">Array</td>
+                  <td className="py-3 px-3"><strong>v0.7.0+</strong> — Standardized capability declarations (e.g. <code>[translate.text]</code>, <code>[ocr.image]</code>, <code>[text.edit]</code>, <code>[ai.ask]</code>, <code>[tts.speak]</code>) paired with <code>exports.services[capability]</code> or <code>onService</code> for loose-coupled <code>mioclip.extensions.list/invoke/call</code> discovery and invocation.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">commands / settings ui</td>
@@ -86,7 +91,7 @@ export default function DevConfigPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">events / entitlements</td>
                   <td className="py-3 px-3">Array</td>
-                  <td className="py-3 px-3"><strong>v0.6.0+</strong> — Subscribes a persistent 16 MiB background VM (e.g. <code>events: [clipboard.change]</code> with <code>entitlements: [clipboard]</code>) using <code>onStart</code> / <code>onEvent</code> / <code>onStop</code>.</td>
+                  <td className="py-3 px-3"><strong>v0.6.0+/v0.7.0</strong> — Subscribes a persistent 16 MiB background VM (e.g. <code>events: [clipboard.change]</code> with <code>entitlements: [clipboard]</code>, zero-idle-CPU <code>timer.minute</code>, or <strong>v0.7.0+</strong> <code>extension.installed</code> for first-run onboarding) using <code>onStart</code> / <code>onEvent</code> / <code>onStop</code>.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">position mode / lock position mode</td>
@@ -244,12 +249,12 @@ export default function DevConfigPage() {
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">path</td>
-                  <td className="py-3 px-3">Selected text matches an existing local file or directory path (supports <code>~</code> home expansion).</td>
+                  <td className="py-3 px-3">Selected text matches an existing local file or directory path (supports <code>~</code> home expansion and <strong>v0.7.0+</strong> line/column suffix stripping such as <code>:47</code>, <code>:47-53</code>, <code>:47:12</code>, <code>#L47-L53</code>, <code>(47,12)</code>).</td>
                   <td className="py-3 px-3"><strong>Narrowed</strong>: Resolved expanded path.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">file</td>
-                  <td className="py-3 px-3"><strong>v0.4.0+</strong> — Matches an existing local regular file only (excludes directories).</td>
+                  <td className="py-3 px-3"><strong>v0.4.0+</strong> — Matches an existing local regular file only (excludes directories; <strong>v0.7.0+</strong> strips line/column suffixes).</td>
                   <td className="py-3 px-3"><strong>Narrowed</strong>: Resolved expanded file path.</td>
                 </tr>
                 <tr>
@@ -407,7 +412,12 @@ actions:
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">mioclip version</td>
                 <td className="py-3 px-3">String</td>
-                <td className="py-3 px-3">最低 MioClip 版本要求（<code>&quot;0.2.0&quot;</code>–<code>&quot;0.5.0&quot;</code> 对应早期能力；<code>&quot;0.6.0&quot;</code> 用于 声明式 UI 引擎、<code>menu</code>/<code>progress</code>、<code>commands</code>/<code>populateCommand</code>、<code>settings ui</code>、<code>events</code>/<code>entitlements</code>、<code>mioclip.dialog.*</code>、<code>download</code>/<code>downloadAll</code>、<code>storage.sync</code>/<code>secret</code>、<code>appicon:</code>/<code>labeled:</code> 与 <code>notifyUI</code>），低于要求时弹出升级提示框（自动忽略 <code>popclip version</code>）。</td>
+                <td className="py-3 px-3">最低 MioClip 版本要求（<code>&quot;0.2.0&quot;</code>–<code>&quot;0.6.0&quot;</code> 对应早期能力；<code>&quot;0.7.0&quot;</code> 用于 <code>provides</code>/<code>services</code> 与 <code>extensions.call</code>、<code>screen.captureRegion</code>、<code>ocr.recognize</code>、<code>mioclip.audio</code>、<code>fetch({`{`} responseType: &quot;base64&quot; {`}`})</code>、<code>mioclip.net.wsConnect</code>、<code>download</code> 64 MiB/镜像/多线程、<code>text.segment</code>、<code>archive</code>/<code>crypto</code>、<code>clipboard.readFiles</code>/<code>writeFiles</code>、<code>ui.combobox</code> 与 <code>extension.installed</code>），低于要求时弹出升级提示框（自动忽略 <code>popclip version</code>）。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--accent)]">provides</td>
+                <td className="py-3 px-3">Array</td>
+                <td className="py-3 px-3"><strong>v0.7.0+</strong> — 标准化能力声明列表（如 <code>[translate.text]</code>、<code>[ocr.image]</code>、<code>[text.edit]</code>、<code>[ai.ask]</code>、<code>[tts.speak]</code>），配合 <code>exports.services[capability]</code> 或 <code>onService</code> 供其他扩展通过 <code>mioclip.extensions.list/invoke/call</code> 发现与调用。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">commands / settings ui</td>
@@ -417,7 +427,7 @@ actions:
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">events / entitlements</td>
                 <td className="py-3 px-3">Array</td>
-                <td className="py-3 px-3"><strong>v0.6.0+</strong> — 启用常驻 16 MiB 后台事件 VM（如 <code>events: [clipboard.change]</code> 配合 <code>entitlements: [clipboard]</code>），导出 <code>onStart</code> / <code>onEvent</code> / <code>onStop</code>。</td>
+                <td className="py-3 px-3"><strong>v0.6.0+/v0.7.0</strong> — 启用常驻 16 MiB 后台事件 VM（如 <code>events: [clipboard.change]</code> 配合 <code>entitlements: [clipboard]</code>、零空闲 CPU 的 <code>timer.minute</code>，或 <strong>v0.7.0+</strong> <code>extension.installed</code> 首次安装引导），导出 <code>onStart</code> / <code>onEvent</code> / <code>onStop</code>。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">position mode / lock position mode</td>
@@ -575,12 +585,12 @@ actions:
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">path</td>
-                <td className="py-3 px-3">选中文本必须是本机实际存在的文件或文件夹路径（支持 <code>~</code> 主目录展开）。</td>
+                <td className="py-3 px-3">选中文本必须是本机实际存在的文件或文件夹路径（支持 <code>~</code> 主目录展开，<strong>v0.7.0+</strong> 自动剥离 <code>:47</code>、<code>:47-53</code>、<code>:47:12</code>、<code>#L47-L53</code>、<code>(47,12)</code> 行列后缀）。</td>
                 <td className="py-3 px-3"><strong>自动收窄</strong>：解析为展开后的本地路径。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">file</td>
-                <td className="py-3 px-3"><strong>v0.4.0+</strong> — 仅匹配本机实际存在的普通文件（不包含目录）。</td>
+                <td className="py-3 px-3"><strong>v0.4.0+</strong> — 仅匹配本机实际存在的普通文件（不包含目录；<strong>v0.7.0+</strong> 自动剥离行列后缀）。</td>
                 <td className="py-3 px-3"><strong>自动收窄</strong>：解析为展开后的文件路径。</td>
               </tr>
               <tr>

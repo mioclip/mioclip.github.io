@@ -121,6 +121,8 @@ const categoryMap = {
   'com.mioclip.extension.paste-and-enter': 'text_tools',
   'com.mioclip.extension.append-clipboard': 'text_tools',
   'com.mioclip.extension.clipboard-history': 'text_tools',
+  'com.mioclip.extension.copy-edit': 'text_tools',
+  'com.mioclip.extension.screen-ocr': 'text_tools',
   'com.mioclip.extension.swap-clipboard': 'text_tools',
   'com.mioclip.extension.select-all': 'text_tools',
   'com.mioclip.extension.delete-selection': 'text_tools',

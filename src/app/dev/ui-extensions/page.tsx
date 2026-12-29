@@ -66,7 +66,7 @@ export default function DevUiExtensionsPage() {
                 <tr>
                   <td className="py-3 px-3 font-semibold text-[var(--foreground)]">Live Background Updates</td>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">events: + onStart / onEvent / onStop + notifyUI</td>
-                  <td className="py-3 px-3">Persistent 16 MiB event VM (e.g. <code>clipboard.change</code>, zero-idle-CPU <code>timer.minute</code>) pushing updates into open windows.</td>
+                  <td className="py-3 px-3">Persistent 16 MiB event VM (e.g. <code>clipboard.change</code>, zero-idle-CPU <code>timer.minute</code>, <strong>v0.7.0+</strong> <code>extension.installed</code>) pushing updates into open windows.</td>
                 </tr>
               </tbody>
             </table>
@@ -134,7 +134,7 @@ export default function DevUiExtensionsPage() {
               <ul className="space-y-1 font-mono text-[var(--accent)]">
                 <li>button <span className="text-[var(--secondary)] font-sans">(variant, tooltip, icon)</span></li>
                 <li>menu <span className="text-[var(--secondary)] font-sans">(items ≤32, shortcut hint)</span></li>
-                <li>select <span className="text-[var(--secondary)] font-sans">(options ≤256, ghost)</span></li>
+                <li>select <span className="text-[var(--secondary)] font-sans">(options ≤256, ghost, v0.7 searchable/clearable/groups + ui.combobox)</span></li>
                 <li>toggle <span className="text-[var(--secondary)] font-sans">(switch / pill)</span></li>
                 <li>input <span className="text-[var(--secondary)] font-sans">(multiline, password, debounce)</span></li>
               </ul>
@@ -224,7 +224,7 @@ exports.commands = {
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm">
             <ul className="list-disc pl-5 space-y-1.5">
               <li><code>MAX_NODES = 8,192</code>, <code>MAX_DEPTH = 8</code>, <code>MAX_VIEW_STACK = 4</code>, <code>MAX_TEXT_CHARS = 32,000</code>, <code>MAX_VIEW_TEXT_BYTES = 2 MiB</code>, <code>state ≤ 256 KiB</code>, JSON nesting <code>≤ 40</code>.</li>
-              <li><code>events</code> VMs use <code>onStart</code> (2s) / <code>onEvent</code> (3s) / <code>onStop</code> (0.5s) in a <code>16 MiB</code> sandbox with periodic GC every 16 events; <code>timer.minute</code> needs no <code>entitlements</code> and stays at 0% idle CPU with 0 subscribers.</li>
+              <li><code>events</code> VMs use <code>onStart</code> (2s) / <code>onEvent</code> (3s) / <code>onStop</code> (0.5s) in a <code>16 MiB</code> sandbox with periodic GC every 16 events; <code>timer.minute</code> and <strong>v0.7.0+</strong> <code>extension.installed</code> need no <code>entitlements</code> and stay at 0% idle CPU with 0 subscribers.</li>
               <li>View timers: max <code>8</code> per view, <code>250ms–1h</code>, payload ≤ <code>16 KiB</code>, auto-paused on <code>pushUI</code> and auto-cancelled on close.</li>
               <li>Inline <code>&lt;svg&gt;</code> icons: ≤ <code>4 KiB</code> / ≤ <code>128</code> primitives (<code>&lt;script&gt;</code>, <code>&lt;foreignObject&gt;</code>, <code>&lt;image&gt;</code>, <code>&lt;use&gt;</code> rejected).</li>
               <li>Max <code>8</code> concurrent detached/pinned windows; host Close (<code>×</code>) is always forced visible.</li>
@@ -304,7 +304,7 @@ exports.commands = {
               <tr>
                 <td className="py-3 px-3 font-semibold text-[var(--foreground)]">后台事件实时刷新</td>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">events: + onStart / onEvent / onStop + notifyUI</td>
-                <td className="py-3 px-3">常驻 16 MiB 事件 VM（如监听 <code>clipboard.change</code>、零空闲 CPU 的 <code>timer.minute</code>），向已打开窗口推送刷新。</td>
+                <td className="py-3 px-3">常驻 16 MiB 事件 VM（如监听 <code>clipboard.change</code>、零空闲 CPU 的 <code>timer.minute</code>、<strong>v0.7.0+</strong> <code>extension.installed</code>），向已打开窗口推送刷新。</td>
               </tr>
             </tbody>
           </table>
@@ -372,7 +372,7 @@ exports.commands = {
             <ul className="space-y-1 font-mono text-[var(--accent)]">
               <li>button <span className="text-[var(--secondary)] font-sans">(variant, tooltip, icon)</span></li>
               <li>menu <span className="text-[var(--secondary)] font-sans">(≤32 项、shortcut 提示)</span></li>
-              <li>select <span className="text-[var(--secondary)] font-sans">(≤256 项、ghost)</span></li>
+              <li>select <span className="text-[var(--secondary)] font-sans">(≤256 项、ghost、v0.7 searchable/clearable/分组 + ui.combobox)</span></li>
               <li>toggle <span className="text-[var(--secondary)] font-sans">(switch / pill)</span></li>
               <li>input <span className="text-[var(--secondary)] font-sans">(多行、密码、debounce)</span></li>
             </ul>
@@ -462,7 +462,7 @@ exports.commands = {
         <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm">
           <ul className="list-disc pl-5 space-y-1.5">
             <li><code>MAX_NODES = 8,192</code>、<code>MAX_DEPTH = 8</code>、<code>MAX_VIEW_STACK = 4</code>、<code>MAX_TEXT_CHARS = 32,000</code>、<code>MAX_VIEW_TEXT_BYTES = 2 MiB</code>、<code>state ≤ 256 KiB</code>、JSON 嵌套 <code>≤ 40</code>。</li>
-            <li><code>events</code> 常驻 VM 使用 <code>onStart</code>（2s）/ <code>onEvent</code>（3s）/ <code>onStop</code>（0.5s），<code>16 MiB</code> 隔离并每 16 次事件自动 GC；<code>timer.minute</code> 无需 <code>entitlements</code>，0 订阅时 0% 空闲 CPU。</li>
+            <li><code>events</code> 常驻 VM 使用 <code>onStart</code>（2s）/ <code>onEvent</code>（3s）/ <code>onStop</code>（0.5s），<code>16 MiB</code> 隔离并每 16 次事件自动 GC；<code>timer.minute</code> 与 <strong>v0.7.0+</strong> <code>extension.installed</code> 无需 <code>entitlements</code>，0 订阅时 0% 空闲 CPU。</li>
             <li>视图级定时器：每视图最多 <code>8</code> 个、周期 <code>250ms–1h</code>、单条 <code>payload ≤ 16 KiB</code>，<code>pushUI</code> 自动暂停、关窗自动清理。</li>
             <li>内联 <code>&lt;svg&gt;</code> 图标上限 <code>4 KiB</code> / <code>128</code> 图元（拒绝 <code>&lt;script&gt;</code>、<code>&lt;foreignObject&gt;</code>、<code>&lt;image&gt;</code>、<code>&lt;use&gt;</code>）。</li>
             <li>最多同时打开 <code>8</code> 个独立/置顶窗口；右上角关闭按钮（<code>×</code>）始终强制保留。</li>
