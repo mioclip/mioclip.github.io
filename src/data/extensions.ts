@@ -1685,17 +1685,17 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.select-all",
-    version: "1.0.1",
+    version: "1.0.2",
     name: "Select All",
     nameZh: "全选",
     nameEn: "Select All",
     category: "text_tools",
-    icon: "checkSquare",
+    icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path fill-rule=\"evenodd\" fill-opacity=\"0.85\" d=\"M3 4.2H16.6A2.2 2.2 0 0 1 18.8 6.4V17.6A2.2 2.2 0 0 1 16.6 19.8H3A2.2 2.2 0 0 1 0.8 17.6V6.4A2.2 2.2 0 0 1 3 4.2ZM5.65 7.2H7.15L10.2 16.8H8.55L7.85 14.5H4.95L4.25 16.8H2.6ZM6.4 9.2L5.35 13H7.45ZM12.45 7.2A0.85 0.85 0 0 1 13.3 8.05V15.95A0.85 0.85 0 0 1 12.45 16.8A0.85 0.85 0 0 1 11.6 15.95V8.05A0.85 0.85 0 0 1 12.45 7.2ZM15.95 7.2A0.85 0.85 0 0 1 16.8 8.05V15.95A0.85 0.85 0 0 1 15.95 16.8A0.85 0.85 0 0 1 15.1 15.95V8.05A0.85 0.85 0 0 1 15.95 7.2Z\"/><rect x=\"21\" y=\"1.5\" width=\"1.8\" height=\"21\" rx=\"0.9\"/></svg>",
     description: "Quickly select all content in the current editor or document using Ctrl+A / ⌘A.",
     descriptionZh: "一键全选当前输入框或文档中的所有文本（Ctrl+A / ⌘A）。",
     hasOptions: false,
     type: "keys",
-    configYaml: "name:\n  en: Select All\n  zh-CN: 全选\ndescription:\n  en: Quickly select all content in the current editor or document using Ctrl+A / ⌘A.\n  zh-CN: 一键全选当前输入框或文档中的所有文本（Ctrl+A / ⌘A）。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.select-all\nicon: checkSquare\nactions:\n  - title:\n      en: Select All\n      zh-CN: 全选\n    identifier: select_all\n    key combo: primary a\n    stay visible: true\n    requirements: [text]"
+    configYaml: "name:\n  en: Select All\n  zh-CN: 全选\ndescription:\n  en: Quickly select all content in the current editor or document using Ctrl+A / ⌘A.\n  zh-CN: 一键全选当前输入框或文档中的所有文本（Ctrl+A / ⌘A）。\nversion: \"1.0.2\"\nidentifier: com.mioclip.extension.select-all\nicon: '<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path fill-rule=\"evenodd\" fill-opacity=\"0.85\" d=\"M3 4.2H16.6A2.2 2.2 0 0 1 18.8 6.4V17.6A2.2 2.2 0 0 1 16.6 19.8H3A2.2 2.2 0 0 1 0.8 17.6V6.4A2.2 2.2 0 0 1 3 4.2ZM5.65 7.2H7.15L10.2 16.8H8.55L7.85 14.5H4.95L4.25 16.8H2.6ZM6.4 9.2L5.35 13H7.45ZM12.45 7.2A0.85 0.85 0 0 1 13.3 8.05V15.95A0.85 0.85 0 0 1 12.45 16.8A0.85 0.85 0 0 1 11.6 15.95V8.05A0.85 0.85 0 0 1 12.45 7.2ZM15.95 7.2A0.85 0.85 0 0 1 16.8 8.05V15.95A0.85 0.85 0 0 1 15.95 16.8A0.85 0.85 0 0 1 15.1 15.95V8.05A0.85 0.85 0 0 1 15.95 7.2Z\"/><rect x=\"21\" y=\"1.5\" width=\"1.8\" height=\"21\" rx=\"0.9\"/></svg>'\nactions:\n  - title:\n      en: Select All\n      zh-CN: 全选\n    identifier: select_all\n    key combo: primary a\n    after: popclip-appear\n    requirements: []"
   },
   {
     id: "com.mioclip.extension.send-email",
