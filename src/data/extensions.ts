@@ -176,12 +176,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     nameZh: "AI 改写与智能体",
     nameEn: "AI Rewrite & Agents",
     category: "search_ai",
-    icon: "wand-sparkles",
+    icon: "wand",
     description: "Custom AI agents in a collapsible submenu or flat bar, supporting multiple AI providers and protocols (OpenAI Chat Completions & Responses API, Anthropic Claude Messages, Google Gemini, DeepSeek, MiniMax, SiliconFlow, Ollama) with per-agent provider & model binding, encrypted local keys, and streaming output.",
     descriptionZh: "可自定义多个 AI 智能体并支持折叠子菜单或平铺展示；支持配置多个 AI 服务商与协议（OpenAI Chat / Responses 双协议、Anthropic Claude、Google Gemini 原生、DeepSeek、MiniMax、硅基流动、本地 Ollama），每个智能体可独立绑定 AI 服务商、模型与输出方式，密钥本机加密存储，支持实时流式输出。",
     hasOptions: false,
     type: "js",
-    configYaml: "name:\n  en: AI Rewrite & Agents\n  zh-CN: AI 改写与智能体\nidentifier: com.mioclip.extension.ai-rewrite\nversion: \"2.0.0\"\nmioclip version: \"0.7.0\"\nicon: wand-sparkles\nauthor:\n  name: duanfu456\n  url: https://github.com/duanfu456\nsettingsUI: true\nentitlements:\n  - network\nmodule: main.js\ndescription:\n  en: Custom AI agents in a collapsible submenu or flat bar, supporting multiple AI providers and protocols (OpenAI Chat Completions & Responses API, Anthropic Claude Messages, Google Gemini, DeepSeek, MiniMax, SiliconFlow, Ollama) with per-agent provider & model binding, encrypted local keys, and streaming output.\n  zh-CN: 可自定义多个 AI 智能体并支持折叠子菜单或平铺展示；支持配置多个 AI 服务商与协议（OpenAI Chat / Responses 双协议、Anthropic Claude、Google Gemini 原生、DeepSeek、MiniMax、硅基流动、本地 Ollama），每个智能体可独立绑定 AI 服务商、模型与输出方式，密钥本机加密存储，支持实时流式输出。"
+    configYaml: "name:\n  en: AI Rewrite & Agents\n  zh-CN: AI 改写与智能体\nidentifier: com.mioclip.extension.ai-rewrite\nversion: \"2.0.0\"\nmioclip version: \"0.7.0\"\nicon: wand\nauthor:\n  name: duanfu456\n  url: https://github.com/duanfu456\nsettingsUI: true\nentitlements:\n  - network\nmodule: main.js\ndescription:\n  en: Custom AI agents in a collapsible submenu or flat bar, supporting multiple AI providers and protocols (OpenAI Chat Completions & Responses API, Anthropic Claude Messages, Google Gemini, DeepSeek, MiniMax, SiliconFlow, Ollama) with per-agent provider & model binding, encrypted local keys, and streaming output.\n  zh-CN: 可自定义多个 AI 智能体并支持折叠子菜单或平铺展示；支持配置多个 AI 服务商与协议（OpenAI Chat / Responses 双协议、Anthropic Claude、Google Gemini 原生、DeepSeek、MiniMax、硅基流动、本地 Ollama），每个智能体可独立绑定 AI 服务商、模型与输出方式，密钥本机加密存储，支持实时流式输出。"
   },
   {
     id: "com.mioclip.extension.amap-search",
