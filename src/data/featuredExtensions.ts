@@ -11,6 +11,7 @@ export const FEATURED_EXTENSION_IDS: readonly string[] = [
   "com.mioclip.extension.ai-rewrite",
   "com.mioclip.extension.open-path",
   "com.mioclip.extension.qr-code",
+  "com.mioclip.extension.scan-code",
 ];
 
 export const FEATURED_EXTENSION_ID_SET: ReadonlySet<string> = new Set(FEATURED_EXTENSION_IDS);
