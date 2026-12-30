@@ -1680,12 +1680,12 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     nameEn: "Read Aloud (Say)",
     category: "text_tools",
     icon: "volume2",
-    description: "High-quality text-to-speech defaulting to free Microsoft Edge neural voices (no API key required), with OpenAI-compatible TTS and offline system voice fallback.",
-    descriptionZh: "高质量语音朗读扩展，默认免费使用微软 Edge 在线神经语音（免 Key、支持晓晓/云希/Jenny/七海等），同时支持 OpenAI 兼容接口（含硅基流动 CosyVoice）与系统离线语音兜底。",
+    description: "High-quality text-to-speech supporting free Microsoft Edge neural voices, Mili-TTS offline Mandarin neural voices, OpenAI-compatible TTS, and offline system voice fallback.",
+    descriptionZh: "高质量语音朗读扩展，默认免费使用微软 Edge 在线神经语音（免 Key、支持晓晓/云希/Jenny/七海等），内置 Mili-TTS 离线中文神经语音（免费免网），同时支持 OpenAI 兼容接口（含硅基流动 CosyVoice）与系统离线语音兜底。",
     hasOptions: false,
     hasCommands: true,
     type: "js",
-    configYaml: "name:\n  en: Read Aloud (Say)\n  zh-CN: 语音朗读\nidentifier: com.mioclip.extension.say\nversion: \"2.0.1\"\nmioclip version: \"0.7.0\"\nicon: volume2\nsettingsUI: true\nentitlements:\n  - network\nprovides:\n  - tts.speak\ncommands:\n  - id: speak-clipboard\n    title:\n      en: Read Aloud / Stop\n      zh-CN: 朗读 / 停止\n    mode: silent\n    icon: volume2\n    defaultEnabled: false\nmodule: main.js\ndescription:\n  en: High-quality text-to-speech defaulting to free Microsoft Edge neural voices (no API key required), with OpenAI-compatible TTS and offline system voice fallback.\n  zh-CN: 高质量语音朗读扩展，默认免费使用微软 Edge 在线神经语音（免 Key、支持晓晓/云希/Jenny/七海等），同时支持 OpenAI 兼容接口（含硅基流动 CosyVoice）与系统离线语音兜底。"
+    configYaml: "name:\n  en: Read Aloud (Say)\n  zh-CN: 语音朗读\nidentifier: com.mioclip.extension.say\nversion: \"2.0.1\"\nmioclip version: \"0.7.0\"\nicon: volume2\nsettingsUI: true\nentitlements:\n  - network\nprovides:\n  - tts.speak\ncommands:\n  - id: speak-clipboard\n    title:\n      en: Read Aloud / Stop\n      zh-CN: 朗读 / 停止\n    mode: silent\n    icon: volume2\n    defaultEnabled: false\nmodule: main.js\ndescription:\n  en: High-quality text-to-speech supporting free Microsoft Edge neural voices, Mili-TTS offline Mandarin neural voices, OpenAI-compatible TTS, and offline system voice fallback.\n  zh-CN: 高质量语音朗读扩展，默认免费使用微软 Edge 在线神经语音（免 Key、支持晓晓/云希/Jenny/七海等），内置 Mili-TTS 离线中文神经语音（免费免网），同时支持 OpenAI 兼容接口（含硅基流动 CosyVoice）与系统离线语音兜底。"
   },
   {
     id: "com.mioclip.extension.screen-ocr",
