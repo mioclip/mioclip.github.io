@@ -1673,7 +1673,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.say",
-    version: "2.0.0",
+    version: "2.0.1",
     minAppVersion: "0.7.0",
     name: "Read Aloud (Say)",
     nameZh: "语音朗读",
@@ -1685,7 +1685,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: false,
     hasCommands: true,
     type: "js",
-    configYaml: "name:\n  en: Read Aloud (Say)\n  zh-CN: 语音朗读\nidentifier: com.mioclip.extension.say\nversion: \"2.0.0\"\nmioclip version: \"0.7.0\"\nicon: volume2\nsettingsUI: true\nentitlements:\n  - network\nprovides:\n  - tts.speak\ncommands:\n  - id: speak-clipboard\n    title:\n      en: Speak Clipboard\n      zh-CN: 朗读剪贴板\n    mode: silent\n    icon: volume2\n  - id: stop-speaking\n    title:\n      en: Stop Speaking\n      zh-CN: 停止朗读\n    mode: silent\n    icon: square\nmodule: main.js\ndescription:\n  en: High-quality text-to-speech defaulting to free Microsoft Edge neural voices (no API key required), with OpenAI-compatible TTS and offline system voice fallback.\n  zh-CN: 高质量语音朗读扩展，默认免费使用微软 Edge 在线神经语音（免 Key、支持晓晓/云希/Jenny/七海等），同时支持 OpenAI 兼容接口（含硅基流动 CosyVoice）与系统离线语音兜底。"
+    configYaml: "name:\n  en: Read Aloud (Say)\n  zh-CN: 语音朗读\nidentifier: com.mioclip.extension.say\nversion: \"2.0.1\"\nmioclip version: \"0.7.0\"\nicon: volume2\nsettingsUI: true\nentitlements:\n  - network\nprovides:\n  - tts.speak\ncommands:\n  - id: speak-clipboard\n    title:\n      en: Read Aloud / Stop\n      zh-CN: 朗读 / 停止\n    mode: silent\n    icon: volume2\n    defaultEnabled: false\nmodule: main.js\ndescription:\n  en: High-quality text-to-speech defaulting to free Microsoft Edge neural voices (no API key required), with OpenAI-compatible TTS and offline system voice fallback.\n  zh-CN: 高质量语音朗读扩展，默认免费使用微软 Edge 在线神经语音（免 Key、支持晓晓/云希/Jenny/七海等），同时支持 OpenAI 兼容接口（含硅基流动 CosyVoice）与系统离线语音兜底。"
   },
   {
     id: "com.mioclip.extension.screen-ocr",

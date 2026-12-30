@@ -86,7 +86,7 @@ export default function DevConfigPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">commands / settings ui</td>
                   <td className="py-3 px-3">Array / Bool</td>
-                  <td className="py-3 px-3"><strong>v0.6.0+</strong> — <code>commands</code> declares zero-selection Tools Bar commands (<code>&#123; id, title?, mode?: &quot;panel&quot; | &quot;silent&quot;, icon? &#125;</code>; exporting <code>populateCommand</code> enables dynamic submenus automatically). <code>settings ui: true</code> renders custom Settings UI via <code>settingsUI</code> / <code>onSettingsAction</code>. See <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI Extensions</Link>.</td>
+                  <td className="py-3 px-3"><strong>v0.6.0+</strong> — <code>commands</code> declares zero-selection Tools Bar commands (<code>&#123; id, title?, mode?: &quot;panel&quot; | &quot;silent&quot;, icon?, defaultEnabled?: boolean &#125;</code>; <code>defaultEnabled: false</code> starts disabled until enabled in Settings; exporting <code>populateCommand</code> enables dynamic submenus automatically). <code>settings ui: true</code> renders custom Settings UI via <code>settingsUI</code> / <code>onSettingsAction</code>. See <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI Extensions</Link>.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">events / entitlements</td>
@@ -422,7 +422,7 @@ actions:
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">commands / settings ui</td>
                 <td className="py-3 px-3">Array / Bool</td>
-                <td className="py-3 px-3"><strong>v0.6.0+</strong> — <code>commands</code> 声明无需划词的 Tools Bar 命令（<code>&#123; id, title?, mode?: &quot;panel&quot; | &quot;silent&quot;, icon? &#125;</code>；导出 <code>populateCommand</code> 即自动启用动态子菜单）。<code>settings ui: true</code> 通过 <code>settingsUI</code> / <code>onSettingsAction</code> 渲染自定义设置页。详见 <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI 扩展专题</Link>。</td>
+                <td className="py-3 px-3"><strong>v0.6.0+</strong> — <code>commands</code> 声明无需划词的 Tools Bar 命令（<code>&#123; id, title?, mode?: &quot;panel&quot; | &quot;silent&quot;, icon?, defaultEnabled?: boolean &#125;</code>；<code>defaultEnabled: false</code> 安装后默认关闭，需用户在设置中开启；导出 <code>populateCommand</code> 即自动启用动态子菜单）。<code>settings ui: true</code> 通过 <code>settingsUI</code> / <code>onSettingsAction</code> 渲染自定义设置页。详见 <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI 扩展专题</Link>。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">events / entitlements</td>

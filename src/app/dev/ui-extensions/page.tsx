@@ -190,6 +190,7 @@ commands:
     title: { en: "Quick Launcher", zh-CN: "快捷启动" }
     mode: panel   # panel | silent
     icon: rocket
+    # defaultEnabled: false  # optional (default true; starts disabled until user enables it)
 
 # main.js
 exports.populateCommand = (cmdId) => {
@@ -428,6 +429,7 @@ commands:
     title: { en: "Quick Launcher", zh-CN: "快捷启动" }
     mode: panel   # panel | silent
     icon: rocket
+    # defaultEnabled: false  # 可选，默认 true；设为 false 时安装后默认关闭，需用户在设置中开启
 
 # main.js
 exports.populateCommand = (cmdId) => {
