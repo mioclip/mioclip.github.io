@@ -502,7 +502,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.clipboard-history",
-    version: "1.2.0",
+    version: "1.2.1",
     minAppVersion: "0.8.0",
     name: "Clipboard History",
     nameZh: "剪贴板历史",
@@ -511,11 +511,10 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     icon: "clipboard",
     description: "Local persistent clipboard history with pinyin search, right-click context menu, category filters, Mod+1..9 quick paste, preview/edit/alias, image QR/barcode scanning, smart extract & word split, ZIP backup, and sensitive app filtering.",
     descriptionZh: "本地持久化剪贴板历史，支持拼音搜索、原生右键菜单、类型分类筛选、Mod+1~9 秒贴、预览编辑与备注、图片二维码/条码识别、拆词提取链接、ZIP 备份导入导出及敏感应用过滤。",
-    hasOptions: true,
+    hasOptions: false,
     hasCommands: true,
-    optionsCount: 3,
     type: "js",
-    configYaml: "name:\n  en: Clipboard History\n  zh-CN: 剪贴板历史\nidentifier: com.mioclip.extension.clipboard-history\nversion: \"1.2.0\"\nmioclip version: \"0.8.0\"\nicon: clipboard\npositionMode: cursor\nsettingsUI: true\ncommands:\n  - id: open\n    title:\n      zh-CN: 打开剪贴板历史\n      en: Open Clipboard History\n    mode: panel\nrequirements:\n  - paste\n  - \"!text\"\nentitlements:\n  - clipboard\nevents:\n  - clipboard.change\noptions:\n  - identifier: maxItems\n    label:\n      en: Max unpinned items\n      zh-CN: 最多保留非收藏条数\n    type: multiple\n    values:\n      - \"50\"\n      - \"100\"\n      - \"200\"\n      - \"500\"\n    default value: \"100\"\n  - identifier: saveImages\n    label:\n      en: Save copied images\n      zh-CN: 保存复制的图片\n    type: boolean\n    default value: true\n  - identifier: ignoredApps\n    label:\n      en: Ignored apps (comma-separated)\n      zh-CN: 忽略记录的应用（逗号分隔）\n    type: string\n    default value: \"1password,bitwarden,keepass,keepassxc\"\nmodule: main.js\ndescription:\n  en: Local persistent clipboard history with pinyin search, right-click context menu, category filters, Mod+1..9 quick paste, preview/edit/alias, image QR/barcode scanning, smart extract & word split, ZIP backup, and sensitive app filtering.\n  zh-CN: 本地持久化剪贴板历史，支持拼音搜索、原生右键菜单、类型分类筛选、Mod+1~9 秒贴、预览编辑与备注、图片二维码/条码识别、拆词提取链接、ZIP 备份导入导出及敏感应用过滤。"
+    configYaml: "name:\n  en: Clipboard History\n  zh-CN: 剪贴板历史\nidentifier: com.mioclip.extension.clipboard-history\nversion: \"1.2.1\"\nmioclip version: \"0.8.0\"\nicon: clipboard\npositionMode: cursor\nsettingsUI: true\ncommands:\n  - id: open\n    title:\n      zh-CN: 打开剪贴板历史\n      en: Open Clipboard History\n    mode: panel\nrequirements:\n  - paste\n  - \"!text\"\nentitlements:\n  - clipboard\nevents:\n  - clipboard.change\nmodule: main.js\ndescription:\n  en: Local persistent clipboard history with pinyin search, right-click context menu, category filters, Mod+1..9 quick paste, preview/edit/alias, image QR/barcode scanning, smart extract & word split, ZIP backup, and sensitive app filtering.\n  zh-CN: 本地持久化剪贴板历史，支持拼音搜索、原生右键菜单、类型分类筛选、Mod+1~9 秒贴、预览编辑与备注、图片二维码/条码识别、拆词提取链接、ZIP 备份导入导出及敏感应用过滤。"
   },
   {
     id: "com.mioclip.extension.copy-as-markdown",
