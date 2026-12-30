@@ -103,7 +103,7 @@ export default function DevJsApiPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showUI / patchUI / toast / pushUI / popUI / closeUI / notifyUI</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                  <td className="py-3 px-3"><strong>v0.6.0+</strong> — Declarative UI Engine (19 primitives, 16 atomic <code>UiOp</code>s, <code>ViewStack</code>, <code>setUIState</code>, <code>hostNotify</code>). See the dedicated <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI Extensions Guide</Link>.</td>
+                  <td className="py-3 px-3"><strong>v0.6.0+/v0.8.0</strong> — Declarative UI Engine (20 primitives incl. <code>slider</code>, <code>contextMenu</code>, <code>on.fileDrop</code>, doc <code>on.paste</code>, 16 atomic <code>UiOp</code>s, <code>ViewStack</code>, <code>setUIState</code>, <code>hostNotify</code>). See the dedicated <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI Extensions Guide</Link>.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.dialog.&#123;openFile, openFolder, saveFile&#125;</td>
@@ -141,14 +141,19 @@ export default function DevJsApiPage() {
                   <td className="py-3 px-3"><strong>v0.7.0+</strong> — Native WebSocket client (<code>ws://</code> / <code>wss://</code> via <code>tungstenite</code> + <code>rustls</code> platform verifier) returning <code>&#123; id, closed, send, sendBase64, recv, close &#125;</code> (auto Ping/Pong, ≤ 8 conns, ≤ 16 MiB/msg, auto cleanup on exit).</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.text.segment(text, opts?)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.text.segment / pinyinFilter</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                  <td className="py-3 px-3"><strong>v0.7.0+</strong> — OS-native text segmentation (Windows <code>WordsSegmenter</code> / macOS <code>CFStringTokenizer</code> / grapheme splitter). Supports <code>&#123; lang?, granularity?, detailed?, keepPunctuation? &#125;</code> returning <code>isWordLike</code>.</td>
+                  <td className="py-3 px-3"><strong>v0.7.0+/v0.8.0</strong> — OS-native text segmentation (<code>WordsSegmenter</code> / <code>CFStringTokenizer</code> / grapheme splitter, <code>isWordLike</code>) plus <strong>v0.8.0+</strong> <code>pinyinFilter(items, query)</code> returning matching indices for Simplified/Traditional Chinese pinyin &amp; initials.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.image.&#123;info, process, scanCodes&#125;</td>
+                  <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
+                  <td className="py-3 px-3"><strong>v0.8.0+</strong> — Local image metadata/transform (crop, rotate, flip, resize, grayscale, PNG/JPEG/WebP/GIF) and pure-Rust offline QR &amp; 1D barcode scanner (<code>QR_CODE</code>, <code>CODE_128</code>, <code>EAN_13</code>, <code>EAN_8</code>, <code>UPC_A</code>, <code>CODE_39</code>; alpha-on-white, inverted, 90° rotation).</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.archive / mioclip.crypto</td>
                   <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
-                  <td className="py-3 px-3"><strong>v0.7.0+</strong> — Native ZIP <code>archive.&#123;zip, unzip, list&#125;</code> and <code>crypto.&#123;hash, hmac, uuid, randomBytes&#125;</code> (<code>md5</code>/<code>sha1</code>/<code>sha256</code>/<code>sha512</code>, binary <code>keyEncoding</code>).</td>
+                  <td className="py-3 px-3"><strong>v0.7.0+/v0.8.0</strong> — Native ZIP <code>archive.&#123;zip, unzip, list&#125;</code> and <code>crypto.&#123;hash, hashFile, hmac, uuid, randomBytes&#125;</code> (<code>md5</code>/<code>sha1</code>/<code>sha256</code>/<code>sha512</code>; <strong>v0.8.0+</strong> streaming <code>hashFile(algoOrAlgos, path, enc?)</code> uses 256 KiB RAM, ≤ 8 GiB, 60s cap, single-pass array support).</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.notify(titleOrOpts, body?)</td>
@@ -158,12 +163,12 @@ export default function DevJsApiPage() {
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.context</td>
                   <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
-                  <td className="py-3 px-3"><code>&#123; appName, appIdentifier, process, platform, language, appVersion, extensionDir, dataDir, cacheDir, canPaste, canCut, hasFormatting &#125;</code>. Lazy <code>dataDir</code> / <code>cacheDir</code> have 200 MiB quotas each.</td>
+                  <td className="py-3 px-3"><code>&#123; appName, appIdentifier, process, platform, language, theme, appVersion, extensionDir, dataDir, cacheDir, homeDir, desktopDir, downloadsDir, tempDir, canPaste, canCut, hasFormatting &#125;</code> (<strong>v0.8.0+</strong> adds reactive <code>theme</code> &amp; OS dirs). Lazy <code>dataDir</code> / <code>cacheDir</code> have 200 MiB quotas each.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.fs</td>
                   <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
-                  <td className="py-3 px-3"><strong>v0.4.0+/v0.6.0/v0.7.0</strong> — Cross-platform file helpers (text ≤ 4 MiB, Base64 binary ≤ 8 MiB, atomic writes, <code>~</code>/env expansion): <code>exists</code>, <code>readText</code>, <code>writeText</code>, <code>appendText</code>, <code>readBase64</code>, <code>writeBase64</code>, <code>remove</code> (confined to <code>dataDir</code>/<code>cacheDir</code>), plus <strong>v0.7.0+</strong> <code>stat</code>, <code>readDir</code>, <code>copyFile</code>.</td>
+                  <td className="py-3 px-3"><strong>v0.4.0+/v0.6.0/v0.7.0/v0.8.0</strong> — Cross-platform file helpers (text ≤ 4 MiB, Base64 binary ≤ 8 MiB, atomic writes, <code>~</code>/env expansion): <code>exists</code>, <code>readText</code>, <code>writeText</code>, <code>appendText</code>, <code>readBase64</code>, <code>writeBase64</code>, <code>remove</code> (confined to <code>dataDir</code>/<code>cacheDir</code>), <code>stat</code>, <code>copyFile</code>, plus <strong>v0.8.0+</strong> recursive <code>readDir(path, opts?)</code>, <code>mkdir</code>, <code>rename</code>, and Recycle Bin <code>trash</code>.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.storage / .sync / .secret</td>
@@ -626,7 +631,7 @@ ws.close();`}</pre>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showUI / patchUI / toast / pushUI / popUI / closeUI / notifyUI</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                <td className="py-3 px-3"><strong>v0.6.0+</strong> — 声明式 UI 引擎（19 个原语、16 种原子 <code>UiOp</code>、<code>ViewStack</code>、<code>setUIState</code>、<code>hostNotify</code>）。详见 <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI 扩展开发专题</Link>。</td>
+                <td className="py-3 px-3"><strong>v0.6.0+/v0.8.0</strong> — 声明式 UI 引擎（20 个原语，含 <code>slider</code>、<code>contextMenu</code>、<code>on.fileDrop</code>、文档级 <code>on.paste</code>、16 种原子 <code>UiOp</code>、<code>ViewStack</code>、<code>setUIState</code>、<code>hostNotify</code>）。详见 <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI 扩展开发专题</Link>。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.dialog.&#123;openFile, openFolder, saveFile&#125;</td>
@@ -664,19 +669,24 @@ ws.close();`}</pre>
                 <td className="py-3 px-3"><strong>v0.7.0+</strong> — 原生 WebSocket 客户端（<code>ws://</code> / <code>wss://</code>，复用 <code>tungstenite</code> + <code>rustls</code> 系统证书校验），返回 <code>&#123; id, closed, send, sendBase64, recv, close &#125;</code>（自动 Ping/Pong、≤ 8 连接、≤ 16 MiB/消息、退出自动清理）。</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.text.segment(text, opts?)</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.text.segment / pinyinFilter</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                <td className="py-3 px-3"><strong>v0.7.0+</strong> — OS 原生文本分词（Windows <code>WordsSegmenter</code> / macOS <code>CFStringTokenizer</code> / 字素簇切分），支持 <code>&#123; lang?, granularity?, detailed?, keepPunctuation? &#125;</code> 并返回 <code>isWordLike</code>。</td>
+                <td className="py-3 px-3"><strong>v0.7.0+/v0.8.0</strong> — OS 原生文本分词（<code>WordsSegmenter</code> / <code>CFStringTokenizer</code> / 字素簇切分，返回 <code>isWordLike</code>），以及 <strong>v0.8.0+</strong> <code>pinyinFilter(items, query)</code> 简繁中文全拼/首字母匹配返回命中下标。</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.image.&#123;info, process, scanCodes&#125;</td>
+                <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
+                <td className="py-3 px-3"><strong>v0.8.0+</strong> — 本地图像元信息/处理（裁剪、旋转、翻转、缩放、灰度与 PNG/JPEG/WebP/GIF）及纯 Rust 离线二维码/一维条码识别（<code>QR_CODE</code>、<code>CODE_128</code>、<code>EAN_13</code>、<code>EAN_8</code>、<code>UPC_A</code>、<code>CODE_39</code>，支持透明底白合成、反白与 90° 旋转）。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.archive / mioclip.crypto</td>
                 <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
-                <td className="py-3 px-3"><strong>v0.7.0+</strong> — 原生 ZIP <code>archive.&#123;zip, unzip, list&#125;</code> 与 <code>crypto.&#123;hash, hmac, uuid, randomBytes&#125;</code>（<code>md5</code>/<code>sha1</code>/<code>sha256</code>/<code>sha512</code>，支持二进制 <code>keyEncoding</code>）。</td>
+                <td className="py-3 px-3"><strong>v0.7.0+/v0.8.0</strong> — 原生 ZIP <code>archive.&#123;zip, unzip, list&#125;</code> 与 <code>crypto.&#123;hash, hashFile, hmac, uuid, randomBytes&#125;</code>（<code>md5</code>/<code>sha1</code>/<code>sha256</code>/<code>sha512</code>；<strong>v0.8.0+</strong> 流式 <code>hashFile(algoOrAlgos, path, enc?)</code> 固定 256 KiB 内存、≤ 8 GiB、60s 超时且支持数组单遍多算法）。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.context</td>
                 <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
-                <td className="py-3 px-3"><code>&#123; appName, appIdentifier, process, platform, language, appVersion, extensionDir, dataDir, cacheDir, canPaste, canCut, hasFormatting &#125;</code>；<code>dataDir</code> / <code>cacheDir</code> 按需懒创建并各限额 200 MiB。</td>
+                <td className="py-3 px-3"><code>&#123; appName, appIdentifier, process, platform, language, theme, appVersion, extensionDir, dataDir, cacheDir, homeDir, desktopDir, downloadsDir, tempDir, canPaste, canCut, hasFormatting &#125;</code>（<strong>v0.8.0+</strong> 新增响应式 <code>theme</code> 与常用系统目录）；<code>dataDir</code> / <code>cacheDir</code> 按需懒创建并各限额 200 MiB。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.notify(titleOrOpts, body?)</td>
@@ -686,7 +696,7 @@ ws.close();`}</pre>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.fs</td>
                 <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
-                <td className="py-3 px-3"><strong>v0.4.0+/v0.6.0/v0.7.0</strong> — 跨平台文件 API（文本 ≤ 4 MiB、Base64 二进制 ≤ 8 MiB、原子写入、支持 <code>~</code> 与环境变量展开）：<code>exists</code>、<code>readText</code>、<code>writeText</code>、<code>appendText</code>、<code>readBase64</code>、<code>writeBase64</code>、<code>remove</code>（仅限 <code>dataDir</code>/<code>cacheDir</code>），以及 <strong>v0.7.0+</strong> <code>stat</code>、<code>readDir</code>、<code>copyFile</code>。</td>
+                <td className="py-3 px-3"><strong>v0.4.0+/v0.6.0/v0.7.0/v0.8.0</strong> — 跨平台文件 API（文本 ≤ 4 MiB、Base64 二进制 ≤ 8 MiB、原子写入、支持 <code>~</code> 与环境变量展开）：<code>exists</code>、<code>readText</code>、<code>writeText</code>、<code>appendText</code>、<code>readBase64</code>、<code>writeBase64</code>、<code>remove</code>（仅限 <code>dataDir</code>/<code>cacheDir</code>）、<code>stat</code>、<code>copyFile</code>，以及 <strong>v0.8.0+</strong> 递归 <code>readDir(path, opts?)</code>、<code>mkdir</code>、<code>rename</code> 与回收站 <code>trash</code>。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.storage / .sync / .secret</td>

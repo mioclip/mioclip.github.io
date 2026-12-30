@@ -167,6 +167,8 @@ const categoryMap = {
   'com.mioclip.extension.jwt-decoder': 'developer',
   'com.mioclip.extension.json-tailor': 'developer',
   'com.mioclip.extension.qr-code': 'developer',
+  'com.mioclip.extension.scan-code': 'developer',
+  'com.mioclip.extension.file-hash': 'developer',
   'com.amadeus.extension.py-dict-to-json': 'developer',
   'com.mioclip.extension.barcode': 'developer',
   'com.mioclip.extension.cron-explain': 'developer',

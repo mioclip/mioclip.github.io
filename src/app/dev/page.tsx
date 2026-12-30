@@ -25,7 +25,7 @@ export default function DevOverviewPage() {
           </h3>
           <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm text-[var(--secondary)]">
             <li><strong>Declarative Simplicity</strong>: No build steps or bundlers required — create a single <code>Config.yaml</code> to run immediately.</li>
-            <li><strong>Lightweight QuickJS &amp; Declarative UI Engine (v0.6.0 / v0.7.0)</strong>: Built-in async JavaScript execution plus 19 pure-Rust native UI primitives (incl. searchable <code>combobox</code>), Tools Bar commands, cross-extension <code>provides</code>/<code>services</code>, region capture &amp; OS OCR, <code>mioclip.audio</code>, native <code>wsConnect</code> WebSocket, <code>text.segment</code>, <code>archive</code>/<code>crypto</code>, custom settings UI, and event VMs without Node.js or WebView2 bloat.</li>
+            <li><strong>Lightweight QuickJS &amp; Declarative UI Engine (v0.6.0–v0.8.0)</strong>: Built-in async JavaScript execution plus 20 pure-Rust native UI primitives (incl. <code>slider</code>, searchable <code>combobox</code>, <code>contextMenu</code>, <code>fileDrop</code>, doc <code>on.paste</code>), Tools Bar commands, cross-extension <code>provides</code>/<code>services</code>, region capture, OS OCR &amp; offline QR/barcode scanning, <code>image.process</code>, <code>text.segment</code>/<code>pinyinFilter</code>, <code>archive</code>/<code>crypto.hashFile</code> (8 GiB), custom settings UI, and event VMs without Node.js or WebView2 bloat.</li>
             <li><strong>Configurable Options</strong>: Declaratively add checkboxes, segmented selectors, text inputs, and secret keys in the UI.</li>
             <li><strong>PopClip Converter & Migration</strong>: Dedicated online migration tools to upgrade legacy PopClip packages into modern MioClip extensions.</li>
           </ul>
@@ -59,7 +59,7 @@ export default function DevOverviewPage() {
             </div>
             <h4 className="text-base font-bold text-[var(--foreground)]">Build Native UI Extensions &amp; Tools Bar Commands</h4>
             <p className="text-xs text-[var(--secondary)]">
-              Create resizable interactive panels (19 primitives), dynamic Tools Bar submenus via <code>populateCommand</code>, custom <code>settings ui</code> panels, and live clipboard event VMs.
+              Create resizable interactive panels (20 primitives incl. <code>slider</code>, <code>contextMenu</code>, <code>fileDrop</code>, doc <code>on.paste</code>), dynamic Tools Bar submenus via <code>populateCommand</code>, custom <code>settings ui</code> panels, and live clipboard event VMs.
             </p>
           </div>
           <Link
@@ -135,7 +135,7 @@ actions:
         </h3>
         <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm text-[var(--secondary)]">
           <li><strong>极简声明式配置</strong>：无需复杂的编译过程，编写一个 <code>Config.yaml</code> 文件即可立即生效。</li>
-          <li><strong>内置异步 QuickJS 与 声明式 UI 引擎（v0.6.0 / v0.7.0）</strong>：零 Node.js / WebView2 依赖，提供异步 <code>fetch</code>（含 <code>responseType: &quot;base64&quot;</code>）/<code>download</code>/<code>dialog</code>、原生 <code>wsConnect</code> WebSocket、<code>mioclip.audio</code>、<code>provides</code>/<code>services</code> 跨扩展调用、截图 OCR、<code>text.segment</code>、<code>archive</code>/<code>crypto</code>、19 个原生 UI 原语（含可搜索 <code>combobox</code>）、Tools Bar 命令、自定义设置页与后台事件 VM。</li>
+          <li><strong>内置异步 QuickJS 与 声明式 UI 引擎（v0.6.0–v0.8.0）</strong>：零 Node.js / WebView2 依赖，提供异步 <code>fetch</code>（含 <code>responseType: &quot;base64&quot;</code>）/<code>download</code>/<code>dialog</code>、原生 <code>wsConnect</code> WebSocket、<code>mioclip.audio</code>、<code>provides</code>/<code>services</code> 跨扩展调用、截图 OCR 与离线扫码、<code>image.process</code>、<code>text.segment</code>/<code>pinyinFilter</code>、<code>archive</code>/<code>crypto.hashFile</code>（8 GiB 单遍多算法）、20 个原生 UI 原语（含 <code>slider</code>、<code>combobox</code>、<code>contextMenu</code>、<code>fileDrop</code>、文档级 <code>on.paste</code>）、Tools Bar 命令、自定义设置页与后台事件 VM。</li>
           <li><strong>参数化选项 (Options)</strong>：支持为扩展声明开关、单选分段、输入框与凭据选项。</li>
           <li><strong>在线转换与迁移工具</strong>：提供专用的 PopClip 在线转换器，一键重构历史扩展资产。</li>
         </ul>
@@ -169,7 +169,7 @@ actions:
           </div>
           <h4 className="text-base font-bold text-[var(--foreground)]">开发声明式 UI 扩展与 Tools Bar 命令</h4>
           <p className="text-xs text-[var(--secondary)]">
-            使用 19 个纯 Rust 原生原语构建可缩放交互面板，结合 <code>populateCommand</code> 动态子菜单、<code>settings ui</code> 自定义设置页与 <code>notifyUI</code> 实时推送。
+            使用 20 个纯 Rust 原生原语构建可缩放交互面板（含 <code>slider</code>、<code>contextMenu</code>、<code>fileDrop</code> 与文档级 <code>on.paste</code>），结合 <code>populateCommand</code> 动态子菜单、<code>settings ui</code> 自定义设置页与 <code>notifyUI</code> 实时推送。
           </p>
         </div>
         <Link

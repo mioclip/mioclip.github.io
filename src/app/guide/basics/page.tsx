@@ -60,7 +60,7 @@ export default function GuideBasicsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
               <h3 className="font-bold text-[var(--foreground)]">Cascading Submenus &amp; Right-Click</h3>
-              <p className="text-[var(--secondary)]">Hover folders or submenu extensions to expand up to 4 levels horizontally. Actions that support both a primary command and submenu run the primary action on left-click and open the submenu on right-click.</p>
+              <p className="text-[var(--secondary)]">Hover folders or submenu extensions to expand up to 4 levels horizontally or in <strong>vertical submenu layout</strong> (v0.8.0+, with automatic screen-bounds clamping). Actions with both a primary command and submenu run the primary action on left-click and open the submenu on right-click.</p>
             </div>
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
               <h3 className="font-bold text-[var(--foreground)]">Markdown Bubbles, Detach/Pin &amp; Recall</h3>
@@ -135,7 +135,7 @@ export default function GuideBasicsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
             <h3 className="font-bold text-[var(--foreground)]">多级子菜单与右键展开</h3>
-            <p className="text-[var(--secondary)]">悬停文件夹或子菜单扩展可横向逐层展开（最多 4 层）。同时带有主动作和子菜单的按钮，左键直接执行主动作、右键打开子菜单。</p>
+            <p className="text-[var(--secondary)]">悬停文件夹或子菜单扩展可横向或<strong>竖向布局</strong>（v0.8.0+，自动防出屏越界）逐层展开（最多 4 层）。同时带有主动作和子菜单的按钮，左键直接执行主动作、右键打开子菜单。</p>
           </div>
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
             <h3 className="font-bold text-[var(--foreground)]">Markdown 气泡、独立置顶与回看</h3>

@@ -103,8 +103,8 @@ export default function GuideExtensionsPage() {
               <p className="text-xs text-[var(--secondary)]">Inspect extension source files (with one-click <em>Copy as Snippet</em>), duplicate extensions to tweak locally, and use the built-in <strong>Cut</strong> action in editable fields. Incompatible <code>mioclip version</code> packages show an upgrade prompt dialog.</p>
             </div>
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1 sm:col-span-2">
-              <h3 className="font-bold text-[var(--foreground)] text-sm">New in v0.6.0: UI Extensions, Tools Bar Commands, App Icons &amp; More</h3>
-              <p className="text-xs text-[var(--secondary)]">Adds <strong>Declarative UI Engine</strong> (19 native primitives, resizable panels, <code>menu</code> with shortcut hints), independent <strong>Tools Bar</strong> commands with dynamic <code>populateCommand</code> submenus, <code>settings ui: true</code> custom settings panels, native <code>appicon:&lt;path&gt;</code> app icons and <code>labeled:</code> Icon + Title display, cross-platform <code>mioclip.dialog.*</code> pickers, and Windows/macOS <code>.mioclipextz</code> file associations (on top of v0.5.0 Discover store, batch updates, app filtering, and 5 MiB diagnostic logs).</p>
+              <h3 className="font-bold text-[var(--foreground)] text-sm">New in v0.6.0–v0.8.0: UI Extensions, Tools Bar Commands, Offline Scan &amp; File Tools</h3>
+              <p className="text-xs text-[var(--secondary)]">Adds <strong>Declarative UI Engine</strong> (20 native primitives incl. <code>slider</code>, <code>contextMenu</code>, <code>on.fileDrop</code>, doc <code>on.paste</code>, resizable panels, <code>menu</code> with shortcut hints), independent <strong>Tools Bar</strong> commands (with independent bar size &amp; vertical submenus), shared Rust <strong>pinyin search</strong>, offline <strong>QR/barcode scanning</strong> (<code>image.scanCodes</code>), streaming single-pass multi-algo <strong><code>crypto.hashFile</code></strong> (up to 8 GiB), <code>image.process</code>, <code>fs.trash</code>/recursive <code>readDir</code>, native <code>appicon:&lt;path&gt;</code> app icons (128×128), and <code>mioclip.dialog.*</code> pickers.</p>
             </div>
           </div>
         </div>
@@ -246,8 +246,8 @@ export default function GuideExtensionsPage() {
             <p className="text-xs text-[var(--secondary)]">扩展详情支持查看源码（含一键「复制为 Snippet」）、创建本地副本、点击选项描述中的超链接，并内置可编辑区<strong>剪切（Cut）</strong>动作；若安装包的 <code>mioclip version</code> 高于当前应用将弹出升级提示框。</p>
           </div>
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1 sm:col-span-2">
-            <h3 className="font-bold text-[var(--foreground)] text-sm">v0.6.0 新能力：UI 扩展、Tools Bar 命令、原生应用图标与图文并显</h3>
-            <p className="text-xs text-[var(--secondary)]">新增<strong>声明式 UI 引擎</strong>（19 个原生原语、可缩放窗口、带快捷键提示的 <code>menu</code>）、独立 <strong>Tools Bar</strong> 扩展命令与 <code>populateCommand</code> 动态子菜单、<code>settings ui: true</code> 自定义设置页、跨平台 <code>appicon:&lt;path&gt;</code> 应用图标提取与 <code>labeled:</code> 图标+文字显示、<code>mioclip.dialog.*</code> 文件选择器及 Windows/macOS <code>.mioclipextz</code> 文件关联（并包含 v0.5.0 应用内商店、批量更新、应用过滤与 5 MiB 诊断日志）。</p>
+            <h3 className="font-bold text-[var(--foreground)] text-sm">v0.6.0–v0.8.0 新能力：UI 扩展、Tools Bar、离线扫码与文件工具</h3>
+            <p className="text-xs text-[var(--secondary)]">新增<strong>声明式 UI 引擎</strong>（20 个原生原语，含 <code>slider</code>、原生 <code>contextMenu</code>、拖入文件/文件夹 <code>on.fileDrop</code>、文档级 <code>on.paste</code>、可缩放窗口、带快捷键提示的 <code>menu</code>）、独立 <strong>Tools Bar</strong> 尺寸与竖向子菜单、共享 Rust <strong>简繁拼音搜索</strong>、纯 Rust <strong>离线二维码/条码识别</strong>（<code>image.scanCodes</code>）、<strong>8 GiB 单遍多算法流式 <code>crypto.hashFile</code></strong>、<code>image.process</code>、回收站 <code>fs.trash</code>/递归 <code>readDir</code>、128×128 高清应用图标与 <code>mioclip.dialog.*</code> 文件选择器。</p>
           </div>
         </div>
       </div>

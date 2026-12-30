@@ -98,6 +98,12 @@ export default function DevAiSkillPage() {
       prompt: lang === "en"
         ? "Create a MioClip v0.7.0 extension (mioclip version: 0.7.0) that declares `provides: [tts.speak]`, exports `services['tts.speak']`, fetches or streams synthesized audio via `mioclip.fetch({ responseType: 'base64' })` or `await mioclip.net.wsConnect('wss://...')`, plays it with `mioclip.audio.playBase64(b64, 'mp3')` (falling back to `mioclip.audio.speak`), and uses searchable `ui.combobox` in `settingsUI`."
         : "帮我写一个 MioClip v0.7.0 扩展（mioclip version: 0.7.0）：声明 `provides: [tts.speak]` 并导出 `services['tts.speak']`，使用 `mioclip.fetch({ responseType: 'base64' })` 或 `await mioclip.net.wsConnect('wss://...')` 获取音频并调用 `mioclip.audio.playBase64(b64, 'mp3')` 播放（失败回退 `mioclip.audio.speak`），在 `settingsUI` 中使用可搜索的 `ui.combobox` 选择音色。"
+    },
+    {
+      title: lang === "en" ? "Drag-and-Drop File Tool & Offline QR Scanner (v0.8.0+)" : "拖入文件工具与离线扫码扩展 (v0.8.0+)",
+      prompt: lang === "en"
+        ? "Create a MioClip v0.8.0 extension (mioclip version: 0.8.0) with `window: { closeOnBlur: false, alwaysOnTop: true }`, `on: { fileDrop, paste }`, recursive `mioclip.fs.readDir`, single-pass multi-algo `mioclip.crypto.hashFile(['sha256', 'md5'], path)` (up to 8 GiB), `mioclip.image.scanCodes` / `process`, a `ui.slider` control, and `mioclip.context.theme`."
+        : "帮我写一个 MioClip v0.8.0 扩展（mioclip version: 0.8.0）：设置 `window: { closeOnBlur: false, alwaysOnTop: true }`，支持 `on.fileDrop` 拖入文件/文件夹与 `on.paste` 粘贴，使用递归 `mioclip.fs.readDir`、单遍多算法流式 `mioclip.crypto.hashFile(['sha256', 'md5'], path)`（上限 8 GiB）、`mioclip.image.scanCodes` / `process`、`ui.slider` 滑块及 `mioclip.context.theme`。"
     }
   ];
 

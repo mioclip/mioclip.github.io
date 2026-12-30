@@ -61,6 +61,7 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.ebay-search": "EbaySearch",
   "com.mioclip.extension.eudic": "Eudic",
   "com.mioclip.extension.everything-search": "EverythingSearch",
+  "com.mioclip.extension.file-hash": "FileHash",
   "com.mioclip.extension.formatting": "Formatting",
   "com.mioclip.extension.full-half-width": "FullHalfWidth",
   "com.mioclip.extension.github-search": "GitHubSearch",
@@ -123,6 +124,7 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.remove-spaces": "RemoveSpaces",
   "com.mioclip.extension.run-command": "RunCommand",
   "com.mioclip.extension.say": "Say",
+  "com.mioclip.extension.scan-code": "ScanCode",
   "com.mioclip.extension.screen-ocr": "ScreenOCR",
   "com.mioclip.extension.iconify-search": "SearchIcons",
   "com.mioclip.extension.select-all": "SelectAll",
@@ -500,20 +502,20 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.clipboard-history",
-    version: "1.1.0",
-    minAppVersion: "0.7.0",
+    version: "1.2.0",
+    minAppVersion: "0.8.0",
     name: "Clipboard History",
     nameZh: "剪贴板历史",
     nameEn: "Clipboard History",
     category: "text_tools",
     icon: "clipboard",
-    description: "Local persistent clipboard history with category filters, Mod+1..9 quick paste, preview/edit/alias, smart extract & word split, ZIP backup, and sensitive app filtering.",
-    descriptionZh: "本地持久化剪贴板历史，支持类型分类筛选、Mod+1~9 秒贴、预览编辑与备注、拆词提取链接、ZIP 备份导入导出及敏感应用过滤。",
+    description: "Local persistent clipboard history with pinyin search, right-click context menu, category filters, Mod+1..9 quick paste, preview/edit/alias, image QR/barcode scanning, smart extract & word split, ZIP backup, and sensitive app filtering.",
+    descriptionZh: "本地持久化剪贴板历史，支持拼音搜索、原生右键菜单、类型分类筛选、Mod+1~9 秒贴、预览编辑与备注、图片二维码/条码识别、拆词提取链接、ZIP 备份导入导出及敏感应用过滤。",
     hasOptions: true,
     hasCommands: true,
     optionsCount: 3,
     type: "js",
-    configYaml: "name:\n  en: Clipboard History\n  zh-CN: 剪贴板历史\nidentifier: com.mioclip.extension.clipboard-history\nversion: \"1.1.0\"\nmioclip version: \"0.7.0\"\nicon: clipboard\npositionMode: cursor\nsettingsUI: true\ncommands:\n  - id: open\n    title:\n      zh-CN: 打开剪贴板历史\n      en: Open Clipboard History\n    mode: panel\nrequirements:\n  - paste\nentitlements:\n  - clipboard\nevents:\n  - clipboard.change\noptions:\n  - identifier: maxItems\n    label:\n      en: Max unpinned items\n      zh-CN: 最多保留非收藏条数\n    type: multiple\n    values:\n      - \"50\"\n      - \"100\"\n      - \"200\"\n      - \"500\"\n    default value: \"100\"\n  - identifier: saveImages\n    label:\n      en: Save copied images\n      zh-CN: 保存复制的图片\n    type: boolean\n    default value: true\n  - identifier: ignoredApps\n    label:\n      en: Ignored apps (comma-separated)\n      zh-CN: 忽略记录的应用（逗号分隔）\n    type: string\n    default value: \"1password,bitwarden,keepass,keepassxc\"\nmodule: main.js\ndescription:\n  en: Local persistent clipboard history with category filters, Mod+1..9 quick paste, preview/edit/alias, smart extract & word split, ZIP backup, and sensitive app filtering.\n  zh-CN: 本地持久化剪贴板历史，支持类型分类筛选、Mod+1~9 秒贴、预览编辑与备注、拆词提取链接、ZIP 备份导入导出及敏感应用过滤。"
+    configYaml: "name:\n  en: Clipboard History\n  zh-CN: 剪贴板历史\nidentifier: com.mioclip.extension.clipboard-history\nversion: \"1.2.0\"\nmioclip version: \"0.8.0\"\nicon: clipboard\npositionMode: cursor\nsettingsUI: true\ncommands:\n  - id: open\n    title:\n      zh-CN: 打开剪贴板历史\n      en: Open Clipboard History\n    mode: panel\nrequirements:\n  - paste\n  - \"!text\"\nentitlements:\n  - clipboard\nevents:\n  - clipboard.change\noptions:\n  - identifier: maxItems\n    label:\n      en: Max unpinned items\n      zh-CN: 最多保留非收藏条数\n    type: multiple\n    values:\n      - \"50\"\n      - \"100\"\n      - \"200\"\n      - \"500\"\n    default value: \"100\"\n  - identifier: saveImages\n    label:\n      en: Save copied images\n      zh-CN: 保存复制的图片\n    type: boolean\n    default value: true\n  - identifier: ignoredApps\n    label:\n      en: Ignored apps (comma-separated)\n      zh-CN: 忽略记录的应用（逗号分隔）\n    type: string\n    default value: \"1password,bitwarden,keepass,keepassxc\"\nmodule: main.js\ndescription:\n  en: Local persistent clipboard history with pinyin search, right-click context menu, category filters, Mod+1..9 quick paste, preview/edit/alias, image QR/barcode scanning, smart extract & word split, ZIP backup, and sensitive app filtering.\n  zh-CN: 本地持久化剪贴板历史，支持拼音搜索、原生右键菜单、类型分类筛选、Mod+1~9 秒贴、预览编辑与备注、图片二维码/条码识别、拆词提取链接、ZIP 备份导入导出及敏感应用过滤。"
   },
   {
     id: "com.mioclip.extension.copy-as-markdown",
@@ -755,6 +757,23 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     optionsCount: 2,
     type: "js",
     configYaml: "name:\n  en: Everything Search\n  zh-CN: Everything 搜索\ndescription:\n  en: Search selected text locally with Everything (Windows, supports 1.4 & 1.5).\n  zh-CN: 使用 Everything 本地搜索选中文本（仅 Windows，兼容 1.4 与 1.5）。\nversion: \"1.0.0\"\nmioclip version: \"0.3.0\"\nidentifier: com.mioclip.extension.everything-search\nauthor:\n  name: Tgkkez\n  url: https://github.com/Tgkkez\nicon: search\nplatforms: [windows]\n\noptions:\n  - identifier: exe_path\n    label:\n      en: Everything Executable\n      zh-CN: Everything 可执行文件路径\n    description:\n      en: Auto-detected from EVERYTHING_EXE, Windows installation records, or standard install paths. Customize or browse for portable builds.\n      zh-CN: 自动检测 EVERYTHING_EXE 环境变量、系统安装记录或常见安装目录，也可手动浏览选择便携版。\n    type: path\n    filters: [exe]\n    default value: \"\"\n    detect:\n      env: [EVERYTHING_EXE]\n      app names: [Everything, Everything 1.5a]\n      executable: Everything.exe\n      candidates:\n        - \"%ProgramFiles%\\\\Everything 1.5a\\\\Everything64.exe\"\n        - \"%ProgramFiles%\\\\Everything 1.5a\\\\Everything.exe\"\n        - \"%ProgramFiles%\\\\Everything\\\\Everything.exe\"\n        - \"%ProgramFiles(x86)%\\\\Everything\\\\Everything.exe\"\n        - \"%LOCALAPPDATA%\\\\Programs\\\\Everything\\\\Everything.exe\"\n  - identifier: open_mode\n    label:\n      en: Open Mode\n      zh-CN: 打开方式\n    description:\n      en: New Tab requires Everything 1.5+. New Window works on both 1.4 and 1.5.\n      zh-CN: 新标签页仅支持 Everything 1.5+；新窗口同时兼容 1.4 与 1.5。\n    type: multiple\n    values: [\"new-window\", \"new-tab\", \"reuse\"]\n    value labels: [\"新窗口 / New Window\", \"新标签页 (1.5+) / New Tab\", \"复用窗口 / Reuse\"]\n    default value: \"new-window\"\n\nactions:\n  - title:\n      en: Everything Search\n      zh-CN: Everything 搜索\n    javascript: |\n      const text = (mioclip.input.text || \"\").replace(/\\r?\\n/g, \" \").trim();\n      if (!text) return;\n\n      const exe = (mioclip.options.exe_path || \"\").trim();\n      if (!exe) {\n        mioclip.showFailure(\"请先在扩展设置中配置 Everything.exe 路径\");\n        return;\n      }\n\n      const mode = mioclip.options.open_mode || \"new-window\";\n      const args = [];\n      if (mode === \"new-window\") {\n        args.push(\"-newwindow\");\n      } else if (mode === \"new-tab\") {\n        args.push(\"-new-tab\");\n      }\n      args.push(\"-search\", text);\n\n      const proc = mioclip.spawn(exe, args);\n      if (!proc || !proc.ok) {\n        mioclip.showFailure(`启动 Everything 失败：${(proc && proc.error) || \"未知错误\"}`);\n      }\n    requirements: [text]"
+  },
+  {
+    id: "com.mioclip.extension.file-hash",
+    version: "1.0.0",
+    minAppVersion: "0.8.0",
+    name: "File Hash Checker",
+    nameZh: "文件哈希校验",
+    nameEn: "File Hash Checker",
+    category: "developer",
+    icon: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M8 13h8\"/><path d=\"M8 17h8\"/><path d=\"M10.5 11 9.5 19\"/><path d=\"M14.5 11 13.5 19\"/></svg>",
+    description: "Drag and drop files or folders to compute streaming single-pass hashes (MD5 / SHA-1 / SHA-256 / SHA-512, constant 256 KiB RAM, up to 8 GiB per file), with automatic expected-hash verification (supports sha256sum format) and duplicate detection.",
+    descriptionZh: "拖入文件或整个文件夹流式计算哈希值（MD5 / SHA-1 / SHA-256 / SHA-512，固定 256 KiB 内存单遍多算法、单文件最大 8 GiB），支持粘贴预期哈希自动比对（兼容 sha256sum 格式）与重复文件检测。",
+    hasOptions: true,
+    hasCommands: true,
+    optionsCount: 2,
+    type: "js",
+    configYaml: "name:\n  zh-CN: 文件哈希校验\n  en: File Hash Checker\nidentifier: com.mioclip.extension.file-hash\nversion: \"1.0.0\"\nmioclip version: \"0.8.0\"\nicon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M8 13h8\"/><path d=\"M8 17h8\"/><path d=\"M10.5 11 9.5 19\"/><path d=\"M14.5 11 13.5 19\"/></svg>'\npositionMode: cursor\ncommands:\n  - id: open\n    title:\n      zh-CN: 文件哈希校验\n      en: File Hash Checker\n    mode: panel\n    icon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M8 13h8\"/><path d=\"M8 17h8\"/><path d=\"M10.5 11 9.5 19\"/><path d=\"M14.5 11 13.5 19\"/></svg>'\noptions:\n  - identifier: defaultAlgoPreset\n    label:\n      zh-CN: 默认哈希算法\n      en: Default Hash Algorithms\n    type: multiple\n    values:\n      - common\n      - sha256\n      - md5\n      - sha1\n      - sha512\n      - all\n    value labels:\n      - SHA-256 + MD5\n      - SHA-256\n      - MD5\n      - SHA-1\n      - SHA-512\n      - SHA-256 + MD5 + SHA-1 + SHA-512\n    default value: common\n  - identifier: uppercase\n    label:\n      zh-CN: 默认输出大写十六进制\n      en: Output uppercase hex by default\n    type: boolean\n    default value: false\nmodule: main.js\ndescription:\n  zh-CN: 拖入文件或整个文件夹流式计算哈希值（MD5 / SHA-1 / SHA-256 / SHA-512，固定 256 KiB 内存单遍多算法、单文件最大 8 GiB），支持粘贴预期哈希自动比对（兼容 sha256sum 格式）与重复文件检测。\n  en: Drag and drop files or folders to compute streaming single-pass hashes (MD5 / SHA-1 / SHA-256 / SHA-512, constant 256 KiB RAM, up to 8 GiB per file), with automatic expected-hash verification (supports sha256sum format) and duplicate detection."
   },
   {
     id: "com.mioclip.extension.formatting",
@@ -1553,7 +1572,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.qr-code",
-    version: "1.1.0",
+    version: "1.1.1",
     minAppVersion: "0.4.0",
     name: "QR Code Generator",
     nameZh: "二维码生成",
@@ -1564,7 +1583,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     descriptionZh: "完全离线本地生成高清 SVG 二维码（零联网、支持 UTF-8 中文与链接），直接在 MioClip 原生气泡中展示并支持一键复制图片。",
     hasOptions: false,
     type: "js",
-    configYaml: "name:\n  en: QR Code Generator\n  zh-CN: 二维码生成\nidentifier: com.mioclip.extension.qr-code\nversion: \"1.1.0\"\nmioclip version: \"0.4.0\"\nicon: qr-code\ndescription:\n  en: Generate a crisp SVG QR code completely offline (zero network requests, supports UTF-8 text and URLs up to 213 bytes) and preview it directly in a native MioClip bubble with one-click image copy.\n  zh-CN: 完全离线本地生成高清 SVG 二维码（零联网、支持 UTF-8 中文与链接），直接在 MioClip 原生气泡中展示并支持一键复制图片。\n\nactions:\n  - identifier: generate_qr\n    title:\n      en: QR Code\n      zh-CN: 生成二维码\n    icon: qr-code\n    requirements: [text]\n    javascript file: main.js"
+    configYaml: "name:\n  en: QR Code Generator\n  zh-CN: 二维码生成\nidentifier: com.mioclip.extension.qr-code\nversion: \"1.1.1\"\nmioclip version: \"0.4.0\"\nicon: qr-code\ndescription:\n  en: Generate a crisp SVG QR code completely offline (zero network requests, supports UTF-8 text and URLs up to 213 bytes) and preview it directly in a native MioClip bubble with one-click image copy.\n  zh-CN: 完全离线本地生成高清 SVG 二维码（零联网、支持 UTF-8 中文与链接），直接在 MioClip 原生气泡中展示并支持一键复制图片。\n\nactions:\n  - identifier: generate_qr\n    title:\n      en: QR Code\n      zh-CN: 生成二维码\n    icon: qr-code\n    requirements: [text]\n    javascript file: main.js"
   },
   {
     id: "com.mioclip.extension.quick-generators",
@@ -1687,6 +1706,23 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasCommands: true,
     type: "js",
     configYaml: "name:\n  en: Read Aloud (Say)\n  zh-CN: 语音朗读\nidentifier: com.mioclip.extension.say\nversion: \"2.0.2\"\nmioclip version: \"0.7.0\"\nicon: volume2\nsettingsUI: true\nentitlements:\n  - network\nprovides:\n  - tts.speak\ncommands:\n  - id: speak-clipboard\n    title:\n      en: Read Aloud / Stop\n      zh-CN: 朗读 / 停止\n    mode: silent\n    icon: volume2\n    defaultEnabled: false\nmodule: main.js\ndescription:\n  en: High-quality text-to-speech supporting free Microsoft Edge neural voices, Mili-TTS offline Mandarin neural voices, OpenAI-compatible TTS, and offline system voice fallback.\n  zh-CN: 高质量语音朗读扩展，默认免费使用微软 Edge 在线神经语音（免 Key、支持晓晓/云希/Jenny/七海等），内置 Mili-TTS 离线中文神经语音（免费免网），同时支持 OpenAI 兼容接口（含硅基流动 CosyVoice）与系统离线语音兜底。"
+  },
+  {
+    id: "com.mioclip.extension.scan-code",
+    version: "1.0.0",
+    minAppVersion: "0.8.0",
+    name: "Scan Code",
+    nameZh: "截图扫码",
+    nameEn: "Scan Code",
+    category: "developer",
+    icon: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><rect x=\"7\" y=\"7\" width=\"4\" height=\"4\" rx=\"0.5\"/><rect x=\"13\" y=\"7\" width=\"4\" height=\"4\" rx=\"0.5\"/><rect x=\"7\" y=\"13\" width=\"4\" height=\"4\" rx=\"0.5\"/><path d=\"M13 13h4v4h-4z\"/></svg>",
+    description: "Offline screenshot QR & barcode scanner (QR_CODE, CODE_128, EAN_13, EAN_8, UPC_A, CODE_39) with native bubble preview for quick copy, paste, and pin.",
+    descriptionZh: "完全离线截图识别二维码与常见一维条形码（QR_CODE、CODE_128、EAN_13、EAN_8、UPC_A、CODE_39），以原生气泡预览结果并支持一键复制、粘贴与置顶。",
+    hasOptions: true,
+    hasCommands: true,
+    optionsCount: 2,
+    type: "js",
+    configYaml: "name:\n  zh-CN: 截图扫码\n  en: Scan Code\nidentifier: com.mioclip.extension.scan-code\nversion: \"1.0.0\"\nmioclip version: \"0.8.0\"\nicon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><rect x=\"7\" y=\"7\" width=\"4\" height=\"4\" rx=\"0.5\"/><rect x=\"13\" y=\"7\" width=\"4\" height=\"4\" rx=\"0.5\"/><rect x=\"7\" y=\"13\" width=\"4\" height=\"4\" rx=\"0.5\"/><path d=\"M13 13h4v4h-4z\"/></svg>'\npositionMode: cursor\nprovides:\n  - scan.image\ncommands:\n  - id: scan\n    title:\n      zh-CN: 截图扫码\n      en: Screenshot Scan Code\n    mode: silent\n    icon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><rect x=\"7\" y=\"7\" width=\"4\" height=\"4\" rx=\"0.5\"/><rect x=\"13\" y=\"7\" width=\"4\" height=\"4\" rx=\"0.5\"/><rect x=\"7\" y=\"13\" width=\"4\" height=\"4\" rx=\"0.5\"/><path d=\"M13 13h4v4h-4z\"/></svg>'\noptions:\n  - identifier: autoCopy\n    label:\n      zh-CN: 识别后自动复制到剪贴板\n      en: Auto-copy result to clipboard\n    type: boolean\n    default value: false\n  - identifier: autoOpenUrl\n    label:\n      zh-CN: 识别为单个链接时自动打开浏览器\n      en: Auto-open single URL in browser\n    type: boolean\n    default value: false\nmodule: main.js\ndescription:\n  zh-CN: 完全离线截图识别二维码与常见一维条形码（QR_CODE、CODE_128、EAN_13、EAN_8、UPC_A、CODE_39），以原生气泡预览结果并支持一键复制、粘贴与置顶。\n  en: Offline screenshot QR & barcode scanner (QR_CODE, CODE_128, EAN_13, EAN_8, UPC_A, CODE_39) with native bubble preview for quick copy, paste, and pin."
   },
   {
     id: "com.mioclip.extension.screen-ocr",

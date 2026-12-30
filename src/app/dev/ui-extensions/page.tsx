@@ -96,10 +96,10 @@ export default function DevUiExtensionsPage() {
           </div>
         </section>
 
-        {/* 3. 19 Primitives */}
+        {/* 3. 20 Primitives */}
         <section className="space-y-4">
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">
-            3. All 19 Native Primitives (<code>mioclip.ui.*</code>)
+            3. All 20 Native Primitives (<code>mioclip.ui.*</code>)
           </h2>
           <p className="text-xs sm:text-sm">
             Every node supports <code>id</code>, 3-state <code>hidden</code> (<code>false</code> / <code>true</code> / <code>&quot;collapse&quot;</code> / <code>&quot;keepSpace&quot;</code>), <code>rect</code> (inside <code>canvas</code>), and <code>style</code> (named ref or inline <code>NodeStyle</code> with <code>hoverBg</code>, <code>bg</code>, <code>color</code>, <code>padding</code>, <code>radius</code>, <code>flex</code>, etc.).
@@ -108,8 +108,8 @@ export default function DevUiExtensionsPage() {
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <div className="font-bold text-[var(--foreground)]">Containers (6)</div>
               <ul className="space-y-1 font-mono text-[var(--accent)]">
-                <li>row <span className="text-[var(--secondary)] font-sans">(on.press, drag, wrap)</span></li>
-                <li>col <span className="text-[var(--secondary)] font-sans">(filterBy, keyboardNav, reorderable)</span></li>
+                <li>row <span className="text-[var(--secondary)] font-sans">(on.press, contextMenu, fileDrop, drag, wrap)</span></li>
+                <li>col <span className="text-[var(--secondary)] font-sans">(filterBy, keyboardNav, reorderable, contextMenu, fileDrop)</span></li>
                 <li>canvas <span className="text-[var(--secondary)] font-sans">(rect overlay)</span></li>
                 <li>scroll <span className="text-[var(--secondary)] font-sans">(virtualized, autoScrollBottom)</span></li>
                 <li>group <span className="text-[var(--secondary)] font-sans">(collapsible, status)</span></li>
@@ -130,12 +130,13 @@ export default function DevUiExtensionsPage() {
               </ul>
             </div>
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
-              <div className="font-bold text-[var(--foreground)]">Controls (5)</div>
+              <div className="font-bold text-[var(--foreground)]">Controls (6)</div>
               <ul className="space-y-1 font-mono text-[var(--accent)]">
                 <li>button <span className="text-[var(--secondary)] font-sans">(variant, tooltip, icon)</span></li>
                 <li>menu <span className="text-[var(--secondary)] font-sans">(items ≤32, shortcut hint)</span></li>
                 <li>select <span className="text-[var(--secondary)] font-sans">(options ≤256, ghost, v0.7 searchable/clearable/groups + ui.combobox)</span></li>
                 <li>toggle <span className="text-[var(--secondary)] font-sans">(switch / pill)</span></li>
+                <li>slider <span className="text-[var(--secondary)] font-sans">(v0.8 min/max/step/unit/showValue)</span></li>
                 <li>input <span className="text-[var(--secondary)] font-sans">(multiline, password, debounce)</span></li>
               </ul>
             </div>
@@ -335,10 +336,10 @@ exports.commands = {
         </div>
       </section>
 
-      {/* 3. 19 Primitives */}
+      {/* 3. 20 Primitives */}
       <section className="space-y-4">
         <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">
-          3. 全部 19 个原生原语（<code>mioclip.ui.*</code>）
+          3. 全部 20 个原生原语（<code>mioclip.ui.*</code>）
         </h2>
         <p className="text-xs sm:text-sm">
           所有节点统一支持 <code>id</code>、三态 <code>hidden</code>（<code>false</code> / <code>true</code> / <code>&quot;collapse&quot;</code> / <code>&quot;keepSpace&quot;</code>）、<code>rect</code>（<code>canvas</code> 内绝对定位）与 <code>style</code>（命名样式或内联 <code>NodeStyle</code>，含 <code>hoverBg</code>、<code>bg</code>、<code>color</code>、<code>padding</code>、<code>radius</code>、<code>flex</code> 等）。
@@ -347,8 +348,8 @@ exports.commands = {
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <div className="font-bold text-[var(--foreground)]">布局容器 (6)</div>
             <ul className="space-y-1 font-mono text-[var(--accent)]">
-              <li>row <span className="text-[var(--secondary)] font-sans">(on.press, drag, wrap)</span></li>
-              <li>col <span className="text-[var(--secondary)] font-sans">(filterBy, keyboardNav, reorderable)</span></li>
+              <li>row <span className="text-[var(--secondary)] font-sans">(on.press, contextMenu, fileDrop, drag, wrap)</span></li>
+              <li>col <span className="text-[var(--secondary)] font-sans">(filterBy, keyboardNav, reorderable, contextMenu, fileDrop)</span></li>
               <li>canvas <span className="text-[var(--secondary)] font-sans">(rect 自由叠层)</span></li>
               <li>scroll <span className="text-[var(--secondary)] font-sans">(virtualized, autoScrollBottom)</span></li>
               <li>group <span className="text-[var(--secondary)] font-sans">(collapsible, status)</span></li>
@@ -369,12 +370,13 @@ exports.commands = {
             </ul>
           </div>
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
-            <div className="font-bold text-[var(--foreground)]">交互控件 (5)</div>
+            <div className="font-bold text-[var(--foreground)]">交互控件 (6)</div>
             <ul className="space-y-1 font-mono text-[var(--accent)]">
               <li>button <span className="text-[var(--secondary)] font-sans">(variant, tooltip, icon)</span></li>
               <li>menu <span className="text-[var(--secondary)] font-sans">(≤32 项、shortcut 提示)</span></li>
               <li>select <span className="text-[var(--secondary)] font-sans">(≤256 项、ghost、v0.7 searchable/clearable/分组 + ui.combobox)</span></li>
               <li>toggle <span className="text-[var(--secondary)] font-sans">(switch / pill)</span></li>
+              <li>slider <span className="text-[var(--secondary)] font-sans">(v0.8 滑块 min/max/step/unit)</span></li>
               <li>input <span className="text-[var(--secondary)] font-sans">(多行、密码、debounce)</span></li>
             </ul>
           </div>
