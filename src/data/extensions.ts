@@ -531,7 +531,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.copy-edit",
-    version: "1.0.0",
+    version: "1.0.1",
     minAppVersion: "0.7.0",
     name: "Copy & Edit",
     nameZh: "复制并编辑",
@@ -542,7 +542,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     descriptionZh: "大爆炸拆词与智能编辑工作台：自动识别链接、邮箱、路径、IP、颜色、日期与数字且绝不拆碎；支持 5 种拆词粒度、点击即删 / 按点击顺序重组、单点直复制、实时编辑合并与一键复制/粘贴。",
     hasOptions: false,
     type: "js",
-    configYaml: "name:\n  zh-CN: 复制并编辑\n  en: Copy & Edit\nidentifier: com.mioclip.extension.copy-edit\nversion: \"1.0.0\"\nmioclip version: \"0.7.0\"\nicon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h6\"/><path d=\"M14 6h6\"/><path d=\"M4 11h4\"/><path d=\"M12 11h4\"/><path d=\"M4 17l1.5 1.5L13 11\"/><path d=\"M14.5 15.5l4-4 2 2-4 4-3 1 1-3z\"/></svg>'\npositionMode: cursor\nsettingsUI: true\nprovides:\n  - text.edit\nmodule: main.js\ndescription:\n  zh-CN: \"大爆炸拆词与智能编辑工作台：自动识别链接、邮箱、路径、IP、颜色、日期与数字且绝不拆碎；支持 5 种拆词粒度、点击即删 / 按点击顺序重组、单点直复制、实时编辑合并与一键复制/粘贴。\"\n  en: \"Big Bang word-splitting & editing workbench: entity-preserving smart tokenization (URLs, emails, paths, IPs, colors, dates, numbers), 5 split modes, quick delete, click-order compose & reorder, 1-click chip copy, live editor, and Copy/Paste.\""
+    configYaml: "name:\n  zh-CN: 复制并编辑\n  en: Copy & Edit\nidentifier: com.mioclip.extension.copy-edit\nversion: \"1.0.1\"\nmioclip version: \"0.7.0\"\nicon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h6\"/><path d=\"M14 6h6\"/><path d=\"M4 11h4\"/><path d=\"M12 11h4\"/><path d=\"M4 17l1.5 1.5L13 11\"/><path d=\"M14.5 15.5l4-4 2 2-4 4-3 1 1-3z\"/></svg>'\npositionMode: cursor\nsettingsUI: true\nprovides:\n  - text.edit\nmodule: main.js\ndescription:\n  zh-CN: \"大爆炸拆词与智能编辑工作台：自动识别链接、邮箱、路径、IP、颜色、日期与数字且绝不拆碎；支持 5 种拆词粒度、点击即删 / 按点击顺序重组、单点直复制、实时编辑合并与一键复制/粘贴。\"\n  en: \"Big Bang word-splitting & editing workbench: entity-preserving smart tokenization (URLs, emails, paths, IPs, colors, dates, numbers), 5 split modes, quick delete, click-order compose & reorder, 1-click chip copy, live editor, and Copy/Paste.\""
   },
   {
     id: "com.mioclip.extension.copy-urls",
