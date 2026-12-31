@@ -170,7 +170,7 @@ export function getExtensionPackageName(id: string): string {
 export const EXTENSIONS_DATA: ExtensionItem[] = [
   {
     id: "com.mioclip.extension.ai-rewrite",
-    version: "2.1.0",
+    version: "2.1.1",
     minAppVersion: "0.8.0",
     author: "duanfu456",
     authorUrl: "https://github.com/duanfu456",
@@ -183,7 +183,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     descriptionZh: "可自定义多个 AI 智能体，支持子菜单分类与将常用项/分类提到一级菜单；支持配置多个 AI 服务商与协议（OpenAI Chat / Responses 双协议、Anthropic Claude、Google Gemini 原生、DeepSeek、MiniMax、硅基流动、本地 Ollama），每个智能体可独立绑定 AI 服务商、模型与输出方式，密钥本机加密存储，支持实时流式输出。",
     hasOptions: false,
     type: "js",
-    configYaml: "name:\n  en: AI Rewrite & Agents\n  zh-CN: AI 改写与智能体\nidentifier: com.mioclip.extension.ai-rewrite\nversion: \"2.1.0\"\nmioclip version: \"0.8.0\"\nicon: \"iconify:lucide:wand-sparkles\"\nauthor:\n  name: duanfu456\n  url: https://github.com/duanfu456\nsettingsUI: true\nentitlements:\n  - network\nmodule: main.js\ndescription:\n  en: Custom AI agents with submenu categories and top-level bar promotion, supporting multiple AI providers and protocols (OpenAI Chat Completions & Responses API, Anthropic Claude Messages, Google Gemini, DeepSeek, MiniMax, SiliconFlow, Ollama) with per-agent provider & model binding, encrypted local keys, and streaming output.\n  zh-CN: 可自定义多个 AI 智能体，支持子菜单分类与将常用项/分类提到一级菜单；支持配置多个 AI 服务商与协议（OpenAI Chat / Responses 双协议、Anthropic Claude、Google Gemini 原生、DeepSeek、MiniMax、硅基流动、本地 Ollama），每个智能体可独立绑定 AI 服务商、模型与输出方式，密钥本机加密存储，支持实时流式输出。"
+    configYaml: "name:\n  en: AI Rewrite & Agents\n  zh-CN: AI 改写与智能体\nidentifier: com.mioclip.extension.ai-rewrite\nversion: \"2.1.1\"\nmioclip version: \"0.8.0\"\nicon: \"iconify:lucide:wand-sparkles\"\nauthor:\n  name: duanfu456\n  url: https://github.com/duanfu456\nsettingsUI: true\nprovides:\n  - ai.ask\nentitlements:\n  - network\nmodule: main.js\ndescription:\n  en: Custom AI agents with submenu categories and top-level bar promotion, supporting multiple AI providers and protocols (OpenAI Chat Completions & Responses API, Anthropic Claude Messages, Google Gemini, DeepSeek, MiniMax, SiliconFlow, Ollama) with per-agent provider & model binding, encrypted local keys, and streaming output.\n  zh-CN: 可自定义多个 AI 智能体，支持子菜单分类与将常用项/分类提到一级菜单；支持配置多个 AI 服务商与协议（OpenAI Chat / Responses 双协议、Anthropic Claude、Google Gemini 原生、DeepSeek、MiniMax、硅基流动、本地 Ollama），每个智能体可独立绑定 AI 服务商、模型与输出方式，密钥本机加密存储，支持实时流式输出。"
   },
   {
     id: "com.mioclip.extension.amap-search",
@@ -502,7 +502,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.clipboard-history",
-    version: "1.2.2",
+    version: "1.2.3",
     minAppVersion: "0.8.0",
     name: "Clipboard History",
     nameZh: "剪贴板历史",
@@ -514,7 +514,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: false,
     hasCommands: true,
     type: "js",
-    configYaml: "name:\n  en: Clipboard History\n  zh-CN: 剪贴板历史\nidentifier: com.mioclip.extension.clipboard-history\nversion: \"1.2.2\"\nmioclip version: \"0.8.0\"\nicon: clipboard\npositionMode: cursor\nsettingsUI: true\ncommands:\n  - id: open\n    title:\n      zh-CN: 打开剪贴板历史\n      en: Open Clipboard History\n    mode: panel\nrequirements:\n  - paste\n  - \"!text\"\nentitlements:\n  - clipboard\nevents:\n  - clipboard.change\nmodule: main.js\ndescription:\n  en: Local persistent clipboard history with pinyin search, right-click context menu, category filters, Mod+1..9 quick paste, preview/edit/alias, image QR/barcode scanning, smart extract & word split, ZIP backup, and sensitive app filtering.\n  zh-CN: 本地持久化剪贴板历史，支持拼音搜索、原生右键菜单、类型分类筛选、Mod+1~9 秒贴、预览编辑与备注、图片二维码/条码识别、拆词提取链接、ZIP 备份导入导出及敏感应用过滤。"
+    configYaml: "name:\n  en: Clipboard History\n  zh-CN: 剪贴板历史\nidentifier: com.mioclip.extension.clipboard-history\nversion: \"1.2.3\"\nmioclip version: \"0.8.0\"\nicon: clipboard\npositionMode: cursor\nsettingsUI: true\ncommands:\n  - id: open\n    title:\n      zh-CN: 打开剪贴板历史\n      en: Open Clipboard History\n    mode: panel\nrequirements:\n  - paste\nentitlements:\n  - clipboard\nevents:\n  - clipboard.change\nmodule: main.js\ndescription:\n  en: Local persistent clipboard history with pinyin search, right-click context menu, category filters, Mod+1..9 quick paste, preview/edit/alias, image QR/barcode scanning, smart extract & word split, ZIP backup, and sensitive app filtering.\n  zh-CN: 本地持久化剪贴板历史，支持拼音搜索、原生右键菜单、类型分类筛选、Mod+1~9 秒贴、预览编辑与备注、图片二维码/条码识别、拆词提取链接、ZIP 备份导入导出及敏感应用过滤。"
   },
   {
     id: "com.mioclip.extension.copy-as-markdown",
@@ -533,7 +533,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.copy-edit",
-    version: "1.0.1",
+    version: "1.0.2",
     minAppVersion: "0.7.0",
     name: "Copy & Edit",
     nameZh: "复制并编辑",
@@ -544,7 +544,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     descriptionZh: "大爆炸拆词与智能编辑工作台：自动识别链接、邮箱、路径、IP、颜色、日期与数字且绝不拆碎；支持 5 种拆词粒度、点击即删 / 按点击顺序重组、单点直复制、实时编辑合并与一键复制/粘贴。",
     hasOptions: false,
     type: "js",
-    configYaml: "name:\n  zh-CN: 复制并编辑\n  en: Copy & Edit\nidentifier: com.mioclip.extension.copy-edit\nversion: \"1.0.1\"\nmioclip version: \"0.7.0\"\nicon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h6\"/><path d=\"M14 6h6\"/><path d=\"M4 11h4\"/><path d=\"M12 11h4\"/><path d=\"M4 17l1.5 1.5L13 11\"/><path d=\"M14.5 15.5l4-4 2 2-4 4-3 1 1-3z\"/></svg>'\npositionMode: cursor\nsettingsUI: true\nprovides:\n  - text.edit\nmodule: main.js\ndescription:\n  zh-CN: \"大爆炸拆词与智能编辑工作台：自动识别链接、邮箱、路径、IP、颜色、日期与数字且绝不拆碎；支持 5 种拆词粒度、点击即删 / 按点击顺序重组、单点直复制、实时编辑合并与一键复制/粘贴。\"\n  en: \"Big Bang word-splitting & editing workbench: entity-preserving smart tokenization (URLs, emails, paths, IPs, colors, dates, numbers), 5 split modes, quick delete, click-order compose & reorder, 1-click chip copy, live editor, and Copy/Paste.\""
+    configYaml: "name:\n  zh-CN: 复制并编辑\n  en: Copy & Edit\nidentifier: com.mioclip.extension.copy-edit\nversion: \"1.0.2\"\nmioclip version: \"0.7.0\"\nicon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h6\"/><path d=\"M14 6h6\"/><path d=\"M4 11h4\"/><path d=\"M12 11h4\"/><path d=\"M4 17l1.5 1.5L13 11\"/><path d=\"M14.5 15.5l4-4 2 2-4 4-3 1 1-3z\"/></svg>'\npositionMode: cursor\nsettingsUI: true\nprovides:\n  - text.edit\nmodule: main.js\ndescription:\n  zh-CN: \"大爆炸拆词与智能编辑工作台：自动识别链接、邮箱、路径、IP、颜色、日期与数字且绝不拆碎；支持 5 种拆词粒度、点击即删 / 按点击顺序重组、单点直复制、实时编辑合并与一键复制/粘贴。\"\n  en: \"Big Bang word-splitting & editing workbench: entity-preserving smart tokenization (URLs, emails, paths, IPs, colors, dates, numbers), 5 split modes, quick delete, click-order compose & reorder, 1-click chip copy, live editor, and Copy/Paste.\""
   },
   {
     id: "com.mioclip.extension.copy-urls",
@@ -759,7 +759,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.file-hash",
-    version: "1.0.0",
+    version: "1.0.1",
     minAppVersion: "0.8.0",
     name: "File Hash Checker",
     nameZh: "文件哈希校验",
@@ -772,7 +772,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasCommands: true,
     optionsCount: 2,
     type: "js",
-    configYaml: "name:\n  zh-CN: 文件哈希校验\n  en: File Hash Checker\nidentifier: com.mioclip.extension.file-hash\nversion: \"1.0.0\"\nmioclip version: \"0.8.0\"\nicon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M8 13h8\"/><path d=\"M8 17h8\"/><path d=\"M10.5 11 9.5 19\"/><path d=\"M14.5 11 13.5 19\"/></svg>'\npositionMode: cursor\ncommands:\n  - id: open\n    title:\n      zh-CN: 文件哈希校验\n      en: File Hash Checker\n    mode: panel\n    icon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M8 13h8\"/><path d=\"M8 17h8\"/><path d=\"M10.5 11 9.5 19\"/><path d=\"M14.5 11 13.5 19\"/></svg>'\noptions:\n  - identifier: defaultAlgoPreset\n    label:\n      zh-CN: 默认哈希算法\n      en: Default Hash Algorithms\n    type: multiple\n    values:\n      - common\n      - sha256\n      - md5\n      - sha1\n      - sha512\n      - all\n    value labels:\n      - SHA-256 + MD5\n      - SHA-256\n      - MD5\n      - SHA-1\n      - SHA-512\n      - SHA-256 + MD5 + SHA-1 + SHA-512\n    default value: common\n  - identifier: uppercase\n    label:\n      zh-CN: 默认输出大写十六进制\n      en: Output uppercase hex by default\n    type: boolean\n    default value: false\nmodule: main.js\ndescription:\n  zh-CN: 拖入文件或整个文件夹流式计算哈希值（MD5 / SHA-1 / SHA-256 / SHA-512，固定 256 KiB 内存单遍多算法、单文件最大 8 GiB），支持粘贴预期哈希自动比对（兼容 sha256sum 格式）与重复文件检测。\n  en: Drag and drop files or folders to compute streaming single-pass hashes (MD5 / SHA-1 / SHA-256 / SHA-512, constant 256 KiB RAM, up to 8 GiB per file), with automatic expected-hash verification (supports sha256sum format) and duplicate detection."
+    configYaml: "name:\n  zh-CN: 文件哈希校验\n  en: File Hash Checker\nidentifier: com.mioclip.extension.file-hash\nversion: \"1.0.1\"\nmioclip version: \"0.8.0\"\nicon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M8 13h8\"/><path d=\"M8 17h8\"/><path d=\"M10.5 11 9.5 19\"/><path d=\"M14.5 11 13.5 19\"/></svg>'\npositionMode: cursor\ncommands:\n  - id: open\n    title:\n      zh-CN: 文件哈希校验\n      en: File Hash Checker\n    mode: panel\n    icon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M8 13h8\"/><path d=\"M8 17h8\"/><path d=\"M10.5 11 9.5 19\"/><path d=\"M14.5 11 13.5 19\"/></svg>'\noptions:\n  - identifier: defaultAlgoPreset\n    label:\n      zh-CN: 默认哈希算法\n      en: Default Hash Algorithms\n    type: multiple\n    values:\n      - common\n      - sha256\n      - md5\n      - sha1\n      - sha512\n      - all\n    value labels:\n      - SHA-256 + MD5\n      - SHA-256\n      - MD5\n      - SHA-1\n      - SHA-512\n      - SHA-256 + MD5 + SHA-1 + SHA-512\n    default value: common\n  - identifier: uppercase\n    label:\n      zh-CN: 默认输出大写十六进制\n      en: Output uppercase hex by default\n    type: boolean\n    default value: false\nmodule: main.js\ndescription:\n  zh-CN: 拖入文件或整个文件夹流式计算哈希值（MD5 / SHA-1 / SHA-256 / SHA-512，固定 256 KiB 内存单遍多算法、单文件最大 8 GiB），支持粘贴预期哈希自动比对（兼容 sha256sum 格式）与重复文件检测。\n  en: Drag and drop files or folders to compute streaming single-pass hashes (MD5 / SHA-1 / SHA-256 / SHA-512, constant 256 KiB RAM, up to 8 GiB per file), with automatic expected-hash verification (supports sha256sum format) and duplicate detection."
   },
   {
     id: "com.mioclip.extension.formatting",
@@ -1254,8 +1254,8 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.multi-translate",
-    version: "1.0.1",
-    minAppVersion: "0.6.0",
+    version: "1.1.0",
+    minAppVersion: "0.7.0",
     name: "Multi-Engine Translate",
     nameZh: "多引擎划词翻译",
     nameEn: "Multi-Engine Translate",
@@ -1265,7 +1265,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     descriptionZh: "支持微软翻译、Google 翻译、Bilibili 翻译（Index-Translate）、DeepL、DeepLX 与有道词典的多引擎划词翻译卡片；支持自由开关、调整显示顺序与统一自定义参数设置界面。",
     hasOptions: false,
     type: "js",
-    configYaml: "name:\n  en: Multi-Engine Translate\n  zh-CN: 多引擎划词翻译\nidentifier: com.mioclip.extension.multi-translate\nversion: \"1.0.1\"\nmioclip version: \"0.6.0\"\nicon: \"iconify:solar:translate-bold\"\nsettingsUI: true\nentitlements:\n  - network\nprovides:\n  - translate.text\nmodule: main.js\ndescription:\n  en: Multi-engine translation card supporting Microsoft, Google, Bilibili (Index-Translate), DeepL, DeepLX, and Youdao Dictionary with custom engine toggles, display ordering, and a unified custom settings UI.\n  zh-CN: 支持微软翻译、Google 翻译、Bilibili 翻译（Index-Translate）、DeepL、DeepLX 与有道词典的多引擎划词翻译卡片；支持自由开关、调整显示顺序与统一自定义参数设置界面。"
+    configYaml: "name:\n  en: Multi-Engine Translate\n  zh-CN: 多引擎划词翻译\nidentifier: com.mioclip.extension.multi-translate\nversion: \"1.1.0\"\nmioclip version: \"0.7.0\"\nicon: \"iconify:solar:translate-bold\"\nsettingsUI: true\nentitlements:\n  - network\nprovides:\n  - translate.text\nmodule: main.js\ndescription:\n  en: Multi-engine translation card supporting Microsoft, Google, Bilibili (Index-Translate), DeepL, DeepLX, and Youdao Dictionary with custom engine toggles, display ordering, and a unified custom settings UI.\n  zh-CN: 支持微软翻译、Google 翻译、Bilibili 翻译（Index-Translate）、DeepL、DeepLX 与有道词典的多引擎划词翻译卡片；支持自由开关、调整显示顺序与统一自定义参数设置界面。"
   },
   {
     id: "com.mioclip.extension.npm-search",
@@ -1692,7 +1692,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.say",
-    version: "2.0.3",
+    version: "2.0.4",
     minAppVersion: "0.7.0",
     name: "Read Aloud (Say)",
     nameZh: "语音朗读",
@@ -1704,11 +1704,11 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: false,
     hasCommands: true,
     type: "js",
-    configYaml: "name:\n  en: Read Aloud (Say)\n  zh-CN: 语音朗读\nidentifier: com.mioclip.extension.say\nversion: \"2.0.3\"\nmioclip version: \"0.7.0\"\nicon: volume2\nsettingsUI: true\nentitlements:\n  - network\nprovides:\n  - tts.speak\ncommands:\n  - id: speak-clipboard\n    title:\n      en: Read Aloud / Stop\n      zh-CN: 朗读 / 停止\n    mode: silent\n    icon: volume2\n    defaultEnabled: false\nmodule: main.js\ndescription:\n  en: High-quality text-to-speech supporting free Microsoft Edge neural voices, Mili-TTS offline Mandarin neural voices, OpenAI-compatible TTS, and offline system voice fallback.\n  zh-CN: 高质量语音朗读扩展，默认免费使用微软 Edge 在线神经语音（免 Key、支持晓晓/云希/Jenny/七海等），内置 Mili-TTS 离线中文神经语音（免费免网），同时支持 OpenAI 兼容接口（含硅基流动 CosyVoice）与系统离线语音兜底。"
+    configYaml: "name:\n  en: Read Aloud (Say)\n  zh-CN: 语音朗读\nidentifier: com.mioclip.extension.say\nversion: \"2.0.4\"\nmioclip version: \"0.7.0\"\nicon: volume2\nsettingsUI: true\nentitlements:\n  - network\nprovides:\n  - tts.speak\ncommands:\n  - id: speak-clipboard\n    title:\n      en: Read Aloud / Stop\n      zh-CN: 朗读 / 停止\n    mode: silent\n    icon: volume2\n    defaultEnabled: false\nmodule: main.js\ndescription:\n  en: High-quality text-to-speech supporting free Microsoft Edge neural voices, Mili-TTS offline Mandarin neural voices, OpenAI-compatible TTS, and offline system voice fallback.\n  zh-CN: 高质量语音朗读扩展，默认免费使用微软 Edge 在线神经语音（免 Key、支持晓晓/云希/Jenny/七海等），内置 Mili-TTS 离线中文神经语音（免费免网），同时支持 OpenAI 兼容接口（含硅基流动 CosyVoice）与系统离线语音兜底。"
   },
   {
     id: "com.mioclip.extension.scan-code",
-    version: "1.0.0",
+    version: "1.0.1",
     minAppVersion: "0.8.0",
     name: "Scan Code",
     nameZh: "截图扫码",
@@ -1721,7 +1721,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasCommands: true,
     optionsCount: 2,
     type: "js",
-    configYaml: "name:\n  zh-CN: 截图扫码\n  en: Scan Code\nidentifier: com.mioclip.extension.scan-code\nversion: \"1.0.0\"\nmioclip version: \"0.8.0\"\nicon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><rect x=\"7\" y=\"7\" width=\"4\" height=\"4\" rx=\"0.5\"/><rect x=\"13\" y=\"7\" width=\"4\" height=\"4\" rx=\"0.5\"/><rect x=\"7\" y=\"13\" width=\"4\" height=\"4\" rx=\"0.5\"/><path d=\"M13 13h4v4h-4z\"/></svg>'\npositionMode: cursor\nprovides:\n  - scan.image\ncommands:\n  - id: scan\n    title:\n      zh-CN: 截图扫码\n      en: Screenshot Scan Code\n    mode: silent\n    icon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><rect x=\"7\" y=\"7\" width=\"4\" height=\"4\" rx=\"0.5\"/><rect x=\"13\" y=\"7\" width=\"4\" height=\"4\" rx=\"0.5\"/><rect x=\"7\" y=\"13\" width=\"4\" height=\"4\" rx=\"0.5\"/><path d=\"M13 13h4v4h-4z\"/></svg>'\noptions:\n  - identifier: autoCopy\n    label:\n      zh-CN: 识别后自动复制到剪贴板\n      en: Auto-copy result to clipboard\n    type: boolean\n    default value: false\n  - identifier: autoOpenUrl\n    label:\n      zh-CN: 识别为单个链接时自动打开浏览器\n      en: Auto-open single URL in browser\n    type: boolean\n    default value: false\nmodule: main.js\ndescription:\n  zh-CN: 完全离线截图识别二维码与常见一维条形码（QR_CODE、CODE_128、EAN_13、EAN_8、UPC_A、CODE_39），以原生气泡预览结果并支持一键复制、粘贴与置顶。\n  en: Offline screenshot QR & barcode scanner (QR_CODE, CODE_128, EAN_13, EAN_8, UPC_A, CODE_39) with native bubble preview for quick copy, paste, and pin."
+    configYaml: "name:\n  zh-CN: 截图扫码\n  en: Scan Code\nidentifier: com.mioclip.extension.scan-code\nversion: \"1.0.1\"\nmioclip version: \"0.8.0\"\nicon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><rect x=\"7\" y=\"7\" width=\"4\" height=\"4\" rx=\"0.5\"/><rect x=\"13\" y=\"7\" width=\"4\" height=\"4\" rx=\"0.5\"/><rect x=\"7\" y=\"13\" width=\"4\" height=\"4\" rx=\"0.5\"/><path d=\"M13 13h4v4h-4z\"/></svg>'\npositionMode: cursor\nprovides:\n  - scan.image\ncommands:\n  - id: scan\n    title:\n      zh-CN: 截图扫码\n      en: Screenshot Scan Code\n    mode: silent\n    icon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><rect x=\"7\" y=\"7\" width=\"4\" height=\"4\" rx=\"0.5\"/><rect x=\"13\" y=\"7\" width=\"4\" height=\"4\" rx=\"0.5\"/><rect x=\"7\" y=\"13\" width=\"4\" height=\"4\" rx=\"0.5\"/><path d=\"M13 13h4v4h-4z\"/></svg>'\noptions:\n  - identifier: autoCopy\n    label:\n      zh-CN: 识别后自动复制到剪贴板\n      en: Auto-copy result to clipboard\n    type: boolean\n    default value: false\n  - identifier: autoOpenUrl\n    label:\n      zh-CN: 识别为单个链接时自动打开浏览器\n      en: Auto-open single URL in browser\n    type: boolean\n    default value: false\nmodule: main.js\ndescription:\n  zh-CN: 完全离线截图识别二维码与常见一维条形码（QR_CODE、CODE_128、EAN_13、EAN_8、UPC_A、CODE_39），以原生气泡预览结果并支持一键复制、粘贴与置顶。\n  en: Offline screenshot QR & barcode scanner (QR_CODE, CODE_128, EAN_13, EAN_8, UPC_A, CODE_39) with native bubble preview for quick copy, paste, and pin."
   },
   {
     id: "com.mioclip.extension.screen-ocr",
