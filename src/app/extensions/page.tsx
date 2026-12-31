@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useMemo, useEffect, useCallback } from "react";
+import Link from "next/link";
 import { EXTENSIONS_DATA, ExtensionItem } from "@/data/extensions";
 import { FEATURED_EXTENSION_IDS } from "@/data/featuredExtensions";
 import DirectoryEntry from "@/components/DirectoryEntry";
 import ExtensionModal from "@/components/ExtensionModal";
-import { Search, Sparkles, Star, X, Filter, Globe, PenLine, Zap, Package, Wrench, type LucideIcon } from "lucide-react";
+import { Search, Sparkles, Star, X, Filter, Globe, PenLine, Zap, Package, Wrench, Upload, type LucideIcon } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageContext";
 
 type ArrangeMode = "categories" | "alpha" | "newest";
@@ -46,7 +47,7 @@ export default function ExtensionsPage() {
   const [arrange, setArrange] = useState<ArrangeMode>("categories");
   const [selectedExt, setSelectedExt] = useState<ExtensionItem | null>(null);
   const [autoInstall, setAutoInstall] = useState(false);
-  const { lang } = useI18n();
+  const { lang, getLocalizedHref } = useI18n();
 
   useEffect(() => {
     const syncFromHash = () => {
@@ -195,15 +196,24 @@ export default function ExtensionsPage() {
   return (
     <div className="py-10 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
       {/* Top Header */}
-      <div className="mb-6 space-y-1">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[var(--foreground)] tracking-tight">
-          {lang === "zh" ? "MioClip 官方扩展目录" : "MioClip Extensions Directory"}
-        </h1>
-        <p className="text-[var(--secondary)] text-sm">
-          {lang === "zh"
-            ? "涵盖划词动作与快捷工具条效率扩展，点击扩展名称查看详情与参数，支持一键安装。"
-            : "Selection actions and Quick Tools Bar extensions for Windows & macOS. Click any extension for details and one-click install."}
-        </p>
+      <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div className="space-y-1">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[var(--foreground)] tracking-tight">
+            {lang === "zh" ? "MioClip 官方扩展目录" : "MioClip Extensions Directory"}
+          </h1>
+          <p className="text-[var(--secondary)] text-sm">
+            {lang === "zh"
+              ? "涵盖划词动作与快捷工具条效率扩展，点击扩展名称查看详情与参数，支持一键安装。"
+              : "Selection actions and Quick Tools Bar extensions for Windows & macOS. Click any extension for details and one-click install."}
+          </p>
+        </div>
+        <Link
+          href={getLocalizedHref("/dev/submit")}
+          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--card-hover)] text-[var(--foreground)] text-xs font-semibold transition-colors shrink-0 self-start sm:self-auto"
+        >
+          <Upload size={14} aria-hidden="true" />
+          <span>{lang === "zh" ? "投稿 / 上架扩展" : "Submit Extension"}</span>
+        </Link>
       </div>
 
       {/* Control Box: Search on Top, Category Chips + Arrange on Bottom */}

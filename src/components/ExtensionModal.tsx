@@ -61,11 +61,12 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
   if (!extension) return null;
 
   const pkgName = getExtensionPackageName(extension.id);
-  const packageUrl = `https://mioclip.github.io/downloads/extensions/${pkgName}.mioclipextz`;
+  const packageUrl = extension.downloadUrl || `https://mioclip.github.io/downloads/extensions/${pkgName}.mioclipextz`;
   const schemeInstallUrl = `mioclip://install-extension?url=${encodeURIComponent(packageUrl)}&id=${encodeURIComponent(extension.id)}&name=${encodeURIComponent(extension.name)}`;
   const snippetContent = `# mioclip\n${extension.configYaml}`;
   const schemeDataUrl = `mioclip://install-extension?name=${encodeURIComponent(extension.name)}&data=${encodeURIComponent(snippetContent)}`;
-  const downloadUrl = `/downloads/extensions/${pkgName}.mioclipextz`;
+  const downloadUrl = extension.downloadUrl || `/downloads/extensions/${pkgName}.mioclipextz`;
+  const isExternal = Boolean(extension.external || extension.downloadUrl);
 
   const handleCopy = () => {
     navigator.clipboard.writeText(snippetContent);
@@ -115,27 +116,50 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
                     <span>{lang === "zh" ? "快捷工具条" : "Tools Bar"}</span>
                   </span>
                 )}
+                {extension.external && (
+                  <span
+                    title={lang === "zh" ? "由社区外部仓库托管并经清单校验收录" : "Hosted in an external repo and verified via manifest PR"}
+                    className="ml-2 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded bg-violet-500/12 text-violet-700 dark:text-violet-300 border border-violet-500/30 inline-flex items-center gap-0.5"
+                  >
+                    <span>{lang === "zh" ? "外部仓库" : "External Repo"}</span>
+                  </span>
+                )}
               </h3>
               <p className="break-all text-xs text-[var(--secondary)] font-mono">{extension.id}</p>
-              {extension.author && (
-                <div className="mt-1 flex items-center gap-1.5 text-xs text-[var(--secondary)]">
-                  <span>{lang === "zh" ? "社区贡献：" : "Contributed by "}</span>
-                  {extension.authorUrl ? (
+              {(extension.author || extension.repoUrl) && (
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--secondary)]">
+                  {extension.author && (
+                    <span className="inline-flex items-center gap-1">
+                      <span>{lang === "zh" ? "社区贡献：" : "Contributed by "}</span>
+                      {extension.authorUrl ? (
+                        <a
+                          href={extension.authorUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-medium text-sky-700 dark:text-sky-400 hover:underline"
+                        >
+                          <User size={12} aria-hidden="true" />
+                          <span>{extension.author}</span>
+                          <ExternalLink size={11} aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 font-medium text-[var(--foreground)]">
+                          <User size={12} aria-hidden="true" />
+                          <span>{extension.author}</span>
+                        </span>
+                      )}
+                    </span>
+                  )}
+                  {extension.repoUrl && (
                     <a
-                      href={extension.authorUrl}
+                      href={extension.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-sky-700 dark:text-sky-400 hover:underline"
+                      className="inline-flex items-center gap-1 font-medium text-violet-700 dark:text-violet-300 hover:underline"
                     >
-                      <User size={12} aria-hidden="true" />
-                      <span>{extension.author}</span>
+                      <span>{lang === "zh" ? "源码仓库" : "Source Repo"}</span>
                       <ExternalLink size={11} aria-hidden="true" />
                     </a>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 font-medium text-[var(--foreground)]">
-                      <User size={12} aria-hidden="true" />
-                      <span>{extension.author}</span>
-                    </span>
                   )}
                 </div>
               )}
@@ -221,9 +245,20 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
                   title: zh ? "方案 3 · 下载离线包" : "Option 3 · Offline package",
                   badge: zh ? "不推荐" : "Not recommended",
                   hint: zh ? "下载后将文件拖入扩展中心。离线安装不记录更新来源，后续需手动下载新版本。" : "Drag the downloaded file into Extensions. Offline installs require manual updates.",
-                  action: <a href={downloadUrl} download={`${pkgName}.mioclipextz`} className="inline-flex min-h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border)] px-2 text-xs font-medium text-[var(--foreground)] hover:bg-[var(--surface-hover)]">
-                    <Download size={15} aria-hidden="true" />{zh ? "下载离线包" : "Download"}
-                  </a>,
+                  action: isExternal ? (
+                    <a
+                      href={downloadUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border)] px-2 text-xs font-medium text-[var(--foreground)] hover:bg-[var(--surface-hover)]"
+                    >
+                      <Download size={15} aria-hidden="true" />{zh ? "下载离线包" : "Download"}
+                    </a>
+                  ) : (
+                    <a href={downloadUrl} download={`${pkgName}.mioclipextz`} className="inline-flex min-h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border)] px-2 text-xs font-medium text-[var(--foreground)] hover:bg-[var(--surface-hover)]">
+                      <Download size={15} aria-hidden="true" />{zh ? "下载离线包" : "Download"}
+                    </a>
+                  ),
                 },
               ].map(({ title, badge, hint, action }, index) => (
                 <li key={title} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-3 sm:gap-5 sm:p-4">

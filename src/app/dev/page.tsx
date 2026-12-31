@@ -91,6 +91,26 @@ export default function DevOverviewPage() {
           </Link>
         </div>
 
+        {/* Submit & Publish Callout */}
+        <div className="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
+              <span>Registry PR · winget-style</span>
+            </div>
+            <h4 className="text-base font-bold text-[var(--foreground)]">Publish from Your Own Repository</h4>
+            <p className="text-xs text-[var(--secondary)]">
+              Keep extension code and releases in your own GitHub repo and submit only a small verified manifest PR (pinned tag URL + SHA-256) to list in the official store.
+            </p>
+          </div>
+          <Link
+            href={getLocalizedHref("/dev/submit")}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card-hover)] hover:bg-[var(--well)] text-[var(--foreground)] border border-[var(--border)] font-semibold text-xs transition-colors shrink-0"
+          >
+            <span>Submit &amp; Publish Guide</span>
+            <ArrowRight size={14} />
+          </Link>
+        </div>
+
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">Quick Example: Bing Search Extension</h2>
           <p className="text-xs sm:text-sm text-[var(--secondary)]">
@@ -197,6 +217,26 @@ actions:
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card-hover)] hover:bg-[var(--well)] text-[var(--foreground)] border border-[var(--border)] font-semibold text-xs transition-colors shrink-0"
         >
           <span>查看订阅规则集规范</span>
+          <ArrowRight size={14} />
+        </Link>
+      </div>
+
+      {/* Submit & Publish Callout */}
+      <div className="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
+            <span>外部仓库清单 PR · 仿 winget</span>
+          </div>
+          <h4 className="text-base font-bold text-[var(--foreground)]">不交源码也能把扩展上架到官方商店</h4>
+          <p className="text-xs text-[var(--secondary)]">
+            将扩展源码与 Release 保留在自己的 GitHub 仓库，每次发版仅需提交十几行的清单 PR（锁定 tag 下载直链 + SHA-256），自动校验通过后即可同步至官网与商店。
+          </p>
+        </div>
+        <Link
+          href={getLocalizedHref("/dev/submit")}
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card-hover)] hover:bg-[var(--well)] text-[var(--foreground)] border border-[var(--border)] font-semibold text-xs transition-colors shrink-0"
+        >
+          <span>查看上架与发布指南</span>
           <ArrowRight size={14} />
         </Link>
       </div>

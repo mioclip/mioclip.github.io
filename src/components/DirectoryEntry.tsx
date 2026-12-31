@@ -15,7 +15,7 @@ interface Props {
 export default function DirectoryEntry({ extension, onOpenModal }: Props) {
   const { lang } = useI18n();
   const pkgName = getExtensionPackageName(extension.id);
-  const packageUrl = `https://mioclip.github.io/downloads/extensions/${pkgName}.mioclipextz`;
+  const packageUrl = extension.downloadUrl || `https://mioclip.github.io/downloads/extensions/${pkgName}.mioclipextz`;
   const schemeInstallUrl = `mioclip://install-extension?url=${encodeURIComponent(packageUrl)}&id=${encodeURIComponent(extension.id)}&name=${encodeURIComponent(extension.name)}`;
 
   const handleInstallClick = (e: React.MouseEvent) => {
@@ -90,6 +90,25 @@ export default function DirectoryEntry({ extension, onOpenModal }: Props) {
               <Settings size={10} />
               <span>{lang === "zh" ? "选项" : "Options"}</span>
             </span>
+          )}
+          {extension.external && (
+            extension.repoUrl ? (
+              <a
+                href={extension.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                title={lang === "zh" ? "由第三方外部仓库维护，点击查看源码仓库" : "Maintained in an external repository"}
+                className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/25 hover:bg-violet-500/20 hover:border-violet-500/45 transition-colors inline-flex items-center gap-0.5"
+              >
+                <span>{lang === "zh" ? "外部仓库" : "External Repo"}</span>
+                <ArrowUpRight size={10} aria-hidden="true" />
+              </a>
+            ) : (
+              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/25">
+                {lang === "zh" ? "外部仓库" : "External Repo"}
+              </span>
+            )
           )}
           {extension.author && (
             extension.authorUrl ? (

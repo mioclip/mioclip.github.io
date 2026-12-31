@@ -14,7 +14,7 @@ interface Props {
 export default function ExtensionCard({ extension, onOpenModal }: Props) {
   const { lang, t } = useI18n();
   const pkgName = getExtensionPackageName(extension.id);
-  const packageUrl = `https://mioclip.github.io/downloads/extensions/${pkgName}.mioclipextz`;
+  const packageUrl = extension.downloadUrl || `https://mioclip.github.io/downloads/extensions/${pkgName}.mioclipextz`;
   const schemeInstallUrl = `mioclip://install-extension?url=${encodeURIComponent(packageUrl)}&id=${encodeURIComponent(extension.id)}&name=${encodeURIComponent(extension.name)}`;
 
   const handleInstallClick = (e: React.MouseEvent) => {
@@ -107,6 +107,11 @@ export default function ExtensionCard({ extension, onOpenModal }: Props) {
           {extension.hasOptions && (
             <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
               <Settings size={11} /> {lang === "zh" ? "选项配置" : "Options"}
+            </span>
+          )}
+          {extension.external && (
+            <span className="text-xs px-2 py-0.5 rounded bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/25">
+              {lang === "zh" ? "外部仓库" : "External"}
             </span>
           )}
         </div>

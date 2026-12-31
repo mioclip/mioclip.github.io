@@ -19,6 +19,10 @@ export interface ExtensionItem {
   optionsCount?: number;
   type: 'url' | 'js' | 'powershell' | 'keys';
   configYaml: string;
+  downloadUrl?: string;
+  repoUrl?: string;
+  sha256?: string;
+  external?: boolean;
 }
 
 const EXTENSION_PACKAGE_MAP: Record<string, string> = {
