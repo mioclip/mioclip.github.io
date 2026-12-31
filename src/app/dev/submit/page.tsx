@@ -90,6 +90,18 @@ export default function DevSubmitPage() {
           </div>
         </div>
 
+        {/* Inclusion Guidelines */}
+        <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+          <h3 className="text-base font-bold text-[var(--foreground)]">Official Store Inclusion Guidelines</h3>
+          <p className="text-xs sm:text-sm">
+            The official store curates <strong>general-purpose, everyday-useful</strong> extensions rather than accepting every submission:
+          </p>
+          <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+            <li><strong>Accepted</strong>: Practical tools useful to a broad audience (office, study, search, translation, text processing, developer utilities, popular app integrations) with complete functionality and clear bilingual metadata.</li>
+            <li><strong>Not accepted</strong>: Personal/company-internal workflows, overly niche one-off scripts, low-differentiation duplicates, promotional/spam packages, or broken/undeclared risky scripts — please distribute those via <strong>Mode 3 (Custom Store Source)</strong> or direct <code>.mioclipextz</code> sharing.</li>
+          </ul>
+        </div>
+
         {/* Mode 1 Walkthrough */}
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">
@@ -209,6 +221,18 @@ export default function DevSubmitPage() {
             在任意 HTTPS 地址托管一份标准 <code>index.json</code>，用户可在客户端「扩展中心 → 商店源管理」中订阅。
           </p>
         </div>
+      </div>
+
+      {/* Inclusion Guidelines */}
+      <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+        <h3 className="text-base font-bold text-[var(--foreground)]">官方商店收录标准</h3>
+        <p className="text-xs sm:text-sm">
+          官方商店追求<strong>精而实用</strong>，并非所有提交都会被收录：
+        </p>
+        <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+          <li><strong>欢迎收录</strong>：面向大众、<strong>通用型且日常能使用到</strong>的实用扩展（办公、学习、搜索、翻译、文本处理、开发效率、主流软件联动等），功能完整、维护稳定、中英文信息清晰。</li>
+          <li><strong>不予收录</strong>：仅限个人/公司内部的私有流程、过于小众的一次性脚本、与现有扩展高度重复且无明显提升的作品、广告引流或长期失效的半成品。此类扩展请改用<strong>方式 3（自建商店源）</strong>或直接分享 <code>.mioclipextz</code> 离线包。</li>
+        </ul>
       </div>
 
       {/* Mode 1 Walkthrough */}
