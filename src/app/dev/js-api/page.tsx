@@ -101,9 +101,14 @@ export default function DevJsApiPage() {
                   <td className="py-3 px-3"><strong>v0.5.0+/v0.6.0</strong> — Renders lightweight Markdown with scrolling in a floating bubble, centered large card (<code>style: &quot;large&quot;</code>), or preview (<code>preview: true</code>). Pass unified <code>window: &#123; movable?, resizable?, closeOnBlur?, alwaysOnTop?, rememberPosition?, showCopy?, showPin?, showSettings? &#125;</code>.</td>
                 </tr>
                 <tr>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showDiff(original, modified, opts?)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                  <td className="py-3 px-3"><strong>v0.9.0+</strong> — Native Inline / Split / Result Diff bubble with streaming <code>patchUI</code> updates, Copy Result, and Paste Replace. Omit <code>opts.mode</code> to inherit the user&apos;s last Inline/Split view for the current app session.</td>
+                </tr>
+                <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showUI / patchUI / toast / pushUI / popUI / closeUI / notifyUI</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                  <td className="py-3 px-3"><strong>v0.6.0+/v0.8.0</strong> — Declarative UI Engine (20 primitives incl. <code>slider</code>, <code>contextMenu</code>, <code>on.fileDrop</code>, doc <code>on.paste</code>, 16 atomic <code>UiOp</code>s, <code>ViewStack</code>, <code>setUIState</code>, <code>hostNotify</code>). See the dedicated <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI Extensions Guide</Link>.</td>
+                  <td className="py-3 px-3"><strong>v0.6.0+/v0.9.0</strong> — Declarative UI Engine (21 primitives incl. <code>diff</code>, <code>slider</code>, <code>contextMenu</code>, <code>on.fileDrop</code>, doc <code>on.paste</code>, 16 atomic <code>UiOp</code>s, <code>ViewStack</code>, <code>setUIState</code>, <code>hostNotify</code>). Standalone <code>toast(msg, &quot;loading&quot;)</code> reuses the native floating pill when no UI card is open. See the dedicated <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI Extensions Guide</Link>.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.dialog.&#123;openFile, openFolder, saveFile&#125;</td>
@@ -629,9 +634,14 @@ ws.close();`}</pre>
                 <td className="py-3 px-3"><strong>v0.5.0+/v0.6.0</strong> — 在工具条旁展示结果气泡（自动支持轻量 Markdown 与长内容滚动）、大字卡片（<code>style: &quot;large&quot;</code>）或预览（<code>preview: true</code>）。统一窗口参数：<code>window: &#123; movable?, resizable?, closeOnBlur?, alwaysOnTop?, rememberPosition?, showCopy?, showPin?, showSettings? &#125;</code>。</td>
               </tr>
               <tr>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showDiff(original, modified, opts?)</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
+                <td className="py-3 px-3"><strong>v0.9.0+</strong> — 弹出原生行内 / 分栏 / 结果 Diff 对比气泡，支持流式 <code>patchUI</code> 更新、复制结果与粘贴替换；省略 <code>opts.mode</code> 时自动沿用本次运行期用户上次选择的行内/分栏视图。</td>
+              </tr>
+              <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.showUI / patchUI / toast / pushUI / popUI / closeUI / notifyUI</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
-                <td className="py-3 px-3"><strong>v0.6.0+/v0.8.0</strong> — 声明式 UI 引擎（20 个原语，含 <code>slider</code>、<code>contextMenu</code>、<code>on.fileDrop</code>、文档级 <code>on.paste</code>、16 种原子 <code>UiOp</code>、<code>ViewStack</code>、<code>setUIState</code>、<code>hostNotify</code>）。详见 <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI 扩展开发专题</Link>。</td>
+                <td className="py-3 px-3"><strong>v0.6.0+/v0.9.0</strong> — 声明式 UI 引擎（21 个原语，含 <code>diff</code>、<code>slider</code>、<code>contextMenu</code>、<code>on.fileDrop</code>、文档级 <code>on.paste</code>、16 种原子 <code>UiOp</code>、<code>ViewStack</code>、<code>setUIState</code>、<code>hostNotify</code>）；无打开窗口时独立 <code>toast(msg, &quot;loading&quot;)</code> 自动复用原生悬浮状态胶囊。详见 <Link href={getLocalizedHref("/dev/ui-extensions")} className="underline text-[var(--accent)]">UI 扩展开发专题</Link>。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">mioclip.dialog.&#123;openFile, openFolder, saveFile&#125;</td>

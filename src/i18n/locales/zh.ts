@@ -38,7 +38,7 @@ export const zh = {
     demoUppercase: "大写",
     demoWordCount: "字数",
     ecosystemTitle: "丰富强大的扩展中心生态",
-    ecosystemSubtitle: "一键安装 139+ 深度打磨的划词工具，覆盖翻译、搜索、开发、办公全场景。",
+    ecosystemSubtitle: "一键安装 142+ 深度打磨的划词工具，覆盖翻译、搜索、开发、办公全场景。",
     viewAllExtensions: "查看全部扩展 →",
     ctaTitle: "即刻开始使用 MioClip，让操作快人一步",
     ctaSubtitle: "支持 Windows 10 / 11 (x64 / ARM64)，单文件便携绿色运行，完全免费与开源。",
@@ -46,7 +46,7 @@ export const zh = {
   download: {
     title: "下载 MioClip 客户端",
     subtitle: "适配 Windows 10 (1809+) / 11 (64-bit) 与 macOS 13.0+ (Apple Silicon)，提供安装包、便携版与 DMG 镜像。",
-    latestRelease: "最新正式版本: v0.8.0",
+    latestRelease: "最新正式版本: v0.9.0",
     releaseDate: "发布日期: 2026-12",
     installerTitle: "Windows 标准安装包 (.exe)",
     installerDesc: "推荐常规用户使用。支持自动创建开始菜单、开机自启并提供托盘常驻守护。",

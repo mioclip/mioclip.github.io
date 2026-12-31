@@ -45,6 +45,7 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.brave-search": "BraveSearch",
   "com.mioclip.extension.calculate": "Calculate",
   "com.mioclip.extension.case-converter": "CaseConverter",
+  "com.mioclip.extension.cert-decoder": "CertDecoder",
   "com.mioclip.extension.chatgpt": "ChatGPT",
   "com.mioclip.extension.chinese-amount": "ChineseAmount",
   "com.mioclip.extension.claude": "Claude",
@@ -78,6 +79,7 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.hackernews-search": "HackerNews",
   "com.mioclip.extension.hash-generator": "HashGenerator",
   "com.mioclip.extension.html-encode": "HTMLEncode",
+  "com.mioclip.extension.image-toolkit": "ImageToolkit",
   "com.mioclip.extension.imdb": "IMDb",
   "com.mioclip.extension.instant-translate": "InstantTranslate",
   "com.mioclip.extension.ip-lookup": "IPLookup",
@@ -146,6 +148,7 @@ const EXTENSION_PACKAGE_MAP: Record<string, string> = {
   "com.mioclip.extension.swap-clipboard": "Swap",
   "com.mioclip.extension.table-to-markdown": "TableToMarkdown",
   "com.mioclip.extension.taobao-search": "Taobao",
+  "com.mioclip.extension.text-diff": "TextDiff",
   "com.mioclip.extension.text-statistics": "TextStatistics",
   "com.mioclip.extension.ticktick": "TickTick",
   "com.mioclip.extension.timestamp-converter": "TimestampConvert",
@@ -174,7 +177,7 @@ export function getExtensionPackageName(id: string): string {
 export const EXTENSIONS_DATA: ExtensionItem[] = [
   {
     id: "com.mioclip.extension.ai-rewrite",
-    version: "2.2.0",
+    version: "2.2.1",
     minAppVersion: "0.8.0",
     author: "duanfu456",
     authorUrl: "https://github.com/duanfu456",
@@ -187,7 +190,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     descriptionZh: "可自定义多个 AI 智能体，支持子菜单分类与将常用项/分类提到一级菜单；支持配置多个 AI 服务商与协议（OpenAI Chat / Responses 双协议、Anthropic Claude、Google Gemini 原生、DeepSeek、MiniMax、硅基流动、本地 Ollama），每个智能体可独立绑定 AI 服务商、模型与输出方式，密钥本机加密存储，支持实时流式输出。",
     hasOptions: false,
     type: "js",
-    configYaml: "name:\n  en: AI Rewrite & Agents\n  zh-CN: AI 改写与智能体\nidentifier: com.mioclip.extension.ai-rewrite\nversion: \"2.2.0\"\nmioclip version: \"0.8.0\"\nicon: \"iconify:lucide:wand-sparkles\"\nauthor:\n  name: duanfu456\n  url: https://github.com/duanfu456\nsettingsUI: true\nprovides:\n  - ai.ask\nentitlements:\n  - network\nmodule: main.js\ndescription:\n  en: Custom AI agents with submenu categories and top-level bar promotion, supporting multiple AI providers and protocols (OpenAI Chat Completions & Responses API, Anthropic Claude Messages, Google Gemini, DeepSeek, MiniMax, SiliconFlow, Ollama) with per-agent provider & model binding, encrypted local keys, and streaming output.\n  zh-CN: 可自定义多个 AI 智能体，支持子菜单分类与将常用项/分类提到一级菜单；支持配置多个 AI 服务商与协议（OpenAI Chat / Responses 双协议、Anthropic Claude、Google Gemini 原生、DeepSeek、MiniMax、硅基流动、本地 Ollama），每个智能体可独立绑定 AI 服务商、模型与输出方式，密钥本机加密存储，支持实时流式输出。"
+    configYaml: "name:\n  en: AI Rewrite & Agents\n  zh-CN: AI 改写与智能体\nidentifier: com.mioclip.extension.ai-rewrite\nversion: \"2.2.1\"\nmioclip version: \"0.8.0\"\nicon: \"iconify:lucide:wand-sparkles\"\nauthor:\n  name: duanfu456\n  url: https://github.com/duanfu456\nsettingsUI: true\nprovides:\n  - ai.ask\nentitlements:\n  - network\nmodule: main.js\ndescription:\n  en: Custom AI agents with submenu categories and top-level bar promotion, supporting multiple AI providers and protocols (OpenAI Chat Completions & Responses API, Anthropic Claude Messages, Google Gemini, DeepSeek, MiniMax, SiliconFlow, Ollama) with per-agent provider & model binding, encrypted local keys, and streaming output.\n  zh-CN: 可自定义多个 AI 智能体，支持子菜单分类与将常用项/分类提到一级菜单；支持配置多个 AI 服务商与协议（OpenAI Chat / Responses 双协议、Anthropic Claude、Google Gemini 原生、DeepSeek、MiniMax、硅基流动、本地 Ollama），每个智能体可独立绑定 AI 服务商、模型与输出方式，密钥本机加密存储，支持实时流式输出。"
   },
   {
     id: "com.mioclip.extension.amap-search",
@@ -458,6 +461,22 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     optionsCount: 8,
     type: "url",
     configYaml: "name:\n  en: Case Converter\n  zh-CN: 大小写转换\ndescription:\n  en: Convert text between UPPER, lower, Title, Sentence, camelCase, snake_case, kebab-case. Enable the styles you want on the bar.\n  zh-CN: 全能大小写命名风格转换（大写/小写/句首/词首/小驼峰/下划线/连字符），可在设置中自由开关要显示的按钮。\nversion: \"1.1.0\"\nmioclip version: \"0.2.0\"\nidentifier: com.mioclip.extension.case-converter\nicon: 'text:Aa'\noptions:\n  - identifier: collapse_menu\n    label:\n      en: Collapse into Submenu\n      zh-CN: 折叠为子菜单\n    type: boolean\n    default value: true\n  - identifier: uppercase\n    label: \"UPPER (全大写)\"\n    type: boolean\n    default value: true\n  - identifier: lowercase\n    label: \"lower (全小写)\"\n    type: boolean\n    default value: true\n  - identifier: camelcase\n    label: \"camelCase (小驼峰)\"\n    type: boolean\n    default value: true\n  - identifier: titlecase\n    label: \"Title Case (词首大写)\"\n    type: boolean\n    default value: false\n  - identifier: sentencecase\n    label: \"Sentence case (句首大写)\"\n    type: boolean\n    default value: false\n  - identifier: snakecase\n    label: \"snake_case (下划线)\"\n    type: boolean\n    default value: false\n  - identifier: kebabcase\n    label: \"kebab-case (连字符)\"\n    type: boolean\n    default value: false\nsubmenu option: collapse_menu\nsubmenu:\n  - title: 大写 (UPPER)\n    identifier: uppercase\n    javascript: return mioclip.input.text.toUpperCase();\n    requirements: [text, option-uppercase=1]\n    after: paste-result\n\n  - title: 小写 (lower)\n    identifier: lowercase\n    javascript: return mioclip.input.text.toLowerCase();\n    requirements: [text, option-lowercase=1]\n    after: paste-result\n\n  - title: 驼峰 (camelCase)\n    identifier: camelcase\n    javascript: |\n      const words = mioclip.input.text.split(/[^a-zA-Z0-9]+/).filter(Boolean);\n      if (words.length === 0) return mioclip.input.text;\n      const first = words[0].toLowerCase();\n      const rest = words.slice(1).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('');\n      return first + rest;\n    requirements: [text, option-camelcase=1]\n    after: paste-result\n\n  - title: 词首大写 (Title)\n    identifier: titlecase\n    javascript: return mioclip.input.text.replace(/\\w\\S*/g, (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());\n    requirements: [text, option-titlecase=1]\n    after: paste-result\n\n  - title: 句首大写 (Sentence)\n    identifier: sentencecase\n    javascript: |\n      return mioclip.input.text\n        .toLowerCase()\n        .replace(/(^\\s*[a-z])|([.!?]\\s+[a-z])/g, (m) => m.toUpperCase());\n    requirements: [text, option-sentencecase=1]\n    after: paste-result\n\n  - title: 下划线 (snake_case)\n    identifier: snakecase\n    javascript: |\n      return mioclip.input.text\n        .replace(/([a-z0-9])([A-Z])/g, '$1_$2')\n        .replace(/[^a-zA-Z0-9]+/g, '_')\n        .replace(/^_+|_+$/g, '')\n        .toLowerCase();\n    requirements: [text, option-snakecase=1]\n    after: paste-result\n\n  - title: 连字符 (kebab-case)\n    identifier: kebabcase\n    javascript: |\n      return mioclip.input.text\n        .replace(/([a-z0-9])([A-Z])/g, '$1-$2')\n        .replace(/[^a-zA-Z0-9]+/g, '-')\n        .replace(/^-+|-+$/g, '')\n        .toLowerCase();\n    requirements: [text, option-kebabcase=1]\n    after: paste-result"
+  },
+  {
+    id: "com.mioclip.extension.cert-decoder",
+    version: "1.0.0",
+    minAppVersion: "0.7.0",
+    name: "Certificate Decoder",
+    nameZh: "证书解码器",
+    nameEn: "Certificate Decoder",
+    category: "developer",
+    icon: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/></svg>",
+    description: "Offline X.509 SSL/TLS certificate decoder for PEM bundles, raw Base64 DER, and local .pem / .crt / .cer / .der files, showing Subject, Issuer, validity and remaining days, SANs, public key algorithm/bits, key usage, and SHA-256 / SHA-1 fingerprints.",
+    descriptionZh: "纯离线解析 X.509 SSL/TLS 证书（PEM 证书链、裸 Base64 DER 及本地 .pem / .crt / .cer / .der 文件）：查看颁发者、主体、有效期与剩余天数、SAN 域名/IP、公钥算法与位数、扩展用途及 SHA-256 / SHA-1 指纹。",
+    hasOptions: false,
+    hasCommands: true,
+    type: "js",
+    configYaml: "name:\n  zh-CN: 证书解码器\n  en: Certificate Decoder\nidentifier: com.mioclip.extension.cert-decoder\nversion: \"1.0.0\"\nmioclip version: \"0.7.0\"\nicon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/></svg>'\npositionMode: cursor\ncommands:\n  - id: open\n    title:\n      zh-CN: 证书解码器\n      en: Certificate Decoder\n    mode: panel\n    icon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/></svg>'\nmodule: main.js\ndescription:\n  zh-CN: 纯离线解析 X.509 SSL/TLS 证书（PEM 证书链、裸 Base64 DER 及本地 .pem / .crt / .cer / .der 文件）：查看颁发者、主体、有效期与剩余天数、SAN 域名/IP、公钥算法与位数、扩展用途及 SHA-256 / SHA-1 指纹。\n  en: Offline X.509 SSL/TLS certificate decoder for PEM bundles, raw Base64 DER, and local .pem / .crt / .cer / .der files, showing Subject, Issuer, validity and remaining days, SANs, public key algorithm/bits, key usage, and SHA-256 / SHA-1 fingerprints."
   },
   {
     id: "com.mioclip.extension.chatgpt",
@@ -955,6 +974,22 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     configYaml: "name:\n  en: HTML Encode\n  zh-CN: HTML 实体转义\ndescription:\n  en: Encode or decode HTML special character entities.\n  zh-CN: HTML 特殊实体符号转义与反转义。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.html-encode\nicon: 'text:<>'\nactions:\n  - title: HTML 转义\n    identifier: encode\n    javascript: |\n      return mioclip.input.text\n        .replace(/&/g, '&amp;')\n        .replace(/</g, '&lt;')\n        .replace(/>/g, '&gt;')\n        .replace(/\"/g, '&quot;')\n        .replace(/'/g, '&#039;');\n    requirements: [text]\n    after: paste-result\n\n  - title: HTML 反转义\n    identifier: decode\n    javascript: |\n      return mioclip.input.text\n        .replace(/&amp;/g, '&')\n        .replace(/&lt;/g, '<')\n        .replace(/&gt;/g, '>')\n        .replace(/&quot;/g, '\"')\n        .replace(/&#039;/g, \"'\")\n        .replace(/&#39;/g, \"'\");\n    requirements: [text]\n    after: paste-result"
   },
   {
+    id: "com.mioclip.extension.image-toolkit",
+    version: "1.0.0",
+    minAppVersion: "0.8.0",
+    name: "Image Toolkit",
+    nameZh: "图片工具箱",
+    nameEn: "Image Toolkit",
+    category: "text_tools",
+    icon: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/></svg>",
+    description: "Offline local image toolkit for compression, format conversion (PNG / JPEG / WebP / GIF), resize/rotate/grayscale, Image to Base64, and Base64 to Image with drag-and-drop, clipboard paste, selection actions, and automatic cache pruning.",
+    descriptionZh: "纯本地图片压缩、格式转换（PNG / JPEG / WebP / GIF）、缩放/旋转/灰度、图片转 Base64 与 Base64 解码为图片：支持拖拽、Ctrl+V 粘贴剪贴板图片、划词路径/Data URI 一键打开与缓存自动清理。",
+    hasOptions: false,
+    hasCommands: true,
+    type: "js",
+    configYaml: "name:\n  zh-CN: 图片工具箱\n  en: Image Toolkit\nidentifier: com.mioclip.extension.image-toolkit\nversion: \"1.0.0\"\nmioclip version: \"0.8.0\"\nicon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/></svg>'\npositionMode: cursor\ncommands:\n  - id: open\n    title:\n      zh-CN: 图片工具箱\n      en: Image Toolkit\n    mode: panel\n    icon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/></svg>'\nmodule: main.js\ndescription:\n  zh-CN: 纯本地图片压缩、格式转换（PNG / JPEG / WebP / GIF）、缩放/旋转/灰度、图片转 Base64 与 Base64 解码为图片：支持拖拽、Ctrl+V 粘贴剪贴板图片、划词路径/Data URI 一键打开与缓存自动清理。\n  en: Offline local image toolkit for compression, format conversion (PNG / JPEG / WebP / GIF), resize/rotate/grayscale, Image to Base64, and Base64 to Image with drag-and-drop, clipboard paste, selection actions, and automatic cache pruning."
+  },
+  {
     id: "com.mioclip.extension.imdb",
     version: "1.0.2",
     minAppVersion: "0.3.0",
@@ -1258,7 +1293,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.multi-translate",
-    version: "1.1.0",
+    version: "1.1.1",
     minAppVersion: "0.7.0",
     name: "Multi-Engine Translate",
     nameZh: "多引擎划词翻译",
@@ -1269,7 +1304,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     descriptionZh: "支持微软翻译、Google 翻译、Bilibili 翻译（Index-Translate）、DeepL、DeepLX 与有道词典的多引擎划词翻译卡片；支持自由开关、调整显示顺序与统一自定义参数设置界面。",
     hasOptions: false,
     type: "js",
-    configYaml: "name:\n  en: Multi-Engine Translate\n  zh-CN: 多引擎划词翻译\nidentifier: com.mioclip.extension.multi-translate\nversion: \"1.1.0\"\nmioclip version: \"0.7.0\"\nicon: \"iconify:solar:translate-bold\"\nsettingsUI: true\nentitlements:\n  - network\nprovides:\n  - translate.text\nmodule: main.js\ndescription:\n  en: Multi-engine translation card supporting Microsoft, Google, Bilibili (Index-Translate), DeepL, DeepLX, and Youdao Dictionary with custom engine toggles, display ordering, and a unified custom settings UI.\n  zh-CN: 支持微软翻译、Google 翻译、Bilibili 翻译（Index-Translate）、DeepL、DeepLX 与有道词典的多引擎划词翻译卡片；支持自由开关、调整显示顺序与统一自定义参数设置界面。"
+    configYaml: "name:\n  en: Multi-Engine Translate\n  zh-CN: 多引擎划词翻译\nidentifier: com.mioclip.extension.multi-translate\nversion: \"1.1.1\"\nmioclip version: \"0.7.0\"\nicon: \"iconify:solar:translate-bold\"\nsettingsUI: true\nentitlements:\n  - network\nprovides:\n  - translate.text\nmodule: main.js\ndescription:\n  en: Multi-engine translation card supporting Microsoft, Google, Bilibili (Index-Translate), DeepL, DeepLX, and Youdao Dictionary with custom engine toggles, display ordering, and a unified custom settings UI.\n  zh-CN: 支持微软翻译、Google 翻译、Bilibili 翻译（Index-Translate）、DeepL、DeepLX 与有道词典的多引擎划词翻译卡片；支持自由开关、调整显示顺序与统一自定义参数设置界面。"
   },
   {
     id: "com.mioclip.extension.npm-search",
@@ -1729,7 +1764,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
   },
   {
     id: "com.mioclip.extension.screen-ocr",
-    version: "2.0.1",
+    version: "2.0.2",
     minAppVersion: "0.7.0",
     name: "Screen OCR",
     nameZh: "截图 OCR",
@@ -1741,7 +1776,7 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: false,
     hasCommands: true,
     type: "js",
-    configYaml: "name:\n  zh-CN: 截图 OCR\n  en: Screen OCR\nidentifier: com.mioclip.extension.screen-ocr\nversion: \"2.0.1\"\nmioclip version: \"0.7.0\"\nicon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M7 8.5h6\"/><path d=\"M10 8.5v7.5\"/><path d=\"M14.5 10.5h3\"/><path d=\"M14.5 14.5h3\"/></svg>'\npositionMode: cursor\nsettingsUI: true\nprovides:\n  - ocr.image\nevents:\n  - extension.installed\ncommands:\n  - id: ocr\n    title:\n      zh-CN: 截图识别文字\n      en: Screenshot OCR\n    mode: panel\n    icon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M7 8.5h6\"/><path d=\"M10 8.5v7.5\"/><path d=\"M14.5 10.5h3\"/><path d=\"M14.5 14.5h3\"/></svg>'\n  - id: translate\n    title:\n      zh-CN: 截图翻译\n      en: Screenshot Translate\n    mode: silent\n    icon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M7.5 9.5h9\"/><path d=\"M12 7v2.5\"/><path d=\"M14.8 9.5c-.7 3.1-2.8 5.4-6.3 6.8\"/><path d=\"M9.5 11.8c1.5 1.9 3.7 3.4 6.5 4.4\"/></svg>'\nmodule: main.js\ndescription:\n  zh-CN: \"跨平台多引擎截图文字识别与翻译：Windows/Linux 默认使用自研离线 mioclip-ocr-cli（PP-OCRv6 / PP-OCRv5，默认 50 语通用 PP-OCRv6 Small，支持 CLI 与模型独立按需更新及截图缓存自动清理），macOS 13+ 默认调用系统原生 Apple Vision，同时支持百度 OCR、腾讯云 OCR、视觉大模型 API、本地 HTTP OCR（Umi-OCR）及系统 OCR 兜底。\"\n  en: \"Cross-platform multi-engine screenshot OCR & translate: Windows/Linux default to offline mioclip-ocr-cli (PP-OCRv6 / PP-OCRv5, default 50-language PP-OCRv6 Small with independent CLI/model updates and auto screenshot cache pruning), macOS 13+ defaults to native Apple Vision, plus Baidu OCR, Tencent Cloud OCR, Visual LLM API, local HTTP OCR (Umi-OCR), and OS OCR fallback.\""
+    configYaml: "name:\n  zh-CN: 截图 OCR\n  en: Screen OCR\nidentifier: com.mioclip.extension.screen-ocr\nversion: \"2.0.2\"\nmioclip version: \"0.7.0\"\nicon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M7 8.5h6\"/><path d=\"M10 8.5v7.5\"/><path d=\"M14.5 10.5h3\"/><path d=\"M14.5 14.5h3\"/></svg>'\npositionMode: cursor\nsettingsUI: true\nprovides:\n  - ocr.image\nevents:\n  - extension.installed\ncommands:\n  - id: ocr\n    title:\n      zh-CN: 截图识别文字\n      en: Screenshot OCR\n    mode: panel\n    icon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M7 8.5h6\"/><path d=\"M10 8.5v7.5\"/><path d=\"M14.5 10.5h3\"/><path d=\"M14.5 14.5h3\"/></svg>'\n  - id: translate\n    title:\n      zh-CN: 截图翻译\n      en: Screenshot Translate\n    mode: silent\n    icon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M7.5 9.5h9\"/><path d=\"M12 7v2.5\"/><path d=\"M14.8 9.5c-.7 3.1-2.8 5.4-6.3 6.8\"/><path d=\"M9.5 11.8c1.5 1.9 3.7 3.4 6.5 4.4\"/></svg>'\nmodule: main.js\ndescription:\n  zh-CN: \"跨平台多引擎截图文字识别与翻译：Windows/Linux 默认使用自研离线 mioclip-ocr-cli（PP-OCRv6 / PP-OCRv5，默认 50 语通用 PP-OCRv6 Small，支持 CLI 与模型独立按需更新及截图缓存自动清理），macOS 13+ 默认调用系统原生 Apple Vision，同时支持百度 OCR、腾讯云 OCR、视觉大模型 API、本地 HTTP OCR（Umi-OCR）及系统 OCR 兜底。\"\n  en: \"Cross-platform multi-engine screenshot OCR & translate: Windows/Linux default to offline mioclip-ocr-cli (PP-OCRv6 / PP-OCRv5, default 50-language PP-OCRv6 Small with independent CLI/model updates and auto screenshot cache pruning), macOS 13+ defaults to native Apple Vision, plus Baidu OCR, Tencent Cloud OCR, Visual LLM API, local HTTP OCR (Umi-OCR), and OS OCR fallback.\""
   },
   {
     id: "com.mioclip.extension.iconify-search",
@@ -1975,6 +2010,23 @@ export const EXTENSIONS_DATA: ExtensionItem[] = [
     hasOptions: false,
     type: "url",
     configYaml: "name:\n  en: Taobao Search\n  zh-CN: 淘宝搜索\ndescription:\n  en: Search items and deals on Taobao.\n  zh-CN: 在淘宝网搜索选中的商品宝贝与优惠。\nversion: \"1.0.1\"\nidentifier: com.mioclip.extension.taobao-search\nicon: 'text:淘宝'\nactions:\n  - title: 淘宝\n    url: https://s.taobao.com/search?q=***\n    requirements: [text]"
+  },
+  {
+    id: "com.mioclip.extension.text-diff",
+    version: "1.0.0",
+    minAppVersion: "0.9.0",
+    name: "Text Diff",
+    nameZh: "文本对比",
+    nameEn: "Text Diff",
+    category: "developer",
+    icon: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"18\" cy=\"18\" r=\"3\"/><circle cx=\"6\" cy=\"6\" r=\"3\"/><path d=\"M13 6h3a2 2 0 0 1 2 2v7\"/><path d=\"M11 18H8a2 2 0 0 1-2-2V9\"/></svg>",
+    description: "Compare two texts or files using the native Inline / Split / Result Diff view, with one-click \"Diff with Clipboard\" on selection, a standalone workbench, file drop/load, swap, ignore whitespace, and ignore case.",
+    descriptionZh: "对比两段文本或文件差异（复用原生 Inline / Split / Result Diff 视图）：支持划词一键「与剪贴板对比」、独立对比工作台、拖拽或加载文件、互换、忽略首尾空白与忽略大小写。",
+    hasOptions: true,
+    hasCommands: true,
+    optionsCount: 3,
+    type: "js",
+    configYaml: "name:\n  zh-CN: 文本对比\n  en: Text Diff\nidentifier: com.mioclip.extension.text-diff\nversion: \"1.0.0\"\nmioclip version: \"0.9.0\"\nicon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"18\" cy=\"18\" r=\"3\"/><circle cx=\"6\" cy=\"6\" r=\"3\"/><path d=\"M13 6h3a2 2 0 0 1 2 2v7\"/><path d=\"M11 18H8a2 2 0 0 1-2-2V9\"/></svg>'\npositionMode: cursor\ncommands:\n  - id: open\n    title:\n      zh-CN: 文本对比\n      en: Text Diff\n    mode: panel\n    icon: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"18\" cy=\"18\" r=\"3\"/><circle cx=\"6\" cy=\"6\" r=\"3\"/><path d=\"M13 6h3a2 2 0 0 1 2 2v7\"/><path d=\"M11 18H8a2 2 0 0 1-2-2V9\"/></svg>'\noptions:\n  - identifier: showSelectionAction\n    label:\n      zh-CN: 在划词动作条中显示「与剪贴板对比」\n      en: Show \"Diff with Clipboard\" on selection bar\n    type: boolean\n    default value: true\n  - identifier: ignoreTrim\n    label:\n      zh-CN: 默认忽略行首尾空白\n      en: Ignore leading/trailing line whitespace by default\n    type: boolean\n    default value: false\n  - identifier: ignoreCase\n    label:\n      zh-CN: 默认忽略大小写\n      en: Ignore case by default\n    type: boolean\n    default value: false\nmodule: main.js\ndescription:\n  zh-CN: 对比两段文本或文件差异（复用原生 Inline / Split / Result Diff 视图）：支持划词一键「与剪贴板对比」、独立对比工作台、拖拽或加载文件、互换、忽略首尾空白与忽略大小写。\n  en: Compare two texts or files using the native Inline / Split / Result Diff view, with one-click \"Diff with Clipboard\" on selection, a standalone workbench, file drop/load, swap, ignore whitespace, and ignore case."
   },
   {
     id: "com.mioclip.extension.text-statistics",

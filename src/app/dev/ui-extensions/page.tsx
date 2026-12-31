@@ -96,10 +96,10 @@ export default function DevUiExtensionsPage() {
           </div>
         </section>
 
-        {/* 3. 20 Primitives */}
+        {/* 3. 21 Primitives */}
         <section className="space-y-4">
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">
-            3. All 20 Native Primitives (<code>mioclip.ui.*</code>)
+            3. All 21 Native Primitives (<code>mioclip.ui.*</code>)
           </h2>
           <p className="text-xs sm:text-sm">
             Every node supports <code>id</code>, 3-state <code>hidden</code> (<code>false</code> / <code>true</code> / <code>&quot;collapse&quot;</code> / <code>&quot;keepSpace&quot;</code>), <code>rect</code> (inside <code>canvas</code>), and <code>style</code> (named ref or inline <code>NodeStyle</code> with <code>hoverBg</code>, <code>bg</code>, <code>color</code>, <code>padding</code>, <code>radius</code>, <code>flex</code>, etc.).
@@ -117,11 +117,12 @@ export default function DevUiExtensionsPage() {
               </ul>
             </div>
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
-              <div className="font-bold text-[var(--foreground)]">Display (8)</div>
+              <div className="font-bold text-[var(--foreground)]">Display (9)</div>
               <ul className="space-y-1 font-mono text-[var(--accent)]">
                 <li>listItem <span className="text-[var(--secondary)] font-sans">(searchText, trailing)</span></li>
                 <li>text <span className="text-[var(--secondary)] font-sans">(tone, size, weight, mono)</span></li>
                 <li>markdown <span className="text-[var(--secondary)] font-sans">(selectable, links)</span></li>
+                <li>diff <span className="text-[var(--secondary)] font-sans">(v0.9 Inline/Split/Result, streaming)</span></li>
                 <li>icon <span className="text-[var(--secondary)] font-sans">(iconify:, appicon:, svg)</span></li>
                 <li>image <span className="text-[var(--secondary)] font-sans">(svg, data URI, local, https)</span></li>
                 <li>progress <span className="text-[var(--secondary)] font-sans">(0..1 or null)</span></li>
@@ -137,7 +138,7 @@ export default function DevUiExtensionsPage() {
                 <li>select <span className="text-[var(--secondary)] font-sans">(options ≤256, ghost, v0.7 searchable/clearable/groups + ui.combobox)</span></li>
                 <li>toggle <span className="text-[var(--secondary)] font-sans">(switch / pill)</span></li>
                 <li>slider <span className="text-[var(--secondary)] font-sans">(v0.8 min/max/step/unit/showValue)</span></li>
-                <li>input <span className="text-[var(--secondary)] font-sans">(multiline, password, debounce)</span></li>
+                <li>input <span className="text-[var(--secondary)] font-sans">(v0.9 auto-grow maxHeight, Enter submit, password, debounce)</span></li>
               </ul>
             </div>
           </div>
@@ -336,10 +337,10 @@ exports.commands = {
         </div>
       </section>
 
-      {/* 3. 20 Primitives */}
+      {/* 3. 21 Primitives */}
       <section className="space-y-4">
         <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">
-          3. 全部 20 个原生原语（<code>mioclip.ui.*</code>）
+          3. 全部 21 个原生原语（<code>mioclip.ui.*</code>）
         </h2>
         <p className="text-xs sm:text-sm">
           所有节点统一支持 <code>id</code>、三态 <code>hidden</code>（<code>false</code> / <code>true</code> / <code>&quot;collapse&quot;</code> / <code>&quot;keepSpace&quot;</code>）、<code>rect</code>（<code>canvas</code> 内绝对定位）与 <code>style</code>（命名样式或内联 <code>NodeStyle</code>，含 <code>hoverBg</code>、<code>bg</code>、<code>color</code>、<code>padding</code>、<code>radius</code>、<code>flex</code> 等）。
@@ -357,11 +358,12 @@ exports.commands = {
             </ul>
           </div>
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
-            <div className="font-bold text-[var(--foreground)]">展示元素 (8)</div>
+            <div className="font-bold text-[var(--foreground)]">展示元素 (9)</div>
             <ul className="space-y-1 font-mono text-[var(--accent)]">
               <li>listItem <span className="text-[var(--secondary)] font-sans">(searchText, trailing)</span></li>
               <li>text <span className="text-[var(--secondary)] font-sans">(tone, size, weight, mono)</span></li>
               <li>markdown <span className="text-[var(--secondary)] font-sans">(可选中、可点链接)</span></li>
+              <li>diff <span className="text-[var(--secondary)] font-sans">(v0.9 行内/分栏/结果、流式更新)</span></li>
               <li>icon <span className="text-[var(--secondary)] font-sans">(iconify:, appicon:, svg)</span></li>
               <li>image <span className="text-[var(--secondary)] font-sans">(svg, data URI, 本地, https)</span></li>
               <li>progress <span className="text-[var(--secondary)] font-sans">(0..1 或 null 不定态)</span></li>
@@ -377,7 +379,7 @@ exports.commands = {
               <li>select <span className="text-[var(--secondary)] font-sans">(≤256 项、ghost、v0.7 searchable/clearable/分组 + ui.combobox)</span></li>
               <li>toggle <span className="text-[var(--secondary)] font-sans">(switch / pill)</span></li>
               <li>slider <span className="text-[var(--secondary)] font-sans">(v0.8 滑块 min/max/step/unit)</span></li>
-              <li>input <span className="text-[var(--secondary)] font-sans">(多行、密码、debounce)</span></li>
+              <li>input <span className="text-[var(--secondary)] font-sans">(v0.9 自适应 maxHeight、Enter 提交、密码、debounce)</span></li>
             </ul>
           </div>
         </div>

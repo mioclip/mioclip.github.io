@@ -38,7 +38,7 @@ export const en = {
     demoUppercase: "Upper",
     demoWordCount: "Words",
     ecosystemTitle: "Rich & Powerful Extension Ecosystem",
-    ecosystemSubtitle: "Install 139+ meticulously crafted extensions with a single click — covering search, translation, development, and daily productivity.",
+    ecosystemSubtitle: "Install 142+ meticulously crafted extensions with a single click — covering search, translation, development, and daily productivity.",
     viewAllExtensions: "View All Extensions →",
     ctaTitle: "Supercharge your Windows workflow with MioClip today",
     ctaSubtitle: "Compatible with Windows 10 & 11 (x64 / ARM64). Single-file portable edition available. 100% Free & Open Source.",
@@ -46,7 +46,7 @@ export const en = {
   download: {
     title: "Download MioClip",
     subtitle: "Supports Windows 10 (1809+) / 11 (64-bit) and macOS 13.0+ (Apple Silicon), with installer, portable zip, and DMG packages.",
-    latestRelease: "Latest Release: v0.8.0",
+    latestRelease: "Latest Release: v0.9.0",
     releaseDate: "Release Date: 2026-12",
     installerTitle: "Windows Standard Setup (.exe)",
     installerDesc: "Recommended for most users. Automatically configures Start Menu shortcuts, system tray auto-launch, and global protocol handlers.",
