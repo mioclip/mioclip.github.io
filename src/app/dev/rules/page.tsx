@@ -82,8 +82,6 @@ export default function DevRulesPage() {
     "https://raw.githubusercontent.com/mioclip/mioclip-rules/main/schema/mioclip.rules.v1.schema.json";
   const officialRulesUrl =
     "https://raw.githubusercontent.com/mioclip/mioclip-rules/main/rules/official.json";
-  const rulesSkillUrl =
-    "https://raw.githubusercontent.com/mioclip/mioclip-rules/main/skills/mioclip-rules-developer/SKILL.md";
   const rulesSkillCmd = "npx skills add mioclip/mioclip-rules";
   const deepLinkExample =
     "mioclip://subscribe-rules?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmioclip%2Fmioclip-rules%2Fmain%2Frules%2Fofficial.json";
@@ -134,16 +132,16 @@ export default function DevRulesPage() {
                 <span>Dedicated AI Skill for Rules Authoring</span>
               </div>
               <div className="text-sm font-bold text-[var(--foreground)]">
-                <code>skills/mioclip-rules-developer/SKILL.md</code> — Let AI build &amp; validate <code>mioclip.rules/v1</code> manifests
+                <code>skills/mioclip-rules-developer/</code> (<code>SKILL.md</code> + <code>references/</code>) — Let AI build &amp; validate <code>mioclip.rules/v1</code> manifests
               </div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <button
-                onClick={() => copyText("skill_url", rulesSkillUrl)}
+                onClick={() => copyText("skill_cmd", rulesSkillCmd)}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-xs font-semibold text-[var(--action-text)]"
               >
-                {copiedKey === "skill_url" ? <Check size={12} /> : <Copy size={12} />}
-                <span>{copiedKey === "skill_url" ? "Copied URL" : "Copy SKILL.md URL"}</span>
+                {copiedKey === "skill_cmd" ? <Check size={12} /> : <Copy size={12} />}
+                <span>{copiedKey === "skill_cmd" ? "Copied Command" : "Copy Install Command"}</span>
               </button>
               <Link
                 href={getLocalizedHref("/dev/ai-skill")}
@@ -154,18 +152,9 @@ export default function DevRulesPage() {
               </Link>
             </div>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] text-xs">
-            <div className="flex items-center gap-2 font-mono text-[var(--foreground)]">
-              <Terminal size={13} className="text-[var(--accent)] shrink-0" />
-              <span className="select-all">{rulesSkillCmd}</span>
-            </div>
-            <button
-              onClick={() => copyText("skill_cmd", rulesSkillCmd)}
-              className="inline-flex items-center gap-1 text-xs text-[var(--secondary)] hover:text-[var(--foreground)]"
-            >
-              {copiedKey === "skill_cmd" ? <Check size={12} /> : <Copy size={12} />}
-              <span>{copiedKey === "skill_cmd" ? "Copied CLI" : "Copy CLI"}</span>
-            </button>
+          <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] text-xs font-mono text-[var(--foreground)]">
+            <Terminal size={13} className="text-[var(--accent)] shrink-0" />
+            <span className="select-all break-all">{rulesSkillCmd}</span>
           </div>
         </div>
 
@@ -418,16 +407,16 @@ export default function DevRulesPage() {
               <span>官方规则库专属 AI Skill</span>
             </div>
             <div className="text-sm font-bold text-[var(--foreground)]">
-              <code>skills/mioclip-rules-developer/SKILL.md</code> —— 让 AI 助手直接编写、排查与校验 <code>mioclip.rules/v1</code> 规则集
+              <code>skills/mioclip-rules-developer/</code>（<code>SKILL.md</code> + <code>references/</code>）—— 让 AI 助手直接编写、排查与校验 <code>mioclip.rules/v1</code> 规则集
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <button
-              onClick={() => copyText("skill_url_zh", rulesSkillUrl)}
+              onClick={() => copyText("skill_cmd_zh", rulesSkillCmd)}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-xs font-semibold text-[var(--action-text)]"
             >
-              {copiedKey === "skill_url_zh" ? <Check size={12} /> : <Copy size={12} />}
-              <span>{copiedKey === "skill_url_zh" ? "已复制链接" : "复制 SKILL.md 链接"}</span>
+              {copiedKey === "skill_cmd_zh" ? <Check size={12} /> : <Copy size={12} />}
+              <span>{copiedKey === "skill_cmd_zh" ? "已复制命令" : "复制安装命令"}</span>
             </button>
             <Link
               href={getLocalizedHref("/dev/ai-skill")}
@@ -438,18 +427,9 @@ export default function DevRulesPage() {
             </Link>
           </div>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] text-xs">
-          <div className="flex items-center gap-2 font-mono text-[var(--foreground)]">
-            <Terminal size={13} className="text-[var(--accent)] shrink-0" />
-            <span className="select-all">{rulesSkillCmd}</span>
-          </div>
-          <button
-            onClick={() => copyText("skill_cmd_zh", rulesSkillCmd)}
-            className="inline-flex items-center gap-1 text-xs text-[var(--secondary)] hover:text-[var(--foreground)]"
-          >
-            {copiedKey === "skill_cmd_zh" ? <Check size={12} /> : <Copy size={12} />}
-            <span>{copiedKey === "skill_cmd_zh" ? "已复制命令" : "复制安装命令"}</span>
-          </button>
+        <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] text-xs font-mono text-[var(--foreground)]">
+          <Terminal size={13} className="text-[var(--accent)] shrink-0" />
+          <span className="select-all break-all">{rulesSkillCmd}</span>
         </div>
       </div>
 

@@ -148,7 +148,7 @@ export default function DevMigrationPage() {
             <span>Prev: Variables</span>
           </Link>
           <Link href={getLocalizedHref("/extensions")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
-            <span>Browse 139+ Extensions</span>
+            <span>Browse 142+ Extensions</span>
             <ArrowRight size={14} />
           </Link>
         </div>
@@ -295,7 +295,7 @@ export default function DevMigrationPage() {
           <span>上一页：占位符与环境变量</span>
         </Link>
         <Link href={getLocalizedHref("/extensions")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
-          <span>浏览 139+ 官方扩展生态</span>
+          <span>浏览 142+ 官方扩展生态</span>
           <ArrowRight size={14} />
         </Link>
       </div>

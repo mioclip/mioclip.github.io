@@ -10,8 +10,8 @@ export default function DevAiSkillPage() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [copiedPrompt, setCopiedPrompt] = useState<number | null>(null);
 
-  const rawSkillUrl = "https://raw.githubusercontent.com/mioclip/mioclip-extensions/main/skills/mioclip-extension-developer/SKILL.md";
-  const rawRulesSkillUrl = "https://raw.githubusercontent.com/mioclip/mioclip-rules/main/skills/mioclip-rules-developer/SKILL.md";
+  const extSkillDirUrl = "https://github.com/mioclip/mioclip-extensions/tree/main/skills/mioclip-extension-developer";
+  const rulesSkillDirUrl = "https://github.com/mioclip/mioclip-rules/tree/main/skills/mioclip-rules-developer";
   const extSkillCmd = "npx skills add mioclip/mioclip-extensions";
   const rulesSkillCmd = "npx skills add mioclip/mioclip-rules";
 
@@ -104,6 +104,12 @@ export default function DevAiSkillPage() {
       prompt: lang === "en"
         ? "Create a MioClip v0.8.0 extension (mioclip version: 0.8.0) with `window: { closeOnBlur: false, alwaysOnTop: true }`, `on: { fileDrop, paste }`, recursive `mioclip.fs.readDir`, single-pass multi-algo `mioclip.crypto.hashFile(['sha256', 'md5'], path)` (up to 8 GiB), `mioclip.image.scanCodes` / `process`, a `ui.slider` control, and `mioclip.context.theme`."
         : "帮我写一个 MioClip v0.8.0 扩展（mioclip version: 0.8.0）：设置 `window: { closeOnBlur: false, alwaysOnTop: true }`，支持 `on.fileDrop` 拖入文件/文件夹与 `on.paste` 粘贴，使用递归 `mioclip.fs.readDir`、单遍多算法流式 `mioclip.crypto.hashFile(['sha256', 'md5'], path)`（上限 8 GiB）、`mioclip.image.scanCodes` / `process`、`ui.slider` 滑块及 `mioclip.context.theme`。"
+    },
+    {
+      title: lang === "en" ? "Native Diff Preview & Auto-Grow Input (v0.9.0+)" : "原生 Diff 对比预览与自适应多行输入 (v0.9.0+)",
+      prompt: lang === "en"
+        ? "Create a MioClip v0.9.0 extension (mioclip version: 0.9.0) that compares clipboard text and selection with `mioclip.showDiff(orig, mod, { title })` (omit `mode` so it inherits the user's remembered Inline/Split view), shows a standalone `mioclip.toast('Processing…', 'loading')` pill while working, and provides an auto-growing multiline `input` (`style: { maxHeight: 94 }`, `on.submit` on Enter)."
+        : "帮我写一个 MioClip v0.9.0 扩展（mioclip version: 0.9.0）：用 `mioclip.showDiff(orig, mod, { title })` 对比剪贴板与选区（不传 `mode` 以沿用用户上次的行内/分栏偏好），耗时阶段调用 `mioclip.toast('处理中…', 'loading')` 展示原生加载胶囊，并提供按 `style.maxHeight` 自适应增高、回车提交的多行 `input`。"
     }
   ];
 
@@ -121,48 +127,36 @@ export default function DevAiSkillPage() {
           </p>
         </div>
 
-        {/* Skill URL Cards */}
+        {/* Skill Install Cards */}
         <div className="grid gap-4">
           <div className="p-5 rounded-2xl bg-gradient-to-br from-[var(--card-hover)] to-[var(--card)] border border-[var(--border)] space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="text-xs font-semibold text-[var(--accent)] uppercase">Extension Developer Skill</div>
-                <div className="text-base font-bold text-[var(--foreground)]">skills/mioclip-extension-developer/SKILL.md (Progressive Disclosure + references/)</div>
+                <div className="text-base font-bold text-[var(--foreground)]">skills/mioclip-extension-developer/ (SKILL.md + references/)</div>
               </div>
               <div className="flex items-center gap-2">
                 <a
-                  href="https://github.com/mioclip/mioclip-extensions/blob/main/skills/mioclip-extension-developer/SKILL.md"
+                  href={extSkillDirUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] hover:bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] hover:text-[var(--foreground)] transition-colors"
                 >
-                  <span>View on GitHub</span>
+                  <span>View Skill Folder</span>
                   <ExternalLink size={12} />
                 </a>
                 <button
-                  onClick={() => copyToClipboard(rawSkillUrl, "ext")}
+                  onClick={() => copyToClipboard(extSkillCmd, "ext-cmd")}
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-xs font-semibold text-[var(--action-text)] transition-colors"
                 >
-                  {copiedKey === "ext" ? <Check size={14} /> : <Copy size={14} />}
-                  <span>{copiedKey === "ext" ? "Copied URL!" : "Copy Skill URL"}</span>
+                  {copiedKey === "ext-cmd" ? <Check size={14} /> : <Copy size={14} />}
+                  <span>{copiedKey === "ext-cmd" ? "Copied Command!" : "Copy Install Command"}</span>
                 </button>
               </div>
             </div>
-            <div className="p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)] break-all select-all">
-              {rawSkillUrl}
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] text-xs">
-              <div className="flex items-center gap-2 font-mono text-[var(--foreground)]">
-                <Terminal size={13} className="text-[var(--accent)] shrink-0" />
-                <span className="select-all">{extSkillCmd}</span>
-              </div>
-              <button
-                onClick={() => copyToClipboard(extSkillCmd, "ext-cmd")}
-                className="inline-flex items-center gap-1 text-xs text-[var(--secondary)] hover:text-[var(--foreground)]"
-              >
-                {copiedKey === "ext-cmd" ? <Check size={12} /> : <Copy size={12} />}
-                <span>{copiedKey === "ext-cmd" ? "Copied CLI" : "Copy CLI"}</span>
-              </button>
+            <div className="flex items-center gap-2 p-3 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--foreground)]">
+              <Terminal size={14} className="text-[var(--accent)] shrink-0" />
+              <span className="select-all break-all">{extSkillCmd}</span>
             </div>
           </div>
 
@@ -170,42 +164,30 @@ export default function DevAiSkillPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="text-xs font-semibold text-[var(--accent)] uppercase">Rule Subscription Skill (mioclip.rules/v1)</div>
-                <div className="text-base font-bold text-[var(--foreground)]">skills/mioclip-rules-developer/SKILL.md (Progressive Disclosure + references/)</div>
+                <div className="text-base font-bold text-[var(--foreground)]">skills/mioclip-rules-developer/ (SKILL.md + references/)</div>
               </div>
               <div className="flex items-center gap-2">
                 <a
-                  href="https://github.com/mioclip/mioclip-rules/blob/main/skills/mioclip-rules-developer/SKILL.md"
+                  href={rulesSkillDirUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] hover:bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] hover:text-[var(--foreground)] transition-colors"
                 >
-                  <span>View on GitHub</span>
+                  <span>View Skill Folder</span>
                   <ExternalLink size={12} />
                 </a>
                 <button
-                  onClick={() => copyToClipboard(rawRulesSkillUrl, "rules")}
+                  onClick={() => copyToClipboard(rulesSkillCmd, "rules-cmd")}
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-xs font-semibold text-[var(--action-text)] transition-colors"
                 >
-                  {copiedKey === "rules" ? <Check size={14} /> : <Copy size={14} />}
-                  <span>{copiedKey === "rules" ? "Copied URL!" : "Copy Rules Skill URL"}</span>
+                  {copiedKey === "rules-cmd" ? <Check size={14} /> : <Copy size={14} />}
+                  <span>{copiedKey === "rules-cmd" ? "Copied Command!" : "Copy Install Command"}</span>
                 </button>
               </div>
             </div>
-            <div className="p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)] break-all select-all">
-              {rawRulesSkillUrl}
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] text-xs">
-              <div className="flex items-center gap-2 font-mono text-[var(--foreground)]">
-                <Terminal size={13} className="text-[var(--accent)] shrink-0" />
-                <span className="select-all">{rulesSkillCmd}</span>
-              </div>
-              <button
-                onClick={() => copyToClipboard(rulesSkillCmd, "rules-cmd")}
-                className="inline-flex items-center gap-1 text-xs text-[var(--secondary)] hover:text-[var(--foreground)]"
-              >
-                {copiedKey === "rules-cmd" ? <Check size={12} /> : <Copy size={12} />}
-                <span>{copiedKey === "rules-cmd" ? "Copied CLI" : "Copy CLI"}</span>
-              </button>
+            <div className="flex items-center gap-2 p-3 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--foreground)]">
+              <Terminal size={14} className="text-[var(--accent)] shrink-0" />
+              <span className="select-all break-all">{rulesSkillCmd}</span>
             </div>
             <div className="text-xs">
               <Link href={getLocalizedHref("/dev/rules")} className="text-[var(--accent)] font-semibold hover:underline">
@@ -226,30 +208,30 @@ export default function DevAiSkillPage() {
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <div className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[var(--action)]" />
-                <span>Cursor / Windsurf / Copilot</span>
+                <span>One-Command CLI Install (Recommended)</span>
               </div>
               <p className="text-xs text-[var(--secondary)]">
-                Add <code>SKILL.md</code> to your project root or paste its content into <code>.cursorrules</code>. You can also mention <code>@SKILL.md</code> directly in Composer chat.
+                Run <code>npx skills add mioclip/mioclip-extensions</code> (or <code>mioclip-rules</code>) to install the complete skill folder (<code>SKILL.md</code> + <code>references/</code>) into Cursor, Claude Code, Antigravity, Windsurf, Cline, Roo Code, and Copilot.
               </p>
             </div>
 
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <div className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-purple-400" />
-                <span>Claude / ChatGPT / Claude Code</span>
+                <span>Why Full-Folder Install Matters</span>
               </div>
               <p className="text-xs text-[var(--secondary)]">
-                Upload <code>SKILL.md</code> to Project Knowledge in Claude, add to Custom Instructions in ChatGPT, or pass via <code>claude --skill</code>.
+                Both skills use progressive disclosure: <code>SKILL.md</code> is only a lightweight index, while full UI Engine, JS API, manifest, and recipe docs live under <code>references/*.md</code>. Pasting <code>SKILL.md</code> alone drops those references.
               </p>
             </div>
 
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <div className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[var(--doc-highlight)]" />
-                <span>Antigravity / Cline / Roo Code</span>
+                <span>Web Chats (Claude / ChatGPT Web)</span>
               </div>
               <p className="text-xs text-[var(--secondary)]">
-                Place the skill in your local <code>.skills/</code> directory or prompt the assistant with the raw URL to automatically activate the MioClip developer persona.
+                If you use a browser-based chat without CLI access, download or upload the entire <code>skills/&lt;name&gt;/</code> directory (including all <code>references/*.md</code> files) into Project Knowledge.
               </p>
             </div>
 
@@ -317,52 +299,40 @@ export default function DevAiSkillPage() {
           <span>AI Skill 助手指南（扩展 / 规则库）</span>
         </h1>
         <p className="text-[var(--secondary)]">
-          官方同时提供<strong>扩展开发 Skill</strong>与<strong>规则库开发 Skill</strong>。将对应 <code>SKILL.md</code> 或通过 CLI 安装到 Cursor、Claude、ChatGPT、Antigravity、Cline 等工具后，即可一句话生成扩展或 <code>mioclip.rules/v1</code> 适配规则集！
+          官方同时提供<strong>扩展开发 Skill</strong>与<strong>规则库开发 Skill</strong>。两者均为<strong>渐进式披露</strong>结构（<code>SKILL.md</code> + <code>references/</code>），请使用下方 CLI 命令一键安装完整目录到 Cursor、Claude Code、Antigravity、Windsurf、Cline 等工具，避免只贴单个 <code>SKILL.md</code> 丢失详细参考规范！
         </p>
       </div>
 
-      {/* Skill URL Cards */}
+      {/* Skill Install Cards */}
       <div className="grid gap-4">
         <div className="p-5 rounded-2xl bg-gradient-to-br from-[var(--card-hover)] to-[var(--card)] border border-[var(--border)] space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="text-xs font-semibold text-[var(--accent)] uppercase">官方扩展开发 Skill</div>
-              <div className="text-base font-bold text-[var(--foreground)]">skills/mioclip-extension-developer/SKILL.md（渐进式披露 + references/）</div>
+              <div className="text-base font-bold text-[var(--foreground)]">skills/mioclip-extension-developer/（SKILL.md + references/）</div>
             </div>
             <div className="flex items-center gap-2">
               <a
-                href="https://github.com/mioclip/mioclip-extensions/blob/main/skills/mioclip-extension-developer/SKILL.md"
+                href={extSkillDirUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] hover:bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] hover:text-[var(--foreground)] transition-colors"
               >
-                <span>在 GitHub 查看</span>
+                <span>查看 Skill 目录</span>
                 <ExternalLink size={12} />
               </a>
               <button
-                onClick={() => copyToClipboard(rawSkillUrl, "ext")}
+                onClick={() => copyToClipboard(extSkillCmd, "ext-cmd-zh")}
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-xs font-semibold text-[var(--action-text)] transition-colors"
               >
-                {copiedKey === "ext" ? <Check size={14} /> : <Copy size={14} />}
-                <span>{copiedKey === "ext" ? "已复制链接！" : "复制扩展 Skill 链接"}</span>
+                {copiedKey === "ext-cmd-zh" ? <Check size={14} /> : <Copy size={14} />}
+                <span>{copiedKey === "ext-cmd-zh" ? "已复制命令！" : "复制安装命令"}</span>
               </button>
             </div>
           </div>
-          <div className="p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)] break-all select-all">
-            {rawSkillUrl}
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] text-xs">
-            <div className="flex items-center gap-2 font-mono text-[var(--foreground)]">
-              <Terminal size={13} className="text-[var(--accent)] shrink-0" />
-              <span className="select-all">{extSkillCmd}</span>
-            </div>
-            <button
-              onClick={() => copyToClipboard(extSkillCmd, "ext-cmd-zh")}
-              className="inline-flex items-center gap-1 text-xs text-[var(--secondary)] hover:text-[var(--foreground)]"
-            >
-              {copiedKey === "ext-cmd-zh" ? <Check size={12} /> : <Copy size={12} />}
-              <span>{copiedKey === "ext-cmd-zh" ? "已复制命令" : "复制安装命令"}</span>
-            </button>
+          <div className="flex items-center gap-2 p-3 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--foreground)]">
+            <Terminal size={14} className="text-[var(--accent)] shrink-0" />
+            <span className="select-all break-all">{extSkillCmd}</span>
           </div>
         </div>
 
@@ -370,42 +340,30 @@ export default function DevAiSkillPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="text-xs font-semibold text-[var(--accent)] uppercase">订阅规则集专属 Skill (`mioclip.rules/v1`)</div>
-              <div className="text-base font-bold text-[var(--foreground)]">skills/mioclip-rules-developer/SKILL.md（渐进式披露 + references/）</div>
+              <div className="text-base font-bold text-[var(--foreground)]">skills/mioclip-rules-developer/（SKILL.md + references/）</div>
             </div>
             <div className="flex items-center gap-2">
               <a
-                href="https://github.com/mioclip/mioclip-rules/blob/main/skills/mioclip-rules-developer/SKILL.md"
+                href={rulesSkillDirUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] hover:bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] hover:text-[var(--foreground)] transition-colors"
               >
-                <span>在 GitHub 查看</span>
+                <span>查看 Skill 目录</span>
                 <ExternalLink size={12} />
               </a>
               <button
-                onClick={() => copyToClipboard(rawRulesSkillUrl, "rules")}
+                onClick={() => copyToClipboard(rulesSkillCmd, "rules-cmd-zh")}
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-xs font-semibold text-[var(--action-text)] transition-colors"
               >
-                {copiedKey === "rules" ? <Check size={14} /> : <Copy size={14} />}
-                <span>{copiedKey === "rules" ? "已复制链接！" : "复制规则 Skill 链接"}</span>
+                {copiedKey === "rules-cmd-zh" ? <Check size={14} /> : <Copy size={14} />}
+                <span>{copiedKey === "rules-cmd-zh" ? "已复制命令！" : "复制安装命令"}</span>
               </button>
             </div>
           </div>
-          <div className="p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)] break-all select-all">
-            {rawRulesSkillUrl}
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] text-xs">
-            <div className="flex items-center gap-2 font-mono text-[var(--foreground)]">
-              <Terminal size={13} className="text-[var(--accent)] shrink-0" />
-              <span className="select-all">{rulesSkillCmd}</span>
-            </div>
-            <button
-              onClick={() => copyToClipboard(rulesSkillCmd, "rules-cmd-zh")}
-              className="inline-flex items-center gap-1 text-xs text-[var(--secondary)] hover:text-[var(--foreground)]"
-            >
-              {copiedKey === "rules-cmd-zh" ? <Check size={12} /> : <Copy size={12} />}
-              <span>{copiedKey === "rules-cmd-zh" ? "已复制命令" : "复制安装命令"}</span>
-            </button>
+          <div className="flex items-center gap-2 p-3 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--foreground)]">
+            <Terminal size={14} className="text-[var(--accent)] shrink-0" />
+            <span className="select-all break-all">{rulesSkillCmd}</span>
           </div>
           <div className="text-xs">
             <Link href={getLocalizedHref("/dev/rules")} className="text-[var(--accent)] font-semibold hover:underline">
@@ -426,30 +384,30 @@ export default function DevAiSkillPage() {
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <div className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[var(--action)]" />
-              <span>Cursor / Windsurf / Copilot</span>
+              <span>一键 CLI 安装（推荐）</span>
             </div>
             <p className="text-xs text-[var(--secondary)]">
-              将 <code>SKILL.md</code> 放入项目根目录，或在 <code>.cursorrules</code> 中引用该规范。在 Composer 对话中输入 <code>@SKILL.md</code> 即可激活扩展生成能力。
+              在终端执行 <code>npx skills add mioclip/mioclip-extensions</code>（或 <code>mioclip-rules</code>），自动安装完整目录（<code>SKILL.md</code> + <code>references/</code>）到 Cursor、Claude Code、Antigravity、Windsurf、Cline、Roo Code 与 Copilot。
             </p>
           </div>
 
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <div className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-purple-400" />
-              <span>Claude / ChatGPT / Claude Code</span>
+              <span>为什么要安装完整目录？</span>
             </div>
             <p className="text-xs text-[var(--secondary)]">
-              在 Claude Projects 中上传 <code>SKILL.md</code> 作为项目知识库，或在 ChatGPT 自定义指令中贴入，AI 即可精准遵循 MioClip API 规范。
+              两个 Skill 均采用渐进式披露：<code>SKILL.md</code> 只是轻量索引，真正的 UI 引擎、JS API、清单字段与示例模板都在 <code>references/*.md</code> 中按需读取。只复制单个 <code>SKILL.md</code> 会导致 AI 缺失参考规范。
             </p>
           </div>
 
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <div className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[var(--doc-highlight)]" />
-              <span>Antigravity / Cline / Roo Code</span>
+              <span>网页版 AI 对话（Claude / ChatGPT）</span>
             </div>
             <p className="text-xs text-[var(--secondary)]">
-              将文件放入 <code>.skills/</code> 目录，或向 Agent 发送上述 Raw URL，Agent 会自动学习并执行扩展创建与验证。
+              若在无终端环境的网页端使用，请点上方「查看 Skill 目录」下载或打包上传整个 <code>skills/&lt;name&gt;/</code> 目录（含全部 <code>references/*.md</code>）到项目知识库。
             </p>
           </div>
 
