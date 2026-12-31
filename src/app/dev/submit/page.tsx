@@ -20,36 +20,21 @@ shasum -a 256 HelloWorld.mioclipextz
 # Linux
 sha256sum HelloWorld.mioclipextz`;
 
-const WORKFLOW_EXAMPLE = `name: Bump MioClip Registry
+const WORKFLOW_EXAMPLE = `name: Publish to MioClip Store
 on:
   release:
     types: [published]
 
 jobs:
-  bump:
+  submit:
     runs-on: ubuntu-latest
     steps:
-      - name: Generate manifest YAML
-        env:
-          TAG: \${{ github.event.release.tag_name }}
-          REPO: \${{ github.repository }}
-          ASSET: HelloWorld.mioclipextz
-          ID: com.example.hello-world
-          CATEGORY: developer
-        run: |
-          URL="https://github.com/\${REPO}/releases/download/\${TAG}/\${ASSET}"
-          curl -fsSL "$URL" -o "$ASSET"
-          SHA=$(sha256sum "$ASSET" | awk '{print $1}')
-          VER="\${TAG#v}"
-          cat > manifest.yaml <<EOF
-          identifier: \${ID}
-          version: "\${VER}"
-          category: \${CATEGORY}
-          repo: https://github.com/\${REPO}
-          downloadUrl: \${URL}
-          sha256: "\${SHA}"
-          EOF
-          cat manifest.yaml`;
+      - uses: mioclip/mioclip-extensions/actions/submit-registry-pr@main
+        with:
+          identifier: com.example.hello-world
+          category: developer
+          asset: HelloWorld.mioclipextz
+          token: \${{ secrets.MIOCLIP_REGISTRY_TOKEN }}`;
 
 export default function DevSubmitPage() {
   const { lang, getLocalizedHref } = useI18n();
@@ -61,7 +46,7 @@ export default function DevSubmitPage() {
           <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">Developer Reference / Submit &amp; Publish</div>
           <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">Submit &amp; Publish Your Extension</h1>
           <p className="text-[var(--secondary)]">
-            Choose how you want to distribute your MioClip extension. For independent repositories, we recommend the <strong>winget-style manifest PR</strong> workflow — keep your code in your own repo and submit only a tiny verified manifest per release.
+            Choose how you want to distribute your MioClip extension. For independent repositories, we recommend the <strong>External Repository Manifest PR</strong> workflow — keep your code in your own repo and submit only a tiny verified manifest per release (or let our reusable GitHub Action open the PR automatically).
           </p>
         </div>
 
@@ -73,7 +58,7 @@ export default function DevSubmitPage() {
               <span>1. External Repo Manifest PR</span>
             </div>
             <div className="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[var(--doc-highlight-soft)] text-[var(--doc-highlight)]">
-              Recommended · winget-style
+              Recommended · Auto-PR Ready
             </div>
             <p className="text-xs leading-relaxed">
               Keep source code &amp; releases in your own GitHub repo. Open a 6-line PR in <code>mioclip-extensions/registry/</code> whenever you release a new version.
@@ -152,10 +137,10 @@ export default function DevSubmitPage() {
         {/* GitHub Actions snippet */}
         <div className="space-y-3">
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">
-            Optional: Generate the Manifest Automatically on Release
+            Recommended: Auto-Submit PR on Release (Official Action)
           </h2>
           <p className="text-xs sm:text-sm">
-            Drop a workflow like this in your extension repository to compute the SHA-256 and emit the ready-to-submit manifest whenever a release is published:
+            Create a repository secret named <code>MIOCLIP_REGISTRY_TOKEN</code> (a GitHub PAT with <code>public_repo</code> scope so the action can fork and open a PR on your behalf), then add this workflow. Every published Release will automatically compute SHA-256 and open or update your manifest PR:
           </p>
           <div className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] overflow-x-auto font-mono text-xs text-[var(--foreground)]">
             <pre>{WORKFLOW_EXAMPLE}</pre>
@@ -182,7 +167,7 @@ export default function DevSubmitPage() {
         <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">Developer Reference / Submit &amp; Publish</div>
         <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">发布与上架扩展</h1>
         <p className="text-[var(--secondary)]">
-          如果你在自己的仓库维护 MioClip 扩展，推荐采用类似 <strong>winget 的清单 PR 模式</strong>——无需把源码搬进官方仓库，每次发版只需提交一个十几行的清单 PR。CI 自动校验通过并合并后，扩展会自动同步到官网与客户端官方商店。
+          如果你在自己的仓库维护 MioClip 扩展，推荐采用<strong>外部仓库清单 PR 模式</strong>——无需把源码搬进官方仓库，每次发版只需提交一个十几行的清单 PR（也可直接接入官方复用 GitHub Action，发 Release 时自动提 PR）。CI 自动校验通过并合并后，扩展会自动同步到官网与客户端官方商店。
         </p>
       </div>
 
@@ -194,7 +179,7 @@ export default function DevSubmitPage() {
             <span>1. 外部仓库清单 PR</span>
           </div>
           <div className="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[var(--doc-highlight-soft)] text-[var(--doc-highlight)]">
-            推荐 · 仿 winget
+            推荐 · 支持自动提 PR
           </div>
           <p className="text-xs leading-relaxed">
             源码与 Release 保留在你自己的 GitHub 仓库；发新版本时仅向 <code>mioclip-extensions/registry/</code> 提交 6 行清单 PR。
@@ -273,10 +258,10 @@ export default function DevSubmitPage() {
       {/* GitHub Actions snippet */}
       <div className="space-y-3">
         <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">
-          可选：发版时自动生成清单
+          推荐：发 Release 时自动提 PR（官方复用 Action）
         </h2>
         <p className="text-xs sm:text-sm">
-          你可以在自己的扩展仓库里配置如下 GitHub Actions，发布 Release 后自动计算 SHA-256 并输出可直接提交的清单内容：
+          在你的扩展仓库 Secret 中配置一次 <code>MIOCLIP_REGISTRY_TOKEN</code>（勾选 <code>public_repo</code> 权限的 GitHub PAT，用于自动 fork 并提交 PR），再添加以下 workflow，以后每次发布 Release 都会自动计算 SHA-256 并提交或更新清单 PR：
         </p>
         <div className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] overflow-x-auto font-mono text-xs text-[var(--foreground)]">
           <pre>{WORKFLOW_EXAMPLE}</pre>

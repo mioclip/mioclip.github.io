@@ -95,7 +95,7 @@ export default function DevOverviewPage() {
         <div className="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
-              <span>Registry PR · winget-style</span>
+              <span>External Registry PR</span>
             </div>
             <h4 className="text-base font-bold text-[var(--foreground)]">Publish from Your Own Repository</h4>
             <p className="text-xs text-[var(--secondary)]">
@@ -225,7 +225,7 @@ actions:
       <div className="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
-            <span>外部仓库清单 PR · 仿 winget</span>
+            <span>外部仓库清单 PR</span>
           </div>
           <h4 className="text-base font-bold text-[var(--foreground)]">不交源码也能把扩展上架到官方商店</h4>
           <p className="text-xs text-[var(--secondary)]">
