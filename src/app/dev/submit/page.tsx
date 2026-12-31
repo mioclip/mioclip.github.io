@@ -97,9 +97,12 @@ export default function DevSubmitPage() {
             The official store curates <strong>general-purpose, everyday-useful</strong> extensions rather than accepting every submission:
           </p>
           <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm">
-            <li><strong>Accepted</strong>: Practical tools useful to a broad audience (office, study, search, translation, text processing, developer utilities, popular app integrations) with complete functionality and clear bilingual metadata.</li>
+            <li><strong>Accepted</strong>: Practical tools useful to a broad audience — e.g., <strong>batch rename, image compression/conversion, translation, text formatting, popular notes/todo integrations, developer utilities</strong> — with complete functionality and clear bilingual metadata.</li>
             <li><strong>Not accepted</strong>: Personal/company-internal workflows, overly niche one-off scripts, low-differentiation duplicates, promotional/spam packages, or broken/undeclared risky scripts — please distribute those via <strong>Mode 3 (Custom Store Source)</strong> or direct <code>.mioclipextz</code> sharing.</li>
           </ul>
+          <p className="text-xs text-[var(--secondary)]">
+            Tip: Add <code>author: &#123; name: &quot;Your Name&quot;, url: &quot;https://github.com/you&quot; &#125;</code> in <code>Config.yaml</code> (or your manifest) so the website and in-app store display your clickable author name and profile link.
+          </p>
         </div>
 
         {/* Mode 1 Walkthrough */}
@@ -230,9 +233,12 @@ export default function DevSubmitPage() {
           官方商店追求<strong>精而实用</strong>，并非所有提交都会被收录：
         </p>
         <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm">
-          <li><strong>欢迎收录</strong>：面向大众、<strong>通用型且日常能使用到</strong>的实用扩展（办公、学习、搜索、翻译、文本处理、开发效率、主流软件联动等），功能完整、维护稳定、中英文信息清晰。</li>
+          <li><strong>欢迎收录</strong>：面向大众、<strong>通用型且日常能使用到</strong>的实用扩展，例如：<strong>批量重命名、图片压缩/格式转换、翻译查词、文本清洗排版、常用笔记/待办联动、开发效率工具</strong>等；要求功能完整、维护稳定、中英文信息清晰。</li>
           <li><strong>不予收录</strong>：仅限个人/公司内部的私有流程、过于小众的一次性脚本、与现有扩展高度重复且无明显提升的作品、广告引流或长期失效的半成品。此类扩展请改用<strong>方式 3（自建商店源）</strong>或直接分享 <code>.mioclipextz</code> 离线包。</li>
         </ul>
+        <p className="text-xs text-[var(--secondary)]">
+          建议在 <code>Config.yaml</code>（或清单文件）中加上 <code>author: &#123; name: &quot;你的昵称&quot;, url: &quot;https://github.com/you&quot; &#125;</code>，官网与客户端扩展商店会展示可点击的作者名与主页链接。
+        </p>
       </div>
 
       {/* Mode 1 Walkthrough */}
