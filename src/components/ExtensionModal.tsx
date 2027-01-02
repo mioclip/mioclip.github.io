@@ -197,13 +197,13 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
                   <>
                     若您的浏览器弹出授权提示，请点击「打开 MioClip」。若您的电脑尚未安装 MioClip，可{" "}
                     <Link href={getLocalizedHref("/download")} className="text-[var(--accent)] underline hover:text-[var(--accent)]">下载客户端</Link>
-                    {" "}。便携版请使用下方方案 2。
+                    {" "}。免安装版请使用下方方案 2。
                   </>
                 ) : (
                   <>
                     If prompted by your browser, click &quot;Open MioClip&quot;. If MioClip is not yet installed on your PC, you can{" "}
                     <Link href={getLocalizedHref("/download")} className="text-[var(--accent)] underline hover:text-[var(--accent)]">Download Client</Link>
-                    {" "}. For the portable version, use option 2 below.
+                    {" "}. For the no-installer zip edition, use option 2 below.
                   </>
                 )}
               </p>
@@ -237,7 +237,7 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
                 },
                 {
                   title: zh ? "方案 2 · 从链接安装" : "Option 2 · Install from link",
-                  badge: zh ? "便携版推荐" : "Recommended for portable MioClip",
+                  badge: zh ? "免安装版推荐" : "Recommended for no-installer zip",
                   hint: zh ? "在 MioClip 的「扩展中心 → 安装扩展 → 从链接安装」粘贴链接，确认安装。" : "In MioClip, choose Extensions → Install extension → Install from link, paste the link and confirm.",
                   action: <CopyInstallLink url={packageUrl} zh={zh} />,
                 },

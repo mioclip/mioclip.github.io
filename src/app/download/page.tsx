@@ -44,7 +44,7 @@ export default function DownloadPage() {
           </a>
         </div>
 
-        {/* Portable Card */}
+        {/* No-Installer Zip Card */}
         <div className="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-7 flex flex-col justify-between shadow-xl">
           <div>
             <div className="w-12 h-12 rounded-xl bg-[var(--well)] text-[var(--secondary)] flex items-center justify-center mb-4">
@@ -62,7 +62,7 @@ export default function DownloadPage() {
             className="w-full py-3 px-4 rounded-xl bg-[var(--well)] border border-[var(--border)] hover:bg-[var(--card-hover)] text-[var(--foreground)] hover:text-[var(--foreground)] font-semibold text-sm flex items-center justify-center gap-2 transition-all"
           >
             <Download size={16} />
-            <span>{lang === "zh" ? "下载便携版 (.zip)" : "Download Portable Zip"}</span>
+            <span>{lang === "zh" ? "下载免安装版 (.zip)" : "Download No-Installer Zip (.zip)"}</span>
           </a>
         </div>
 
